@@ -357,7 +357,8 @@ button{cursor:pointer}
 .sheet .lead{font-size:11.5px;color:var(--tx3);margin:0 0 14px;line-height:1.7}
 .sheet .grp{margin:14px 0 7px;font-size:11.5px;color:var(--tx3);font-weight:600}
 
-#filterToggle{display:none}
+#filterToggle,#siteToggle{display:none}
+#siteLinks{display:contents}
 #speedHistory{font-size:13px;color:var(--tx2);font-variant-numeric:tabular-nums}
 #speedHistory summary{cursor:pointer;padding:10px 0;line-height:1.6}
 #speedHistory strong{color:var(--tx);font-size:15px}
@@ -365,20 +366,24 @@ button{cursor:pointer}
 #speedHistory li{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:7px 0;border-top:1px solid var(--line)}
 #speedHistory button{margin-top:6px;min-height:40px}
 @media (max-width:900px){
-  #top{height:auto;flex-wrap:wrap;padding:10px 12px;gap:8px}
-  #top .brand{flex:1 1 auto;width:auto}
-  /* 1行目 = ロゴ + 保存先バッジ、2行目 = 地域、3行目 = 検索。
-     order を振らないとバッジが最終行に落ちて1行ぶん無駄になる */
-  #dbstat{order:1;margin-left:auto}
-  #topsupport{order:1}
-  #topabout{order:1}
-  #topthanks{order:1}
-  .region{order:2}
-  #btnNear{min-height:40px;padding:7px 10px;font-size:12px;flex:0 0 auto}
-  .searchwrap{order:3}
-  .region{margin-left:0;width:100%}
-  .region select{flex:1;min-width:0}
-  .searchwrap{max-width:none;flex:1 1 100%}
+  #top{height:auto;display:grid;grid-template-columns:auto minmax(0,1fr) 40px;
+    align-items:center;padding:6px 10px;gap:6px 8px}
+  #top .brand{gap:0}
+  #top .brand h1{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+  #top .searchwrap{grid-area:1/2;min-width:0;max-width:none}
+  #siteToggle{grid-area:1/3;display:grid;place-items:center;height:40px;padding:0;
+    font-size:21px;line-height:1}
+  #siteLinks{display:none;position:absolute;right:10px;top:50px;z-index:960;
+    min-width:176px;padding:6px;background:var(--panel);border:1px solid var(--line);
+    border-radius:12px;box-shadow:var(--shadow)}
+  #siteToggle[aria-expanded="true"]+#siteLinks{display:grid;gap:3px}
+  #siteLinks button,#siteLinks #dbstat{font-size:14px;text-align:left;border-radius:8px;
+    padding:9px 12px;min-height:42px}
+  #top .region{grid-area:2/1/3/-1;margin:0;min-width:0;gap:6px}
+  .region .sep{display:none}
+  #btnNear{min-height:40px;padding:6px 9px;font-size:13px;flex:0 0 auto}
+  #top .region select{flex:1;min-width:0;padding:6px 4px}
+  #top .region #city{flex:1.2}
   #topcount{display:none}
   body{display:flex;flex-direction:column}
   /* min-height:0 が無いと、flex 子要素が中身の高さまで膨らんで
@@ -436,7 +441,12 @@ button{cursor:pointer}
   .dtitle h2{font-size:20px}
   .dtitle .sub,.cmeta,.cscore,.fac,.speed-note,.dbody .hint,.kv span:first-child,.ax{font-size:13px;color:var(--tx2)}
   .fac.y{color:var(--accent)}
-  .ax label{flex-basis:76px}
+  .ax label{flex-basis:42%;line-height:1.4}
+  .ax b{flex:0 0 3ch;white-space:nowrap;font-variant-numeric:tabular-nums}
+  #mapwrap:has(.mini-pop) #addbtn:not(.arm){display:none}
+  .mini-pop .mp-meta,.mini-pop .mp-addr,.mini-pop .mp-hours,.mini-pop .mp-row:has(.mp-chip){display:none}
+  .mini-pop .mp-name{padding-right:15px;max-width:190px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .mini-pop .mp-row{margin-top:5px}
   .axgrid{gap:9px}
   .cname{font-size:16px;white-space:normal;line-height:1.45;overflow-wrap:anywhere}
   .cmeta{white-space:normal}
@@ -459,12 +469,8 @@ button{cursor:pointer}
   #side.detail-on #list{display:none}
 }
 @media(max-width:480px){
-  #top{gap:6px;padding:8px 10px}
-  #dbstat{order:0}
-  #topabout,#topthanks,#topsupport{font-size:12px;padding:5px 4px;min-height:36px;flex:1}
-  #top .region{gap:4px}
-  #top .region select{padding:7px 4px}
-  .region .sep{display:none}
+  #top{padding:6px 8px;gap:5px}
+  #topsearch{padding:7px 8px}
   .list-views button,.dhead button{font-size:12px;padding:5px 4px}
 }
 ::-webkit-scrollbar{width:8px} ::-webkit-scrollbar-thumb{background:#2b333b;border-radius:4px}
@@ -512,15 +518,18 @@ button{cursor:pointer}
     <button type="button" id="btnNear" title="現在地周辺のスポットを近い順に探す">📍 現在地</button>
   </div>
   <div class="searchwrap">
-    <input id="topsearch" placeholder="施設名で検索（例: 図書館、みるる）" autocomplete="off" aria-label="施設名で検索">
+    <input id="topsearch" placeholder="施設名で検索" autocomplete="off" aria-label="施設名で検索">
     <div id="searchsuggest" hidden></div>
   </div>
   <div id="topcount"></div>
+  <button type="button" class="back" id="siteToggle" aria-label="サイトメニュー" aria-controls="siteLinks" aria-expanded="false">☰</button>
+  <div id="siteLinks">
   <button id="topabout" title="このサイトを作った理由">💡 サイト紹介</button>
   <button id="topthanks" title="口コミ・報告を書いてくれた人への感謝">🙏 協力者</button>
   <button id="topsupport" data-ksup-open="study-map" data-skin="dark"
           title="応援・感想・気になる点を送る">♡ 応援・感想</button>
-  <div id="dbstat" title="データの保存先">…</div>
+  <button type="button" id="dbstat" title="データの保存先">…</button>
+  </div>
 </div>
 
 <div id="app">
@@ -6121,10 +6130,11 @@ function LeafletAdapter(){
       const rankLabel=rank===UNRATED?'未評価':rank===BLOCKED?'勉強できなかった、との報告あり':sc+'点';
       const dist=spotDistKm(sp);
       const distTxt=dist!=null?' ・ '+formatDist(dist):'';
-      m.bindTooltip(`<b>${esc(sp.name)}</b><br><em>${rankLabel} ・ ${esc(hoursFor(sp)||'—')}${distTxt}</em>`,
+      if(!compactLayout.matches) m.bindTooltip(`<b>${esc(sp.name)}</b><br><em>${rankLabel} ・ ${esc(hoursFor(sp)||'—')}${distTxt}</em>`,
         {className:'tip',direction:'top',offset:[0,-28]});
-      m.bindPopup(miniPopupHTML(sp,rank,sc),{className:'mini-pop',closeButton:true,offset:[0,-14],maxWidth:240,autoPan:false});
-      m.on('click',()=>{ onClick(sp.id); MapA.openPopup(sp.id); });
+      m.bindPopup(miniPopupHTML(sp,rank,sc),{className:'mini-pop',closeButton:true,offset:[0,-14],maxWidth:compactLayout.matches?190:240,autoPan:compactLayout.matches,autoPanPaddingTopLeft:[46,8],autoPanPaddingBottomRight:[46,8]});
+      // スマホではページの位置とズームを保ち、地図の下の詳細だけを更新する。
+      m.on('click',()=>{ onClick(sp.id,!compactLayout.matches); MapA.openPopup(sp.id); });
       layer.addLayer(m); byId.set(sp.id,m);
     },
     setUserLocation(near){
@@ -6306,10 +6316,10 @@ function fillRegion(){
   const pf=document.getElementById('pref');
   const counts={}; SPOTS.forEach(sp=>{const p=sp.pref||'栃木県';counts[p]=(counts[p]||0)+1;});
   pf.innerHTML=`<option value="">全国</option>`+
-    PREFS.map(p=>`<option value="${p}" ${p===state.pref?'selected':''}>${p}${counts[p]?` (${counts[p]})`:''}</option>`).join('');
+    PREFS.map(p=>`<option value="${p}" ${p===state.pref?'selected':''}>${p}${!compactLayout.matches&&counts[p]?` (${counts[p]})`:''}</option>`).join('');
   const cs=[...new Set(SPOTS.filter(sp=>!state.pref||(sp.pref||'栃木県')===state.pref).map(sp=>sp.city))].sort();
   const cy=document.getElementById('city');
-  cy.innerHTML=`<option value="">すべての市町村</option>`+
+  cy.innerHTML=`<option value="">${compactLayout.matches?'市区町村':'すべての市町村'}</option>`+
     cs.map(c=>`<option value="${c}" ${c===state.city?'selected':''}>${c}</option>`).join('');
 }
 
@@ -6421,7 +6431,7 @@ function render(){
       ? `<span class="cnew">まだ評価がありません — 最初の1人になりませんか？</span>`
       : rk===BLOCKED
       ? `<span class="cnew cblock">⚠ ここでは勉強できなかった、との報告があります</span>`
-      : `<span style="width:30px">${sc}点</span>
+      : `<span style="min-width:3em;white-space:nowrap">${sc}点</span>
          <span class="bar"><i style="width:${sc}%;background:${RCOL[rk]}"></i></span>
          <span>口コミ${sp.reviews.length}</span>`;
     const favoriteMark=favorites.has(favoriteId(sp))?'<span class="favorite-mark" aria-label="お気に入り">★</span>':'';
@@ -7148,6 +7158,19 @@ document.getElementById('city').onchange=e=>{
   state.city=e.target.value; backToList(); syncPageMeta();
   const rows=filtered(); MapA&&MapA.fit(rows);
 };
+const siteToggle=document.getElementById('siteToggle');
+const siteLinks=document.getElementById('siteLinks');
+function closeSiteLinks(){ siteToggle.setAttribute('aria-expanded','false'); }
+siteToggle.onclick=()=>siteToggle.setAttribute('aria-expanded',String(siteToggle.getAttribute('aria-expanded')!=='true'));
+document.addEventListener('click',e=>{ if(!siteToggle.contains(e.target)) closeSiteLinks(); });
+document.addEventListener('focusin',e=>{ if(e.target!==siteToggle && !siteLinks.contains(e.target)) closeSiteLinks(); });
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape' && siteToggle.getAttribute('aria-expanded')==='true'){
+    closeSiteLinks();
+    siteToggle.focus({preventScroll:true});
+  }
+});
+compactLayout.addEventListener('change',()=>{ closeSiteLinks(); fillRegion(); render(); });
 const topsearchEl=document.getElementById('topsearch');
 let qTimer=null;
 topsearchEl.oninput=e=>{
