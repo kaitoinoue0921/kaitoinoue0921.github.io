@@ -357,7 +357,10 @@ button{cursor:pointer}
 .sheet .lead{font-size:11.5px;color:var(--tx3);margin:0 0 14px;line-height:1.7}
 .sheet .grp{margin:14px 0 7px;font-size:11.5px;color:var(--tx3);font-weight:600}
 
-#filterToggle,#siteToggle{display:none}
+#filterToggle,#siteToggle,#mapReturn,.filter-actions{display:none}
+#sheet .close-sheet{float:right;margin-left:8px;min-width:40px;min-height:40px;font-size:19px}
+#sheet h2{min-height:40px;display:flex;align-items:center}
+#sheet .lead{clear:both}
 #siteLinks{display:contents}
 #speedHistory{font-size:13px;color:var(--tx2);font-variant-numeric:tabular-nums}
 #speedHistory summary{cursor:pointer;padding:10px 0;line-height:1.6}
@@ -431,7 +434,35 @@ button{cursor:pointer}
   #side.detail-on .list-views,#side.detail-on #facbar{display:none}
   #filterToggle:not([hidden]){display:block;flex:0 0 auto}
   #spotFilters:not(.expanded){display:none}
-  .list-views{padding:8px 10px}
+  .list-views{padding:6px 8px;position:sticky;top:0;z-index:15;background:var(--panel);gap:5px}
+  .list-views #mapReturn{display:block;flex:0 0 48px;color:var(--accent)}
+  .list-views button{white-space:nowrap}
+  .filter-actions{display:flex;gap:8px;position:sticky;bottom:0;background:var(--panel);padding:5px 0}
+  .filter-actions button{min-height:44px;margin:0;font-size:14px}
+  #resetFilters{flex:0 0 32%}
+  #applyFilters{flex:1}
+  #listhead span,.tg,.rev .top,.rev .mini{font-size:12px}
+  .card{border-bottom-color:var(--line);border-radius:0;padding:14px 6px}
+  .ctags{gap:5px}
+  .tg{padding:3px 6px}
+  .rev p{font-size:14px}
+  #searchsuggest{left:-30px;right:-40px;max-height:min(46dvh,340px)}
+  .sgitem{min-height:54px}
+  .sgtext b{font-size:14px}
+  #modal{padding:9px}
+  .sheet{padding:14px;max-height:90dvh;overscroll-behavior:contain}
+  .sheet .lead,.sheet .grp,.sheet .field label,.sheet .axdesc{font-size:13px;color:var(--tx2)}
+  .sheet .field input,.sheet .field textarea,.sheet .field select{font-size:16px}
+  .seg button{min-height:40px;font-size:13px}
+  .stars{display:block;margin:0}
+  .stars>label{display:block;width:auto;font-size:14px;color:var(--tx);font-weight:600}
+  .stars .st{max-width:280px}
+  .stars .st button{flex:1;height:44px;font-size:26px;color:#596572}
+  .stars .st button.on{color:var(--s)}
+  .axdesc{margin:0}
+  .axrow{padding-bottom:10px;border-bottom:1px solid var(--line)}
+  .sheet .btn{min-height:44px}
+  #list .card{scroll-margin-top:62px}
   .list-views button,.dhead button{min-height:44px;padding:6px;font-size:13px}
   .dhead{position:sticky;top:0;z-index:12;background:var(--panel);flex-wrap:nowrap;
     padding:7px 10px;gap:6px}
@@ -518,7 +549,7 @@ button{cursor:pointer}
     <button type="button" id="btnNear" title="現在地周辺のスポットを近い順に探す">📍 現在地</button>
   </div>
   <div class="searchwrap">
-    <input id="topsearch" placeholder="施設名で検索" autocomplete="off" aria-label="施設名で検索">
+    <input id="topsearch" type="search" enterkeyhint="search" placeholder="施設名で検索" autocomplete="off" aria-label="施設名で検索">
     <div id="searchsuggest" hidden></div>
   </div>
   <div id="topcount"></div>
@@ -535,7 +566,8 @@ button{cursor:pointer}
 <div id="app">
   <aside id="side">
     <div class="list-views" role="group" aria-label="表示する一覧">
-      <button type="button" class="back" id="allView" aria-pressed="true">スポット一覧</button>
+      <button type="button" class="back" id="mapReturn" aria-label="地図に戻る">↑ 地図</button>
+      <button type="button" class="back" id="allView" aria-pressed="true">一覧</button>
       <button type="button" class="back" id="favoriteView" aria-pressed="false">★ お気に入り</button>
       <button type="button" class="back" id="filterToggle" aria-expanded="false" aria-controls="spotFilters">絞り込み ▾</button>
     </div>
@@ -584,9 +616,13 @@ button{cursor:pointer}
         <button type="button" class="chip" data-f="highSchool" aria-pressed="false">高校生OK</button>
         <button type="button" class="chip" data-f="noReservation" aria-pressed="false" title="事前予約なしで自習できる場所。受付や利用カードが必要な場合があります。">事前予約不要</button>
       </div>
+      <div class="filter-actions">
+        <button type="button" class="back" id="resetFilters">条件クリア</button>
+        <button type="button" class="btn" id="applyFilters">結果を見る</button>
+      </div>
     </div>
 
-    <div id="listhead"><span id="count"></span><span>ピンをクリックで詳細</span></div>
+    <div id="listhead"><span id="count"></span><span>ピンや施設名で詳細表示</span></div>
     <div id="facbar"></div>
     <div id="list"></div>
 
@@ -6134,7 +6170,7 @@ function LeafletAdapter(){
         {className:'tip',direction:'top',offset:[0,-28]});
       m.bindPopup(miniPopupHTML(sp,rank,sc),{className:'mini-pop',closeButton:true,offset:[0,-14],maxWidth:compactLayout.matches?190:240,autoPan:compactLayout.matches,autoPanPaddingTopLeft:[46,8],autoPanPaddingBottomRight:[46,8]});
       // スマホではページの位置とズームを保ち、地図の下の詳細だけを更新する。
-      m.on('click',()=>{ onClick(sp.id,!compactLayout.matches); MapA.openPopup(sp.id); });
+      m.on('click',()=>{ onClick(sp.id,!compactLayout.matches,null,true); MapA.openPopup(sp.id); });
       layer.addLayer(m); byId.set(sp.id,m);
     },
     setUserLocation(near){
@@ -6146,12 +6182,8 @@ function LeafletAdapter(){
     },
     highlight(id){ document.querySelectorAll('.pin').forEach(p=>p.classList.toggle('act',p.dataset.id===id)); },
     focus(sp){
-      const m=byId.get(sp.id);
-      if(useCluster&&m&&typeof layer.zoomToShowLayer==='function'){
-        layer.zoomToShowLayer(m,()=>map.setView([sp.lat,sp.lng],Math.max(map.getZoom(),13),{animate:true}));
-      }else{
-        map.setView([sp.lat,sp.lng],Math.max(map.getZoom(),13),{animate:true});
-      }
+      // この倍率ではクラスタが解除される。再描画前のピンを非同期に参照しない。
+      map.setView([sp.lat,sp.lng],Math.max(map.getZoom(),13),{animate:false});
     },
     fit(rows){ if(!rows.length) return; map.fitBounds(rows.map(x=>[x.lat,x.lng]),{padding:[60,60],maxZoom:13}); },
     fitNear(near,rows){
@@ -6160,8 +6192,7 @@ function LeafletAdapter(){
     },
     openPopup(id){
       const m=byId.get(id); if(!m) return;
-      if(useCluster&&typeof layer.zoomToShowLayer==='function') layer.zoomToShowLayer(m,()=>m.openPopup());
-      else m.openPopup();
+      if(map.hasLayer(m)) m.openPopup();
     },
     onMapClick(fn){ map.on('click',e=>fn(e.latlng.lat,e.latlng.lng)); },
     cursor(on){ document.getElementById('map').style.cursor=on?'crosshair':''; }
@@ -6304,7 +6335,9 @@ function jumpToSpot(id){
   const sp=SPOTS.find(x=>x.id===id); if(!sp) return;
   state.favoriteView=false;
   state.pref=sp.pref||'栃木県'; state.city=sp.city; state.q='';
+  clearTimeout(qTimer);
   document.getElementById('topsearch').value='';
+  document.getElementById('topsearch').blur();
   hideSuggest();
   fillRegion(); render(); syncPageMeta();
   const rows=filtered(); MapA&&MapA.fit(rows);
@@ -6386,6 +6419,7 @@ function syncPageMeta(){
 /* ---------- 描画 ---------- */
 function render(){
   const rows=filtered();
+  document.getElementById('allView').textContent=compactLayout.matches?'一覧':'スポット一覧';
   document.getElementById('allView').setAttribute('aria-pressed',String(!state.favoriteView));
   document.getElementById('favoriteView').setAttribute('aria-pressed',String(state.favoriteView));
   document.getElementById('spotFilters').hidden=state.favoriteView;
@@ -6393,6 +6427,7 @@ function render(){
   toggle.hidden=state.favoriteView;
   const filteredList=state.cat||state.sort!=='score'||Object.values(state.chips).some(Boolean)||Object.values(state.ranks).some(v=>!v);
   toggle.textContent=(filteredList?'絞り込み中':'絞り込み')+(toggle.getAttribute('aria-expanded')==='true'?' ▴':' ▾');
+  document.getElementById('applyFilters').textContent=rows.length+'件の結果を見る';
   document.getElementById('count').textContent=`${rows.length} 件`;
   document.getElementById('topcount').textContent=
     `${state.favoriteView?'お気に入り':(state.pref||'全国')+(state.city?' / '+state.city:'')} — ${rows.length}件`;
@@ -6549,13 +6584,13 @@ async function measureSpeed(id){
     }
   }
 }
-function selectSpot(id,focus=true,shareAction=null){
+function selectSpot(id,focus=true,shareAction=null,fromPin=false){
   const sp=SPOTS.find(x=>x.id===id); if(!sp) return;
   stopSpeedTest();
   state.sel=id;
   state.shareAction=shareAction;
   renderFavoriteButton(sp);
-  if(MapA){ if(focus) MapA.focus(sp); MapA.highlight(id); }
+  if(MapA && focus) MapA.focus(sp);
   document.getElementById('dbody').innerHTML=detailHTML(sp);
   document.getElementById('speedButton').onclick=()=>measureSpeed(sp.id);
   showSpeedHistory(sp.id);
@@ -6609,7 +6644,12 @@ function selectSpot(id,focus=true,shareAction=null){
     };
   });
   syncPageMeta();
-  render();
+  if(fromPin){
+    if(MapA) MapA.highlight(id);
+    document.querySelectorAll('#list .card.sel').forEach(c=>c.classList.remove('sel'));
+    const card=document.querySelector('#list .card[data-id="'+CSS.escape(String(id))+'"]');
+    if(card) card.classList.add('sel');
+  }else render();
 }
 
 function heatHTML(sp){
@@ -6787,13 +6827,13 @@ const axScale=(k,v)=>{
 function starsRow(k,label,val){
   return `<div class="axrow"><div class="stars"><label>${label}</label><div class="st" data-k="${k}">
     ${[1,2,3,4,5].map(i=>`<button type="button" data-v="${i}" class="${i<=val?'on':''}"
-       title="★${i}：${esc(axScale(k,i))}">★</button>`).join('')}
+       aria-label="${esc(label)} ${i}点" aria-pressed="${i===val}" title="★${i}：${esc(axScale(k,i))}">★</button>`).join('')}
   </div></div><div class="axdesc" data-desc="${k}">${esc(axScale(k,val))}</div></div>`;
 }
 function wireStars(root,vals){
   root.querySelectorAll('.st').forEach(st=>st.querySelectorAll('button').forEach(b=>{
     b.onclick=()=>{ const v=+b.dataset.v, k=st.dataset.k; vals[k]=v;
-      st.querySelectorAll('button').forEach(x=>x.classList.toggle('on',+x.dataset.v<=v));
+      st.querySelectorAll('button').forEach(x=>{ x.classList.toggle('on',+x.dataset.v<=v); x.setAttribute('aria-pressed',String(+x.dataset.v===v)); });
       const d=root.querySelector(`[data-desc="${k}"]`); if(d) d.textContent=axScale(k,v); };
   }));
 }
@@ -6841,9 +6881,7 @@ function openReviewForm(sp){
   const n=nowCell()||{day:'wd',slot:2};
   const sel={day:n.day,slot:String(n.slot),level:'3'};
   openModal(`<h2>${esc(sp.name)}</h2>
-    <p class="lead">5つの観点で評価してください。全員の平均からスコアとランクが自動計算されます。<br>
-    <span style="color:var(--tx3)">星の下に、その星が何を意味するかが出ます。感覚ではなく、
-    その場で体感したことで選んでください。</span></p>
+    <p class="lead">星をタップして、現地で感じたことに近い説明を選んでください。</p>
     ${AXES.map(x=>starsRow(x.k,x.label,3)).join('')}
     ${visitBlock(sel)}
     ${factsBlock(sel)}
@@ -7063,7 +7101,9 @@ document.getElementById('topabout').onclick=()=>{
 
 /* ---------- モーダル / トースト ---------- */
 function openModal(html){
-  document.getElementById('sheet').innerHTML=html;
+  const sheet=document.getElementById('sheet');
+  sheet.innerHTML='<button type="button" class="back close-sheet" aria-label="閉じる">×</button>'+html;
+  sheet.querySelector('.close-sheet').onclick=closeModal;
   document.getElementById('modal').classList.add('on');
   document.getElementById('sheet').scrollTop=0;
 }
@@ -7085,7 +7125,9 @@ function backToList(){
 function showFavoriteView(enabled){
   if(state.favoriteView===enabled&&!state.sel) return;
   state.favoriteView=enabled;
+  const atList=compactLayout.matches && document.getElementById('side').getBoundingClientRect().top<=1;
   backToList();
+  if(atList) setFiltersOpen(false);
   MapA&&MapA.fit(filtered());
 }
 function requestNearMe(){
@@ -7174,11 +7216,24 @@ compactLayout.addEventListener('change',()=>{ closeSiteLinks(); fillRegion(); re
 const topsearchEl=document.getElementById('topsearch');
 let qTimer=null;
 topsearchEl.oninput=e=>{
-  state.q=e.target.value; renderSuggest();
+  state.q=e.target.value;
+  if(state.sel) backToList();
+  renderSuggest();
   clearTimeout(qTimer); qTimer=setTimeout(render,120);
 };
 topsearchEl.onfocus=()=>{ if(topsearchEl.value.trim()) renderSuggest(); };
-topsearchEl.onkeydown=e=>{ if(e.key==='Escape') hideSuggest(); };
+topsearchEl.onkeydown=e=>{
+  if(e.isComposing) return;
+  if(e.key==='Escape') hideSuggest();
+  if(e.key==='Enter'){
+    e.preventDefault();
+    const only=document.querySelector('#searchsuggest .sgitem:only-child');
+    if(only){ jumpToSpot(only.dataset.id); return; }
+    hideSuggest(); topsearchEl.blur(); clearTimeout(qTimer); render();
+    if(MapA) MapA.fit(filtered());
+    if(compactLayout.matches) document.querySelector('.list-views').scrollIntoView();
+  }
+};
 document.addEventListener('click',e=>{
   const box=document.getElementById('searchsuggest');
   if(!box.hidden && !box.contains(e.target) && e.target!==topsearchEl) hideSuggest();
@@ -7192,10 +7247,31 @@ document.getElementById('rankf').onclick=e=>{
   const b=e.target.closest('button'); if(!b) return;
   const on=b.dataset.on==='1'?'0':'1'; b.dataset.on=on; state.ranks[b.dataset.r]=on==='1'; render();
 };
-document.getElementById('filterToggle').onclick=e=>{
-  const open=document.getElementById('spotFilters').classList.toggle('expanded');
-  e.currentTarget.setAttribute('aria-expanded',String(open));
-  e.currentTarget.textContent=e.currentTarget.textContent.slice(0,-1)+(open?'▴':'▾');
+function setFiltersOpen(open){
+  document.getElementById('spotFilters').classList.toggle('expanded',open);
+  const toggle=document.getElementById('filterToggle');
+  toggle.setAttribute('aria-expanded',String(open));
+  toggle.textContent=toggle.textContent.slice(0,-1)+(open?'▴':'▾');
+  // いちばん上の条件と件数を一緒に表示する。
+  window.scrollTo(0,document.getElementById('side').getBoundingClientRect().top+window.scrollY);
+}
+document.getElementById('mapReturn').onclick=()=>window.scrollTo(0,0);
+document.getElementById('filterToggle').onclick=e=>setFiltersOpen(e.currentTarget.getAttribute('aria-expanded')!=='true');
+document.getElementById('applyFilters').onclick=()=>{
+  setFiltersOpen(false);
+  if(MapA) MapA.fit(filtered());
+};
+document.getElementById('resetFilters').onclick=()=>{
+  state.cat=''; state.sort='score'; state.chips={}; state.facIncludeUnknown=false;
+  document.getElementById('cat').value='';
+  document.getElementById('sort').value='score';
+  document.querySelectorAll('#rankf button').forEach(b=>{
+    state.ranks[b.dataset.r]=true; b.dataset.on='1';
+  });
+  document.querySelectorAll('#spotFilters .chip').forEach(b=>{
+    b.dataset.on='0'; b.setAttribute('aria-pressed','false');
+  });
+  render();
 };
 document.getElementById('spotFilters').onclick=e=>{
   const b=e.target.closest('.chip'); if(!b) return;
