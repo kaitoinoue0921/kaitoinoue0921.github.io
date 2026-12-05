@@ -357,6 +357,13 @@ button{cursor:pointer}
 .sheet .lead{font-size:11.5px;color:var(--tx3);margin:0 0 14px;line-height:1.7}
 .sheet .grp{margin:14px 0 7px;font-size:11.5px;color:var(--tx3);font-weight:600}
 
+#filterToggle{display:none}
+#speedHistory{font-size:13px;color:var(--tx2);font-variant-numeric:tabular-nums}
+#speedHistory summary{cursor:pointer;padding:10px 0;line-height:1.6}
+#speedHistory strong{color:var(--tx);font-size:15px}
+#speedHistory ol{list-style:none;padding:0;margin:0}
+#speedHistory li{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:7px 0;border-top:1px solid var(--line)}
+#speedHistory button{margin-top:6px;min-height:40px}
 @media (max-width:900px){
   #top{height:auto;flex-wrap:wrap;padding:10px 12px;gap:8px}
   #top .brand{flex:1 1 auto;width:auto}
@@ -401,7 +408,7 @@ button{cursor:pointer}
      動かず（地図を触れば地図が動く）、スクロールできないように感じるため。 */
   html,body{height:auto;overflow:visible}
   body{display:block}
-  #top{position:sticky;top:0}
+  #top{position:relative}
   /* display:block にすると DOM 順（一覧→地図）になってしまうので、
      column-reverse のまま高さだけ内容なりに伸ばす */
   #app{display:flex;flex-direction:column-reverse;height:auto;min-height:0}
@@ -414,12 +421,51 @@ button{cursor:pointer}
   #side{width:100%;height:auto;flex:none;border-top:1px solid var(--line);border-right:none}
   #list{flex:none;height:auto;overflow:visible}
   .dbody{flex:none;height:auto;overflow:visible}
-  #facilityReport{scroll-margin-top:155px}
+  #facilityReport{scroll-margin-top:76px}
+  .side-main{flex:none}
+  #side.detail-on .list-views,#side.detail-on #facbar{display:none}
+  #filterToggle:not([hidden]){display:block;flex:0 0 auto}
+  #spotFilters:not(.expanded){display:none}
+  .list-views{padding:8px 10px}
+  .list-views button,.dhead button{min-height:44px;padding:6px;font-size:13px}
+  .dhead{position:sticky;top:0;z-index:12;background:var(--panel);flex-wrap:nowrap;
+    padding:7px 10px;gap:6px}
+  .dhead button{white-space:nowrap}
+  .dbody{padding:16px;overflow-wrap:anywhere;line-height:1.6}
+  .dtitle{margin-bottom:16px;gap:10px}
+  .dtitle h2{font-size:20px}
+  .dtitle .sub,.cmeta,.cscore,.fac,.speed-note,.dbody .hint,.kv span:first-child,.ax{font-size:13px;color:var(--tx2)}
+  .fac.y{color:var(--accent)}
+  .ax label{flex-basis:76px}
+  .axgrid{gap:9px}
+  .cname{font-size:16px;white-space:normal;line-height:1.45;overflow-wrap:anywhere}
+  .cmeta{white-space:normal}
+  .sect h3{font-size:15px;color:var(--tx)}
+  .kv{padding:9px 0}
+  .kv span:last-child,.info,.sbtop>div:last-child{font-size:14px!important}
+  .kv span:first-child{flex-basis:72px}
+  .speed-test{margin-top:14px}
+  .speed-test button{font-size:15px;min-height:46px;flex:1 0 auto}
+  .speed-test output:empty{display:none}
+  .speed-test output:not(:empty){flex:1 0 128px;text-align:center;font-size:16px}
+  .chips{flex-wrap:wrap}
+  .chip,.rankfilter button,.fac-quick-row button{font-size:13px;min-height:40px}
+  #banner{position:fixed;z-index:1000;top:auto;bottom:24px;white-space:normal;
+    width:max-content;max-width:92%;background:#29251d;font-size:14px;pointer-events:none}
   /* 詳細は重ねずに、一覧と入れ替える */
   #detail{position:static;inset:auto}
   #side.detail-on .controls,
   #side.detail-on #listhead,
   #side.detail-on #list{display:none}
+}
+@media(max-width:480px){
+  #top{gap:6px;padding:8px 10px}
+  #dbstat{order:0}
+  #topabout,#topthanks,#topsupport{font-size:12px;padding:5px 4px;min-height:36px;flex:1}
+  #top .region{gap:4px}
+  #top .region select{padding:7px 4px}
+  .region .sep{display:none}
+  .list-views button,.dhead button{font-size:12px;padding:5px 4px}
 }
 ::-webkit-scrollbar{width:8px} ::-webkit-scrollbar-thumb{background:#2b333b;border-radius:4px}
 .leaflet-container{background:#e5e3df}
@@ -470,8 +516,8 @@ button{cursor:pointer}
     <div id="searchsuggest" hidden></div>
   </div>
   <div id="topcount"></div>
-  <button id="topabout" title="このサイトを作った理由">💡 このサイトについて</button>
-  <button id="topthanks" title="口コミ・報告を書いてくれた人への感謝">🙏 情報提供者への感謝</button>
+  <button id="topabout" title="このサイトを作った理由">💡 サイト紹介</button>
+  <button id="topthanks" title="口コミ・報告を書いてくれた人への感謝">🙏 協力者</button>
   <button id="topsupport" data-ksup-open="study-map" data-skin="dark"
           title="応援・感想・気になる点を送る">♡ 応援・感想</button>
   <div id="dbstat" title="データの保存先">…</div>
@@ -482,6 +528,7 @@ button{cursor:pointer}
     <div class="list-views" role="group" aria-label="表示する一覧">
       <button type="button" class="back" id="allView" aria-pressed="true">スポット一覧</button>
       <button type="button" class="back" id="favoriteView" aria-pressed="false">★ お気に入り</button>
+      <button type="button" class="back" id="filterToggle" aria-expanded="false" aria-controls="spotFilters">絞り込み ▾</button>
     </div>
     <div class="side-main">
     <div class="controls" id="spotFilters">
@@ -6332,6 +6379,10 @@ function render(){
   document.getElementById('allView').setAttribute('aria-pressed',String(!state.favoriteView));
   document.getElementById('favoriteView').setAttribute('aria-pressed',String(state.favoriteView));
   document.getElementById('spotFilters').hidden=state.favoriteView;
+  const toggle=document.getElementById('filterToggle');
+  toggle.hidden=state.favoriteView;
+  const filteredList=state.cat||state.sort!=='score'||Object.values(state.chips).some(Boolean)||Object.values(state.ranks).some(v=>!v);
+  toggle.textContent=(filteredList?'絞り込み中':'絞り込み')+(toggle.getAttribute('aria-expanded')==='true'?' ▴':' ▾');
   document.getElementById('count').textContent=`${rows.length} 件`;
   document.getElementById('topcount').textContent=
     `${state.favoriteView?'お気に入り':(state.pref||'全国')+(state.city?' / '+state.city:'')} — ${rows.length}件`;
@@ -6407,7 +6458,34 @@ function stopSpeedTest(){
   if(speedRequest) speedRequest.abort();
   speedRequest=null;
 }
-async function measureSpeed(){
+const speedKey=id=>'study-map.speed.v1.'+id;
+function speedHistory(id){
+  try{
+    const rows=JSON.parse(localStorage.getItem(speedKey(id))||'[]');
+    return rows.filter(r=>r && Number.isFinite(r.mbps) && r.mbps>0 &&
+      Number.isSafeInteger(r.at) && r.at>0 && r.at<=8640000000000000).slice(0,10);
+  }catch{ return []; }
+}
+function speedText(mbps){ return '約'+mbps.toFixed(mbps<10?1:0)+' Mbps'; }
+function showSpeedHistory(id){
+  const box=document.getElementById('speedHistory');
+  const rows=speedHistory(id);
+  box.replaceChildren();
+  if(!rows.length) return;
+  const when=r=>new Date(r.at).toLocaleString('ja-JP',{year:'numeric',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'});
+  box.innerHTML=`<details><summary>最新 <strong>${speedText(rows[0].mbps)}</strong>　${when(rows[0])}<br>このブラウザの履歴（${rows.length}件）</summary>
+    <ol>${rows.map(r=>`<li>${when(r)}<strong>${speedText(r.mbps)}</strong></li>`).join('')}</ol>
+    <button type="button" class="back">この場所の測定履歴を削除</button></details>`;
+  box.querySelector('button').onclick=()=>{
+    if(!confirm('このブラウザに保存した、この場所の測定履歴をすべて削除しますか？')) return;
+    try{
+      localStorage.removeItem(speedKey(id));
+      box.replaceChildren();
+      if(!speedRequest) document.getElementById('speedResult').textContent='';
+    }catch{ toast('履歴を削除できませんでした'); }
+  };
+}
+async function measureSpeed(id){
   const label=document.getElementById('speedLabel');
   const output=document.getElementById('speedResult');
   if(speedRequest){
@@ -6440,7 +6518,16 @@ async function measureSpeed(){
     const elapsed=performance.now()-start;
     if(elapsed<=0 || controller.signal.aborted) throw new Error('timing');
     const mbps=bytes*8/(elapsed*1000);
-    output.textContent='下り 約'+mbps.toFixed(mbps<10?1:0)+' Mbps';
+    const result='下り '+speedText(mbps);
+    try{
+      const rows=[{at:Date.now(),mbps},...speedHistory(id)].slice(0,10);
+      localStorage.setItem(speedKey(id),JSON.stringify(rows));
+    }catch{
+      output.textContent=result+'（保存できませんでした）';
+      return;
+    }
+    output.textContent='保存しました';
+    showSpeedHistory(id);
   }catch{
     if(speedRequest!==controller) return;
     output.textContent=controller.signal.aborted?'時間切れです。再測定してください。':'接続を確認して、もう一度お試しください。';
@@ -6460,7 +6547,8 @@ function selectSpot(id,focus=true,shareAction=null){
   renderFavoriteButton(sp);
   if(MapA){ if(focus) MapA.focus(sp); MapA.highlight(id); }
   document.getElementById('dbody').innerHTML=detailHTML(sp);
-  document.getElementById('speedButton').onclick=measureSpeed;
+  document.getElementById('speedButton').onclick=()=>measureSpeed(sp.id);
+  showSpeedHistory(sp.id);
   if(window.KComments){
     const wrap=document.createElement('div'); wrap.style.padding='0 16px 24px';
     wrap.innerHTML='<p class="hint" style="margin:8px 0 -18px">※ 5軸評価・混雑報告は上の「評価・口コミを書く」から。質問やちょっとした情報交換は下のコメント欄へどうぞ。</p>';
@@ -6472,6 +6560,7 @@ function selectSpot(id,focus=true,shareAction=null){
   document.getElementById('detail').classList.add('on');
   document.getElementById('side').classList.add('detail-on');
   document.getElementById('dbody').scrollTop=0;
+  if(compactLayout.matches && focus) document.getElementById('detail').scrollIntoView({block:'start'});
   const b=document.getElementById('addRev'); if(b) b.onclick=()=>openReviewForm(sp);
   document.getElementById('dbody').querySelectorAll('[data-share-action]').forEach(button=>{
     button.onclick=()=>copySpotLink(sp,button.dataset.shareAction);
@@ -6596,7 +6685,8 @@ function detailHTML(sp){
     </button>
     <output id="speedResult" aria-live="polite"></output>
   </div>
-  <p id="speedNote" class="speed-note">現地のWi-Fiに接続してから測定してください。今の回線の下り速度の目安です。モバイル通信でも最大約2MBを使います。</p>
+  <div id="speedHistory"></div>
+  <p id="speedNote" class="speed-note">現地のWi-Fiに接続して測定してください。今の回線の下り速度の目安です。通信量は最大約2MB。場所ごとに直近10件をこのブラウザだけに保存します。</p>
 
   <div class="scorebox">
     <div class="sbtop">
@@ -7078,6 +7168,11 @@ document.getElementById('sort').onchange=e=>{
 document.getElementById('rankf').onclick=e=>{
   const b=e.target.closest('button'); if(!b) return;
   const on=b.dataset.on==='1'?'0':'1'; b.dataset.on=on; state.ranks[b.dataset.r]=on==='1'; render();
+};
+document.getElementById('filterToggle').onclick=e=>{
+  const open=document.getElementById('spotFilters').classList.toggle('expanded');
+  e.currentTarget.setAttribute('aria-expanded',String(open));
+  e.currentTarget.textContent=e.currentTarget.textContent.slice(0,-1)+(open?'▴':'▾');
 };
 document.getElementById('spotFilters').onclick=e=>{
   const b=e.target.closest('.chip'); if(!b) return;
