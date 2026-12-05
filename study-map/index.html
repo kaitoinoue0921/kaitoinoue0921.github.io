@@ -172,6 +172,14 @@ button{cursor:pointer}
 .fac.y{border-color:var(--accent);color:var(--accent);background:rgba(63,191,143,.12)}
 .fac.n{border-color:var(--line);color:var(--tx3);text-decoration:line-through}
 .fac.u{border-style:dashed}
+.speed-test{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px}
+.speed-test button{display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  min-height:44px;padding:8px 13px;border:1px solid var(--accent);border-radius:10px;
+  background:rgba(63,191,143,.09);font-size:14px;font-weight:700;color:var(--accent)}
+.speed-test button:hover{background:rgba(63,191,143,.18)}
+.speed-test button:focus-visible{outline:2px solid var(--tx);outline-offset:3px}
+.speed-test output{font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}
+.speed-note{margin:6px 0 0;font-size:12px;line-height:1.6;color:var(--tx2)}
 .tg{font-size:10px;padding:2px 6px;border-radius:5px;background:#232a31;color:var(--tx2)}
 .tg.free{background:rgba(63,191,143,.15);color:var(--accent)}
 .tg.time{background:rgba(240,180,41,.14);color:var(--s)}
@@ -6394,13 +6402,65 @@ function render(){
 }
 
 let lastQuickFacAt=0;
+let speedRequest=null;
+function stopSpeedTest(){
+  if(speedRequest) speedRequest.abort();
+  speedRequest=null;
+}
+async function measureSpeed(){
+  const label=document.getElementById('speedLabel');
+  const output=document.getElementById('speedResult');
+  if(speedRequest){
+    stopSpeedTest();
+    label.textContent='もう一度測る';
+    output.textContent='測定を中止しました';
+    return;
+  }
+  const controller=new AbortController();
+  speedRequest=controller;
+  const timeout=setTimeout(()=>controller.abort(),20000);
+  label.textContent='測定を中止';
+  output.textContent='測定中…';
+  try{
+    // 1 MBずつ取得。応答待ちを含めた実効速度を測る。
+    const start=performance.now();
+    let bytes=0;
+    for(let i=0;i<2;i++){
+      const response=await fetch('./speed-test.bin?t='+Date.now()+'-'+i,{
+        cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',
+        redirect:'error',signal:controller.signal
+      });
+      if(!response.ok || response.headers.get('content-encoding')) throw new Error('response');
+      const data=await response.arrayBuffer();
+      if(data.byteLength!==1000000) throw new Error('size');
+      bytes+=data.byteLength;
+      if(performance.now()-start>=1000) break;
+    }
+    if(speedRequest!==controller) return;
+    const elapsed=performance.now()-start;
+    if(elapsed<=0 || controller.signal.aborted) throw new Error('timing');
+    const mbps=bytes*8/(elapsed*1000);
+    output.textContent='下り 約'+mbps.toFixed(mbps<10?1:0)+' Mbps';
+  }catch{
+    if(speedRequest!==controller) return;
+    output.textContent=controller.signal.aborted?'時間切れです。再測定してください。':'接続を確認して、もう一度お試しください。';
+  }finally{
+    clearTimeout(timeout);
+    if(speedRequest===controller){
+      speedRequest=null;
+      label.textContent='もう一度測る';
+    }
+  }
+}
 function selectSpot(id,focus=true,shareAction=null){
   const sp=SPOTS.find(x=>x.id===id); if(!sp) return;
+  stopSpeedTest();
   state.sel=id;
   state.shareAction=shareAction;
   renderFavoriteButton(sp);
   if(MapA){ if(focus) MapA.focus(sp); MapA.highlight(id); }
   document.getElementById('dbody').innerHTML=detailHTML(sp);
+  document.getElementById('speedButton').onclick=measureSpeed;
   if(window.KComments){
     const wrap=document.createElement('div'); wrap.style.padding='0 16px 24px';
     wrap.innerHTML='<p class="hint" style="margin:8px 0 -18px">※ 5軸評価・混雑報告は上の「評価・口コミを書く」から。質問やちょっとした情報交換は下のコメント欄へどうぞ。</p>';
@@ -6526,7 +6586,17 @@ function detailHTML(sp){
       <div class="sub">${esc(sp.pref||'')} ${esc(sp.city)}・${esc(sp.category)}${dist!=null?'・現在地から'+formatDist(dist):''}</div></div>
   </div>
 
-  <div class="facs" style="margin:-4px 0 12px">${topfacs}</div>
+  <div class="facs" style="margin-top:-4px">${topfacs}</div>
+  <div class="speed-test">
+    <button type="button" id="speedButton" aria-describedby="speedNote">
+      <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <path d="M2 8a16 16 0 0 1 20 0M5.5 12a10.5 10.5 0 0 1 13 0M9 16a5 5 0 0 1 6 0"/><circle cx="12" cy="19.5" r="1" fill="currentColor"/>
+      </svg>
+      <span id="speedLabel">Wi-Fi速度を測る</span>
+    </button>
+    <output id="speedResult" aria-live="polite"></output>
+  </div>
+  <p id="speedNote" class="speed-note">現地のWi-Fiに接続してから測定してください。今の回線の下り速度の目安です。モバイル通信でも最大約2MBを使います。</p>
 
   <div class="scorebox">
     <div class="sbtop">
@@ -6907,6 +6977,7 @@ function esc(s){ return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&
 
 /* ---------- イベント ---------- */
 function backToList(){
+  stopSpeedTest();
   document.getElementById('detail').classList.remove('on');
   document.getElementById('side').classList.remove('detail-on');
   state.sel=null; state.shareAction=null; MapA&&MapA.highlight(null); syncPageMeta(); render();
