@@ -448,7 +448,10 @@ button{cursor:pointer}
   .rev p{font-size:14px}
   #searchsuggest{left:-30px;right:-40px;max-height:min(46dvh,340px)}
   .sgitem{min-height:54px}
-  .sgtext b{font-size:14px}
+  .sgtext b{font-size:14px;white-space:normal;overflow-wrap:anywhere;line-height:1.4}
+  .sgtext small{display:block;font-size:12px;margin-top:3px}
+  #searchsuggest{max-height:min(340px, var(--suggest-room,46dvh));overscroll-behavior:contain}
+  .sgitem{padding:10px 12px}
   #modal{padding:9px}
   .sheet{padding:14px;max-height:90dvh;overscroll-behavior:contain}
   .sheet .lead,.sheet .grp,.sheet .field label,.sheet .axdesc{font-size:13px;color:var(--tx2)}
@@ -549,7 +552,7 @@ button{cursor:pointer}
     <button type="button" id="btnNear" title="現在地周辺のスポットを近い順に探す">📍 現在地</button>
   </div>
   <div class="searchwrap">
-    <input id="topsearch" type="search" enterkeyhint="search" placeholder="施設名で検索" autocomplete="off" aria-label="施設名で検索">
+    <input id="topsearch" type="search" enterkeyhint="search" placeholder="施設名・地域で検索" autocomplete="off" aria-label="施設名・地域で検索" aria-controls="searchsuggest">
     <div id="searchsuggest" hidden></div>
   </div>
   <div id="topcount"></div>
@@ -6236,9 +6239,18 @@ function initAdapter(a){
 }
 
 /* ---------- 絞り込み ---------- */
+function normalizeSearch(value){
+  return value.normalize('NFKC').toLowerCase().replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-96));
+}
+function searchTerms(q){ return normalizeSearch(q).trim().split(/\s+/).filter(Boolean); }
+function matchesTerms(sp,terms){
+  if(!terms.length) return true;
+  const text=normalizeSearch([sp.name,sp.pref||'栃木県',sp.city,sp.address,sp.category].join(' '));
+  return terms.every(term=>text.includes(term));
+}
 function filtered(){
-  const q=state.q.trim().toLowerCase();
-  const matchesQuery=sp=>!q||(sp.name+sp.city+(sp.address||'')+sp.category).toLowerCase().includes(q);
+  const terms=searchTerms(state.q);
+  const matchesQuery=sp=>matchesTerms(sp,terms);
   if(state.favoriteView){
     const byKey=new Map(SPOTS.map(sp=>[favoriteId(sp),sp]));
     return [...favorites].reverse().map(key=>byKey.get(key)).filter(sp=>sp&&matchesQuery(sp));
@@ -6305,27 +6317,45 @@ function filtered(){
    絞り込み中の地域だけでなく全国から候補を出し、選ぶとその場所に飛ぶ。
    名前の前方一致を優先し、それ以外は名前・市町村・住所・種別の部分一致。 */
 function searchCandidates(q){
-  const qq=q.trim().toLowerCase();
-  if(!qq) return [];
-  const starts=[],contains=[];
-  SPOTS.forEach(sp=>{
-    if(sp.name.toLowerCase().startsWith(qq)) starts.push(sp);
-    else if((sp.name+sp.city+(sp.address||'')+sp.category).toLowerCase().includes(qq)) contains.push(sp);
-  });
-  return [...starts,...contains].slice(0,8);
+  const terms=searchTerms(q);
+  if(!terms.length) return [];
+  const exact=[],starts=[],contains=[];
+  for(const sp of SPOTS){
+    if(state.favoriteView && !favorites.has(favoriteId(sp))) continue;
+    if(!matchesTerms(sp,terms)) continue;
+    const name=normalizeSearch(sp.name);
+    if(name===terms.join('')) exact.push(sp);
+    else if(terms.some(t=>name.startsWith(t))) starts.push(sp);
+    else contains.push(sp);
+  }
+  return [...exact,...starts,...contains].slice(0,8);
 }
+function fitSuggestions(){
+  const box=document.getElementById('searchsuggest');
+  if(box.hidden) return;
+  const v=window.visualViewport;
+  const bottom=v?v.offsetTop+v.height:window.innerHeight;
+  box.style.setProperty('--suggest-room',Math.max(0,bottom-box.getBoundingClientRect().top-10)+'px');
+}
+window.visualViewport?.addEventListener('resize',fitSuggestions);
+window.visualViewport?.addEventListener('scroll',fitSuggestions);
 function renderSuggest(){
   const box=document.getElementById('searchsuggest');
   const list=searchCandidates(document.getElementById('topsearch').value);
-  if(!list.length){ box.hidden=true; box.innerHTML=''; return; }
+  if(!list.length){
+    if(!topsearchEl.value.trim()){ hideSuggest(); return; }
+    box.innerHTML='<div role="status" style="padding:14px;font-size:13px;line-height:1.6">'+
+      (state.favoriteView?'お気に入りに該当する施設がありません。':'候補がありません。地域名や施設名を短くしてみてください。')+'</div>';
+    box.hidden=false; fitSuggestions(); return;
+  }
   box.innerHTML=list.map(sp=>{
     const rk=rankOfSpot(sp);
-    return `<button type="button" class="sgitem" data-id="${sp.id}">
+    return `<button type="button" class="sgitem" data-id="${esc(sp.id)}">
       <span class="sgbadge ${rk===UNRATED?'un':rk}">${rk===UNRATED?'未':rk}</span>
       <span class="sgtext"><b>${esc(sp.name)}</b><small>${esc(sp.pref||'')} ${esc(sp.city)}・${esc(sp.category)}</small></span>
     </button>`;
   }).join('');
-  box.hidden=false;
+  box.hidden=false; box.scrollTop=0; fitSuggestions();
   box.querySelectorAll('.sgitem').forEach(b=>b.onclick=()=>jumpToSpot(b.dataset.id));
 }
 function hideSuggest(){
@@ -6333,8 +6363,8 @@ function hideSuggest(){
 }
 function jumpToSpot(id){
   const sp=SPOTS.find(x=>x.id===id); if(!sp) return;
-  state.favoriteView=false;
-  state.pref=sp.pref||'栃木県'; state.city=sp.city; state.q='';
+  if(!state.favoriteView){ state.pref=sp.pref||'栃木県'; state.city=sp.city; }
+  state.q='';
   clearTimeout(qTimer);
   document.getElementById('topsearch').value='';
   document.getElementById('topsearch').blur();
@@ -7215,15 +7245,19 @@ document.addEventListener('keydown',e=>{
 compactLayout.addEventListener('change',()=>{ closeSiteLinks(); fillRegion(); render(); });
 const topsearchEl=document.getElementById('topsearch');
 let qTimer=null;
-topsearchEl.oninput=e=>{
-  state.q=e.target.value;
+let composing=false;
+topsearchEl.addEventListener('compositionstart',()=>{ composing=true; clearTimeout(qTimer); hideSuggest(); });
+topsearchEl.addEventListener('compositionend',()=>{ composing=false; updateSearch(); });
+topsearchEl.oninput=e=>{ if(!composing && !e.isComposing) updateSearch(); };
+function updateSearch(){
+  state.q=topsearchEl.value;
   if(state.sel) backToList();
   renderSuggest();
   clearTimeout(qTimer); qTimer=setTimeout(render,120);
 };
 topsearchEl.onfocus=()=>{ if(topsearchEl.value.trim()) renderSuggest(); };
 topsearchEl.onkeydown=e=>{
-  if(e.isComposing) return;
+  if(composing || e.isComposing || e.keyCode===229) return;
   if(e.key==='Escape') hideSuggest();
   if(e.key==='Enter'){
     e.preventDefault();
