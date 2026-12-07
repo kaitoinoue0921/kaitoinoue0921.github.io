@@ -372,8 +372,17 @@ function renderMath(root){
     el.classList.add('r');
   });
 }
-/* No. 付与（単元ごと） */
-$$('.unit').forEach(function(u){$$('.item',u).forEach(function(it,i){$('.no',it).setAttribute('data-n',i+1)})});
+/* No. 付与（単元ごと・現在の表示項目だけを連番にする） */
+function numberVisibleItems(){
+  $$('.unit').forEach(function(u){
+    var n=0;
+    $$('.item',u).forEach(function(it){
+      var label=$('.no',it);if(!label)return;
+      if(it.classList.contains('hide'))label.removeAttribute('data-n');
+      else label.setAttribute('data-n',++n);
+    });
+  });
+}
 
 /* サイドバー・ホームカード */
 var side=$('#side'),cards=$('#homeCards'),lastGroup=null,sh='',ch='';
@@ -406,6 +415,7 @@ function apply(){
     it.classList.toggle('hide',!ok||(d&&!showDone&&!it.classList.contains('keep')));
     var cb=$('input[data-done]',it);if(cb)cb.checked=d;
   });
+  numberVisibleItems();
   /* 進捗：その範囲(tier)の項目のうち、理解した割合 */
   var tot=0,dn=0;
   S.units.forEach(function(u){
@@ -414,7 +424,7 @@ function apply(){
     var pct=n?Math.round(k/n*100):0;
     var a=$('.side a[data-u="'+u.id+'"]');a.classList.toggle('done',n>0&&k===n);$('.pc',a).textContent=k+'/'+n;
     var c=$('.card[data-u="'+u.id+'"] .mini i');if(c)c.style.width=pct+'%';
-    var un=$('#u-'+u.id);if(un){$('.bar i',un).style.width=pct+'%';$('.bar-label',un).textContent=k+' / '+n+' 項目 理解済み'}
+    var un=$('#u-'+u.id);if(un){$('.bar i',un).style.width=pct+'%';$('.bar-label',un).textContent=k+' / '+n+' 項目 理解済み'+(n!==$$('.item:not(.hide)',un).length?'（表示 '+$$('.item:not(.hide)',un).length+' 項目）':'')}
   });
 }
 
@@ -476,6 +486,7 @@ function runSearch(){
     var ok=terms.every(function(t){return hay.indexOf(t)>-1})&&visibleTier(it.dataset.tier);
     it.classList.toggle('hide',!ok);if(ok)n++;
   });
+  numberVisibleItems();
   $('#qcount').textContent=n+' 件';
 }
 $('#searchBtn').addEventListener('click',function(){box.hidden=!box.hidden;if(!box.hidden)qi.focus();else{qi.value='';runSearch();apply()}});
