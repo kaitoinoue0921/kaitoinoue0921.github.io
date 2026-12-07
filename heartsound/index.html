@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>心音ラボ｜57教材</title><meta name="description" content="心音・心雑音の学習用試作。57教材、13種類の合成模擬音、10比較セット。"><meta name="robots" content="noindex,follow"><meta name="heart-lab-build" content="heartsound-r018-catalog-templates">
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>心音ラボ｜57教材</title><meta name="description" content="心音・心雑音の学習用試作。57教材、13種類の合成模擬音、10比較セット。"><meta name="robots" content="noindex,follow"><meta name="heart-lab-build" content="heartsound-r019-independent-columns">
 <style>
 :root{color-scheme:light dark;--ink:#182433;--mut:#526275;--line:#d8e1e8;--card:#fff;--acc:#176b84;--okb:#d9f4e4;--ngb:#ffe5e5;--bg:#f4f7fa}
 @media(prefers-color-scheme:dark){:root{--ink:#e4edf4;--mut:#a8b8c9;--line:#38485b;--card:#1e2a37;--acc:#70c8e1;--okb:#254b38;--ngb:#58343a;--bg:#111a24}}
@@ -234,7 +234,27 @@
 .hs-template .studio-links{margin:7px 0;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr))}
 .hs-template .studio-links a{min-height:44px;padding:7px 9px}
 @media(min-width:1000px){.hs-template .hs-template-heart{min-height:clamp(140px,24vh,210px)}.hs-template .hs-template-wave{min-height:clamp(120px,18vh,170px)}}
-</style></head><body><header><a href="#sounds">心音ラボ</a><span class="sub">聴診スタジオ R018</span></header><main id="app"><p>教材を読み込み中…</p></main><footer>医学教育用のAI作成・未検証教材です。診断や治療には使用しないでください。実際の聴診録音は含まれません。回答履歴の外部送信・保存は行いません。</footer><noscript>JavaScriptを有効にしてください。</noscript>
+
+/* R019: independent columns place differential clues directly below the anatomy. */
+.hs-unified .hs-detail-column{display:contents}
+@media(min-width:1000px){
+ .hs-unified.hs-detail-grid{grid-template-areas:"nav nav" "hero hero" "facts facts" "left right" "visual visual";grid-template-rows:auto auto auto auto auto;align-items:start}
+ .hs-unified .hs-detail-column{display:flex;flex-direction:column;min-width:0;gap:7px;align-items:stretch}
+ .hs-unified .hs-detail-left{grid-area:left}
+ .hs-unified .hs-detail-right{grid-area:right}
+ .hs-unified .hs-detail-column>.band{padding:10px;border-radius:10px;margin:0;min-width:0}
+ .hs-unified .hs-detail-right .hs-detail-tips{margin:0}
+ .hs-unified .hs-detail-tips .sub{font-size:11px;line-height:1.4}
+ .hs-unified .hs-detail-tips li{font-size:12px;line-height:1.45;margin:3px 0}
+ .hs-unified .hs-detail-tips ul{margin:4px 0}
+ .hs-unified .hs-detail-tips p{margin:4px 0}
+ .hs-unified .hsobserve .sub{margin:3px 0}
+ .hs-unified .hsobserve h3{margin:0 0 3px}
+ .hs-unified .hs-detail-wave>.sub{font-size:11px;line-height:1.4;margin:4px 0}
+ .hs-unified .hs-detail-wave .hsrng{min-height:24px}
+ .hs-unified .hs-detail-heart #hm svg{max-height:clamp(220px,34vh,340px)}
+}
+</style></head><body><header><a href="#sounds">心音ラボ</a><span class="sub">聴診スタジオ R019</span></header><main id="app"><p>教材を読み込み中…</p></main><footer>医学教育用のAI作成・未検証教材です。診断や治療には使用しないでください。実際の聴診録音は含まれません。回答履歴の外部送信・保存は行いません。</footer><noscript>JavaScriptを有効にしてください。</noscript>
 <script>window.MQ={};</script><script>
 // 心音ラボ（Cardiology Lab 内 #sounds / #sound-<id>）
 // 音はすべてコードで合成した模擬音（実際の録音ではない）。波形は同じバッファを描く。
@@ -577,7 +597,7 @@
     const o = { hr: 70, mode: "all" };
     let S = synth(id, o.hr);
     const lnk = x => BY[x] ? `<a href="#sound-${x}">${esc(BY[x].name)}</a>` : "";
-    view(`<article class="hs-detail-grid hs-unified"><nav class="studio-nav hs-detail-nav"><a href="#sounds">← 心音ラボ</a><a href="#sound-compare">比較聴診</a><a href="#sound-knowledge">演習</a></nav><header class="studio-hero hs-detail-hero"><div><p class="studio-kicker">AUSCULTATION / ${esc(sp.grp)}</p><h1>${esc(sp.name)}</h1><p class="studio-lead">${esc(sp.what)}</p></div></header><div class="studio-facts hs-detail-facts"><div><span>01 / TIMING</span><b>${esc(sp.timing)}</b></div><div><span>02 / LOCATION</span><b>${esc(sp.site)}</b></div><div><span>03 / SHAPE</span><b>${esc(sp.shape)}</b></div></div><section class="band hs-detail-player"><div class="studio-panel-head"><span>01</span><h2>聴く</h2><small>合成模擬音</small></div><p class="studio-note">AI作成・未検証の合成音です。実録音ではありません。音量を低めにして再生してください。</p>
+    view(`<article class="hs-detail-grid hs-unified"><nav class="studio-nav hs-detail-nav"><a href="#sounds">← 心音ラボ</a><a href="#sound-compare">比較聴診</a><a href="#sound-knowledge">演習</a></nav><header class="studio-hero hs-detail-hero"><div><p class="studio-kicker">AUSCULTATION / ${esc(sp.grp)}</p><h1>${esc(sp.name)}</h1><p class="studio-lead">${esc(sp.what)}</p></div></header><div class="studio-facts hs-detail-facts"><div><span>01 / TIMING</span><b>${esc(sp.timing)}</b></div><div><span>02 / LOCATION</span><b>${esc(sp.site)}</b></div><div><span>03 / SHAPE</span><b>${esc(sp.shape)}</b></div></div><div class="hs-detail-column hs-detail-left"><section class="band hs-detail-player"><div class="studio-panel-head"><span>01</span><h2>聴く</h2><small>合成模擬音</small></div><p class="studio-note">AI作成・未検証の合成音です。実録音ではありません。音量を低めにして再生してください。</p>
     <div class="hsrow"><button class="btn" id="hp">▶ 再生（繰り返し）</button><button class="hsb" id="hs">■ 停止</button></div>
     <div class="hsrow"><span class="sub">聴診器</span><button class="hsb on" data-m="all">そのまま</button><button class="hsb" data-m="bell">ベル型（低音）</button><button class="hsb" data-m="diaphragm">膜型（高音）</button></div>
     <div class="hsrow"><span class="sub">心拍数</span><button class="hsb" data-h="50">50</button><button class="hsb on" data-h="70">70</button><button class="hsb" data-h="100">100</button><button class="hsb" data-h="130">130</button></div></section>
@@ -586,8 +606,8 @@
     <div class="hsobserve"><h3>心周期をゆっくり観察</h3><p class="sub">無音の観察モードです。実際の心拍時間や心音の速度を変更せず、心臓模式図と心音図の位置だけを拡大して動かします。図は概念的な収縮期・拡張期の表示です。</p>
     <div class="hsrow"><button class="hsb" id="hslow">▶ 低速再生</button><button class="hsb" id="hpause">一時停止</button><label for="hperiod">1周期</label><select id="hperiod"><option value="24">24秒</option><option value="12" selected>12秒</option><option value="6">6秒</option></select></div>
     <div class="hsrow"><button class="hsb" id="hprev">− 5%</button><button class="hsb" id="hnext">＋ 5%</button><button class="hsb" id="hjump1">I音へ</button><button class="hsb" id="hjump2">II音へ</button><output id="hpos" for="hr">0%</output></div></div></section>
-    <section class="band hs-detail-heart"><div class="studio-panel-head"><span>03</span><h2>心臓の動き</h2><small>模式図</small></div><div class="hsmodel"><div id="hm"></div><div class="hs-detail-mechanism"><h3>発生機序</h3><p>${esc(sp.mech)}</p></div></div></section>
-    <section class="band hs-detail-tips"><div class="studio-panel-head"><span>04</span><h2>聴き分けのポイント</h2></div><ul>${sp.tips.map(t => `<li>${esc(t)}</li>`).join("")}</ul>${sp.diff.length ? `<p><b>紛らわしい音：</b>${sp.diff.map(lnk).join("・")}</p>` : ""}<p class="sub">音は合成の模擬音で、聴診音の実際とは違います。本物の録音は未収録（依頼中）。</p>${id==="graham_steell"?`<p class="sub">医学的特徴の参照：<a href="https://www.merckmanuals.com/en-ca/professional/cardiovascular-disorders/valvular-disorders/pulmonary-regurgitation" target="_blank" rel="noopener noreferrer">Merck Manual：Pulmonary Regurgitation</a>。音源は独自の合成モデルで、臨床録音ではありません。</p>`:""}</section>${visualMarkup(id)?`<details class="band hs-detail-visual"><summary>追加の解剖アニメーション（既存GIF）</summary>${visualMarkup(id)}</details>`:""}</article>`, sp.name);
+    </div><div class="hs-detail-column hs-detail-right"><section class="band hs-detail-heart"><div class="studio-panel-head"><span>03</span><h2>心臓の動き</h2><small>模式図</small></div><div class="hsmodel"><div id="hm"></div><div class="hs-detail-mechanism"><h3>発生機序</h3><p>${esc(sp.mech)}</p></div></div></section>
+    <section class="band hs-detail-tips"><div class="studio-panel-head"><span>04</span><h2>聴き分けのポイント</h2></div><ul>${sp.tips.map(t => `<li>${esc(t)}</li>`).join("")}</ul>${sp.diff.length ? `<p><b>紛らわしい音：</b>${sp.diff.map(lnk).join("・")}</p>` : ""}<p class="sub">音は合成の模擬音で、聴診音の実際とは違います。本物の録音は未収録（依頼中）。</p>${id==="graham_steell"?`<p class="sub">医学的特徴の参照：<a href="https://www.merckmanuals.com/en-ca/professional/cardiovascular-disorders/valvular-disorders/pulmonary-regurgitation" target="_blank" rel="noopener noreferrer">Merck Manual：Pulmonary Regurgitation</a>。音源は独自の合成モデルで、臨床録音ではありません。</p>`:""}</section></div>${visualMarkup(id)?`<details class="band hs-detail-visual"><summary>追加の解剖アニメーション（既存GIF）</summary>${visualMarkup(id)}</details>`:""}</article>`, sp.name);
     bindVisuals();
     const cv = document.getElementById("hcv"), hm = document.getElementById("hm"), rg = document.getElementById("hr");
     const pos = document.getElementById("hpos"), period = document.getElementById("hperiod");
@@ -798,10 +818,10 @@
       <nav class="studio-nav hs-detail-nav"><a href="#sounds">← 心音ラボ</a><a href="#sound-compare">比較聴診</a><a href="#sound-knowledge">演習</a></nav>
       <header class="studio-hero hs-detail-hero"><div><p class="studio-kicker">AUSCULTATION / ${esc(e.phase)}</p><h1>${esc(e.name)}</h1><p class="studio-lead">${esc(e.tip)}</p></div></header>
       <div class="studio-facts hs-detail-facts"><div><span>01 / TIMING</span><b>${esc(e.phase)}</b></div><div><span>02 / LOCATION</span><b>${esc(e.site)}</b></div><div><span>03 / CLUE</span><b>${esc(e.tip)}</b></div></div>
-      <section class="band hs-detail-player"><div class="studio-panel-head"><span>01</span><h2>聴く</h2><small>準備中</small></div><div class="hs-template-empty"><strong>音源未実装</strong><p>この教材専用の音声を追加予定。現時点では再生できません。</p></div></section>
+      <div class="hs-detail-column hs-detail-left"><section class="band hs-detail-player"><div class="studio-panel-head"><span>01</span><h2>聴く</h2><small>準備中</small></div><div class="hs-template-empty"><strong>音源未実装</strong><p>この教材専用の音声を追加予定。現時点では再生できません。</p></div></section>
       <section class="band hs-detail-wave"><div class="studio-panel-head"><span>02</span><h2>波形（心音図）</h2><small>準備中</small></div><div class="hs-template-empty hs-template-wave"><strong>波形未実装</strong><p>音源と同期する波形を追加するための表示領域。</p><div class="hs-template-timing"><span>心音図の時相</span><b>${esc(e.phase)}</b></div></div></section>
-      <section class="band hs-detail-heart"><div class="studio-panel-head"><span>03</span><h2>心臓の動き</h2><small>準備中</small></div><div class="hs-template-empty hs-template-heart"><strong>疾患別の同期模式図は未実装</strong><p>疾患ごとの解剖・血流アニメーションを追加するための領域。</p></div><div class="hs-detail-mechanism"><h3>発生機序</h3><p>${esc(e.mech)}</p></div></section>
-      <section class="band hs-detail-tips"><div class="studio-panel-head"><span>04</span><h2>聴き分けのポイント</h2><small>旧R013優先度 ${esc(e.priority)}</small></div><p>${esc(e.tip)}</p>${related.length?`<div class="studio-links">${related.map(id=>`<a href="${catLink(CATALOG[id])}"><b>${esc(CATALOG[id].name)}</b><small>${esc(CATALOG[id].phase)}</small></a>`).join("")}</div>`:""}<p class="sub">AI作成・医学的未検証の知識教材。音声・波形・同期模式図は未実装です。</p></section>
+      </div><div class="hs-detail-column hs-detail-right"><section class="band hs-detail-heart"><div class="studio-panel-head"><span>03</span><h2>心臓の動き</h2><small>準備中</small></div><div class="hs-template-empty hs-template-heart"><strong>疾患別の同期模式図は未実装</strong><p>疾患ごとの解剖・血流アニメーションを追加するための領域。</p></div><div class="hs-detail-mechanism"><h3>発生機序</h3><p>${esc(e.mech)}</p></div></section>
+      <section class="band hs-detail-tips"><div class="studio-panel-head"><span>04</span><h2>聴き分けのポイント</h2><small>旧R013優先度 ${esc(e.priority)}</small></div><p>${esc(e.tip)}</p>${related.length?`<div class="studio-links">${related.map(id=>`<a href="${catLink(CATALOG[id])}"><b>${esc(CATALOG[id].name)}</b><small>${esc(CATALOG[id].phase)}</small></a>`).join("")}</div>`:""}<p class="sub">AI作成・医学的未検証の知識教材。音声・波形・同期模式図は未実装です。</p></section></div>
       ${art?`<details class="band hs-detail-visual"><summary>追加の解剖アニメーション（既存GIF）</summary>${art}</details>`:""}</article>`,e.name);
     bindVisuals();
   }
@@ -858,7 +878,7 @@
     if (m && CATALOG[m[1]]) {const e=CATALOG[m[1]];return e.audio&&BY[e.audio]?detail(e.audio,view):catalogDetail(e,view);}
     return m && BY[m[1]] ? detail(m[1], view) : catalogHome(view);
   }
-  window.MQ.SOUND = { list: SOUNDS, by: BY, synth, render, catalog: CAT, comparisons: COMP, knowledge: KNOW, version: "heartsound-r018-catalog-templates", verified: false };
+  window.MQ.SOUND = { list: SOUNDS, by: BY, synth, render, catalog: CAT, comparisons: COMP, knowledge: KNOW, version: "heartsound-r019-independent-columns", verified: false };
 })();
 
 </script><script>
