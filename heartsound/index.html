@@ -7,7 +7,7 @@
 
 /* R003: reuse the existing audio engine and teaching materials; mobile-first presentation. */
 .rv-page{max-width:860px;margin:auto}.rv-page h1{font-size:clamp(24px,5vw,38px);letter-spacing:-.035em;margin:6px 0}.rv-kicker{font-size:12px;letter-spacing:.12em;font-weight:750;color:var(--acc);margin:0}.rv-intro{padding:4px 2px 16px}.rv-intro p{margin:5px 0}.rv-player{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(14px,3vw,24px);margin:0 0 14px;box-shadow:0 6px 20px #102a4510}.rv-controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.rv-controls .btn{min-width:0;white-space:normal;text-align:center;padding:10px 5px;font-size:14px;min-height:52px}.rv-controls .rv-main{grid-column:1/-1;min-height:62px;font-size:18px;background:#176b84;color:white;border-color:#176b84;border-radius:13px}.rv-controls .btn[aria-pressed=true]:not(.rv-main){background:var(--acc);color:var(--card)}.rv-controls .rv-main[aria-pressed=true]{background:#0b4e63}.rv-transport{display:flex;gap:12px;align-items:center;margin:12px 0}.rv-transport label{flex:0 0 auto;font-size:13px}.rv-transport input{min-width:0;flex:1;accent-color:var(--acc)}.rv-transport button{flex:0 0 auto;min-height:44px}.rv-status{margin-top:14px;background:var(--bg);border-radius:12px;padding:10px 12px}.rv-status p{margin:0;font-weight:700;font-size:16px}.rv-status progress{display:block;height:7px;width:100%;margin:8px 0 2px;accent-color:var(--acc)}.rv-page audio{width:100%;height:40px;margin:4px 0}.rv-page audio[hidden]{display:none!important}.rv-page details summary{cursor:pointer;min-height:44px;padding:9px 0;font-weight:700}.rv-page .rv-note{font-size:12px;color:var(--mut);margin:8px 0}.rv-page .rv-note strong{color:var(--ink)}.rv-wave-card{margin-top:16px}.rv-wave-card h2{font-size:17px;margin:0 0 4px}.rv-page #rv-wave{max-height:290px}.rv-page #rv-heart{max-width:340px;margin:auto}.rv-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 14px}.rv-fact{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px}.rv-fact span{display:block;color:var(--mut);font-size:11px}.rv-fact b{display:block;font-size:14px;line-height:1.4}.rv-source{padding:12px 14px;border-radius:12px;background:var(--bg);margin-top:12px}.rv-source p{margin:4px 0}.rv-source a{display:inline-block;padding:6px 0;overflow-wrap:anywhere}.rv-home-link{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--bg);padding:12px;border-radius:12px;border:1px solid var(--line);text-decoration:none;margin:12px 0}.rv-home-link span{display:block;color:var(--mut);font-size:13px}.rv-page #rv-error:empty{display:none}@media(min-width:720px){.rv-study-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:14px;align-items:start}}@media(max-width:400px){.rv-player{padding:12px}.rv-fact{padding:8px 6px}.rv-fact b{font-size:12px}.rv-controls .btn{font-size:13px}.rv-controls .rv-main{font-size:16px}}
-</style></head><body><header><a href="#sounds">心音ラボ</a><span class="sub">R013・聴診UI R003</span></header><main id="app"><p>教材を読み込み中…</p></main><footer>医学教育用のAI作成・未検証教材です。診断や治療には使用しないでください。実際の聴診録音は含まれません。回答履歴の外部送信・保存は行いません。</footer><noscript>JavaScriptを有効にしてください。</noscript>
+.hs-visuals{margin:14px 0;padding:14px;background:var(--card);border:1px solid var(--line);border-radius:14px}.hs-visuals h2{margin:0 0 6px;font-size:18px}.hs-visual-grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}.hs-visual-item{margin:0;min-width:0;background:var(--bg);border-radius:10px;padding:10px}.hs-visual-item img{width:100%;height:auto;max-height:400px;object-fit:contain;display:block;border-radius:8px}.hs-visual-item img[hidden]{display:none}.hs-visual-item figcaption{font-size:14px;font-weight:650;margin:6px 0}.hs-visual-item p{font-size:12px;margin:6px 0;color:var(--mut)}.hs-visuals input{display:block;width:100%;font-size:13px;margin:8px 0}.hs-visuals details{margin:8px 0}.hs-visuals summary{cursor:pointer;font-size:13px}.hs-visuals .hs-unavailable{padding:10px;border:1px dashed var(--line);border-radius:8px}.hs-visuals .hs-visual-button{min-height:44px;display:inline-flex;align-items:center}.hs-visuals .hs-visual-state{font-size:13px;color:var(--mut)}@media(prefers-reduced-motion:reduce){.hs-visual-item img{animation:none}}</style></head><body><header><a href="#sounds">心音ラボ</a><span class="sub">R013・図解統合 R004</span></header><main id="app"><p>教材を読み込み中…</p></main><footer>医学教育用のAI作成・未検証教材です。診断や治療には使用しないでください。実際の聴診録音は含まれません。回答履歴の外部送信・保存は行いません。</footer><noscript>JavaScriptを有効にしてください。</noscript>
 <script>window.MQ={};</script><script>
 // 心音ラボ（Cardiology Lab 内 #sounds / #sound-<id>）
 // 音はすべてコードで合成した模擬音（実際の録音ではない）。波形は同じバッファを描く。
@@ -342,13 +342,14 @@
     <div class="hsrow"><button class="btn" id="hp">▶ 再生（繰り返し）</button><button class="hsb" id="hs">■ 停止</button></div>
     <div class="hsrow"><span class="sub">聴診器</span><button class="hsb on" data-m="all">そのまま</button><button class="hsb" data-m="bell">ベル型（低音）</button><button class="hsb" data-m="diaphragm">膜型（高音）</button></div>
     <div class="hsrow"><span class="sub">心拍数</span><button class="hsb" data-h="50">50</button><button class="hsb on" data-h="70">70</button><button class="hsb" data-h="100">100</button><button class="hsb" data-h="130">130</button></div></section>
-    <section class="band"><h2>波形（心音図）</h2><canvas id="hcv" class="hscv" aria-label="心音図の波形" style="color:var(--ink)"></canvas><p class="sub">縦線が今の位置。赤の帯が収縮期、下のオレンジの帯が雑音の区間。時刻のバーをさわると音を止めたまま位置を動かせる。</p>
+    ${visualMarkup(id)}<section class="band"><h2>波形（心音図）</h2><canvas id="hcv" class="hscv" aria-label="心音図の波形" style="color:var(--ink)"></canvas><p class="sub">縦線が今の位置。赤の帯が収縮期、下のオレンジの帯が雑音の区間。時刻のバーをさわると音を止めたまま位置を動かせる。</p>
     <input type="range" id="hr" class="hsrng" min="0" max="1000" value="0" aria-label="心周期の位置">
     <div class="hsobserve"><h3>心周期をゆっくり観察</h3><p class="sub">無音の観察モードです。実際の心拍時間や心音の速度を変更せず、心臓模式図と心音図の位置だけを拡大して動かします。図は概念的な収縮期・拡張期の表示です。</p>
     <div class="hsrow"><button class="hsb" id="hslow">▶ 低速再生</button><button class="hsb" id="hpause">一時停止</button><label for="hperiod">1周期</label><select id="hperiod"><option value="24">24秒</option><option value="12" selected>12秒</option><option value="6">6秒</option></select></div>
     <div class="hsrow"><button class="hsb" id="hprev">− 5%</button><button class="hsb" id="hnext">＋ 5%</button><button class="hsb" id="hjump1">I音へ</button><button class="hsb" id="hjump2">II音へ</button><output id="hpos" for="hr">0%</output></div></div></section>
     <section class="band"><h2>心臓の中で起きていること</h2><div class="hsmodel"><div id="hm"></div><div><h3>どんな音か</h3><p>${esc(sp.what)}</p><h3>なぜ鳴るか</h3><p>${esc(sp.mech)}</p></div></div></section>
     <section class="band"><h2>聴き分けのポイント</h2><ul>${sp.tips.map(t => `<li>${esc(t)}</li>`).join("")}</ul>${sp.diff.length ? `<p><b>紛らわしい音：</b>${sp.diff.map(lnk).join("・")}</p>` : ""}<p class="sub">音は合成の模擬音で、聴診音の実際とは違います。本物の録音は未収録（依頼中）。</p></section>`, sp.name);
+    bindVisuals();
     const cv = document.getElementById("hcv"), hm = document.getElementById("hm"), rg = document.getElementById("hr");
     const pos = document.getElementById("hpos"), period = document.getElementById("hperiod");
     const slowButton = document.getElementById("hslow");
@@ -402,10 +403,42 @@
 
   const CATALOG = Object.fromEntries(CAT.map(e=>[e.id,e]));
   const catLink = e => "#sound-"+(e.audio||e.id);
+  // Reuse existing illustration assets. Missing binary assets remain explicitly unavailable.
+  const VISUALS={
+    rivero:[{file:"rivero-cycle.gif",original:"Rivero-Carvallo徴候の呼吸サイクル解説.gif",title:"呼吸サイクル・6段階",desc:"胸腔内圧・静脈還流・右心系流入と雑音の変化。"},{"file":"rivero-anatomy.gif","original":"Rivero-Carvallo徴候の呼吸性変化アニメーション.gif","title":"三尖弁逆流・呼吸性変化","desc":"8フレームの既存解剖アニメーション。"}],
+    mr:[{file:"mitral-regurgitation.gif",original:"僧帽弁逆流の心周期アニメーション.gif",title:"僧帽弁逆流の心周期",desc:"左室から左房への逆流と駆出の模式的変化。"}],
+    hocm:[{file:"hocm-lvot.gif",original:"心臓左室流出路閉塞の動態アニメーション.gif",title:"左室流出路閉塞の動態",desc:"前負荷とSAM・流出路狭窄の変化を観察する。"}]
+  };
+  const visualLocal=new Map();
+  const visualKey=id=>({hs_rivero:"rivero",hs_tr:"rivero",hs_mr:"mr",hs_hocm:"hocm"}[id]||id);
+  function visualMarkup(id){
+    const assets=VISUALS[visualKey(id)];if(!assets)return "";
+    return '<section class="hs-visuals" data-visual-section><h2>解剖アニメーション</h2><p class="sub">作成済みの図解を再利用。AI生成・医学的未検証の模式図。音声とは独立した周期です。</p><div class="hs-visual-grid">'+assets.map(a=>'<figure class="hs-visual-item" data-visual-file="'+esc(a.file)+'"><figcaption>'+esc(a.title)+'</figcaption><img hidden alt="'+esc(a.title)+'"><p>'+esc(a.desc)+'</p><p class="hs-unavailable">画像未配置。下の既存GIF読み込みから表示できます。</p><button class="btn ghost hs-visual-button" type="button" hidden>アニメーションを表示</button></figure>').join("")+'</div><details><summary>既存GIFを端末から読み込む</summary><p class="sub">公開ファイル未配置の場合も、回収済みGIFを選択して表示できます。端末内だけで処理し、外部送信しません。</p><input type="file" accept="image/gif,.gif" multiple aria-label="既存GIFを選択"><p class="hs-visual-state" role="status"></p></details></section>';
+  }
+  function bindVisuals(){
+    const sec=document.querySelector("[data-visual-section]");if(!sec)return;
+    const all=Object.values(VISUALS).flat(),figs=[...sec.querySelectorAll("[data-visual-file]")];
+    const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    function mount(fig,src){
+      const img=fig.querySelector("img"),msg=fig.querySelector(".hs-unavailable"),btn=fig.querySelector("button");
+      img.onload=()=>{if(!fig.isConnected)return;msg.hidden=true;img.hidden=false;btn.hidden=true;};
+      img.onerror=()=>{if(!fig.isConnected)return;img.hidden=true;btn.hidden=true;msg.hidden=false;};
+      if(reduced){btn.hidden=false;btn.onclick=()=>{img.src=src;};}
+      else img.src=src;
+    }
+    figs.forEach(fig=>mount(fig,visualLocal.get(fig.dataset.visualFile)||"assets/"+fig.dataset.visualFile));
+    sec.querySelector("input").onchange=ev=>{
+      let accepted=0;for(const f of ev.target.files){const a=all.find(a=>f.name===a.file||f.name===a.original);if(!a||!f.name.toLowerCase().endsWith(".gif"))continue;
+        if(visualLocal.has(a.file))URL.revokeObjectURL(visualLocal.get(a.file));
+        const url=URL.createObjectURL(f);visualLocal.set(a.file,url);accepted++;
+        const fig=figs.find(x=>x.dataset.visualFile===a.file);if(fig){fig.querySelector("img").removeAttribute("src");mount(fig,url);}
+      }sec.querySelector(".hs-visual-state").textContent=accepted+"点を読み込みました。該当ファイル名のみ対応。ページ内の移動中は保持されます。";
+    };
+  }
   function catalogHome(view) {
     css(); stop();
     view(`<section class="band"><p class="sub">独立公開版・心音学習</p><h1>心音ラボ</h1><p><b>R013教材統合 第1段階｜全${CAT.length}教材</b></p><p class="sub">合成模擬音12件＋TR・Rivero-Carvallo呼吸比較（2教材で共有）・その他知識教材43件。実録音未確認の教材には患者録音を付けていません。優先S/Aは旧R013の分類を引き継いだもので、出題頻度の再検証は未実施です。</p>${NOTE}
-    <a class="rv-home-link" href="#sound-hs_rivero"><div><b>Rivero-Carvallo徴候を聴く</b><span>吸気・呼気・正常心音を比較</span></div><b>▶</b></a><div class="hsrow"><a class="btn ghost" href="#sound-normal">心周期をゆっくり観察</a><button class="btn" id="hsq">12問の聴診クイズ</button><a class="btn ghost" href="#sound-compare">10比較セット</a></div>
+    <a class="rv-home-link" href="#sound-hs_rivero"><div><b>Rivero-Carvallo徴候を聴く</b><span>吸気・呼気・正常心音を比較</span></div><b>▶</b></a><div class="hsrow"><a class="btn ghost" href="#sound-mr">MRの解剖図</a><a class="btn ghost" href="#sound-hs_hocm">HOCMの解剖図</a></div><div class="hsrow"><a class="btn ghost" href="#sound-normal">心周期をゆっくり観察</a><button class="btn" id="hsq">12問の聴診クイズ</button><a class="btn ghost" href="#sound-compare">10比較セット</a></div>
     <label for="hscat-search">疾患名・時相・機序・聴診部位で検索</label><input type="search" id="hscat-search" class="hssearch"><div class="hsrow"><label><input type="checkbox" id="hscat-priority"> 重点29件（S/A）</label><label><input type="checkbox" id="hscat-audio"> 合成音ありのみ</label></div><label for="hscat-phase">時相・分類</label><select id="hscat-phase"><option value="">すべて</option>${[...new Set(CAT.map(e=>e.phase))].map(p=>`<option>${esc(p)}</option>`).join("")}</select><p id="hscat-count" role="status"></p></section><section class="hsg" id="hscat-grid"></section>`,"心音ラボ");
     document.getElementById("hsq").onclick=()=>quizStart(view);
     const search=document.getElementById("hscat-search"), priority=document.getElementById("hscat-priority"), audio=document.getElementById("hscat-audio"), phase=document.getElementById("hscat-phase");
@@ -425,11 +458,12 @@
     <div class="rv-status"><p id="rv-phase" role="status">呼気 → 吸気（4拍ずつ）</p><progress id="rv-progress" max="4" value="0" aria-label="呼吸相の進行"></progress><p class="rv-note" style="font-weight:400;font-size:12px">4拍ごとに切り替え・ループ再生</p></div>
     <div class="rv-transport"><label for="rv-volume">音量</label><input id="rv-volume" type="range" min="0" max="100" value="35"><button type="button" class="btn ghost" id="rv-stop">■ 停止</button></div>
     <details><summary>標準再生コントロール</summary><audio id="rv-compare" controls loop preload="metadata" aria-label="交互比較"></audio><audio id="rv-in" controls loop preload="metadata" aria-label="吸気" hidden></audio><audio id="rv-out" controls loop preload="metadata" aria-label="呼気" hidden></audio><audio id="rv-normal" controls loop preload="metadata" aria-label="正常心音" hidden></audio><p class="rv-note">端末によっては本体の音量ボタンで調整してください。</p></details><p id="rv-error" class="sub" role="status"></p>
-    <div class="rv-wave-card"><h2>心音波形</h2><p class="rv-note">再生位置と同期・3波形は同じ振幅スケール</p><svg id="rv-wave" role="img" aria-label="吸気・呼気・正常心音の合成波形" viewBox="0 0 340 196" style="width:100%;display:block;background:var(--bg);border-radius:10px;color:var(--ink)"></svg></div>
+    ${visualMarkup(e.id)}<div class="rv-wave-card"><h2>心音波形</h2><p class="rv-note">再生位置と同期・3波形は同じ振幅スケール</p><svg id="rv-wave" role="img" aria-label="吸気・呼気・正常心音の合成波形" viewBox="0 0 340 196" style="width:100%;display:block;background:var(--bg);border-radius:10px;color:var(--ink)"></svg></div>
     <div class="rv-source"><b>外部聴診教材</b><p><a href="https://ilearn.courses.med.fiu.edu/published/umedic_cardiology/eca/Murmurs_tr.htm" target="_blank" rel="noopener noreferrer">大学教材：呼気・吸気の比較 ↗</a></p><p><a href="https://www.youtube.com/watch?v=xMNcY9UzU7M" target="_blank" rel="noopener noreferrer">聴診シミュレーター動画 ↗</a></p><p class="rv-note">外部リンクの再生可否は未確認です。</p></div></section>
     <div class="rv-facts"><div class="rv-fact"><span>時相</span><b>全収縮期</b></div><div class="rv-fact"><span>最強点</span><b>胸骨左縁下部</b></div><div class="rv-fact"><span>呼吸変化</span><b>吸気で増強</b></div></div>
     <div class="rv-study-grid"><section class="card"><h2>なぜ増強する？</h2><p><b>吸気 → 胸腔内圧低下 → 右心系静脈還流増加 → TR雑音増強</b></p><details><summary>心臓の模式図（再生同期）</summary><div id="rv-heart"></div><p id="rv-mechanism" class="sub"></p></details><p class="rv-note">陰性でもTRを除外できません。合成音は強度差を強調した未検証モデルです。</p><a href="https://www.merckmanuals.com/professional/cardiovascular-disorders/valvular-disorders/tricuspid-regurgitation" target="_blank" rel="noopener noreferrer">医学的根拠：Merck Manual</a></section>
     <section class="card"><h2>聞き分ける</h2><p>MRも全収縮期雑音。聴診部位と吸気による変化で区別する。</p><a class="btn ghost" href="#sound-mr">MRの音と比較</a><p><a href="#sound-compare">10比較セットへ</a></p></section></div></article>`,e.name);
+    bindVisuals();
     const base=synth("normal",70), {N,c}=base, random=rng(72), noise=new Float32Array(N);
     const hi=1-Math.exp(-2*Math.PI*480/SR),lo=1-Math.exp(-2*Math.PI*130/SR);
     let low=0,high=0,ss=0,count=0;
@@ -475,7 +509,8 @@
   function catalogDetail(e,view) {
     css();stop();
     if(e.id === "hs_rivero" || e.id === "hs_tr") return riveroDetail(e,view);
-    view(`<section class="band"><p><a href="#sounds">← 心音ラボ</a></p><h1>${esc(e.name)}</h1><p class="sub">${esc(e.phase)}｜旧R013優先度 ${esc(e.priority)}</p><p class="warn">AI作成・未検証の知識教材。音源未確認のため音声再生はありません。</p><section class="card"><h2>発生機序</h2><p>${esc(e.mech)}</p><h2>聴診部位</h2><p>${esc(e.site)}</p><h2>鑑別の要点</h2><p>${esc(e.tip)}</p></section><a href="#sound-compare">比較セットへ</a></section>`,e.name);
+    view(`<section class="band"><p><a href="#sounds">← 心音ラボ</a></p><h1>${esc(e.name)}</h1><p class="sub">${esc(e.phase)}｜旧R013優先度 ${esc(e.priority)}</p><p class="warn">AI作成・未検証の知識教材。音源未確認のため音声再生はありません。</p>${visualMarkup(e.id)}<section class="card"><h2>発生機序</h2><p>${esc(e.mech)}</p><h2>聴診部位</h2><p>${esc(e.site)}</p><h2>鑑別の要点</h2><p>${esc(e.tip)}</p></section><a href="#sound-compare">比較セットへ</a></section>`,e.name);
+    bindVisuals();
   }
   function catalogCompare(view) {
     css();stop();
@@ -488,7 +523,7 @@
     if (m && CATALOG[m[1]]) return catalogDetail(CATALOG[m[1]], view);
     return m && BY[m[1]] ? detail(m[1], view) : catalogHome(view);
   }
-  window.MQ.SOUND = { list: SOUNDS, by: BY, synth, render, catalog: CAT, comparisons: COMP, version: "heartsound-r013-rivero-ui-r003", verified: false };
+  window.MQ.SOUND = { list: SOUNDS, by: BY, synth, render, catalog: CAT, comparisons: COMP, version: "heartsound-r013-visual-r004", verified: false };
 })();
 
 </script><script>
