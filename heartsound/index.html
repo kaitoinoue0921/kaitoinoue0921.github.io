@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>心音ラボ｜57教材</title><meta name="description" content="心音・心雑音の学習用試作。57教材、12種類の合成模擬音、10比較セット。"><meta name="robots" content="noindex,follow"><meta name="heart-lab-build" content="heartsound-r013-breath-animation-r010.1-gif-recovery">
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>心音ラボ｜57教材</title><meta name="description" content="心音・心雑音の学習用試作。57教材、12種類の合成模擬音、10比較セット。"><meta name="robots" content="noindex,follow"><meta name="heart-lab-build" content="heartsound-r014-responsive-workspace">
 <style>
 :root{color-scheme:light dark;--ink:#182433;--mut:#526275;--line:#d8e1e8;--card:#fff;--acc:#176b84;--okb:#d9f4e4;--ngb:#ffe5e5;--bg:#f4f7fa}
 @media(prefers-color-scheme:dark){:root{--ink:#e4edf4;--mut:#a8b8c9;--line:#38485b;--card:#1e2a37;--acc:#70c8e1;--okb:#254b38;--ngb:#58343a;--bg:#111a24}}
@@ -28,7 +28,88 @@
 .studio-volume{display:flex;align-items:center;gap:8px;margin:10px 0}.studio-volume input{min-width:0;flex:1;accent-color:var(--acc)}.studio-volume label,.studio-volume output{font-size:12px;color:var(--mut);white-space:nowrap}
 .studio-details{border-top:1px solid var(--line);margin-top:12px;padding-top:2px}.studio-details summary{font-size:13px;color:var(--mut);cursor:pointer}.studio-wave{border-top:1px solid var(--line);padding-top:14px;margin-top:14px}.studio-wave svg{background:var(--bg)}.studio-anatomy #rv-heart{max-width:340px;margin:0 auto}.studio-mechanism{font-size:13px;font-weight:650;padding:10px;background:var(--bg);border-radius:10px;margin:8px 0 14px}.studio-flow{display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center}.studio-flow span,.studio-flow strong{width:100%;font-size:13px;padding:6px 10px;border:1px solid var(--line);background:var(--bg);border-radius:8px}.studio-flow i{font-style:normal;color:var(--mut);font-size:15px}.studio-flow strong{color:var(--acc);border-color:var(--acc)}.studio-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.studio-links a{display:block;border:1px solid var(--line);background:var(--bg);padding:12px;border-radius:10px;text-decoration:none;min-height:64px;overflow-wrap:anywhere}.studio-links b,.studio-links small{display:block}.studio-links b{font-size:14px}.studio-links small{font-size:11px;color:var(--mut)}
 @media(max-width:700px){.studio-layout{grid-template-columns:minmax(0,1fr);gap:0}.studio-hero{padding:17px 14px;border-radius:15px}.studio-hero-mark{flex-basis:65px}.studio-hero-mark span{display:none}.studio-panel{padding:13px;border-radius:14px}.studio-facts>div{padding:9px 7px}.studio-facts b{font-size:12px}.studio-facts span{font-size:9px}.studio-lead{font-size:12px}.studio-nav{gap:13px}.studio-hero h1{font-size:clamp(20px,5.3vw,32px)}}
-.rv-diagram-switch{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:8px 0}.rv-diagram-switch button{min-height:44px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:9px;font:600 13px system-ui;cursor:pointer}.rv-diagram-switch button[aria-pressed=true]{background:#007e78;color:white;border-color:#007e78}.rv-flowmeters{display:grid;gap:6px;margin:10px 0}.rv-flowmeters>div{background:var(--bg);border-radius:7px;padding:5px 8px}.rv-flowmeters span{display:block;font-size:11px;color:var(--mut)}.rv-flowmeters b{display:block;min-height:16px;border-radius:4px;background:#1685d3;font-size:11px;color:white;text-align:center;overflow:hidden;white-space:nowrap;transition:width .2s}.rv-flowmeters>div:last-child b{background:#b95414}@media(prefers-reduced-motion:reduce){.rv-flowmeters b{transition:none}}</style></head><body><header><a href="#sounds">心音ラボ</a><span class="sub">聴診スタジオ R010.1</span></header><main id="app"><p>教材を読み込み中…</p></main><footer>医学教育用のAI作成・未検証教材です。診断や治療には使用しないでください。実際の聴診録音は含まれません。回答履歴の外部送信・保存は行いません。</footer><noscript>JavaScriptを有効にしてください。</noscript>
+.rv-diagram-switch{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:8px 0}.rv-diagram-switch button{min-height:44px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:9px;font:600 13px system-ui;cursor:pointer}.rv-diagram-switch button[aria-pressed=true]{background:#007e78;color:white;border-color:#007e78}.rv-flowmeters{display:grid;gap:6px;margin:10px 0}.rv-flowmeters>div{background:var(--bg);border-radius:7px;padding:5px 8px}.rv-flowmeters span{display:block;font-size:11px;color:var(--mut)}.rv-flowmeters b{display:block;min-height:16px;border-radius:4px;background:#1685d3;font-size:11px;color:white;text-align:center;overflow:hidden;white-space:nowrap;transition:width .2s}.rv-flowmeters>div:last-child b{background:#b95414}@media(prefers-reduced-motion:reduce){.rv-flowmeters b{transition:none}}
+/* R014: responsive learning workspace; no fixed height or clipped content. */
+.studio-wave-panel{min-width:0}
+.studio-wave-panel svg{background:var(--bg)}
+.studio-wave-panel .studio-flow{margin-top:12px}
+.studio-wave-panel .studio-flow span,.studio-wave-panel .studio-flow strong{padding:5px 8px}
+.hs-detail-grid{min-width:0}
+.hs-detail-grid>section{min-width:0}
+.hs-detail-grid .hs-detail-visual{margin:0 0 14px}
+.hs-detail-visual>summary{cursor:pointer;font-weight:650;min-height:44px;padding:8px 0}
+@media(max-width:999px){
+ .rv-studio .studio-layout{grid-template-columns:minmax(0,1fr);gap:0}
+ .rv-studio .studio-wave-panel{margin-bottom:14px}
+ .rv-studio .studio-panel{padding:14px}
+ .rv-studio .studio-transport button,.rv-studio .studio-modes button{min-height:52px}
+ .rv-studio #rv-heart{max-width:340px}
+ .hs-detail-grid .hsmodel{grid-template-columns:minmax(0,1fr)}
+}
+@media(min-width:1000px){
+ body:has(.rv-studio) > header,body:has(.hs-detail-grid) > header,
+ body:has(.rv-studio) > footer,body:has(.hs-detail-grid) > footer,
+ #app:has(.rv-studio),#app:has(.hs-detail-grid){max-width:1600px;width:100%;padding:8px 16px}
+ .rv-studio{max-width:none}
+ .rv-studio .studio-nav{padding:0 0 5px;gap:18px}
+ .rv-studio .studio-nav a{min-height:26px}
+ .rv-studio .studio-hero{padding:10px 18px;margin-bottom:8px;border-radius:12px}
+ .rv-studio .studio-hero h1{font-size:clamp(23px,2.3vw,34px);margin:2px 0 4px}
+ .rv-studio .studio-hero-mark{flex-basis:70px}
+ .rv-studio .studio-facts{gap:8px;margin-bottom:9px}
+ .rv-studio .studio-facts>div{padding:6px 10px}
+ .rv-studio .studio-facts b{font-size:14px;margin-top:1px}
+ .rv-studio .studio-layout{grid-template-columns:minmax(0,1fr) minmax(0,1.06fr) minmax(0,1.06fr);gap:10px;align-items:stretch}
+ .rv-studio .studio-panel{padding:12px;border-radius:12px;margin:0 0 10px}
+ .rv-studio .studio-panel-head{margin-bottom:7px}
+ .rv-studio .studio-note{font-size:12px;line-height:1.4;margin:4px 0 8px}
+ .rv-studio .studio-play{padding:9px;gap:7px}
+ .rv-studio .studio-play-icon{width:32px;height:32px}
+ .rv-studio .studio-play b{font-size:14px}
+ .rv-studio .studio-modes{margin:8px 0;gap:5px}
+ .rv-studio .studio-modes button{min-height:52px}
+ .rv-studio .studio-phase,.rv-studio .studio-volume{margin:8px 0}
+ .rv-studio .studio-details{margin-top:6px}
+ .rv-studio .studio-details summary{min-height:28px;padding:4px 0}
+ .rv-studio #rv-wave{max-height:clamp(130px,23vh,210px)}
+ .rv-studio #rv-heart{max-width:clamp(165px,28vh,260px)}
+ .rv-studio .rv-diagram-switch{margin:4px 0;gap:4px}
+ .rv-studio .rv-diagram-switch button{min-height:36px;font-size:12px}
+ .rv-studio .rv-flowmeters{margin:6px 0;gap:4px}
+ .rv-studio .rv-flowmeters>div{padding:3px 6px}
+ .rv-studio .studio-mechanism{margin:5px 0;padding:6px;font-size:12px;line-height:1.4}
+ .rv-studio .studio-flow{gap:1px}
+ .rv-studio .studio-flow i{line-height:1.1}
+ .rv-studio .studio-extras .studio-links{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .rv-studio .studio-links a{min-height:44px;padding:6px 9px}
+ .rv-studio .studio-extras .studio-panel-head{margin-bottom:5px}
+ .hs-detail-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) minmax(0,1.1fr);gap:10px;align-items:start}
+ .hs-detail-grid>.band{padding:12px;margin:0}
+ .hs-detail-grid .hs-detail-player{grid-column:1}
+ .hs-detail-grid .hs-detail-wave{grid-column:2}
+ .hs-detail-grid .hs-detail-heart{grid-column:3}
+ .hs-detail-grid .hs-detail-tips{grid-column:1/-1}
+ .hs-detail-grid .hs-detail-visual{grid-column:1/-1}
+ .hs-detail-grid h1{font-size:clamp(21px,2.1vw,30px);margin:4px 0 8px}
+ .hs-detail-grid h2{font-size:17px;margin:3px 0 8px}
+ .hs-detail-grid h3{font-size:15px;margin:6px 0 3px}
+ .hs-detail-grid p,.hs-detail-grid li{font-size:13px;line-height:1.5;margin:5px 0}
+ .hs-detail-grid .hsrow{gap:5px;margin:5px 0}
+ .hs-detail-grid .hsrow button,.hs-detail-grid .hsrow select{min-height:36px;padding:4px 8px;font-size:13px}
+ .hs-detail-grid .hsmodel{grid-template-columns:minmax(0,1fr);gap:4px}
+ .hs-detail-grid #hm svg{max-height:clamp(155px,26vh,250px);margin:auto}
+ .hs-detail-grid .hscv{height:clamp(130px,20vh,180px)}
+ .hs-detail-grid .hsobserve{padding:8px;margin:4px 0}
+ .hs-detail-grid .hsrng{min-height:28px}
+}
+@media(min-width:1000px) and (max-height:740px){
+ .rv-studio .studio-hero-mark{display:none}
+ .rv-studio .studio-hero{padding:7px 12px}
+ .rv-studio .studio-facts{margin-bottom:6px}
+ .rv-studio .studio-panel{padding:9px}
+ .rv-studio .studio-wave-panel .studio-flow span,.rv-studio .studio-wave-panel .studio-flow strong{padding:3px 6px;font-size:12px}
+}
+</style></head><body><header><a href="#sounds">心音ラボ</a><span class="sub">聴診スタジオ R014</span></header><main id="app"><p>教材を読み込み中…</p></main><footer>医学教育用のAI作成・未検証教材です。診断や治療には使用しないでください。実際の聴診録音は含まれません。回答履歴の外部送信・保存は行いません。</footer><noscript>JavaScriptを有効にしてください。</noscript>
 <script>window.MQ={};</script><script>
 // 心音ラボ（Cardiology Lab 内 #sounds / #sound-<id>）
 // 音はすべてコードで合成した模擬音（実際の録音ではない）。波形は同じバッファを描く。
@@ -358,18 +439,18 @@
     const o = { hr: 70, mode: "all" };
     let S = synth(id, o.hr);
     const lnk = x => BY[x] ? `<a href="#sound-${x}">${esc(BY[x].name)}</a>` : "";
-    view(`<section class="band"><p class="sub"><a href="#sounds">← 心音ラボ</a>　${esc(sp.grp)}</p><h1>${esc(sp.name)}</h1>${NOTE}
+    view(`<article class="hs-detail-grid"><section class="band hs-detail-player"><p class="sub"><a href="#sounds">← 心音ラボ</a>　${esc(sp.grp)}</p><h1>${esc(sp.name)}</h1>${NOTE}
     <div class="hsk"><span>時相：${esc(sp.timing)}</span><span>形：${esc(sp.shape)}</span></div><p><b>聴く場所：</b>${esc(sp.site)}</p>
     <div class="hsrow"><button class="btn" id="hp">▶ 再生（繰り返し）</button><button class="hsb" id="hs">■ 停止</button></div>
     <div class="hsrow"><span class="sub">聴診器</span><button class="hsb on" data-m="all">そのまま</button><button class="hsb" data-m="bell">ベル型（低音）</button><button class="hsb" data-m="diaphragm">膜型（高音）</button></div>
     <div class="hsrow"><span class="sub">心拍数</span><button class="hsb" data-h="50">50</button><button class="hsb on" data-h="70">70</button><button class="hsb" data-h="100">100</button><button class="hsb" data-h="130">130</button></div></section>
-    ${visualMarkup(id)}<section class="band"><h2>波形（心音図）</h2><canvas id="hcv" class="hscv" aria-label="心音図の波形" style="color:var(--ink)"></canvas><p class="sub">縦線が今の位置。赤の帯が収縮期、下のオレンジの帯が雑音の区間。時刻のバーをさわると音を止めたまま位置を動かせる。</p>
+    <section class="band hs-detail-wave"><h2>波形（心音図）</h2><canvas id="hcv" class="hscv" aria-label="心音図の波形" style="color:var(--ink)"></canvas><p class="sub">縦線が今の位置。赤の帯が収縮期、下のオレンジの帯が雑音の区間。時刻のバーをさわると音を止めたまま位置を動かせる。</p>
     <input type="range" id="hr" class="hsrng" min="0" max="1000" value="0" aria-label="心周期の位置">
     <div class="hsobserve"><h3>心周期をゆっくり観察</h3><p class="sub">無音の観察モードです。実際の心拍時間や心音の速度を変更せず、心臓模式図と心音図の位置だけを拡大して動かします。図は概念的な収縮期・拡張期の表示です。</p>
     <div class="hsrow"><button class="hsb" id="hslow">▶ 低速再生</button><button class="hsb" id="hpause">一時停止</button><label for="hperiod">1周期</label><select id="hperiod"><option value="24">24秒</option><option value="12" selected>12秒</option><option value="6">6秒</option></select></div>
     <div class="hsrow"><button class="hsb" id="hprev">− 5%</button><button class="hsb" id="hnext">＋ 5%</button><button class="hsb" id="hjump1">I音へ</button><button class="hsb" id="hjump2">II音へ</button><output id="hpos" for="hr">0%</output></div></div></section>
-    <section class="band"><h2>心臓の中で起きていること</h2><div class="hsmodel"><div id="hm"></div><div><h3>どんな音か</h3><p>${esc(sp.what)}</p><h3>なぜ鳴るか</h3><p>${esc(sp.mech)}</p></div></div></section>
-    <section class="band"><h2>聴き分けのポイント</h2><ul>${sp.tips.map(t => `<li>${esc(t)}</li>`).join("")}</ul>${sp.diff.length ? `<p><b>紛らわしい音：</b>${sp.diff.map(lnk).join("・")}</p>` : ""}<p class="sub">音は合成の模擬音で、聴診音の実際とは違います。本物の録音は未収録（依頼中）。</p></section>`, sp.name);
+    <section class="band hs-detail-heart"><h2>心臓の中で起きていること</h2><div class="hsmodel"><div id="hm"></div><div><h3>どんな音か</h3><p>${esc(sp.what)}</p><h3>なぜ鳴るか</h3><p>${esc(sp.mech)}</p></div></div></section>
+    <section class="band hs-detail-tips"><h2>聴き分けのポイント</h2><ul>${sp.tips.map(t => `<li>${esc(t)}</li>`).join("")}</ul>${sp.diff.length ? `<p><b>紛らわしい音：</b>${sp.diff.map(lnk).join("・")}</p>` : ""}<p class="sub">音は合成の模擬音で、聴診音の実際とは違います。本物の録音は未収録（依頼中）。</p></section>${visualMarkup(id)?`<details class="band hs-detail-visual"><summary>追加の解剖アニメーション（既存GIF）</summary>${visualMarkup(id)}</details>`:""}</article>`, sp.name);
     bindVisuals();
     const cv = document.getElementById("hcv"), hm = document.getElementById("hm"), rg = document.getElementById("hr");
     const pos = document.getElementById("hpos"), period = document.getElementById("hperiod");
@@ -515,9 +596,10 @@
         <div class="studio-phase"><p id="rv-phase" role="status">呼気 → 吸気</p><progress id="rv-progress" max="4" value="0" aria-label="呼吸相の進行"></progress></div>
         <div class="studio-volume"><label for="rv-volume">音量</label><input id="rv-volume" type="range" min="0" max="100" value="35"><output id="studio-vol">35%</output></div>
         <details class="studio-details"><summary>標準の音声コントロール</summary><audio id="rv-compare" controls loop preload="metadata" aria-label="交互比較"></audio><audio id="rv-in" controls loop preload="metadata" aria-label="吸気" hidden></audio><audio id="rv-out" controls loop preload="metadata" aria-label="呼気" hidden></audio><audio id="rv-normal" controls loop preload="metadata" aria-label="正常心音" hidden></audio><p class="studio-note">端末によっては本体の音量ボタンで調整してください。</p></details><p id="rv-error" class="sub" role="status"></p>
-        <div class="studio-wave"><div class="studio-panel-head"><span>02</span><h2>波形で比較</h2></div><svg id="rv-wave" role="img" aria-label="吸気・呼気・正常心音の合成波形" viewBox="0 0 340 196" style="width:100%;display:block;border-radius:10px;color:var(--ink)"></svg><p class="studio-note">同じ振幅スケール・再生位置と同期</p></div>
+        </section>
+      <section class="studio-panel studio-wave-panel"><div class="studio-panel-head"><span>02</span><h2>波形で比較</h2></div><svg id="rv-wave" role="img" aria-label="吸気・呼気・正常心音の合成波形" viewBox="0 0 340 196" style="width:100%;display:block;border-radius:10px;color:var(--ink)"></svg><p class="studio-note">同じ振幅スケール・再生位置と同期</p><div class="studio-flow"><span>吸気</span><i>↓</i><span>胸腔内圧低下</span><i>↓</i><span>右心系静脈還流増加</span><i>↓</i><strong>TR雑音増強</strong></div>
       </section>
-      <section class="studio-panel studio-anatomy"><div class="studio-panel-head"><span>03</span><h2>心臓の動き</h2><small>模式図</small></div><div class="rv-diagram-switch"><button type="button" data-diagram="auto" aria-pressed="true">自動切替</button><button type="button" data-diagram="out" aria-pressed="false">呼気</button><button type="button" data-diagram="in" aria-pressed="false">吸気</button></div><p class="studio-note">音声停止中も図だけ自動切替。呼気・吸気ボタンで収縮期の逆流を固定比較できます。</p><div id="rv-heart"></div><div class="rv-flowmeters"><div><span>静脈還流</span><b id="rv-ven-meter"></b></div><div><span>TR逆流（収縮期）</span><b id="rv-jet-meter"></b></div></div><p id="rv-mechanism" class="studio-mechanism"></p><div class="studio-flow"><span>吸気</span><i>↓</i><span>胸腔内圧低下</span><i>↓</i><span>右心系静脈還流増加</span><i>↓</i><strong>TR雑音増強</strong></div><p class="studio-note">再生同期の概念図。陰性でもTRは除外できません。</p></section>
+      <section class="studio-panel studio-anatomy"><div class="studio-panel-head"><span>03</span><h2>心臓の動き</h2><small>模式図</small></div><div class="rv-diagram-switch"><button type="button" data-diagram="auto" aria-pressed="true">自動切替</button><button type="button" data-diagram="out" aria-pressed="false">呼気</button><button type="button" data-diagram="in" aria-pressed="false">吸気</button></div><p class="studio-note">音声停止中も図だけ自動切替。呼気・吸気ボタンで収縮期の逆流を固定比較できます。</p><div id="rv-heart"></div><div class="rv-flowmeters"><div><span>静脈還流</span><b id="rv-ven-meter"></b></div><div><span>TR逆流（収縮期）</span><b id="rv-jet-meter"></b></div></div><p id="rv-mechanism" class="studio-mechanism"></p><p class="studio-note">再生同期の概念図。陰性でもTRは除外できません。</p></section>
     </div>
     <section class="studio-panel studio-extras"><div class="studio-panel-head"><span>04</span><h2>鑑別・関連教材</h2></div><div class="studio-links"><a href="#sound-mr"><b>MRと聞き分ける</b><small>心尖部・全収縮期雑音</small></a><a href="#sound-compare"><b>10比較セット</b><small>鑑別疾患の比較聴診</small></a><a href="#sound-knowledge"><b>知識演習67問</b><small>短答・選択・誤答復習</small></a><a href="https://e-gcrme.com/gcrme/eca_html/Murmurs_tr.htm" target="_blank" rel="noopener noreferrer"><b>大学の聴診教材 ↗</b><small>呼気と吸気を比較</small></a></div><details class="studio-details"><summary>既存GIF・追加図解（回収済み2点）</summary>${visualMarkup(e.id)}</details><details class="studio-details"><summary>出典と注意事項</summary><p>合成模擬音は未検証の教育モデルです。外部教材の再生は未確認。</p><p><a href="https://www.youtube.com/watch?v=xMNcY9UzU7M" target="_blank" rel="noopener noreferrer">聴診シミュレーター動画 ↗</a></p><p><a href="https://www.merckmanuals.com/professional/cardiovascular-disorders/valvular-disorders/tricuspid-regurgitation" target="_blank" rel="noopener noreferrer">医学的根拠：Merck Manual ↗</a></p></details></section>
     </article>`,e.name);
@@ -629,7 +711,7 @@
     if (m && CATALOG[m[1]]) {const e=CATALOG[m[1]];return e.audio&&BY[e.audio]?detail(e.audio,view):catalogDetail(e,view);}
     return m && BY[m[1]] ? detail(m[1], view) : catalogHome(view);
   }
-  window.MQ.SOUND = { list: SOUNDS, by: BY, synth, render, catalog: CAT, comparisons: COMP, knowledge: KNOW, version: "heartsound-r013-breath-animation-r010.1-gif-recovery", verified: false };
+  window.MQ.SOUND = { list: SOUNDS, by: BY, synth, render, catalog: CAT, comparisons: COMP, knowledge: KNOW, version: "heartsound-r014-responsive-workspace", verified: false };
 })();
 
 </script><script>
