@@ -4,7 +4,7 @@
 :root{color-scheme:light dark;--ink:#182433;--mut:#526275;--line:#d8e1e8;--card:#fff;--acc:#176b84;--okb:#d9f4e4;--ngb:#ffe5e5;--bg:#f4f7fa}
 @media(prefers-color-scheme:dark){:root{--ink:#e4edf4;--mut:#a8b8c9;--line:#38485b;--card:#1e2a37;--acc:#70c8e1;--okb:#254b38;--ngb:#58343a;--bg:#111a24}}
 *{box-sizing:border-box}body{margin:0;font:16px/1.65 system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink)}main,header,footer{max-width:1000px;margin:auto;padding:16px}header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header a{font-weight:700}h1{font-size:clamp(25px,5vw,36px);line-height:1.2;margin:8px 0 14px}h2{font-size:21px;margin:8px 0}h3{font-size:17px}a{color:var(--acc)}.band,.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:0 0 14px}.sub,footer{color:var(--mut);font-size:14px}.warn{padding:10px 12px;border-left:3px solid #c58322;background:var(--bg);font-size:14px}.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 14px;border-radius:9px;border:1px solid var(--acc);background:var(--acc);color:var(--card);font:inherit;font-weight:600;text-decoration:none;cursor:pointer}.btn.ghost{background:var(--card);color:var(--acc)}select,input{font:inherit;max-width:100%}select{min-height:44px;padding:6px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px}label{display:inline-block;margin:5px 0}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:3px}button:disabled{opacity:.7}footer{border-top:1px solid var(--line)}@media(max-width:480px){main,header,footer{padding:10px}.band,.card{padding:12px}}
-</style></head><body><header><a href="#sounds">心音ラボ</a><span class="sub">R013 公開試作版</span></header><main id="app"><p>教材を読み込み中…</p></main><footer>医学教育用のAI作成・未検証教材です。診断や治療には使用しないでください。実際の聴診録音は含まれません。回答履歴の外部送信・保存は行いません。</footer><noscript>JavaScriptを有効にしてください。</noscript>
+</style></head><body><header><a href="#sounds">心音ラボ</a><span class="sub">R013・呼吸比較統合 R002</span></header><main id="app"><p>教材を読み込み中…</p></main><footer>医学教育用のAI作成・未検証教材です。診断や治療には使用しないでください。実際の聴診録音は含まれません。回答履歴の外部送信・保存は行いません。</footer><noscript>JavaScriptを有効にしてください。</noscript>
 <script>window.MQ={};</script><script>
 // 心音ラボ（Cardiology Lab 内 #sounds / #sound-<id>）
 // 音はすべてコードで合成した模擬音（実際の録音ではない）。波形は同じバッファを描く。
@@ -416,14 +416,19 @@
   // R013 targeted addition: illustrative TR breath-dependent intensity, not a patient recording.
   function riveroDetail(e,view) {
     css();stop();
-    view(`<section class="band"><p><a href="#sounds">← 心音ラボ</a></p><h1>Rivero-Carvallo徴候</h1><p class="sub">三尖弁閉鎖不全症（TR）｜吸気で全収縮期雑音が増強</p>
+    view(`<section class="band"><p><a href="#sounds">← 心音ラボ</a></p><h1>${esc(e.name)}</h1><p class="sub">三尖弁閉鎖不全症（TR）｜Rivero-Carvallo徴候：吸気で全収縮期雑音が増強</p>
     <section class="card"><h2>すぐ聴く</h2><p class="warn">教育用の合成模擬音（患者録音ではありません）。雑音の強度差のみを強調した未検証モデルです。音量を低めにして比較してください。</p>
-    <p><b>呼気 → 吸気の比較（4拍ずつ）</b></p><audio id="rv-compare" controls loop preload="metadata" style="width:100%"></audio><p id="rv-phase" role="status">再生すると呼気から始まります。</p>
-    <p><b>吸気：強い雑音</b></p><audio id="rv-in" controls loop preload="metadata" style="width:100%"></audio>
-    <p><b>呼気：弱い雑音</b></p><audio id="rv-out" controls loop preload="metadata" style="width:100%"></audio>
+    <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px"><button type="button" class="btn" id="rv-start" style="grid-column:1/-1;min-height:58px;font-size:18px">▶ 呼気・吸気を比較再生</button><button type="button" class="btn ghost" data-rv="1">吸気：強い</button><button type="button" class="btn ghost" data-rv="2">呼気：弱い</button><button type="button" class="btn ghost" data-rv="3">正常心音</button><button type="button" class="btn ghost" id="rv-stop">停止</button></div>
+    <p id="rv-phase" role="status" style="font-size:20px;font-weight:700;margin:14px 0 6px">呼気 → 吸気（4拍ずつ）</p>
+    <progress id="rv-progress" max="4" value="0" style="width:100%;accent-color:var(--acc)" aria-label="呼吸相の進行"></progress>
+    <label for="rv-volume">音量</label><input id="rv-volume" type="range" min="0" max="100" value="35" style="width:100%;accent-color:var(--acc)"><p class="sub">端末によっては本体の音量ボタンで調整してください。</p>
+    <audio id="rv-compare" controls loop preload="metadata" style="width:100%" aria-label="交互比較"></audio><audio id="rv-in" controls loop preload="metadata" style="width:100%" aria-label="吸気" hidden></audio><audio id="rv-out" controls loop preload="metadata" style="width:100%" aria-label="呼気" hidden></audio><audio id="rv-normal" controls loop preload="metadata" style="width:100%" aria-label="正常心音" hidden></audio>
+    <p id="rv-error" class="sub" role="status"></p>
+    <h3>再生音の波形</h3><p class="sub">合成音の波形（患者の実測心音図ではありません）。上下で同一の振幅スケールを使用。</p><svg id="rv-wave" role="img" aria-label="吸気・呼気・正常心音の合成波形" viewBox="0 0 340 196" style="width:100%;display:block;background:var(--bg);border-radius:10px;color:var(--ink)"></svg>
+    <details open><summary><b>心臓の模式図（再生同期）</b></summary><div id="rv-heart"></div><p id="rv-mechanism" class="sub"></p></details>
     <p><a class="btn" href="https://ilearn.courses.med.fiu.edu/published/umedic_cardiology/eca/Murmurs_tr.htm" target="_blank" rel="noopener noreferrer">大学教材で呼気・吸気の音を聴く ↗</a></p>
-    <p class="sub">Florida International University：Tricuspid Regurgitation During Expiration / Inspiration</p><p><a href="https://www.youtube.com/watch?v=xMNcY9UzU7M" target="_blank" rel="noopener noreferrer">日本語の聴診シミュレーター動画</a></p></section>
-    <section class="card"><h2>判断の要点</h2><p>胸骨左縁下部でI音〜II音の全収縮期雑音を聴く。吸気で右心系への静脈還流が増え、TR雑音が典型的には増強する。陰性でもTRを除外できない。</p><p><a href="https://www.merckmanuals.com/professional/cardiovascular-disorders/valvular-disorders/tricuspid-regurgitation" target="_blank" rel="noopener noreferrer">医学的根拠：Merck Manual</a></p><a href="#sound-mr">MRとの鑑別へ</a> ｜ <a href="#sound-compare">比較セットへ</a></section></section>`,e.name);
+    <p class="sub">University of Miami Gordon Center（FIU掲載）：Tricuspid Regurgitation During Expiration / Inspiration</p><p><a href="https://www.youtube.com/watch?v=xMNcY9UzU7M" target="_blank" rel="noopener noreferrer">日本語の聴診シミュレーター動画</a></p></section>
+    <section class="card"><h2>判断の要点</h2><p><b>吸気 → 胸腔内圧低下 → 右心系静脈還流増加 → 収縮期の三尖弁逆流雑音増強</b></p><p>胸骨左縁下部でI音〜II音の全収縮期雑音を聴く。吸気で右心系への静脈還流が増え、TR雑音が典型的には増強する。陰性でもTRを除外できない。</p><p><a href="https://www.merckmanuals.com/professional/cardiovascular-disorders/valvular-disorders/tricuspid-regurgitation" target="_blank" rel="noopener noreferrer">医学的根拠：Merck Manual</a></p><a href="#sound-mr">MRとの鑑別へ</a> ｜ <a href="#sound-compare">比較セットへ</a></section></section>`,e.name);
     const base=synth("normal",70), {N,c}=base, random=rng(72), noise=new Float32Array(N);
     const hi=1-Math.exp(-2*Math.PI*480/SR),lo=1-Math.exp(-2*Math.PI*130/SR);
     let low=0,high=0,ss=0,count=0;
@@ -435,12 +440,34 @@
       const str=(p,v)=>{for(let i=0;i<v.length;i++)d.setUint8(p+i,v.charCodeAt(i));};
       str(0,"RIFF");d.setUint32(4,36+size*2,true);str(8,"WAVE");str(12,"fmt ");d.setUint32(16,16,true);d.setUint16(20,1,true);d.setUint16(22,1,true);d.setUint32(24,SR,true);d.setUint32(28,SR*2,true);d.setUint16(32,2,true);d.setUint16(34,16,true);str(36,"data");d.setUint32(40,size*2,true);
       let p=44;for(const beat of beats)for(const v of beat){d.setInt16(p,Math.round(Math.max(-1,Math.min(1,v))*32767),true);p+=2;}return URL.createObjectURL(new Blob([ab],{type:"audio/wav"}));}
-    const players=[document.getElementById("rv-compare"),document.getElementById("rv-in"),document.getElementById("rv-out")],phase=document.getElementById("rv-phase");
-    const urls=[wav([out,out,out,out,inhale,inhale,inhale,inhale]),wav([inhale,inhale,inhale,inhale]),wav([out,out,out,out])];
-    players.forEach((a,i)=>{a.src=urls[i];a.addEventListener("play",()=>{players.forEach(b=>{if(b!==a)b.pause();});});});
-    const update=()=>{phase.textContent=(players[0].currentTime<4*N/SR?"呼気：雑音が弱い":"吸気：雑音が強い")+(players[0].paused?"（停止中）":"");};
-    ["timeupdate","play","pause","seeked"].forEach(ev=>players[0].addEventListener(ev,update));
-    window.addEventListener("hashchange",()=>{players.forEach(a=>a.pause());urls.forEach(u=>URL.revokeObjectURL(u));},{once:true});
+    
+    const el=id=>document.getElementById(id);
+    const players=["rv-compare","rv-in","rv-out","rv-normal"].map(el),phase=el("rv-phase"),wave=el("rv-wave"),progress=el("rv-progress"),heartBox=el("rv-heart"),mechanism=el("rv-mechanism");
+    const normal=make(0),repeat=b=>[b,b,b,b],urls=[wav([...repeat(out),...repeat(inhale)]),wav(repeat(inhale)),wav(repeat(out)),wav(repeat(normal))];
+    let active=0,frame=0,alive=true,lastLabel="",lastHeart=-1;
+    const beat=N/SR, x0=47,w=279;
+    const drawTrace=(b,center,color)=>{let p="";for(let k=0;k<279;k++){const start=Math.floor(k*N/279),end=Math.max(start+1,Math.floor((k+1)*N/279));let lo=0,hi=0;for(let j=start;j<end;j++){lo=Math.min(lo,b[j]);hi=Math.max(hi,b[j]);}p+="M"+(x0+k)+" "+(center-42*hi).toFixed(2)+"v"+(42*(hi-lo)).toFixed(2);}return '<path d="'+p+'" fill="none" stroke="'+color+'" stroke-width="1"/>';};
+    const center=[49,104,159],colors=["#168f86","#cf7938","#71859b"],labels=["吸気","呼気","正常"];
+    const x1=x0+w*c.s1/beat,x2=x0+w*c.s2/beat;
+    wave.innerHTML='<rect x="'+x1+'" y="22" width="'+(x2-x1)+'" height="161" fill="currentColor" opacity=".055"/><g font-size="11" fill="currentColor"><text x="'+x1+'" y="14" text-anchor="middle">I音</text><text x="'+x2+'" y="14" text-anchor="middle">II音</text><text x="'+((x1+x2)/2)+'" y="194" text-anchor="middle">収縮期</text></g>'+[inhale,out,normal].map((b,i)=>'<g><text x="5" y="'+(center[i]+4)+'" fill="currentColor" font-size="12">'+labels[i]+'</text><path d="M'+x0+' '+center[i]+'H326" stroke="currentColor" opacity=".15"/>'+drawTrace(b,center[i],colors[i])+'</g>').join("")+'<rect id="rv-wave-active" x="1" y="22" width="337" height="54" rx="5" fill="none" stroke="currentColor" opacity=".45"/><line id="rv-cursor" x1="'+x0+'" x2="'+x0+'" y1="22" y2="183" stroke="currentColor" stroke-width="1.4"/>';
+    const cursor=el("rv-cursor"),highlight=el("rv-wave-active");
+    function select(i){active=i;players.forEach((a,j)=>{if(j!==i)a.pause();a.hidden=j!==i;});lastHeart=-1;draw();}
+    function play(i){select(i);el("rv-error").textContent="";players[i].play().catch(()=>{if(alive)el("rv-error").textContent="再生できない場合は表示中の再生ボタンを押してください。";});}
+    function draw(){if(!alive)return;const a=players[active],t=a.currentTime||0,isNormal=active===3,insp=active===1||(active===0&&Math.floor(t/(4*beat))%2===1),k=isNormal?2:insp?0:1;
+      const label=isNormal?"正常心音":insp?"吸気：雑音が強い":"呼気：雑音が弱い",txt=label+(a.paused?"（停止中）":"");
+      if(lastLabel!==txt){phase.textContent=txt;lastLabel=txt;mechanism.textContent=isNormal?"逆流雑音なし":insp?"右心系への静脈還流が増加し、逆流雑音が強くなる。":"吸気に比べて逆流雑音が弱くなる。";}
+      const pos=t%beat,x=x0+w*pos/beat;
+      cursor.setAttribute("x1",x);cursor.setAttribute("x2",x);highlight.setAttribute("y",center[k]-27);progress.value=(t/beat)%4;
+      const sys=pos>=c.s1&&pos<c.s2,stamp=(isNormal?4:insp?2:0)+(sys?1:0);
+      if(stamp!==lastHeart){lastHeart=stamp;const sp={id:"tr",valves:isNormal?{}:{T:"reg"}},P={win:isNormal?[]:[{a:c.s1,b:c.s2,l:insp?"吸気：TR増強":"呼気：TR減弱",jet:[90,205,90,137],v:"T"}]};heartBox.innerHTML=heart(sp,P,c,pos);}
+    }
+    function tick(){if(!alive)return;draw();frame=requestAnimationFrame(tick);}
+    players.forEach((a,i)=>{a.src=urls[i];a.volume=.35;a.addEventListener("play",()=>{select(i);});});
+    el("rv-start").onclick=()=>play(0);document.querySelectorAll("[data-rv]").forEach(b=>b.onclick=()=>play(+b.dataset.rv));
+    el("rv-stop").onclick=()=>{players.forEach(a=>{a.pause();a.currentTime=0;});draw();};
+    el("rv-volume").oninput=e=>players.forEach(a=>{a.volume=Number(e.target.value)/100;});
+    window.addEventListener("hashchange",()=>{alive=false;cancelAnimationFrame(frame);players.forEach(a=>a.pause());urls.forEach(u=>URL.revokeObjectURL(u));},{once:true});
+    draw();tick();
   }
 
   function catalogDetail(e,view) {
@@ -459,7 +486,7 @@
     if (m && CATALOG[m[1]]) return catalogDetail(CATALOG[m[1]], view);
     return m && BY[m[1]] ? detail(m[1], view) : catalogHome(view);
   }
-  window.MQ.SOUND = { list: SOUNDS, by: BY, synth, render, catalog: CAT, comparisons: COMP, version: "heartsound-r013-rivero-audio", verified: false };
+  window.MQ.SOUND = { list: SOUNDS, by: BY, synth, render, catalog: CAT, comparisons: COMP, version: "heartsound-r013-rivero-integrated-r002", verified: false };
 })();
 
 </script><script>
