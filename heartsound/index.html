@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>心音ラボ｜57教材</title><meta name="description" content="心音・心雑音の学習用試作。57教材、37種類の合成模擬音、10比較セット。"><meta name="robots" content="noindex,follow"><meta name="heart-lab-build" content="heartsound-r020-concept-audio-expansion">
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>心音ラボ｜57教材</title><meta name="description" content="心音・心雑音の学習用試作。57教材、37種類の合成模擬音、10比較セット。"><meta name="robots" content="noindex,follow"><meta name="heart-lab-build" content="heartsound-r021-maneuver-comparison">
 <style>
 :root{color-scheme:light dark;--ink:#182433;--mut:#526275;--line:#d8e1e8;--card:#fff;--acc:#176b84;--okb:#d9f4e4;--ngb:#ffe5e5;--bg:#f4f7fa}
 @media(prefers-color-scheme:dark){:root{--ink:#e4edf4;--mut:#a8b8c9;--line:#38485b;--card:#1e2a37;--acc:#70c8e1;--okb:#254b38;--ngb:#58343a;--bg:#111a24}}
@@ -254,7 +254,8 @@
  .hs-unified .hs-detail-wave .hsrng{min-height:24px}
  .hs-unified .hs-detail-heart #hm svg{max-height:clamp(220px,34vh,340px)}
 }
-</style></head><body><header><a href="#sounds">心音ラボ</a><span class="sub">聴診スタジオ R020</span></header><main id="app"><p>教材を読み込み中…</p></main><footer>医学教育用のAI作成・未検証教材です。診断や治療には使用しないでください。実際の聴診録音は含まれません。回答履歴の外部送信・保存は行いません。</footer><noscript>JavaScriptを有効にしてください。</noscript>
+.hs-maneuver{border-top:1px solid var(--line);padding:5px 0 0;margin-top:5px}.hs-maneuver h3{font-size:13px;margin:2px 0}.hs-maneuver p{font-size:12px;margin:3px 0}
+</style></head><body><header><a href="#sounds">心音ラボ</a><span class="sub">聴診スタジオ R021</span></header><main id="app"><p>教材を読み込み中…</p></main><footer>医学教育用のAI作成・未検証教材です。診断や治療には使用しないでください。実際の聴診録音は含まれません。回答履歴の外部送信・保存は行いません。</footer><noscript>JavaScriptを有効にしてください。</noscript>
 <script>window.MQ={};</script><script>
 // 心音ラボ（Cardiology Lab 内 #sounds / #sound-<id>）
 // 音はすべてコードで合成した模擬音（実際の録音ではない）。波形は同じバッファを描く。
@@ -392,7 +393,7 @@
 
   // R020: deterministic concept-audio profiles, based on the existing catalog.
   // Durations and amplitudes are illustrative, not clinical measurements.
-  function conceptParts(c, model) {
+  function conceptParts(c, model, variant="default") {
     const S=f=>c.s1+f*c.sys,D=f=>c.s2+f*(c.T+c.s1-c.s2);
     const ev=[{k:"s1",t:c.s1},{k:"s2",t:c.s2}],marks=[{t:c.s1,l:"I"},{t:c.s2,l:"II"}],win=[];
     const tone=(k,t,l,a=1,f=1)=>{ev.push({k,t,a,f});marks.push({t,l});};
@@ -400,8 +401,9 @@
     const mur=(a,b,shape,lo,hi,amp,seed,l,jet)=>{if(b-a<0.012)return;ev.push({k:"noise",a,b,shape,lo,hi,amp,seed});win.push({a,b,l,...(jet?{jet}:{})});};
     const extra=(k,t,l,a,f,jet)=>{tone(k,t,l,a,f);win.push({a:t,b:t+.04,l,...(jet?{jet}:{})});};
     switch(model){
-      case "splitWide":split(false,.085);break;
-      case "splitReverse":split(true,.075);break;
+      case "splitPhys":if(variant==="in")split(false,.05);break;
+      case "splitWide":split(false,variant==="in"?.115:.075);break;
+      case "splitReverse":if(variant==="in"){split(true,.012);}else split(true,.075);break;
       case "loudP2":split(false,.015,1.65);break;
       case "loudS1":ev[0].a=1.6;marks[0].l="I↑";break;
       case "softA2":split(false,.025,.8);ev[1].a=.25;marks[1].l="A2↓";break;
@@ -409,20 +411,20 @@
       case "opening":extra("os",D(.18),"OS",1.15,1,[232,139,232,197]);break;
       case "knock":extra("os",D(.24),"Knock",.85,.65);break;
       case "plop":extra("s3",D(.24),"Plop",1,.85);break;
-      case "mvpClick":extra("os",S(.54),"Click",1,1.35);break;
+      case "mvpClick":extra("os",S(variant==="lowPreload"?.28:variant==="highPreload"?.72:.54),"Click",1,1.35);break;
       case "ejectClick":extra("os",S(.18),"Click",.85,1.2);break;
       case "rub":
         mur(S(.18),S(.86),"diamond",150,1100,.58,201,"収縮期摩擦音");
         mur(D(.06),D(.33),"diamond",150,1100,.5,202,"拡張早期摩擦音");
         mur(D(.75),D(.98),"diamond",150,1100,.46,203,"前収縮期摩擦音");break;
       case "ps":split(false,.065,.35);mur(S(.12),S(.99),"diamond",110,420,.65,204,"肺動脈駆出",[143,165,143,65]);break;
-      case "hocm":mur(S(.18),S(.96),"diamond",140,500,.65,205,"左室流出路狭窄",[172,200,172,122]);break;
-      case "mvp":extra("os",S(.48),"Click",1,1.35);mur(S(.49),S(.99),"plateau",150,550,.55,206,"収縮後期MR",[232,210,232,133]);break;
+      case "hocm":mur(S(.18),S(.96),"diamond",140,500,variant==="lowPreload"?.85:variant==="highPreload"?.28:.55,205,"左室流出路狭窄",[172,200,172,122]);break;
+      case "mvp":{const at=variant==="lowPreload"?.25:variant==="highPreload"?.72:.48;extra("os",S(at),"Click",1,1.35);mur(S(at+.01),S(.99),"plateau",150,550,.55,206,"収縮後期MR",[232,210,232,133]);break;}
       case "asdFlow":split(false,.065,.65);mur(S(.12),S(.95),"diamond",100,350,.32,207,"肺血流増加",[143,165,143,65]);break;
       case "tof":ev[1].a=.65;mur(S(.10),S(.95),"diamond",100,460,.55,208,"右室流出路狭窄",[143,205,143,124]);break;
       case "flow":mur(S(.13),S(.82),"diamond",90,310,.26,209,"駆出血流増加");break;
-      case "pr":mur(D(.02),D(.5),"decres",85,320,.4,210,"肺動脈弁逆流",[143,76,143,210]);break;
-      case "ts":mur(D(.19),D(.78),"rumble",35,120,.5,211,"三尖弁流入",[90,140,90,206]);mur(D(.83),D(.98),"cresc",35,120,.35,212,"前収縮期増強",[90,140,90,206]);break;
+      case "pr":mur(D(.02),D(.5),"decres",85,320,variant==="in"?.52:.3,210,"肺動脈弁逆流",[143,76,143,210]);break;
+      case "ts":mur(D(.19),D(.78),"rumble",35,120,variant==="in"?.58:.35,211,"三尖弁流入",[90,140,90,206]);mur(D(.83),D(.98),"cresc",35,120,variant==="in"?.45:.24,212,"前収縮期増強",[90,140,90,206]);break;
       case "acuteMR":mur(S(.04),S(.74),"decres",120,460,.35,213,"急性MRの一例",[232,210,232,133]);break;
       case "acuteAR":mur(D(.015),D(.32),"decres",140,550,.33,214,"急性ARの一例",[172,125,192,210]);break;
       case "lowAS":ev[1].a=.5;mur(S(.13),S(.92),"diamond",90,380,.2,215,"低流量ASの一例",[172,165,172,63]);break;
@@ -431,7 +433,7 @@
     return {ev,marks,win};
   }
   const R020_PROFILES=[{"id":"s2_wide","name":"Ⅱ音幅広い分裂","grp":"心音","timing":"Ⅱ音分裂","shape":"A2→遅延P2（呼気でも分裂）","model":"splitWide","valves":{},"site":"胸骨左縁上部","what":"A2→遅延P2（呼気でも分裂）。吸気でさらに開くことがある。","mech":"右脚ブロック・肺動脈弁狭窄などによるP2遅延。","tips":["吸気でさらに開くことがある。","合成モデルは時相・相対強度を示す概念音。聴診所見のみで原因や重症度は確定できない。"],"diff":["split2","asd","s2_paradoxical"],"quiz":false},{"id":"s2_paradoxical","name":"Ⅱ音奇異性分裂","grp":"心音","timing":"Ⅱ音分裂","shape":"P2→遅延A2（呼気の代表例）","model":"splitReverse","valves":{},"site":"胸骨左縁上部","what":"P2→遅延A2（呼気の代表例）。呼気で分裂し吸気で狭くなる。","mech":"左脚ブロックや重症ASなどによるA2遅延。","tips":["呼気で分裂し吸気で狭くなる。","合成モデルは時相・相対強度を示す概念音。聴診所見のみで原因や重症度は確定できない。"],"diff":["split2","s2_wide","asd"],"quiz":false},{"id":"p2_loud","name":"P2亢進","grp":"心音","timing":"強度変化","shape":"II音の肺動脈成分が相対的に強い","model":"loudP2","valves":{},"site":"胸骨左縁上部","what":"II音の肺動脈成分が相対的に強い。肺高血圧の手掛かり。","mech":"肺高血圧に伴う肺動脈弁閉鎖音の増強。","tips":["肺高血圧の手掛かり。","合成モデルは時相・相対強度を示す概念音。聴診所見のみで原因や重症度は確定できない。"],"diff":["normal","graham_steell"],"quiz":false},{"id":"s1_loud","name":"Ⅰ音亢進","grp":"心音","timing":"強度変化","shape":"I音が相対的に強い","model":"loudS1","valves":{},"site":"心尖部","what":"I音が相対的に強い。石灰化・高度可動制限では弱いことがある。","mech":"可動性の保たれた狭窄僧帽弁など。","tips":["石灰化・高度可動制限では弱いことがある。","合成モデルは時相・相対強度を示す概念音。聴診所見のみで原因や重症度は確定できない。"],"diff":["normal","ms"],"quiz":false},{"id":"s2_a2_soft","name":"A2減弱","grp":"心音","timing":"強度変化","shape":"II音の大動脈成分が弱い","model":"softA2","valves":{},"site":"胸骨右縁上部","what":"II音の大動脈成分が弱い。重症ASでも常に認めるわけではない。","mech":"高度の大動脈弁可動制限など。","tips":["重症ASでも常に認めるわけではない。","合成モデルは時相・相対強度を示す概念音。聴診所見のみで原因や重症度は確定できない。"],"diff":["normal","as"],"quiz":false},{"id":"muffled","name":"心音減弱","grp":"心音","timing":"強度変化","shape":"I・II音の全体的減弱","model":"muffled","valves":{},"site":"前胸部","what":"I・II音の全体的減弱。心タンポナーデの一所見であり単独では診断不可。","mech":"心嚢液貯留などで音の伝達が低下。","tips":["心タンポナーデの一所見であり単独では診断不可。","合成モデルは時相・相対強度を示す概念音。聴診所見のみで原因や重症度は確定できない。"],"diff":["normal"],"quiz":false},{"id":"opening_snap","name":"僧帽弁開放音","grp":"心音","timing":"拡張早期過剰音","shape":"II音後の高調な開放音","model":"opening","valves":{"M":"sten"},"site":"心尖部〜胸骨左縁下部","what":"II音後の高調な開放音。S2後でランブルより前、硬化弁では消失し得る。","mech":"可動性のある狭窄僧帽弁の急な開放。","tips":["S2後でランブルより前、硬化弁では消失し得る。","合成モデルは時相・相対強度を示す概念音。聴診所見のみで原因や重症度は確定できない。"],"diff":["ms","s3","knock"],"quiz":false},{"id":"knock","name":"心膜ノック音","grp":"心音","timing":"拡張早期過剰音","shape":"急速流入の直後の短い拡張早期音","model":"knock","valves":{},"site":"胸骨左縁〜心尖部","what":"急速流入の直後の短い拡張早期音。早期拡張音、S3と鑑別。","mech":"収縮性心膜炎で急速流入が急停止。","tips":["早期拡張音、S3と鑑別。","合成モデルは時相・相対強度を示す概念音。聴診所見のみで原因や重症度は確定できない。"],"diff":["s3","opening_snap"],"quiz":false},{"id":"plop","name":"Tumor plop","grp":"心音","timing":"拡張早期過剰音","shape":"拡張早期の低調な付加音（代表例）","model":"plop","valves":{},"site":"心尖部","what":"拡張早期の低調な付加音（代表例）。体位で変動し得る。","mech":"左房粘液腫の移動に伴う音。","tips":["体位で変動し得る。","合成モデルは時相・相対強度を示す概念音。聴診所見のみで原因や重症度は確定できない。"],"diff":["s3","opening_snap"],"quiz":false},{"id":"mvp_click","name":"僧帽弁逸脱のクリック","grp":"心音","timing":"収縮中期クリック","shape":"収縮中期の高調クリック","model":"mvpClick","valves":{},"site":"心尖部","what":"収縮中期の高調クリック。立位やValsalva負荷で早期化し得る。","mech":"逸脱弁・腱索の緊張。","tips":["立位やValsalva負荷で早期化し得る。","合成モデルは時相・相対強度を示す概念音。聴診所見のみで原因や重症度は確定できない。"],"diff":["mvp_murmur","aortic_click"],"quiz":false},{"id":"aortic_click","name":"大動脈駆出クリック","grp":"心音","timing":"駆出クリック","shape":"I音直後の駆出クリック","model":"ejectClick","valves":{},"site":"心基部〜心尖部","what":"I音直後の駆出クリック。S1直後。","mech":"可動性のある異常大動脈弁など。","tips":["S1直後。","合成モデルは時相・相対強度を示す概念音。聴診所見のみで原因や重症度は確定できない。"],"diff":["mvp_click","as"],"quiz":false},{"id":"pulmonary_click","name":"肺動脈駆出クリック","grp":"心音","timing":"駆出クリック","shape":"I音直後の駆出クリック","model":"ejectClick","valves":{},"site":"胸骨左縁上部","what":"I音直後の駆出クリック。弁性PSでは吸気で減弱し得る。","mech":"肺動脈弁狭窄など。","tips":["弁性PSでは吸気で減弱し得る。","合成モデルは時相・相対強度を示す概念音。聴診所見のみで原因や重症度は確定できない。"],"diff":["aortic_click","ps"],"quiz":false},{"id":"rub","name":"心膜摩擦音","grp":"心音","timing":"複数時相","shape":"粗い摩擦音・典型的3成分","model":"rub","valves":{},"site":"胸骨左縁下部、前傾座位","what":"粗い摩擦音・典型的3成分。粗い摩擦音、心嚢液貯留で消えることもある。","mech":"炎症を起こした心膜面の摩擦。","tips":["粗い摩擦音、心嚢液貯留で消えることもある。","合成モデルは時相・相対強度を示す概念音。聴診所見のみで原因や重症度は確定できない。"],"diff":["s3","normal"],"quiz":false},{"id":"ps","name":"肺動脈弁狭窄症","grp":"収縮期雑音","timing":"駆出性収縮期","shape":"駆出性漸増漸減・P2遅延/減弱","model":"ps","valves":{"P":"sten"},"site":"第2肋間胸骨左縁","what":"駆出性漸増漸減・P2遅延/減弱。P2遅延・減弱を伴い得る。","mech":"肺動脈弁通過血流の加速。","tips":["P2遅延・減弱を伴い得る。","合成モデルは時相・相対強度を示す概念音。聴診所見のみで原因や重症度は確定できない。"],"diff":["as","hocm","asd"],"quiz":false},{"id":"hocm","name":"閉塞性肥大型心筋症","grp":"収縮期雑音","timing":"駆出性収縮期","shape":"駆出性漸増漸減","model":"hocm","valves":{},"site":"胸骨左縁下部〜心尖部","what":"駆出性漸増漸減。Valsalva負荷相や立位で増強し得る。","mech":"動的左室流出路狭窄。","tips":["Valsalva負荷相や立位で増強し得る。","合成モデルは時相・相対強度を示す概念音。聴診所見のみで原因や重症度は確定できない。"],"diff":["as","ps"],"quiz":false},{"id":"mvp_murmur","name":"僧帽弁逸脱の収縮後期雑音","grp":"収縮期雑音","timing":"収縮後期","shape":"収縮中期クリック＋収縮後期雑音","model":"mvp","valves":{"M":"reg"},"site":"心尖部","what":"収縮中期クリック＋収縮後期雑音。クリック後に雑音、前負荷減少で早期化し得る。","mech":"逸脱に伴う僧帽弁逆流。","tips":["クリック後に雑音、前負荷減少で早期化し得る。","合成モデルは時相・相対強度を示す概念音。聴診所見のみで原因や重症度は確定できない。"],"diff":["mvp_click","mr"],"quiz":false},{"id":"asd_flow","name":"ASDの肺動脈血流雑音","grp":"収縮期雑音","timing":"駆出性収縮期","shape":"駆出性雑音＋固定性II音分裂の代表例","model":"asdFlow","valves":{},"site":"第2肋間胸骨左縁","what":"駆出性雑音＋固定性II音分裂の代表例。固定性Ⅱ音分裂と組み合わせる。","mech":"左右短絡による肺動脈弁通過血流増加。","tips":["固定性Ⅱ音分裂と組み合わせる。","合成モデルは時相・相対強度を示す概念音。聴診所見のみで原因や重症度は確定できない。"],"diff":["asd","ps"],"quiz":false},{"id":"tof","name":"Fallot四徴症の雑音","grp":"収縮期雑音","timing":"駆出性収縮期","shape":"右室流出路の駆出性雑音","model":"tof","valves":{},"site":"胸骨左縁上部","what":"右室流出路の駆出性雑音。高度閉塞で雑音が弱まることがある。","mech":"右室流出路狭窄。","tips":["高度閉塞で雑音が弱まることがある。","合成モデルは時相・相対強度を示す概念音。聴診所見のみで原因や重症度は確定できない。"],"diff":["ps","vsd"],"quiz":false},{"id":"flow","name":"機能性駆出性雑音","grp":"収縮期雑音","timing":"駆出性収縮期","shape":"機能性の駆出性漸増漸減","model":"flow","valves":{},"site":"心基部など","what":"機能性の駆出性漸増漸減。構造的弁狭窄がなくても生じる。","mech":"貧血などによる血流増加。","tips":["構造的弁狭窄がなくても生じる。","合成モデルは時相・相対強度を示す概念音。聴診所見のみで原因や重症度は確定できない。"],"diff":["as","ps"],"quiz":false},{"id":"pr","name":"肺動脈弁閉鎖不全症","grp":"拡張期雑音","timing":"拡張早期雑音","shape":"肺高血圧を伴わないPRの代表的漸減音","model":"pr","valves":{"P":"reg"},"site":"胸骨左縁上部","what":"肺高血圧を伴わないPRの代表的漸減音。肺高血圧性のGraham Steellと区別。","mech":"肺動脈から右室への逆流。","tips":["肺高血圧性のGraham Steellと区別。","合成モデルは時相・相対強度を示す概念音。聴診所見のみで原因や重症度は確定できない。"],"diff":["graham_steell","ar"],"quiz":false},{"id":"ts","name":"三尖弁狭窄症","grp":"拡張期雑音","timing":"拡張中期雑音","shape":"低調な拡張中期ランブル","model":"ts","valves":{"T":"sten"},"site":"胸骨左縁下部","what":"低調な拡張中期ランブル。吸気で増強し得る。","mech":"狭窄三尖弁を通る拡張期血流。","tips":["吸気で増強し得る。","合成モデルは時相・相対強度を示す概念音。聴診所見のみで原因や重症度は確定できない。"],"diff":["ms","af"],"quiz":false},{"id":"acute_mr","name":"急性僧帽弁閉鎖不全の雑音","grp":"収縮期雑音","timing":"収縮期変異","shape":"短い減衰性収縮期雑音の一例","model":"acuteMR","valves":{"M":"reg"},"site":"心尖部","what":"短い減衰性収縮期雑音の一例。短い・弱い雑音でも重症を除外できない。","mech":"急激な左房圧上昇で左室左房圧較差が早期減少。","tips":["短い・弱い雑音でも重症を除外できない。","合成モデルは時相・相対強度を示す概念音。聴診所見のみで原因や重症度は確定できない。"],"diff":["mr"],"quiz":false},{"id":"acute_ar","name":"急性大動脈弁閉鎖不全の雑音","grp":"拡張期雑音","timing":"拡張期変異","shape":"短い拡張早期漸減音の一例","model":"acuteAR","valves":{"A":"reg"},"site":"胸骨左縁","what":"短い拡張早期漸減音の一例。短い・弱い雑音でも重症を除外できない。","mech":"急速な左室拡張期圧上昇で圧較差が早期減少。","tips":["短い・弱い雑音でも重症を除外できない。","合成モデルは時相・相対強度を示す概念音。聴診所見のみで原因や重症度は確定できない。"],"diff":["ar"],"quiz":false},{"id":"low_flow_as","name":"低流量重症ASの雑音","grp":"収縮期雑音","timing":"収縮期変異","shape":"弱い駆出性雑音の一例","model":"lowAS","valves":{"A":"sten"},"site":"胸骨右縁上部","what":"弱い駆出性雑音の一例。雑音の強度だけで重症度を決めない。","mech":"駆出血流が少なく音が弱くなり得る。","tips":["雑音の強度だけで重症度を決めない。","合成モデルは時相・相対強度を示す概念音。聴診所見のみで原因や重症度は確定できない。"],"diff":["as","hocm"],"quiz":false}];
-  R020_PROFILES.forEach(p=>SOUNDS.push({...p,parts:c=>conceptParts(c,p.model)}));
+  R020_PROFILES.forEach(p=>SOUNDS.push({...p,parts:(c,variant)=>conceptParts(c,p.model,variant)}));
 
   const BY = {}; SOUNDS.forEach(s => BY[s.id] = s);
 
@@ -445,8 +447,8 @@
     cresc: u => Math.min(1, (1 - u) / 0.05) * u ** 1.4,
     rumble: u => Math.min(1, u / 0.15, (1 - u) / 0.3)
   };
-  function synth(id, hr) {
-    const sp = BY[id], c = timing(hr || 70), P = sp.parts(c), N = Math.round(c.T * SR), buf = new Float32Array(N);
+  function synth(id, hr, variant="default") {
+    const sp = BY[id], c = timing(hr || 70), P = id==="split2"&&variant!=="default"?conceptParts(c,"splitPhys",variant):sp.parts(c,variant), N = Math.round(c.T * SR), buf = new Float32Array(N);
     const put = (i, v) => { buf[((i % N) + N) % N] += v; };
     P.ev.forEach(e => {
       if (e.k === "noise") {
@@ -641,23 +643,38 @@
     if (tcur != null) { g.strokeStyle = "#dc2626"; g.lineWidth = 2; g.beginPath(); g.moveTo(X(tcur), 0); g.lineTo(X(tcur), h); g.stroke(); }
   }
 
+
+  const MANEUVERS={
+    split2:{title:"呼吸性変化",options:[["out","呼気","A2とP2が近接する代表例"],["in","吸気","P2遅延で分裂が広がる"]]},
+    s2_wide:{title:"呼吸性変化",options:[["out","呼気","呼気でも分裂が残る"],["in","吸気","P2がさらに遅延"]]},
+    s2_paradoxical:{title:"呼吸性変化",options:[["out","呼気","P2→A2の順に分裂"],["in","吸気","P2が遅れA2に近づく"]]},
+    asd:{title:"呼吸性変化",options:[["out","呼気","固定性分裂の代表例"],["in","吸気","分裂幅がほぼ不変"]]},
+    asd_flow:{title:"呼吸性変化",options:[["out","呼気","固定性分裂の代表例"],["in","吸気","分裂幅がほぼ不変"]]},
+    hocm:{title:"前負荷による変化",options:[["default","基準","基準のモデル"],["lowPreload","立位・Valsalva負荷相","前負荷↓ → 動的狭窄・雑音↑"],["highPreload","しゃがみ込み","前負荷・後負荷↑ → 雑音減弱の代表例"]]},
+    mvp_click:{title:"前負荷による変化",options:[["default","基準","収縮中期クリック"],["lowPreload","立位・Valsalva負荷相","クリック早期化"],["highPreload","しゃがみ込み","クリック後期化"]]},
+    mvp_murmur:{title:"前負荷による変化",options:[["default","基準","収縮後期雑音"],["lowPreload","立位・Valsalva負荷相","クリック早期化・雑音持続延長"],["highPreload","しゃがみ込み","クリック後期化・雑音持続短縮"]]},
+    pr:{title:"呼吸性変化",options:[["out","呼気","基準のモデル"],["in","吸気","右心系雑音増強の代表例"]]},
+    ts:{title:"呼吸性変化",options:[["out","呼気","基準のモデル"],["in","吸気","右心系雑音増強の代表例"]]}
+  };
+
   function detail(id, view) {
     const sp = BY[id]; if (!sp) return home(view);
     css(); stop();
-    const o = { hr: 70, mode: "all" };
-    let S = synth(id, o.hr);
+    const maneuvers=MANEUVERS[id];
+    const o = { hr: 70, mode: "all", variant:maneuvers?.options[0][0]||"default" };
+    let S = synth(id, o.hr,o.variant);
     const lnk = x => BY[x] ? `<a href="#sound-${x}">${esc(BY[x].name)}</a>` : "";
     view(`<article class="hs-detail-grid hs-unified"><nav class="studio-nav hs-detail-nav"><a href="#sounds">← 心音ラボ</a><a href="#sound-compare">比較聴診</a><a href="#sound-knowledge">演習</a></nav><header class="studio-hero hs-detail-hero"><div><p class="studio-kicker">AUSCULTATION / ${esc(sp.grp)}</p><h1>${esc(sp.name)}</h1><p class="studio-lead">${esc(sp.what)}</p></div></header><div class="studio-facts hs-detail-facts"><div><span>01 / TIMING</span><b>${esc(sp.timing)}</b></div><div><span>02 / LOCATION</span><b>${esc(sp.site)}</b></div><div><span>03 / SHAPE</span><b>${esc(sp.shape)}</b></div></div><div class="hs-detail-column hs-detail-left"><section class="band hs-detail-player"><div class="studio-panel-head"><span>01</span><h2>聴く</h2><small>合成模擬音</small></div><p class="studio-note">AI作成・未検証の合成音です。実録音ではありません。音量を低めにして再生してください。</p>
     <div class="hsrow"><button class="btn" id="hp">▶ 再生（繰り返し）</button><button class="hsb" id="hs">■ 停止</button></div>
     <div class="hsrow"><span class="sub">聴診器</span><button class="hsb on" data-m="all">そのまま</button><button class="hsb" data-m="bell">ベル型（低音）</button><button class="hsb" data-m="diaphragm">膜型（高音）</button></div>
-    <div class="hsrow"><span class="sub">心拍数</span><button class="hsb" data-h="50">50</button><button class="hsb on" data-h="70">70</button><button class="hsb" data-h="100">100</button><button class="hsb" data-h="130">130</button></div></section>
+    <div class="hsrow"><span class="sub">心拍数</span><button class="hsb" data-h="50">50</button><button class="hsb on" data-h="70">70</button><button class="hsb" data-h="100">100</button><button class="hsb" data-h="130">130</button></div>${maneuvers?`<div class="hs-maneuver"><h3>${esc(maneuvers.title)}</h3><div class="hsrow">${maneuvers.options.map(([k,label],i)=>`<button type="button" class="hsb${i===0?" on":""}" data-variant="${esc(k)}" aria-pressed="${i===0}">${esc(label)}</button>`).join("")}</div><p id="hs-maneuver-status" class="sub" role="status">${esc(maneuvers.options[0][2])}</p></div>`:""}</section>
     <section class="band hs-detail-wave"><div class="studio-panel-head"><span>02</span><h2>波形（心音図）</h2></div><canvas id="hcv" class="hscv" aria-label="心音図の波形" style="color:var(--ink)"></canvas><p class="sub">縦線が今の位置。赤の帯が収縮期、下のオレンジの帯が雑音の区間。時刻のバーをさわると音を止めたまま位置を動かせる。</p>
     <input type="range" id="hr" class="hsrng" min="0" max="1000" value="0" aria-label="心周期の位置">
     <div class="hsobserve"><h3>心周期をゆっくり観察</h3><p class="sub">無音の観察モードです。実際の心拍時間や心音の速度を変更せず、心臓模式図と心音図の位置だけを拡大して動かします。図は概念的な収縮期・拡張期の表示です。</p>
     <div class="hsrow"><button class="hsb" id="hslow">▶ 低速再生</button><button class="hsb" id="hpause">一時停止</button><label for="hperiod">1周期</label><select id="hperiod"><option value="24">24秒</option><option value="12" selected>12秒</option><option value="6">6秒</option></select></div>
     <div class="hsrow"><button class="hsb" id="hprev">− 5%</button><button class="hsb" id="hnext">＋ 5%</button><button class="hsb" id="hjump1">I音へ</button><button class="hsb" id="hjump2">II音へ</button><output id="hpos" for="hr">0%</output></div></div></section>
     </div><div class="hs-detail-column hs-detail-right"><section class="band hs-detail-heart"><div class="studio-panel-head"><span>03</span><h2>心臓の動き</h2><small>模式図</small></div><div class="hsmodel"><div id="hm"></div><div class="hs-detail-mechanism"><h3>発生機序</h3><p>${esc(sp.mech)}</p></div></div></section>
-    <section class="band hs-detail-tips"><div class="studio-panel-head"><span>04</span><h2>聴き分けのポイント</h2></div><ul>${sp.tips.map(t => `<li>${esc(t)}</li>`).join("")}</ul>${sp.diff.length ? `<p><b>紛らわしい音：</b>${sp.diff.map(lnk).join("・")}</p>` : ""}<p class="sub">音は合成の模擬音で、聴診音の実際とは違います。本物の録音は未収録（依頼中）。</p>${sp.model?`<p class="sub">代表的な音型を合成した教材です。呼吸・負荷による変化は本文の説明のみ。<a href="https://www.merckmanuals.com/professional/cardiovascular-disorders/approach-to-the-cardiac-patient/cardiac-auscultation" target="_blank" rel="noopener noreferrer">聴診所見の参考資料</a></p>`:""}${id==="graham_steell"?`<p class="sub">医学的特徴の参照：<a href="https://www.merckmanuals.com/en-ca/professional/cardiovascular-disorders/valvular-disorders/pulmonary-regurgitation" target="_blank" rel="noopener noreferrer">Merck Manual：Pulmonary Regurgitation</a>。音源は独自の合成モデルで、臨床録音ではありません。</p>`:""}</section></div>${visualMarkup(id)?`<details class="band hs-detail-visual"><summary>追加の解剖アニメーション（既存GIF）</summary>${visualMarkup(id)}</details>`:""}</article>`, sp.name);
+    <section class="band hs-detail-tips"><div class="studio-panel-head"><span>04</span><h2>聴き分けのポイント</h2></div><ul>${sp.tips.map(t => `<li>${esc(t)}</li>`).join("")}</ul>${sp.diff.length ? `<p><b>紛らわしい音：</b>${sp.diff.map(lnk).join("・")}</p>` : ""}<p class="sub">音は合成の模擬音で、聴診音の実際とは違います。本物の録音は未収録（依頼中）。</p>${sp.model?`<p class="sub">代表的な音型を合成した教材です。${MANEUVERS[id]?"呼吸・負荷の切替は概念モデルです。":"呼吸・負荷による変化は本文の説明のみ。"}<a href="https://www.merckmanuals.com/professional/cardiovascular-disorders/approach-to-the-cardiac-patient/cardiac-auscultation" target="_blank" rel="noopener noreferrer">聴診所見の参考資料</a></p>`:""}${id==="graham_steell"?`<p class="sub">医学的特徴の参照：<a href="https://www.merckmanuals.com/en-ca/professional/cardiovascular-disorders/valvular-disorders/pulmonary-regurgitation" target="_blank" rel="noopener noreferrer">Merck Manual：Pulmonary Regurgitation</a>。音源は独自の合成モデルで、臨床録音ではありません。</p>`:""}</section></div>${visualMarkup(id)?`<details class="band hs-detail-visual"><summary>追加の解剖アニメーション（既存GIF）</summary>${visualMarkup(id)}</details>`:""}</article>`, sp.name);
     bindVisuals();
     const cv = document.getElementById("hcv"), hm = document.getElementById("hm"), rg = document.getElementById("hr");
     const pos = document.getElementById("hpos"), period = document.getElementById("hperiod");
@@ -693,7 +710,7 @@
     period.onchange = () => { if (cur && cur.playing && cur.visual) slow(); };
     const rebuild = () => {
       const mode = cur && cur.playing ? (cur.visual ? "visual" : "audio") : "stopped";
-      const p = +rg.value / 1000; halt(); S = synth(id, o.hr); draw(p * S.c.T);
+      const p = +rg.value / 1000; halt(); S = synth(id, o.hr,o.variant); draw(p * S.c.T);
       if (mode === "visual") slow(); else if (mode === "audio") play();
     };
     const play = () => { halt(); startAudio(S, o, draw); };
@@ -702,6 +719,7 @@
     rg.oninput = () => seek(+rg.value / 1000);
     document.querySelectorAll("[data-m]").forEach(b => b.onclick = () => { o.mode = b.dataset.m; document.querySelectorAll("[data-m]").forEach(x => x.classList.toggle("on", x === b)); if (cur && cur.playing && !cur.visual) play(); });
     document.querySelectorAll("[data-h]").forEach(b => b.onclick = () => { o.hr = +b.dataset.h; document.querySelectorAll("[data-h]").forEach(x => x.classList.toggle("on", x === b)); rebuild(); });
+    document.querySelectorAll("[data-variant]").forEach(b=>b.onclick=()=>{o.variant=b.dataset.variant;document.querySelectorAll("[data-variant]").forEach(x=>{x.classList.toggle("on",x===b);x.setAttribute("aria-pressed",String(x===b));});document.getElementById("hs-maneuver-status").textContent=maneuvers.options.find(x=>x[0]===o.variant)[2];rebuild();});
     window.addEventListener("resize", () => { if (cv.isConnected && hm.isConnected) draw(rg.value / 1000 * S.c.T); }, { once: true });
   }
 
@@ -928,7 +946,7 @@
     if (m && CATALOG[m[1]]) {const e=CATALOG[m[1]];return e.audio&&BY[e.audio]?detail(e.audio,view):catalogDetail(e,view);}
     return m && BY[m[1]] ? detail(m[1], view) : catalogHome(view);
   }
-  window.MQ.SOUND = { list: SOUNDS, by: BY, synth, render, catalog: CAT, comparisons: COMP, knowledge: KNOW, version: "heartsound-r020-concept-audio-expansion", verified: false };
+  window.MQ.SOUND = { isBusy:()=>!!(cur&&cur.playing), list: SOUNDS, by: BY, synth, render, catalog: CAT, comparisons: COMP, knowledge: KNOW, version: "heartsound-r021-maneuver-comparison", verified: false };
 })();
 
 </script><script>
@@ -948,11 +966,11 @@
   button.onclick=reloadNow;
   function maybeRefresh(){
     if(!pending||document.hidden)return;
-    const isRivero=/^#sound-hs_(rivero|tr)$/.test(location.hash);
+    const isDetail=/^#sound-/.test(location.hash)&&!/^#sound-(knowledge|compare|sources)$/.test(location.hash);
     const audioPlaying=[...document.querySelectorAll("audio,video")].some(a=>!a.paused&&!a.ended);
     const editing=document.activeElement?.matches("input,textarea,select,[contenteditable=true]");
     let already=false;try{already=sessionStorage.getItem("heart-lab-reload-target")===pending;}catch(e){}
-    if(isRivero&&!audioPlaying&&!editing&&!already){reloadNow();return;}
+    if(isDetail&&!audioPlaying&&!window.MQ.SOUND?.isBusy?.()&&!editing&&!already){reloadNow();return;}
     status.hidden=false;status.style.display="block";
     message.textContent=audioPlaying?"新版が公開されました。再生停止後に更新します。":"新版が公開されました。";
   }
@@ -964,7 +982,8 @@
       if(!response.ok)return;
       const html=await response.text();
       const next=new DOMParser().parseFromString(html,"text/html").querySelector('meta[name="heart-lab-build"]')?.content;
-      if(next&&next!==build){pending=next;maybeRefresh();}
+      const rank=v=>Number(v?.match(/^heartsound-r(\d+)/)?.[1]||0);
+      if(next&&rank(next)>rank(build)){pending=next;maybeRefresh();}
     }catch(e){}finally{busy=false;}
   }
   document.addEventListener("visibilitychange",()=>{if(!document.hidden)check();});
