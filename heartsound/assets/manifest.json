@@ -1,0 +1,78 @@
+{
+  "build": "heartsound-r013-breath-animation-r010.1-gif-recovery",
+  "source": "heartsound_R004_offline.html",
+  "recovered": 4,
+  "previously_reported": 66,
+  "total_originals_verified": false,
+  "medical_review": "pending; AI-generated educational illustrations, not synchronized to audio",
+  "assets": [
+    {
+      "file": "rivero-cycle.gif",
+      "id": [
+        "hs_rivero",
+        "hs_tr"
+      ],
+      "bytes": 554299,
+      "frames": 6,
+      "width": 504,
+      "height": 496,
+      "sha256": "d9eb8d7e83c5cb9170961f14a77b48038ed8594f5dac960589c45b636ada4f4e",
+      "original": "Rivero-Carvallo徴候の呼吸サイクル解説.gif",
+      "path": "assets/rivero-cycle.gif",
+      "disease_ids": [
+        "hs_rivero",
+        "hs_tr"
+      ]
+    },
+    {
+      "file": "rivero-anatomy.gif",
+      "id": [
+        "hs_rivero",
+        "hs_tr"
+      ],
+      "bytes": 619743,
+      "frames": 8,
+      "width": 356,
+      "height": 539,
+      "sha256": "d2bd38e8e5f545d26514be167a0bfeb7cd2fbd1520c7512ae0a389b0a130563c",
+      "original": "Rivero-Carvallo徴候の呼吸性変化アニメーション.gif",
+      "path": "assets/rivero-anatomy.gif",
+      "disease_ids": [
+        "hs_rivero",
+        "hs_tr"
+      ]
+    },
+    {
+      "file": "mitral-regurgitation.gif",
+      "id": [
+        "hs_mr"
+      ],
+      "bytes": 813139,
+      "frames": 6,
+      "width": 507,
+      "height": 508,
+      "sha256": "fc07be1a968cab333f8fd24bae7793cdb586945f23b17db71c9f6b22793e0e9c",
+      "original": "僧帽弁逆流の心周期アニメーション.gif",
+      "path": "assets/mitral-regurgitation.gif",
+      "disease_ids": [
+        "hs_mr"
+      ]
+    },
+    {
+      "file": "hocm-lvot.gif",
+      "id": [
+        "hs_hocm"
+      ],
+      "bytes": 880396,
+      "frames": 6,
+      "width": 508,
+      "height": 508,
+      "sha256": "d091a78dd918ec723b3054c7328abfcdfd1ae0e320723783de2902c369d34651",
+      "original": "心臓左室流出路閉塞の動態アニメーション.gif",
+      "path": "assets/hocm-lvot.gif",
+      "disease_ids": [
+        "hs_hocm"
+      ]
+    }
+  ]
+}
