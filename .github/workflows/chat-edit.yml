@@ -1,0 +1,49 @@
+name: Chat site edit
+run-name: "Site edit ${{ inputs.ticket }}"
+on:
+  workflow_dispatch:
+    inputs:
+      ticket:
+        required: true
+        type: string
+      path:
+        required: true
+        type: string
+      before:
+        required: true
+        type: string
+      after:
+        required: false
+        type: string
+      mode:
+        type: choice
+        options: [inspect, draft]
+        default: inspect
+permissions:
+  contents: write
+jobs:
+  edit:
+    if: github.ref == 'refs/heads/main' && github.actor == github.repository_owner
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - id: patch
+        run: python3 .github/chat_edit.py
+      - if: inputs.mode == 'draft'
+        env:
+          TICKET: ${{ inputs.ticket }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "サイト編集案 $TICKET"
+          git push origin "HEAD:refs/heads/chat-edit/$TICKET" --force-with-lease="refs/heads/chat-edit/$TICKET:"
+    outputs:
+      excerpt: ${{ steps.patch.outputs.excerpt }}
+  result:
+    needs: edit
+    name: "Result ${{ needs.edit.outputs.excerpt }}"
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
+      - run: echo Done
