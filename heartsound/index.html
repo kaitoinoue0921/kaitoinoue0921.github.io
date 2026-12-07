@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>心音ラボ｜57教材</title><meta name="description" content="心音・心雑音の学習用試作。57教材、12種類の合成模擬音、10比較セット。"><meta name="robots" content="noindex,follow"><meta name="heart-lab-build" content="heartsound-r014-responsive-workspace">
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>心音ラボ｜57教材</title><meta name="description" content="心音・心雑音の学習用試作。57教材、12種類の合成模擬音、10比較セット。"><meta name="robots" content="noindex,follow"><meta name="heart-lab-build" content="heartsound-r015-compact-visual-workspace">
 <style>
 :root{color-scheme:light dark;--ink:#182433;--mut:#526275;--line:#d8e1e8;--card:#fff;--acc:#176b84;--okb:#d9f4e4;--ngb:#ffe5e5;--bg:#f4f7fa}
 @media(prefers-color-scheme:dark){:root{--ink:#e4edf4;--mut:#a8b8c9;--line:#38485b;--card:#1e2a37;--acc:#70c8e1;--okb:#254b38;--ngb:#58343a;--bg:#111a24}}
@@ -109,7 +109,68 @@
  .rv-studio .studio-panel{padding:9px}
  .rv-studio .studio-wave-panel .studio-flow span,.rv-studio .studio-wave-panel .studio-flow strong{padding:3px 6px;font-size:12px}
 }
-</style></head><body><header><a href="#sounds">心音ラボ</a><span class="sub">聴診スタジオ R014</span></header><main id="app"><p>教材を読み込み中…</p></main><footer>医学教育用のAI作成・未検証教材です。診断や治療には使用しないでください。実際の聴診録音は含まれません。回答履歴の外部送信・保存は行いません。</footer><noscript>JavaScriptを有効にしてください。</noscript>
+
+/* R015: prioritize the actual teaching visuals, not equal-height cards. */
+@media(min-width:1000px){
+ #app:has(.rv-studio){padding:4px 12px}
+ body:has(.rv-studio)>header{padding:5px 12px;min-height:0;font-size:13px;line-height:1.35}
+ .rv-studio .studio-nav{padding:0 0 4px;gap:14px}
+ .rv-studio .studio-nav a{min-height:22px}
+ .rv-studio .studio-hero{padding:8px 12px;margin-bottom:5px;border-radius:10px}
+ .rv-studio .studio-hero h1{font-size:clamp(22px,2.1vw,30px);margin:0 0 3px}
+ .rv-studio .studio-kicker{font-size:10px;line-height:1.3}
+ .rv-studio .studio-hero-mark{display:none}
+ .rv-studio .studio-lead{font-size:12px;line-height:1.3}
+ .rv-studio .studio-facts{gap:6px;margin-bottom:6px}
+ .rv-studio .studio-facts>div{display:flex;align-items:baseline;gap:8px;padding:5px 8px}
+ .rv-studio .studio-facts b{font-size:13px;margin:0}
+ .rv-studio .studio-facts span{font-size:9px}
+ .rv-studio .studio-layout{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-template-areas:"listen anatomy" "wave anatomy";grid-template-rows:auto 1fr;gap:7px;align-items:start}
+ .rv-studio .studio-panel{margin:0;padding:10px;border-radius:10px}
+ .rv-studio .studio-panel-head{margin-bottom:5px}
+ .rv-studio .studio-panel-head h2{font-size:15px}
+ .rv-studio .studio-note{font-size:11px;line-height:1.4;margin:3px 0 5px}
+ .rv-studio .studio-listen{grid-area:listen;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:5px 8px;align-items:center}
+ .rv-studio .studio-listen>.studio-panel-head,.rv-studio .studio-listen>.studio-note,.rv-studio .studio-listen>.studio-details,.rv-studio #rv-error{grid-column:1/-1;margin:0}
+ .rv-studio .studio-listen>.studio-transport,.rv-studio .studio-listen>.studio-phase{grid-column:1}
+ .rv-studio .studio-listen>.studio-modes,.rv-studio .studio-listen>.studio-volume{grid-column:2}
+ .rv-studio .studio-transport,.rv-studio .studio-modes{margin:0;gap:4px}
+ .rv-studio .studio-play{padding:7px;gap:5px;min-height:44px}
+ .rv-studio .studio-play-icon{width:26px;height:26px;font-size:15px}
+ .rv-studio .studio-play b{font-size:12px;line-height:1.3}
+ .rv-studio .studio-play small{font-size:10px}
+ .rv-studio .studio-stop{min-width:36px}
+ .rv-studio .studio-modes button{min-height:44px;padding:4px 2px}
+ .rv-studio .studio-modes b{font-size:12px}
+ .rv-studio .studio-modes small{font-size:10px}
+ .rv-studio .studio-phase,.rv-studio .studio-volume{margin:0;padding:5px 6px}
+ .rv-studio .studio-phase p{font-size:12px;margin:0 0 3px}
+ .rv-studio .studio-volume label,.rv-studio .studio-volume output{font-size:11px}
+ .rv-studio .studio-wave-panel{grid-area:wave}
+ .rv-studio #rv-wave{max-height:clamp(175px,27vh,255px)}
+ .rv-studio .studio-wave-panel .studio-flow{display:flex;flex-direction:row;gap:3px;margin:5px 0 0;align-items:stretch}
+ .rv-studio .studio-wave-panel .studio-flow span,.rv-studio .studio-wave-panel .studio-flow strong{width:auto;flex:1;display:grid;place-items:center;padding:4px 3px;font-size:11px;line-height:1.35}
+ .rv-studio .studio-wave-panel .studio-flow i{align-self:center;font-size:0}
+ .rv-studio .studio-wave-panel .studio-flow i::after{content:"→";font-size:13px}
+ .rv-studio .studio-anatomy{grid-area:anatomy;align-self:start}
+ .rv-studio .studio-anatomy #rv-heart{max-width:clamp(260px,38vh,390px);width:100%;margin:0 auto}
+ .rv-studio .rv-flowmeters{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin:5px 0}
+ .rv-studio .studio-mechanism{margin:4px 0;padding:5px}
+ .rv-studio .studio-extras{margin-top:7px}
+ .rv-studio .studio-extras .studio-links a{padding:5px 8px;min-height:36px}
+ .rv-studio .studio-extras .studio-links small{font-size:10px}
+ .rv-studio .studio-extras .studio-links b{font-size:12px}
+ .rv-studio .studio-extras .studio-details{margin-top:3px}
+ .rv-studio .studio-details summary{min-height:22px;padding:2px 0;font-size:12px}
+ body:has(.rv-studio)>footer{font-size:11px;padding:4px 12px}
+}
+@media(min-width:1000px) and (max-width:1150px){
+ .rv-studio .studio-listen{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .rv-studio .studio-modes small{font-size:9px}
+ .rv-studio .studio-play-icon{display:none}
+ .rv-studio .studio-facts span{font-size:8px}
+}
+</style></head><body><header><a href="#sounds">心音ラボ</a><span class="sub">聴診スタジオ R015</span></header><main id="app"><p>教材を読み込み中…</p></main><footer>医学教育用のAI作成・未検証教材です。診断や治療には使用しないでください。実際の聴診録音は含まれません。回答履歴の外部送信・保存は行いません。</footer><noscript>JavaScriptを有効にしてください。</noscript>
 <script>window.MQ={};</script><script>
 // 心音ラボ（Cardiology Lab 内 #sounds / #sound-<id>）
 // 音はすべてコードで合成した模擬音（実際の録音ではない）。波形は同じバッファを描く。
@@ -711,7 +772,7 @@
     if (m && CATALOG[m[1]]) {const e=CATALOG[m[1]];return e.audio&&BY[e.audio]?detail(e.audio,view):catalogDetail(e,view);}
     return m && BY[m[1]] ? detail(m[1], view) : catalogHome(view);
   }
-  window.MQ.SOUND = { list: SOUNDS, by: BY, synth, render, catalog: CAT, comparisons: COMP, knowledge: KNOW, version: "heartsound-r014-responsive-workspace", verified: false };
+  window.MQ.SOUND = { list: SOUNDS, by: BY, synth, render, catalog: CAT, comparisons: COMP, knowledge: KNOW, version: "heartsound-r015-compact-visual-workspace", verified: false };
 })();
 
 </script><script>
