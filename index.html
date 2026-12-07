@@ -81,13 +81,14 @@
 
   a:focus-visible{ outline: 2px solid var(--ink); outline-offset: 3px; }
 
-  .finder{ margin: 0 0 var(--gap); }
+  .finder{ margin: 0 0 clamp(32px, 6vw, 56px); scroll-margin-top: 24px; }
+  .finder-status{ position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
   .finder-label{ display:block; font-size:12.5px; color:var(--ink-faint); margin-bottom:8px; letter-spacing:.04em; }
   .finder-input{ width:100%; font:inherit; font-size:16px; color:var(--ink); background:var(--bg); border:1px solid var(--line-faint); border-radius:0; padding:12px 14px; -webkit-appearance:none; appearance:none; }
   .finder-input:focus{ outline:none; border-color:var(--ink); }
   .finder-results{ list-style:none; margin:0; padding:0; border:1px solid var(--line-faint); border-top:0; }
   .finder-results li + li{ border-top:1px solid var(--line-ghost); }
-  .finder-results a{ display:block; padding:11px 14px; color:var(--ink); text-decoration:none; }
+  .finder-results a{ display:block; min-height:44px; padding:11px 14px; color:var(--ink); text-decoration:none; }
   .finder-results a:hover, .finder-results a:focus-visible{ background:var(--line-ghost); }
   .finder-results b{ display:block; font-weight:500; font-size:15px; }
   .finder-results small{ display:block; color:var(--ink-faint); font-size:12.5px; line-height:1.6; margin-top:2px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
@@ -520,12 +521,18 @@
         <p class="tagline">自分がつまずいたところから始めて、小さく作って試しています。うまくいったものも、途中のものも、ここに置いておきます。</p>
         <p class="operator">運営　<a href="./about/">運営者情報</a></p>
         <nav class="home-nav" aria-label="ページ内メニュー">
-          <a href="#apps">アプリ</a><a href="#experiments">公開作品</a><a href="#notes">学習教材</a>
+          <a href="#site-search">検索</a><a href="#apps">アプリ</a><a href="#experiments">公開作品</a><a href="#notes">学習教材</a>
         </nav>
       </header>
 
 
       <main class="stack">
+        <div class="finder" id="site-search" role="search">
+          <label class="finder-label" for="finderInput">アプリ・学習サイトを探す</label>
+          <input class="finder-input" id="finderInput" type="search" placeholder="例: 医学、化学、英語" autocomplete="off" enterkeyhint="search" aria-controls="finderResults">
+          <p class="finder-status" id="finderStatus" role="status"></p>
+          <ul class="finder-results" id="finderResults" hidden></ul>
+        </div>
         <section class="section" id="apps" aria-labelledby="apps-title">
           <p class="section-label">APPS</p>
           <h2 class="section-title" id="apps-title">App Storeで配信しているアプリ</h2>
@@ -544,12 +551,6 @@
             </a></li>
           </ul>
         </section>
-
-      <div class="finder" role="search">
-        <label class="finder-label" for="finderInput">作ったサイトを探す</label>
-        <input class="finder-input" id="finderInput" type="search" placeholder="例: 数学、地図、英語" autocomplete="off" enterkeyhint="search">
-        <ul class="finder-results" id="finderResults" hidden></ul>
-      </div>
 
         <section class="section" id="experiments" aria-labelledby="experiments-title">
           <p class="section-label">EXPERIMENTS</p>
@@ -780,6 +781,7 @@
   /* ---------------- 作ったサイトを探す: このページと works/ の一覧から名前と説明で絞り込む ---------------- */
   var finderInput = document.getElementById('finderInput');
   var finderResults = document.getElementById('finderResults');
+  var finderStatus = document.getElementById('finderStatus');
   if (finderInput && finderResults){
     var items = [];
     var seen = {};
@@ -791,8 +793,8 @@
       seen[key] = true;
       items.push({ title: title.trim(), desc: (desc || '').trim(), href: href, ext: ext });
     };
-    Array.prototype.forEach.call(document.querySelectorAll('.exp, .row'), function(a){
-      var t = a.querySelector('.exp-made, .row-title'), d = a.querySelector('.exp-desc, .row-desc'), q = a.querySelector('.exp-q');
+    Array.prototype.forEach.call(document.querySelectorAll('a.app, .exp, .row'), function(a){
+      var t = a.querySelector('.app-name, .exp-made, .row-title'), d = a.querySelector('.app-desc, .exp-desc, .row-desc'), q = a.querySelector('.exp-q');
       add(t ? t.textContent : a.textContent, (d ? d.textContent : '') + (q ? ' ' + q.textContent : ''), a.getAttribute('href'), a.target === '_blank');
     });
     var loaded = false;
@@ -814,7 +816,7 @@
     var search = function(){
       var words = norm(finderInput.value).split(/[\s　]+/).filter(Boolean);
       finderResults.innerHTML = '';
-      if (!words.length){ finderResults.hidden = true; return; }
+      if (!words.length){ finderResults.hidden = true; if (finderStatus) finderStatus.textContent = ''; return; }
       var hits = items.filter(function(it){
         var hay = norm(it.title + ' ' + it.desc);
         return words.every(function(w){ return hay.indexOf(w) >= 0; });
@@ -833,11 +835,14 @@
         a.appendChild(b); a.appendChild(sm); li.appendChild(a); finderResults.appendChild(li);
       });
       finderResults.hidden = false;
+      if (finderStatus) finderStatus.textContent = hits.length ? hits.length + '件の検索結果' : '見つかりませんでした';
     };
     finderInput.addEventListener('focus', loadWorks);
     finderInput.addEventListener('input', function(){ loadWorks(); search(); });
     finderInput.addEventListener('keydown', function(e){
-      if (e.key !== 'Enter') return;
+      if (e.isComposing || e.keyCode === 229) return;
+      if (e.key === 'Escape'){ finderInput.value = ''; search(); return; }
+      if (e.key !== 'Enter' || finderResults.hidden) return;
       var first = finderResults.querySelector('a');
       if (first){ e.preventDefault(); first.click(); }
     });
