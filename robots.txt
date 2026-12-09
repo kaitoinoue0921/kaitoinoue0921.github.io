@@ -4,3 +4,4 @@ Allow: /
 Sitemap: https://kaitoinoue0921.github.io/sitemap.xml
 Sitemap: https://kaitoinoue0921.github.io/eigo-kouryaku/sitemap.xml
 Sitemap: https://kaitoinoue0921.github.io/eigo-tango/sitemap.xml
+# auto-merge 確認 2026-12-09
