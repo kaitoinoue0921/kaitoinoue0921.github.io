@@ -1,0 +1,36 @@
+name: auto-merge
+# site-check が合格した PR を main へマージし、Pages の配信を起こす。
+# draft、hold / needs-* ラベル、別repo、.github/ を変える PR はマージしない。PR のコードは実行しない。
+on:
+  workflow_run:
+    workflows: [site-check]
+    types: [completed]
+permissions:
+  contents: write
+  pull-requests: write
+  pages: write
+jobs:
+  merge:
+    if: >-
+      github.event.workflow_run.event == 'pull_request' &&
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.head_repository.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          SHA: ${{ github.event.workflow_run.head_sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          prs=$(gh pr list --state open --base main --limit 100 --json number,headRefOid,isDraft,labels,isCrossRepository \
+            -q ".[] | select(.headRefOid == \"$SHA\" and (.isDraft | not) and (.isCrossRepository | not) and (([.labels[].name] | any(. == \"hold\" or startswith(\"needs-\"))) | not)) | .number")
+          for n in $prs; do
+            if gh api --paginate "repos/$GH_REPO/pulls/$n/files" -q '.[].filename' | grep -q '^\.github/'; then
+              echo "::notice::#$n は .github/ を変えるので手でマージする"; continue
+            fi
+            gh pr merge "$n" --merge --match-head-commit "$SHA"
+            gh api -X POST "repos/$GH_REPO/pages/builds" >/dev/null || echo "::warning::Pages build request failed"
+          done
