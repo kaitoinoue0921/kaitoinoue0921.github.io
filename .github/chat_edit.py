@@ -14,12 +14,12 @@ def edit(data):
         raise ValueError('invalid ticket')
     src=p.read_bytes().decode()
     old,new=data['before'],data.get('after','')
-    if not old or len(old)+len(new)>20000 or data['mode'] not in ('inspect','draft'):
+    if not old or len(old)+len(new)>20000 or data['mode'] not in ('inspect','draft','publish'):
         raise ValueError('invalid input')
     n=src.count(old)
     i=src.find(old)
     excerpt=src[max(0,i-65):i+120] if n else ''
-    if data['mode']=='draft':
+    if data['mode'] in ('draft','publish'):
         if n!=1 or src.find(old,i+1)>=0 or old==new or not new.strip():
             raise ValueError('need exactly one match and nonempty change')
         out=src.replace(old,new,1)

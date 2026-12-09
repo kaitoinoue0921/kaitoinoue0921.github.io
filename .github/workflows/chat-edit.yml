@@ -17,10 +17,11 @@ on:
         type: string
       mode:
         type: choice
-        options: [inspect, draft]
+        options: [inspect, draft, publish]
         default: inspect
 permissions:
   contents: write
+  pages: write
 jobs:
   edit:
     if: github.ref == 'refs/heads/main' && github.actor == github.repository_owner
@@ -38,6 +39,17 @@ jobs:
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git commit -m "サイト編集案 $TICKET"
           git push origin "HEAD:refs/heads/chat-edit/$TICKET" --force-with-lease="refs/heads/chat-edit/$TICKET:"
+      - if: inputs.mode == 'publish'
+        env:
+          TICKET: ${{ inputs.ticket }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "サイト編集 $TICKET"
+          python3 .github/site_check.py HEAD~1
+          git push origin HEAD:main
+          gh api -X POST "repos/${{ github.repository }}/pages/builds" >/dev/null || echo "::warning::Pages build request failed"
     outputs:
       excerpt: ${{ steps.patch.outputs.excerpt }}
   result:
