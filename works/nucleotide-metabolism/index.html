@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nucleotide Metabolism Lab R008</title><style>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nucleotide Metabolism Lab R009</title><style>
 :root{color-scheme:dark;--bg:#0f172a;--ink:#f8fafc;--mut:#94a3b8;--card:#1e293b;--line:#334155;--acc:#38bdf8;--n:#8ac5ff;--o:#ff9696;--p:#fbbf24}*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,sans-serif}main{max-width:1120px;margin:auto;padding:12px}h1{font-size:22px;margin:0}h2{font-size:16px;margin:0 0 8px}h3{font-size:14px;margin:0 0 6px}small{font-size:12px;color:var(--mut)}a{color:var(--acc)}nav{display:flex;gap:6px;position:sticky;top:0;background:var(--bg);padding:8px 0;z-index:2;overflow-x:auto;scrollbar-width:thin}button{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:6px;cursor:pointer}nav button{white-space:nowrap;flex:1 0 auto;min-width:86px;font-size:14px}button[aria-pressed=true]{border-color:var(--acc);background:#0c2a42}button:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:10px 0}.panel h2{font-size:17px;line-height:1.4}.panel p{margin:6px 0 10px}.grid,.three,.five{display:grid;gap:6px;grid-template-columns:repeat(2,minmax(0,1fr))}.three{grid-template-columns:repeat(3,minmax(0,1fr))}.five{grid-template-columns:repeat(5,minmax(0,1fr))}.mol{width:100%;background:#111d30;display:block;text-align:center;padding:5px}.mol svg{display:block;width:100%;height:140px;max-width:230px;margin:auto}.mol.nt svg{height:165px;max-width:380px}.mol b,.mol small{display:block}.mol b{font-size:13px}.node{background:#111d30;padding:8px;text-align:center;border:1px solid var(--line);border-radius:8px;font-weight:600}.arrow{text-align:center;font-size:21px;line-height:1.2;padding:4px;color:var(--mut)}.arrow small{display:block}.detail{border-left:3px solid var(--acc);background:#13263b;padding:9px 12px;border-radius:6px;min-height:50px;margin:7px 0;position:sticky;bottom:0;z-index:3}.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px}details{margin-top:8px}summary{color:var(--acc);cursor:pointer;min-height:40px;padding:8px 0}svg line{stroke:var(--ink);stroke-width:1.9;stroke-linecap:round}svg text{fill:var(--ink);font:600 13px Arial;dominant-baseline:middle;text-anchor:middle;stroke:#111d30;stroke-width:3px;paint-order:stroke}svg .N{fill:var(--n)}svg .O{fill:var(--o)}svg .P{fill:var(--p)}[hidden]{display:none!important}footer{font-size:12px;color:var(--mut);padding:10px 0}@media(max-width:600px){main{padding:8px}.panel{padding:7px}.five{grid-template-columns:repeat(2,minmax(0,1fr))}.three{grid-template-columns:1fr}.mol svg{height:130px}.mol.nt svg{height:145px}.mol b{font-size:13px}nav button{font-size:13px}.detail{font-size:12px}}
 
 .salvage-lead{font-size:15px;line-height:1.65;color:#dbeafe}
@@ -196,7 +196,55 @@
   .overview-principle small{font-size:10px}
   .overview-intro-lead{font-size:14px}
 }
-</style></head><body><main><a href="../biochemistry-atlas/" style="font-size:12px;display:inline-flex;min-height:44px;align-items:center">← Biochemistry Atlas</a><h1>ヌクレオチド代謝</h1><small>BIOCHEMISTRY ATLAS / R008 · 学習導線を整理（医学的独立検証前）</small><div class="legend"><span style="color:var(--n)">N 窒素</span><span style="color:var(--o)">O 酸素</span><span style="color:var(--p)">P リン酸</span><span>構造をタップ</span></div><nav aria-label="学習段階"><button data-tab="overview" aria-pressed="true">① 全体像</button><button data-tab="base" aria-pressed="false">② 構造</button><button data-tab="build" aria-pressed="false">③ 合成</button><button data-tab="salvage" aria-pressed="false">④ 再利用</button><button data-tab="break" aria-pressed="false">⑤ 分解</button><button data-tab="dna" aria-pressed="false">⑥ DNA</button><button data-tab="clinical" aria-pressed="false">⑦ 疾患</button></nav>
+
+
+/* R009: one-screen master map, detailed reaction maps on demand */
+.overview-master-map{display:grid;gap:9px;padding:13px;background:#111d30;border:1px solid #46617e;border-radius:12px}
+.overview-master-heading h2{font-size:18px;margin:0 0 5px}
+.overview-master-heading p{font-size:13px;line-height:1.65;color:#cbd5e1;margin:0}
+.overview-master-prpp{display:grid;grid-template-columns:auto auto 1fr;align-items:center;gap:10px;padding:9px 12px;background:#14243a;border:1px solid #38516f;border-radius:9px}
+.overview-master-prpp span,.overview-master-kicker{font-size:11px;color:#7dd3fc;font-weight:750;letter-spacing:.03em}
+.overview-master-prpp strong{font-size:18px;color:#fbbf24}
+.overview-master-prpp small{font-size:12px;color:#cbd5e1}
+.overview-master-prpp-note{font-size:12px;line-height:1.55;color:#cbd5e1;margin:0 2px}
+.overview-master-source-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.overview-master-card{padding:11px;background:#0f1a2d;border:1px solid var(--line);border-radius:10px;min-width:0}
+.overview-master-card h3{font-size:15px;margin:3px 0 8px}
+.overview-master-branch{display:grid;grid-template-columns:95px minmax(0,1fr);gap:3px 8px;align-items:center;padding:8px;margin:6px 0;background:#1b2b43;border-radius:8px}
+.overview-master-branch strong{grid-row:1 / span 2;font-size:13px;color:#e2e8f0}
+.overview-master-branch span{font-size:12px;line-height:1.45;color:#cbd5e1}
+.overview-master-branch b{font-size:12px;color:#7dd3fc}
+.overview-master-card>p{font-size:12px;line-height:1.55;color:#94a3b8;margin:7px 0 0}
+.overview-master-merge{display:flex;align-items:center;justify-content:center;gap:10px;min-height:34px;color:#cbd5e1;font-size:12px;text-align:center}
+.overview-master-merge b{font-size:22px;color:#7dd3fc;line-height:1}
+.overview-master-pool{padding:11px;background:#17314b;border:1px solid #47769d;border-radius:10px;text-align:center}
+.overview-master-pool h3{font-size:15px;margin:0 0 8px}
+.overview-master-nmp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.overview-master-nmp span{padding:8px 4px;background:#0f1a2d;border:1px solid #47769d;border-radius:8px;font-size:14px;font-weight:800;color:#e0f2fe}
+.overview-master-pool p{font-size:12px;line-height:1.55;margin:8px 0 0;color:#dbeafe}
+.overview-master-pool p strong{color:#fbbf24}
+.overview-master-destination-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.overview-master-destination{padding:10px;background:#0f1a2d;border:1px solid var(--line);border-radius:9px}
+.overview-master-destination h3{font-size:14px;margin:0 0 6px}
+.overview-master-destination strong{font-size:12px;color:#7dd3fc;line-height:1.5}
+.overview-master-destination p{font-size:12px;line-height:1.5;color:#cbd5e1;margin:5px 0 0}
+.overview-master-footnote{font-size:12px;line-height:1.6;color:#cbd5e1;margin:0}
+.overview-detail-toggle{padding:0 12px 10px;background:#111d30;border:1px solid var(--line);border-radius:11px}
+.overview-detail-toggle>summary{font-size:13px;font-weight:700;min-height:48px;display:flex;align-items:center}
+.overview-detail-content{display:grid;gap:10px}
+@media(max-width:700px){
+ .overview-master-map{padding:9px;gap:8px}
+ .overview-master-heading h2{font-size:16px}
+ .overview-master-source-grid{grid-template-columns:1fr}
+ .overview-master-prpp{grid-template-columns:auto auto;gap:5px 9px}
+ .overview-master-prpp small{grid-column:1 / -1}
+ .overview-master-branch{grid-template-columns:78px minmax(0,1fr);padding:7px}
+ .overview-master-destination-grid{grid-template-columns:1fr}
+ .overview-master-nmp{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .overview-master-destination{padding:9px}
+ .overview-detail-toggle{padding:0 9px 8px}
+}
+</style></head><body><main><a href="../biochemistry-atlas/" style="font-size:12px;display:inline-flex;min-height:44px;align-items:center">← Biochemistry Atlas</a><h1>ヌクレオチド代謝</h1><small>BIOCHEMISTRY ATLAS / R009 · 統合マップを再設計（医学的独立検証前）</small><div class="legend"><span style="color:var(--n)">N 窒素</span><span style="color:var(--o)">O 酸素</span><span style="color:var(--p)">P リン酸</span><span>構造をタップ</span></div><nav aria-label="学習段階"><button data-tab="overview" aria-pressed="true">① 全体像</button><button data-tab="base" aria-pressed="false">② 構造</button><button data-tab="build" aria-pressed="false">③ 合成</button><button data-tab="salvage" aria-pressed="false">④ 再利用</button><button data-tab="break" aria-pressed="false">⑤ 分解</button><button data-tab="dna" aria-pressed="false">⑥ DNA</button><button data-tab="clinical" aria-pressed="false">⑦ 疾患</button></nav>
 
 <section id="overview">
   <div class="panel overview-start">
@@ -632,6 +680,32 @@ function overviewFlow(parts){
 function renderOverview(){
   const map=document.getElementById('overviewMap');
   map.innerHTML =
+    '<article class="overview-master-map" aria-label="ヌクレオチド代謝の全体像">'+
+      '<div class="overview-master-heading"><h2>全体の流れ：作る・回収する → 共通プール → 使う・分解する</h2><p>新規合成とサルベージは入口が違いますが、最終的には同じヌクレオチドに合流します。そこからRNA・DNAの合成や分解へ分かれます。</p></div>'+
+      '<div class="overview-master-prpp"><span>共通材料</span><strong>PRPP</strong><small>リボース5-リン酸から作られる活性化リボース</small></div>'+
+      '<p class="overview-master-prpp-note">PRPPはプリン新規合成・プリン塩基の再利用・ピリミジン新規合成で使います。ピリミジンのサルベージは主にヌクレオシドをリン酸化します。</p>'+
+      '<div class="overview-master-source-grid">'+
+        '<article class="overview-master-card"><span class="overview-master-kicker">供給①</span><h3>de novo：材料から新しく作る</h3>'+
+          '<div class="overview-master-branch"><strong>プリン</strong><span>PRPPの上に環を組み立てる</span><b>IMP → AMP・GMP</b></div>'+
+          '<div class="overview-master-branch"><strong>ピリミジン</strong><span>環を先に作り、PRPP由来の糖を付ける</span><b>オロト酸 → OMP → UMP</b></div>'+
+          '<p>プリンとピリミジンでは、環を作る順序が違います。</p></article>'+
+        '<article class="overview-master-card"><span class="overview-master-kicker">供給②</span><h3>サルベージ：分解産物を回収する</h3>'+
+          '<div class="overview-master-branch"><strong>プリン</strong><span>遊離塩基 ＋ PRPP</span><b>AMP・IMP・GMP</b></div>'+
+          '<div class="overview-master-branch"><strong>ピリミジン</strong><span>ウリジン・シチジン ＋ ATP</span><b>UMP・CMP</b></div>'+
+          '<div class="overview-master-branch"><strong>デオキシ体</strong><span>デオキシヌクレオシドをリン酸化</span><b>dNMP → dNTP（別ルート）</b></div>'+
+          '<p>新しく環を作らず、既存の塩基・ヌクレオシドを再利用します。</p></article>'+
+      '</div>'+
+      '<div class="overview-master-merge"><b>↓</b><span>2つの供給経路が同じ場所に合流</span></div>'+
+      '<section class="overview-master-pool"><h3>共通リボNMPプール</h3><div class="overview-master-nmp"><span>AMP</span><span>GMP</span><span>CMP</span><span>UMP</span></div><p><strong>NMP → NDP → NTP</strong>：キナーゼがリン酸を追加し、RNA合成などに使える形へ変えます。ここはAMP・GMP・CMP・UMPのプールです。</p></section>'+
+      '<div class="overview-master-merge"><b>↓</b><span>必要な用途へ分岐</span></div>'+
+      '<div class="overview-master-destination-grid">'+
+        '<article class="overview-master-destination"><h3>RNA合成</h3><strong>NTP → RNA</strong><p>ATP・GTP・CTP・UTPを材料にします。</p></article>'+
+        '<article class="overview-master-destination"><h3>DNA合成</h3><strong>NDP → dNDP → dNTP → DNA</strong><p>RNRがNDPをdNDPに還元します。デオキシヌクレオシドのサルベージからもdNMPを補えます。</p></article>'+
+        '<article class="overview-master-destination"><h3>分解</h3><strong>プリン → 尿酸</strong><p>ピリミジンは環が開き、β-アラニンなどになります。</p></article>'+
+      '</div>'+
+      '<p class="overview-master-footnote">まずは「新規合成・リボヌクレオシドの回収 → 共通リボNMPプール → RNA・DNA・分解」の順に理解してください。デオキシヌクレオシドの回収はdNMPからDNA材料へつながる別ルートです。酵素名や中間体は、下の詳細経路で確認できます。</p>'+
+    '</article>'+
+    '<details class="overview-detail-toggle"><summary>詳しい代謝経路を開く（構造式・中間体・酵素反応）</summary><div class="overview-detail-content">'+
     '<article class="overview-shared"><h2>共通入口：リボース5-リン酸 → PRPP</h2>'+
     overviewFlow([
       overviewMetabolite('リボース5-リン酸','ペントースリン酸経路から供給','prps1'),
@@ -712,10 +786,12 @@ function renderOverview(){
           overviewFlow([overviewNode('thy','dpyd'),overviewArrow('還元・環開裂','DPD（DPYD）など','dpyd'),overviewMetabolite('β-アミノイソ酪酸','チミン由来','dpyd')])+
           overviewFlow([overviewNode('thymidine','tymp'),overviewArrow('ホスホロリシス（Pi）','TYMP','tymp'),overviewNode('thy','tymp')])+
           '<p class="overview-note">ピリミジン環は開裂し、β-アラニン／β-アミノイソ酪酸へ。プリンの尿酸産生とは対照的。</p></div>'+
-      '</div></article>';
+      '</div></article></div></details>';
 }
 function focusOverview(id){
   const key=OVERVIEW_FOCUS[id]?id:'all';
+  const detailMap=document.querySelector('.overview-detail-toggle');
+  if(key!=='all'&&detailMap)detailMap.open=true;
   const root=document.getElementById('overviewMap');
   root.querySelectorAll('[data-focus]').forEach(function(el){
     const tags=(el.dataset.focus||'').split(' ').filter(Boolean);
