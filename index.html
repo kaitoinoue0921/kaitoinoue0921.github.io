@@ -492,6 +492,43 @@
     .corner.tl, .corner.bl{ left: 12px; }
     .corner.tr, .corner.br{ right: 12px; }
   }
+
+  /* Desktop portal: preserve the original single-column mobile layout. */
+  .owner-entry{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:16px;padding:8px 14px;border:1px solid var(--line-faint);color:var(--ink);text-decoration:none;font-size:13px;}
+  .owner-entry:hover{background:var(--line-ghost);border-color:var(--ink);}
+  .owner-entry svg{width:15px;height:15px;flex:none;}
+  @media(min-width:1000px){
+    :root{--measure:1440px;--side:clamp(28px,3vw,48px);--gap:48px;}
+    .page>.container{display:grid;grid-template-columns:250px minmax(0,1fr);gap:clamp(32px,4vw,64px);align-items:start;padding-top:36px;}
+    .hero{position:sticky;top:28px;padding:12px 0 24px;max-height:calc(100dvh - 56px);overflow:auto;}
+    .mark{width:44px;height:44px;margin-bottom:16px;}
+    .name{font-size:34px;letter-spacing:.02em;}
+    .name-en{font-size:10px;margin-top:10px;}
+    .tagline{font-size:15px;line-height:1.8;margin-top:20px;}
+    .home-nav{display:grid;gap:0;margin-top:20px;border-top:1px solid var(--line-faint);}
+    .home-nav a{min-height:38px;text-decoration:none;border-bottom:1px solid var(--line-ghost);}
+    .home-nav a:hover{text-decoration:underline;}
+    .stack{padding-top:12px;min-width:0;}
+    .finder{margin:0 0 30px;}
+    .section{scroll-margin-top:24px;}
+    .section-label{margin-bottom:12px;}
+    .section-title{font-size:25px;margin-bottom:12px;}
+    .section-text{max-width:80ch;line-height:1.8;}
+    .apps,.exps,.rows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px;border-top:0;}
+    .apps li,.exps li,.rows li{min-width:0;border:1px solid var(--line-faint);}
+    .app,.exp,.row{height:100%;padding:16px;}
+    .app-icon{width:52px;height:52px;border-radius:12px;}
+    .app-name{font-size:18px;}
+    .exp{padding-right:34px;}
+    .exp-q{font-size:17px;line-height:1.55;}
+    .exp-head{margin-bottom:8px;}
+    .exp-made{margin-top:8px;}
+    .exp-desc,.exp-how,.row-desc{line-height:1.65;}
+    .exp-shot{max-width:180px;}
+    .row-title{font-size:16px;}
+    a.exp:hover,.row:hover{padding-left:16px;}
+  }
+  @media(min-width:1320px){.apps{grid-template-columns:repeat(3,minmax(0,1fr));}}
 </style>
 </head>
 <body>
@@ -520,12 +557,19 @@
         <p class="tagline">自分がつまずいたところから始めて、小さく作って試しています。うまくいったものも、途中のものも、ここに置いておきます。</p>
         <p class="operator">運営　<a href="./about/">運営者情報</a></p>
         <nav class="home-nav" aria-label="ページ内メニュー">
-          <a href="#apps">アプリ</a><a href="#experiments">公開作品</a><a href="#notes">学習教材</a>
+          <a href="#apps">アプリ</a><a href="#experiments">公開作品</a><a href="#notes">学習教材</a><a href="#campus">学内・部活</a><a href="#reading">読み物</a><a href="#shelf">その他</a>
         </nav>
+        <a class="owner-entry" href="https://kaito-private-apps.kaito-inoue0921.workers.dev/" rel="noreferrer" referrerpolicy="no-referrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>運営者用ログイン</a>
       </header>
 
 
       <main class="stack">
+      <div class="finder" role="search">
+        <label class="finder-label" for="finderInput">作ったサイトを探す</label>
+        <input class="finder-input" id="finderInput" type="search" placeholder="例: 数学、地図、英語" autocomplete="off" enterkeyhint="search">
+        <ul class="finder-results" id="finderResults" hidden></ul>
+      </div>
+
         <section class="section" id="apps" aria-labelledby="apps-title">
           <p class="section-label">APPS</p>
           <h2 class="section-title" id="apps-title">App Storeで配信しているアプリ</h2>
@@ -545,11 +589,6 @@
           </ul>
         </section>
 
-      <div class="finder" role="search">
-        <label class="finder-label" for="finderInput">作ったサイトを探す</label>
-        <input class="finder-input" id="finderInput" type="search" placeholder="例: 数学、地図、英語" autocomplete="off" enterkeyhint="search">
-        <ul class="finder-results" id="finderResults" hidden></ul>
-      </div>
 
         <section class="section" id="experiments" aria-labelledby="experiments-title">
           <p class="section-label">EXPERIMENTS</p>
@@ -791,8 +830,8 @@
       seen[key] = true;
       items.push({ title: title.trim(), desc: (desc || '').trim(), href: href, ext: ext });
     };
-    Array.prototype.forEach.call(document.querySelectorAll('.exp, .row'), function(a){
-      var t = a.querySelector('.exp-made, .row-title'), d = a.querySelector('.exp-desc, .row-desc'), q = a.querySelector('.exp-q');
+    Array.prototype.forEach.call(document.querySelectorAll('.exp, .row, .app'), function(a){
+      var t = a.querySelector('.exp-made, .row-title, .app-name'), d = a.querySelector('.exp-desc, .row-desc, .app-desc'), q = a.querySelector('.exp-q');
       add(t ? t.textContent : a.textContent, (d ? d.textContent : '') + (q ? ' ' + q.textContent : ''), a.getAttribute('href'), a.target === '_blank');
     });
     var loaded = false;
