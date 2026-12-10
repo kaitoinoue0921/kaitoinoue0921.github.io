@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nucleotide Metabolism Lab R014</title><style>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nucleotide Metabolism Lab R015</title><style>
 :root{color-scheme:dark;--bg:#0f172a;--ink:#f8fafc;--mut:#94a3b8;--card:#1e293b;--line:#334155;--acc:#38bdf8;--n:#8ac5ff;--o:#ff9696;--p:#fbbf24}*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,sans-serif}main{max-width:1120px;margin:auto;padding:12px}h1{font-size:22px;margin:0}h2{font-size:16px;margin:0 0 8px}h3{font-size:14px;margin:0 0 6px}small{font-size:12px;color:var(--mut)}a{color:var(--acc)}nav{display:flex;gap:6px;position:sticky;top:0;background:var(--bg);padding:8px 0;z-index:2;overflow-x:auto;scrollbar-width:thin}button{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:6px;cursor:pointer}nav button{white-space:nowrap;flex:1 0 auto;min-width:86px;font-size:14px}button[aria-pressed=true]{border-color:var(--acc);background:#0c2a42}button:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:10px 0}.panel h2{font-size:17px;line-height:1.4}.panel p{margin:6px 0 10px}.grid,.three,.five{display:grid;gap:6px;grid-template-columns:repeat(2,minmax(0,1fr))}.three{grid-template-columns:repeat(3,minmax(0,1fr))}.five{grid-template-columns:repeat(5,minmax(0,1fr))}.mol{width:100%;background:#111d30;display:block;text-align:center;padding:5px}.mol svg{display:block;width:100%;height:140px;max-width:230px;margin:auto}.mol.nt svg{height:165px;max-width:380px}.mol b,.mol small{display:block}.mol b{font-size:13px}.node{background:#111d30;padding:8px;text-align:center;border:1px solid var(--line);border-radius:8px;font-weight:600}.arrow{text-align:center;font-size:21px;line-height:1.2;padding:4px;color:var(--mut)}.arrow small{display:block}.detail{border-left:3px solid var(--acc);background:#13263b;padding:9px 12px;border-radius:6px;min-height:50px;margin:7px 0;position:sticky;bottom:0;z-index:3}.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px}details{margin-top:8px}summary{color:var(--acc);cursor:pointer;min-height:40px;padding:8px 0}svg line{stroke:var(--ink);stroke-width:1.9;stroke-linecap:round}svg text{fill:var(--ink);font:600 13px Arial;dominant-baseline:middle;text-anchor:middle;stroke:#111d30;stroke-width:3px;paint-order:stroke}svg .N{fill:var(--n)}svg .O{fill:var(--o)}svg .P{fill:var(--p)}[hidden]{display:none!important}footer{font-size:12px;color:var(--mut);padding:10px 0}@media(max-width:600px){main{padding:8px}.panel{padding:7px}.five{grid-template-columns:repeat(2,minmax(0,1fr))}.three{grid-template-columns:1fr}.mol svg{height:130px}.mol.nt svg{height:145px}.mol b{font-size:13px}nav button{font-size:13px}.detail{font-size:12px}}
 
 .salvage-lead{font-size:15px;line-height:1.65;color:#dbeafe}
@@ -427,7 +427,31 @@
  .salvage-route-row small{font-size:10px}
  .salvage-compartment{grid-template-columns:1fr}
 }
-</style></head><body><main><a href="../biochemistry-atlas/" style="font-size:12px;display:inline-flex;min-height:44px;align-items:center">← Biochemistry Atlas</a><h1>ヌクレオチド代謝</h1><small>BIOCHEMISTRY ATLAS / R014 · サルベージ経路を比較（医学的独立検証前）</small><div class="legend"><span style="color:var(--n)">N 窒素</span><span style="color:var(--o)">O 酸素</span><span style="color:var(--p)">P リン酸</span><span>構造をタップ</span></div><nav aria-label="学習段階"><button data-tab="overview" aria-pressed="true">① 全体像</button><button data-tab="base" aria-pressed="false">② 構造</button><button data-tab="build" aria-pressed="false">③ 合成</button><button data-tab="salvage" aria-pressed="false">④ 再利用</button><button data-tab="break" aria-pressed="false">⑤ 分解</button><button data-tab="dna" aria-pressed="false">⑥ DNA</button><button data-tab="clinical" aria-pressed="false">⑦ 疾患</button></nav>
+
+
+/* R015: searchable and filterable clinical disease catalogue */
+.clinical-filter-panel{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(150px,.8fr) auto auto;gap:7px 9px;align-items:end;margin:12px 0;padding:11px;background:#111d30;border:1px solid var(--line);border-radius:10px}
+.clinical-filter-panel label{font-size:11px;color:#94a3b8;font-weight:700}
+.clinical-filter-panel input,.clinical-filter-panel select{width:100%;min-width:0;min-height:38px;padding:8px 10px;background:#0b1424;color:#e2e8f0;border:1px solid #38516f;border-radius:7px;font:inherit;font-size:12px}
+.clinical-filter-panel input:focus,.clinical-filter-panel select:focus{outline:2px solid var(--acc);outline-offset:1px}
+.clinical-filter-panel label:first-child{grid-column:1}
+.clinical-filter-panel label:nth-of-type(2){grid-column:2}
+.clinical-filter-panel input{grid-column:1}
+.clinical-filter-panel select{grid-column:2}
+.clinical-filter-panel #clinicalSearchStatus{grid-column:3;grid-row:2;align-self:center;font-size:11px;color:#7dd3fc;white-space:nowrap}
+.clinical-filter-reset{grid-column:4;grid-row:2;min-height:38px;padding:7px 11px;background:#1b2b43;border:1px solid #38516f;border-radius:7px;color:#e2e8f0;font-size:12px}
+.clinical-filter-reset:hover{background:#263b52}
+.disease-card[hidden]{display:none!important}
+@media(max-width:700px){
+ .clinical-filter-panel{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px}
+ .clinical-filter-panel label:first-child{grid-column:1}
+ .clinical-filter-panel label:nth-of-type(2){grid-column:2}
+ .clinical-filter-panel input{grid-column:1}
+ .clinical-filter-panel select{grid-column:2}
+ .clinical-filter-panel #clinicalSearchStatus{grid-column:1;grid-row:3}
+ .clinical-filter-reset{grid-column:2;grid-row:3}
+}
+</style></head><body><main><a href="../biochemistry-atlas/" style="font-size:12px;display:inline-flex;min-height:44px;align-items:center">← Biochemistry Atlas</a><h1>ヌクレオチド代謝</h1><small>BIOCHEMISTRY ATLAS / R015 · 疾患検索と分類を追加（医学的独立検証前）</small><div class="legend"><span style="color:var(--n)">N 窒素</span><span style="color:var(--o)">O 酸素</span><span style="color:var(--p)">P リン酸</span><span>構造をタップ</span></div><nav aria-label="学習段階"><button data-tab="overview" aria-pressed="true">① 全体像</button><button data-tab="base" aria-pressed="false">② 構造</button><button data-tab="build" aria-pressed="false">③ 合成</button><button data-tab="salvage" aria-pressed="false">④ 再利用</button><button data-tab="break" aria-pressed="false">⑤ 分解</button><button data-tab="dna" aria-pressed="false">⑥ DNA</button><button data-tab="clinical" aria-pressed="false">⑦ 疾患</button></nav>
 
 <section id="overview">
   <div class="panel overview-start">
@@ -727,6 +751,20 @@
     <h2>経路遮断と疾患：どこで止まると何が起こる？</h2>
     <p class="disease-lead">代謝経路は「酵素が働かない」だけでなく、上流物質の蓄積・下流産物の不足・別経路への流入によって病態が決まる。各カードは、遮断点から代謝変化、疾患、臨床像までを一続きで確認する。</p>
     <div class="disease-chain"><span>酵素・経路の障害</span><b>→</b><span>基質↑／産物↓</span><b>→</b><span>細胞・臓器の障害</span><b>→</b><span>疾患・症状</span></div>
+    <div class="clinical-filter-panel">
+      <label for="clinicalSearch">疾患・酵素・遺伝子・代謝物を検索</label>
+      <input id="clinicalSearch" type="search" placeholder="例：HGPRT、尿酸、5-FU、dATP" autocomplete="off">
+      <label for="clinicalCategory">経路で絞り込む</label>
+      <select id="clinicalCategory">
+        <option value="all">すべての経路</option>
+        <option value="purine">プリン代謝</option>
+        <option value="pyrimidine">ピリミジン代謝</option>
+        <option value="mitochondrial">ミトコンドリア・mtDNA</option>
+        <option value="drug">薬剤阻害</option>
+      </select>
+      <span id="clinicalSearchStatus" aria-live="polite">18 / 18件を表示</span>
+      <button type="button" id="clinicalSearchReset" class="clinical-filter-reset">条件をクリア</button>
+    </div>
     <div class="disease-note"><strong>読み方：</strong>遺伝性の酵素欠損、部分的な機能低下、薬剤による阻害は同じではない。薬剤阻害は治療目的で利用されることもあり、遺伝性疾患と分けて整理する。</div>
   </div>
 
@@ -1187,6 +1225,40 @@ document.getElementById('overviewFocusControls').innerHTML=
   }).join('');
 renderOverview();
 focusOverview('all');
+
+const clinicalSearchInput=document.getElementById('clinicalSearch');
+const clinicalCategorySelect=document.getElementById('clinicalCategory');
+const clinicalSearchStatus=document.getElementById('clinicalSearchStatus');
+const clinicalSearchReset=document.getElementById('clinicalSearchReset');
+const clinicalCards=[...document.querySelectorAll('#clinical .disease-card')];
+function updateClinicalFilter(){
+  const query=clinicalSearchInput.value.trim().toLowerCase();
+  const category=clinicalCategorySelect.value;
+  let visible=0;
+  clinicalCards.forEach(function(card){
+    const content=card.textContent.toLowerCase();
+    const tag=(card.querySelector('.disease-tag')?.textContent||'').toLowerCase();
+    const categoryMatch=category==='all'||
+      (category==='purine'&&(content.includes('プリン')||content.includes('purine')) )||
+      (category==='pyrimidine'&&(content.includes('ピリミジン')||content.includes('pyrimidine')) )||
+      (category==='mitochondrial'&&(content.includes('ミトコンドリア')||content.includes('mitochondrial')||content.includes('mtdna')) )||
+      (category==='drug'&&(tag.includes('薬剤')||tag.includes('drug')||content.includes('薬剤阻害')||content.includes('5-fu')||content.includes('メトトレキサート')||content.includes('ヒドロキシウレア')||content.includes('アロプリノール')));
+    const searchMatch=!query||content.includes(query);
+    const show=categoryMatch&&searchMatch;
+    card.hidden=!show;
+    if(show)visible++;
+  });
+  clinicalSearchStatus.textContent=visible+' / '+clinicalCards.length+'件を表示';
+}
+clinicalSearchInput.addEventListener('input',updateClinicalFilter);
+clinicalCategorySelect.addEventListener('change',updateClinicalFilter);
+clinicalSearchReset.addEventListener('click',function(){
+  clinicalSearchInput.value='';
+  clinicalCategorySelect.value='all';
+  updateClinicalFilter();
+  clinicalSearchInput.focus();
+});
+updateClinicalFilter();
 
 let detail=document.getElementById('detail');document.addEventListener('click',e=>{let b=e.target.closest('button');if(!b)return;if(b.dataset.overviewFocus){focusOverview(b.dataset.overviewFocus);return;}if(b.dataset.tab){document.querySelectorAll('[data-tab]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));document.querySelectorAll('main>section').forEach(x=>x.hidden=x.id!==b.dataset.tab);if(b.dataset.tab!=='overview')closePathway();detail.hidden=true;detail.textContent='構造を選ぶと、原子配置と代謝上の役割を確認できます。'}if(b.dataset.mol){document.querySelectorAll('[data-mol]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));let item=E[b.dataset.mol];detail.hidden=false;detail.textContent=item[0]+' ｜ '+item[4]}});
 
