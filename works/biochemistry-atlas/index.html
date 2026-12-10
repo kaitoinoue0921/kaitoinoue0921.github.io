@@ -1,0 +1,71 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="物質の構造と代謝経路をつなげて学ぶ生化学アトラス"><title>Biochemistry Atlas R001</title><style>
+:root{color-scheme:dark;--bg:#0f172a;--ink:#f8fafc;--mut:#a0aec0;--card:#1e293b;--line:#334155;--acc:#38bdf8;--c:#7dd3fc;--n:#c4b5fd;--fat:#fcd34d;--g:#6ee7b7}*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,sans-serif}main{max-width:1160px;margin:auto;padding:12px}h1{font-size:clamp(22px,4vw,30px);margin:0}h2{font-size:17px;margin:0 0 8px}h3{font-size:14px;margin:0 0 6px}small,.mut{color:var(--mut);font-size:12px}button,a{font:inherit;color:inherit}button,.link{min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--card);padding:7px;cursor:pointer}button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--acc);outline-offset:2px}button[aria-pressed=true]{border-color:var(--acc);background:#0c2a42}a{color:var(--acc)}.tabs{display:flex;overflow:auto;gap:5px;position:sticky;top:0;background:var(--bg);padding:8px 0;z-index:3}.tabs button{white-space:nowrap;flex:1;font-size:13px}.panel{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px;margin:8px 0}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.module{display:flex;flex-direction:column;gap:4px;text-align:left;text-decoration:none;padding:10px;min-height:76px}.module strong{font-size:15px}.module small{font-size:11px}.map{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;text-align:center;max-width:850px;margin:auto}.map button{width:100%;background:#111d30}.map .wide{grid-column:1/-1}.map .mid{grid-column:2}.map .arr{color:var(--mut);font-size:18px;line-height:1.2;padding:3px}.map .co{border-color:#38bdf8}.map .nit{border-color:#c4b5fd}.map .lip{border-color:#fcd34d}.map .nuc{border-color:#6ee7b7}.lanes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:8px}.lane{border:1px solid var(--line);border-radius:9px;padding:8px;display:flex;flex-direction:column;align-items:stretch;background:#172338}.mol{display:block;width:100%;background:#0f172a;text-align:center;padding:7px}.chem{display:block;color:#dbeafe;font:600 clamp(12px,2vw,17px)/1.5 ui-monospace,monospace;overflow-wrap:anywhere}.mol b,.mol small{display:block}.arrow{font-size:20px;text-align:center;line-height:1.2;padding:4px;color:var(--mut)}.arrow small{display:block}.enzyme{display:none}.show-enzymes .enzyme{display:block}.detail{position:sticky;bottom:0;z-index:2;background:#13263b;border-left:3px solid var(--acc);padding:8px;border-radius:6px;min-height:48px;margin:8px 0}.titleline{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.titleline button{font-size:12px}.outlink{display:block;text-align:center;padding:12px;background:#0c2a42;border:1px solid #3475a2;border-radius:8px;text-decoration:none;font-weight:700}.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px}.note{border-top:1px solid var(--line);padding-top:7px;margin-top:8px;font-size:12px;color:var(--mut)}summary{cursor:pointer;padding:7px 0;color:var(--acc)}[hidden]{display:none!important}footer{padding:8px 0;font-size:11px;color:var(--mut)}@media(max-width:600px){main{padding:7px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.module{padding:7px}.module strong{font-size:13px}.map button{font-size:12px;padding:4px}.map .arr{font-size:15px}.lanes{grid-template-columns:1fr}.panel{padding:7px}.detail{font-size:12px}}
+</style></head><body><main><h1>Biochemistry Atlas</h1><small>生化学の全体像 → 分子 → 反応 / R001・教育用・独立検証前</small><nav class="tabs" aria-label="学習分野" id="tabs"></nav>
+<section id="overview"><div class="panel"><h2>代謝の全体地図</h2><div class="legend"><span style="color:var(--c)">糖・エネルギー</span><span style="color:var(--fat)">脂質</span><span style="color:var(--n)">アミノ酸・窒素</span><span style="color:var(--g)">核酸</span></div>
+<div class="map"><button class="co" data-go="sugar">グルコース<br><small>C6</small></button><button class="lip" data-go="lipid">脂肪酸<br><small>長い炭素鎖</small></button><button class="nit" data-go="amino">アミノ酸<br><small>炭素骨格 + N</small></button><div class="arr">↓ 解糖</div><div class="arr">↓ β酸化</div><div class="arr">↓ 脱アミノ化</div><button class="co" data-m="pyr">ピルビン酸<br><small>C3</small></button><button class="lip" data-m="acetyl">アセチルCoA<br><small>C2 + CoA</small></button><button class="nit" data-go="urea">NH₃ → 尿素<br><small>窒素の排泄</small></button><div class="arr">↘ PDH</div><div class="arr">↓</div><div class="arr">↙ 炭素骨格</div><button class="co wide" data-go="energy">TCA回路 → NADH・FADH₂ → 電子伝達系 → ATP</button><div class="arr wide">別の流れ：グルコース6リン酸 → ペントースリン酸経路 → リボース5リン酸</div><button class="nuc wide" data-go="nucleotide">PRPP → プリン・ピリミジン → DNA / RNA</button></div></div>
+<div class="panel"><h2>学習モジュール</h2><div class="grid" id="modules"></div></div></section>
+<section id="topic" hidden><div class="panel"><div class="titleline"><h2 id="topic-title"></h2><button id="toggle" aria-pressed="false">酵素を表示</button></div><div class="mut" id="topic-sub"></div><div class="lanes" id="lanes"></div><div class="note" id="topic-note"></div><details><summary>臨床とのつながり</summary><div id="clinical"></div></details><div id="deep"></div></div></section>
+<div class="detail" role="status" aria-live="polite" id="detail">分子名を押すと、物質の正体を確認できます。</div><footer>縮合構造式（代表的な非解離型または略記）。P＝リン酸基、CoA＝補酵素A、R＝側鎖。立体化学・中間段階は一部省略。矢印は反応の流れで、完全な化学反応式ではありません。<br>参考：<a href="https://reactome.org/content/detail/R-HSA-1430728">Reactome: Human metabolism</a> · <a href="https://openstax.org/books/organic-chemistry/pages/29-summary">OpenStax: Metabolism</a> · <a href="https://pubchem.ncbi.nlm.nih.gov/">PubChem</a></footer></main>
+<script>
+'use strict';
+const M={
+glc:['グルコース','C₆H₁₂O₆','CHO–(CHOH)₄–CH₂OH','6炭素のアルドヘキソース。開鎖型の略式。'],
+g6p:['グルコース6リン酸','C₆H₁₃O₉P','CHO–(CHOH)₄–CH₂–O–P','解糖・グリコーゲン合成・PPPへの分岐点。'],
+f6p:['フルクトース6リン酸','C₆H₁₃O₉P','HOCH₂–C(=O)–(CHOH)₃–CH₂–O–P','ケトヘキソースリン酸。'],
+fbp:['フルクトース1,6ビスリン酸','C₆H₁₄O₁₂P₂','P–O–CH₂–C(=O)–(CHOH)₃–CH₂–O–P','両端にリン酸。3炭素の糖リン酸に分裂する。'],
+gap:['グリセルアルデヒド3リン酸','C₃H₇O₆P','CHO–CHOH–CH₂–O–P','3炭素のアルデヒド糖リン酸。'],
+pyr:['ピルビン酸','C₃H₄O₃','CH₃–C(=O)–COOH','3炭素のαケト酸。乳酸、アラニン、アセチルCoAなどへの分岐点。'],
+lac:['乳酸','C₃H₆O₃','CH₃–CH(OH)–COOH','ピルビン酸のカルボニルが還元されたもの。'],
+r5p:['リボース5リン酸','C₅H₁₁O₈P','CHO–(CHOH)₃–CH₂–O–P','5炭素糖リン酸。核酸合成の出発材料。'],
+prpp:['PRPP','C₅H₁₃O₁₄P₃','リボース(1′-O-PP, 5′-O-P)','活性化リボース。1′位に二リン酸、5′位にリン酸。'],
+glycogen:['グリコーゲン','(C₆H₁₀O₅)ₙ（反復単位）','グルコース — α1→4 / α1→6','グルコースの分岐ポリマー。'],
+acetyl:['アセチルCoA','アセチル基 C2','CH₃–C(=O)–S–CoA','2炭素のアセチル基をチオエステルとして運ぶ。'],
+oaa:['オキサロ酢酸','C₄H₄O₅','HOOC–C(=O)–CH₂–COOH','4炭素のαケトジカルボン酸。'],
+cit:['クエン酸','C₆H₈O₇','HOOC–CH₂–C(OH)(COOH)–CH₂–COOH','6炭素。アセチルCoAとオキサロ酢酸から生成。'],
+iso:['イソクエン酸','C₆H₈O₇','HOOC–CH(OH)–CH(COOH)–CH₂–COOH','クエン酸の異性体。'],
+akg:['αケトグルタル酸','C₅H₆O₅','HOOC–C(=O)–CH₂–CH₂–COOH','5炭素のαケト酸。グルタミン酸と相互変換。'],
+sucoa:['スクシニルCoA','スクシニル基 C4','HOOC–CH₂–CH₂–C(=O)–S–CoA','4炭素のアシルCoA。ヘム合成にも利用。'],
+succ:['コハク酸','C₄H₆O₄','HOOC–CH₂–CH₂–COOH','4炭素。酸化でフマル酸へ。'],
+fum:['フマル酸','C₄H₄O₄','trans-HOOC–CH=CH–COOH','二重結合を持つ4炭素ジカルボン酸。'],
+mal:['リンゴ酸','C₄H₆O₅','HOOC–CH(OH)–CH₂–COOH','フマル酸の水和産物。'],
+pal:['パルミチン酸','C₁₆H₃₂O₂','CH₃–(CH₂)₁₄–COOH','16炭素の飽和脂肪酸。'],
+acyl:['脂肪酸アシルCoA','RCO–SCoA','R–C(=O)–S–CoA','脂肪酸をCoAに結合して活性化した型。'],
+enoyl:['trans-Δ²-エノイルCoA','C=C','R–CH=CH–C(=O)–S–CoA','α・β炭素間に二重結合ができる。'],
+hydroxy:['L-3-ヒドロキシアシルCoA','β-OH','R–CH(OH)–CH₂–C(=O)–S–CoA','β炭素に水酸基。'],
+keto:['3-ケトアシルCoA','β-C=O','R–C(=O)–CH₂–C(=O)–S–CoA','β炭素の水酸基が酸化される。'],
+malcoa:['マロニルCoA','マロニル基 C3','HOOC–CH₂–C(=O)–S–CoA','脂肪酸合成の2炭素供与体（縮合時にCO₂放出）。'],
+acac:['アセト酢酸','C₄H₆O₃','CH₃–C(=O)–CH₂–COOH','ケトン体の一つ。'],
+bhb:['βヒドロキシ酪酸','C₄H₈O₃','CH₃–CH(OH)–CH₂–COOH','アセト酢酸の還元産物。生理学的にケトン体に分類。'],
+aa:['αアミノ酸','共通骨格','H₂N–CH(R)–COOH','α炭素にアミノ基とカルボキシ基。'],
+ala:['アラニン','C₃H₇NO₂','CH₃–CH(NH₂)–COOH','ピルビン酸のアミノ基転移に対応。'],
+glu:['グルタミン酸','C₅H₉NO₄','HOOC–CH(NH₂)–CH₂–CH₂–COOH','アミノ基を集め、αケトグルタル酸と相互変換。'],
+gln:['グルタミン','C₅H₁₀N₂O₃','HOOC–CH(NH₂)–CH₂–CH₂–CONH₂','グルタミン酸の側鎖がアミド化。窒素運搬に重要。'],
+asp:['アスパラギン酸','C₄H₇NO₄','HOOC–CH(NH₂)–CH₂–COOH','オキサロ酢酸のアミノ基転移に対応。尿素の窒素供与体。'],
+nh3:['アンモニア','NH₃ / NH₄⁺','NH₃ ⇌ NH₄⁺','生理的pHでは主にNH₄⁺。過剰な蓄積は有害。'],
+cp:['カルバモイルリン酸','C H₄ N O₅ P','H₂N–C(=O)–O–P','アンモニアと炭酸水素イオンからCPS-Iが合成。'],
+orn:['オルニチン','C₅H₁₂N₂O₂','HOOC–CH(NH₂)–(CH₂)₃–NH₂','尿素回路で再生されるアミノ酸。'],
+citr:['シトルリン','C₆H₁₃N₃O₃','HOOC–CH(NH₂)–(CH₂)₃–NH–CO–NH₂','オルニチンがカルバモイル基を受け取ったもの。'],
+argsucc:['アルギニノコハク酸','C₁₀H₁₈N₄O₆','シトルリン + Asp − H₂O','縮合の略記。アスパラギン酸由来窒素を取り込む。'],
+arg:['アルギニン','C₆H₁₄N₄O₂','HOOC–CH(NH₂)–(CH₂)₃–NH–C(=NH)–NH₂','グアニジノ基を持つ。加水分解で尿素とオルニチン。'],
+urea:['尿素','CH₄N₂O','H₂N–C(=O)–NH₂','2個の窒素を含む排泄産物。'],
+imp:['IMP','プリンヌクレオチド','ヒポキサンチン–リボース–P','AMPとGMPの共通前駆体。'],
+oro:['オロト酸','C₅H₄N₂O₄','ピリミジン環 + COOH','PRPPと結合しOMPを経てUMPになる。'],
+ump:['UMP','ピリミジンヌクレオチド','ウラシル–リボース–P','UTP、CTPなどの前駆体。']};
+const D={
+sugar:{title:'糖代謝',desc:'解糖・貯蔵・核酸材料',sub:'6炭素 → 3炭素。分岐点はグルコース6リン酸。',lanes:[['解糖系',['glc','g6p','f6p','fbp','gap','pyr','lac'],['ヘキソキナーゼ / グルコキナーゼ','ホスホグルコースイソメラーゼ','PFK-1','アルドラーゼなど（GAPはDHAPからも生成）','多段階：ATP・NADH生成','LDH（可逆）']],['ペントースリン酸経路',['g6p','r5p','prpp'],['多段階：NADPH生成、異性化','PRPP synthetase']],['グリコーゲン貯蔵',['glc','g6p','glycogen'],['リン酸化','G1P・UDPグルコース経由']]],note:'糖新生は乳酸・グリセロール・糖原性アミノ酸などからグルコースを作る。解糖の単純な逆反応ではない。',clinical:'G6PD欠損：NADPH供給低下。ピルビン酸キナーゼ欠損：赤血球ATP産生低下。'},
+energy:{title:'TCA・エネルギー',desc:'炭素骨格とATP産生',sub:'アセチル基の酸化。オキサロ酢酸は再生される。',lanes:[['TCA回路（出発・前半）',['pyr','acetyl','cit','iso','akg','sucoa'],['PDH：CO₂・NADH','クエン酸合成酵素（＋オキサロ酢酸）','アコニターゼ','イソクエン酸脱水素酵素：CO₂・NADH','αKG脱水素酵素：CO₂・NADH']],['TCA回路（後半・再生）',['sucoa','succ','fum','mal','oaa'],['スクシニルCoA合成酵素：GTPまたはATP','コハク酸脱水素酵素：FADH₂相当','フマラーゼ：水和','リンゴ酸脱水素酵素：NADH']]],note:'NADH・FADH₂由来の電子 → 電子伝達系 → H⁺勾配 → ATP合成。O₂は終末電子受容体。',clinical:'ビタミンB1：PDH・αKG脱水素酵素の補酵素。低酸素時は酸化的リン酸化が制限される。'},
+lipid:{title:'脂質代謝',desc:'β酸化・脂肪酸合成・ケトン体',sub:'長鎖脂肪酸から2炭素ずつ切り出す。',lanes:[['β酸化：1サイクル',['pal','acyl','enoyl','hydroxy','keto','acetyl'],['アシルCoA合成酵素','アシルCoA脱水素酵素','エノイルCoAヒドラターゼ','3-ヒドロキシアシルCoA脱水素酵素','チオラーゼ：アセチルCoA＋2炭素短いアシルCoA']],['脂肪酸合成（骨格）',['acetyl','malcoa','pal'],['ACC：ATP・ビオチン・炭酸水素イオン','脂肪酸合成酵素：アセチル基・マロニル基・NADPH']],['ケトン体合成（骨格）',['acetyl','acac','bhb'],['アセトアセチルCoA・HMG-CoA経由','βヒドロキシ酪酸脱水素酵素']]],note:'長鎖脂肪酸のミトコンドリア取り込みはカルニチンシャトル。肝臓はケトン体を産生するが自身では利用できない。',clinical:'MCAD欠損：空腹時の低ケトン性低血糖。糖尿病性ケトアシドーシス：ケトン体過剰。'},
+amino:{title:'アミノ酸代謝',desc:'アミノ基転移・炭素骨格',sub:'アミノ基を集め、残った炭素骨格を利用する。',lanes:[['共通骨格とアラニン',['aa','ala','pyr'],['側鎖RがCH₃ならアラニン（分類）','ALT：αKGとグルタミン酸が対になる']],['グルタミン酸と窒素',['gln','glu','akg'],['グルタミナーゼ：NH₃放出','グルタミン酸脱水素酵素：NH₃放出（可逆）']],['アスパラギン酸とTCA',['asp','oaa'],['AST：αKGとグルタミン酸が対になる']]],note:'ALT/ASTはピリドキサールリン酸（ビタミンB6）依存。ロイシン・リシンは純ケト原性。',clinical:'高アンモニア血症では窒素処理とグルタミン代謝が重要。'},
+urea:{title:'尿素回路',desc:'窒素を尿素として排泄',sub:'肝臓。ミトコンドリアで開始し、細胞質で完結。',lanes:[['ミトコンドリア',['nh3','cp','citr'],['CPS-I：HCO₃⁻＋2ATP、NAGで活性化','OTC：＋オルニチン']],['細胞質',['citr','argsucc','arg','urea'],['ASS1：＋アスパラギン酸、ATP→AMP','ASL：フマル酸放出','アルギナーゼ：尿素＋オルニチン']],['回路の再生',['arg','orn','citr'],['アルギナーゼ：尿素放出','OTC：カルバモイルリン酸と結合']]],note:'尿素の窒素2個はアンモニアとアスパラギン酸、炭素は炭酸水素イオン由来。',clinical:'OTC欠損：高アンモニア血症＋尿中オロト酸増加。UMPS欠損による遺伝性オロト酸尿症との鑑別。'},
+nucleotide:{title:'ヌクレオチド代謝',desc:'プリン・ピリミジンの構造',sub:'プリンは糖の上に環を作り、ピリミジンは環を先に作る。',lanes:[['プリン',['r5p','prpp','imp'],['PRPP synthetase','多段階の環形成']],['ピリミジン',['oro','ump'],['＋PRPP、OMPを経由']]],note:'詳細版で塩基・糖・リン酸の化学構造式、尿酸分解、DNA合成と薬剤を学ぶ。',clinical:'HGPRT欠損、ADA欠損、UMPS欠損、アロプリノール、5-FUなどは詳細版へ。',deep:'../nucleotide-metabolism/'}};
+const $=id=>document.getElementById(id), keys=Object.keys(D);
+function validate(){for(const [id,t] of Object.entries(D)){if(!t.lanes.length)throw Error(id);for(const [name,ids,enz] of t.lanes){if(!name||enz.length!==ids.length-1||ids.some(k=>!M[k]))throw Error(id+': invalid lane')}}return {modules:keys.length,molecules:Object.keys(M).length,lanes:keys.reduce((n,k)=>n+D[k].lanes.length,0)}}
+const stats=validate();
+function card(k){let m=M[k];return '<button type="button" class="mol" data-m="'+k+'"><b>'+m[0]+'</b><span class="chem">'+m[2]+'</span><small>'+m[1]+'</small></button>'}
+function button(k){return '<button type="button" data-go="'+k+'" aria-pressed="false">'+(k==='overview'?'全体地図':D[k].title)+'</button>'}
+$('tabs').innerHTML=['overview',...keys].map(button).join('');
+$('modules').innerHTML=keys.map(k=>'<button type="button" class="module" data-go="'+k+'"><strong>'+D[k].title+'</strong><small>'+D[k].desc+'</small><small>'+(D[k].deep?'構造式詳細版あり':'骨格版')+'</small></button>').join('');
+function show(k){if(k!=='overview'&&!D[k])k='overview';$('overview').hidden=k!=='overview';$('topic').hidden=k==='overview';$('detail').textContent='分子名を押すと、物質の正体を確認できます。';document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.go===k)));if(k==='overview')return;let t=D[k];$('topic-title').textContent=t.title;$('topic-sub').textContent=t.sub;$('topic-note').textContent=t.note;$('clinical').textContent=t.clinical;$('lanes').innerHTML=t.lanes.map(([name,ids,enz])=>'<div class="lane"><h3>'+name+'</h3>'+ids.map((id,i)=>(i?'<div class="arrow">↓<small class="enzyme">'+enz[i-1]+'</small></div>':'')+card(id)).join('')+'</div>').join('');$('deep').innerHTML=t.deep?'<p><a class="outlink" href="'+t.deep+'">分子構造・代謝経路の詳細版を開く →</a></p>':''}
+document.addEventListener('click',e=>{let b=e.target.closest('button');if(!b)return;if(b.dataset.go){location.hash=b.dataset.go;show(b.dataset.go)}if(b.dataset.m&&M[b.dataset.m]){let m=M[b.dataset.m];$('detail').textContent=m[0]+' ｜ '+m[1]+' ｜ '+m[3]}if(b.id==='toggle'){let on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',String(on));b.textContent=on?'酵素を隠す':'酵素を表示';$('topic').classList.toggle('show-enzymes',on)}});
+addEventListener('hashchange',()=>show(location.hash.slice(1)||'overview'));show(location.hash.slice(1)||'overview');
+</script></body></html>
