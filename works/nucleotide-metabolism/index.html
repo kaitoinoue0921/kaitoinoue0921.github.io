@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nucleotide Metabolism Lab R011</title><style>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nucleotide Metabolism Lab R012</title><style>
 :root{color-scheme:dark;--bg:#0f172a;--ink:#f8fafc;--mut:#94a3b8;--card:#1e293b;--line:#334155;--acc:#38bdf8;--n:#8ac5ff;--o:#ff9696;--p:#fbbf24}*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,sans-serif}main{max-width:1120px;margin:auto;padding:12px}h1{font-size:22px;margin:0}h2{font-size:16px;margin:0 0 8px}h3{font-size:14px;margin:0 0 6px}small{font-size:12px;color:var(--mut)}a{color:var(--acc)}nav{display:flex;gap:6px;position:sticky;top:0;background:var(--bg);padding:8px 0;z-index:2;overflow-x:auto;scrollbar-width:thin}button{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:6px;cursor:pointer}nav button{white-space:nowrap;flex:1 0 auto;min-width:86px;font-size:14px}button[aria-pressed=true]{border-color:var(--acc);background:#0c2a42}button:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:10px 0}.panel h2{font-size:17px;line-height:1.4}.panel p{margin:6px 0 10px}.grid,.three,.five{display:grid;gap:6px;grid-template-columns:repeat(2,minmax(0,1fr))}.three{grid-template-columns:repeat(3,minmax(0,1fr))}.five{grid-template-columns:repeat(5,minmax(0,1fr))}.mol{width:100%;background:#111d30;display:block;text-align:center;padding:5px}.mol svg{display:block;width:100%;height:140px;max-width:230px;margin:auto}.mol.nt svg{height:165px;max-width:380px}.mol b,.mol small{display:block}.mol b{font-size:13px}.node{background:#111d30;padding:8px;text-align:center;border:1px solid var(--line);border-radius:8px;font-weight:600}.arrow{text-align:center;font-size:21px;line-height:1.2;padding:4px;color:var(--mut)}.arrow small{display:block}.detail{border-left:3px solid var(--acc);background:#13263b;padding:9px 12px;border-radius:6px;min-height:50px;margin:7px 0;position:sticky;bottom:0;z-index:3}.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px}details{margin-top:8px}summary{color:var(--acc);cursor:pointer;min-height:40px;padding:8px 0}svg line{stroke:var(--ink);stroke-width:1.9;stroke-linecap:round}svg text{fill:var(--ink);font:600 13px Arial;dominant-baseline:middle;text-anchor:middle;stroke:#111d30;stroke-width:3px;paint-order:stroke}svg .N{fill:var(--n)}svg .O{fill:var(--o)}svg .P{fill:var(--p)}[hidden]{display:none!important}footer{font-size:12px;color:var(--mut);padding:10px 0}@media(max-width:600px){main{padding:8px}.panel{padding:7px}.five{grid-template-columns:repeat(2,minmax(0,1fr))}.three{grid-template-columns:1fr}.mol svg{height:130px}.mol.nt svg{height:145px}.mol b{font-size:13px}nav button{font-size:13px}.detail{font-size:12px}}
 
 .salvage-lead{font-size:15px;line-height:1.65;color:#dbeafe}
@@ -315,7 +315,46 @@
  .build-step-main strong{font-size:12px}
  .build-step-detail span{font-size:11px}
 }
-</style></head><body><main><a href="../biochemistry-atlas/" style="font-size:12px;display:inline-flex;min-height:44px;align-items:center">← Biochemistry Atlas</a><h1>ヌクレオチド代謝</h1><small>BIOCHEMISTRY ATLAS / R011 · 新規合成の反応順序を整理（医学的独立検証前）</small><div class="legend"><span style="color:var(--n)">N 窒素</span><span style="color:var(--o)">O 酸素</span><span style="color:var(--p)">P リン酸</span><span>構造をタップ</span></div><nav aria-label="学習段階"><button data-tab="overview" aria-pressed="true">① 全体像</button><button data-tab="base" aria-pressed="false">② 構造</button><button data-tab="build" aria-pressed="false">③ 合成</button><button data-tab="salvage" aria-pressed="false">④ 再利用</button><button data-tab="break" aria-pressed="false">⑤ 分解</button><button data-tab="dna" aria-pressed="false">⑥ DNA</button><button data-tab="clinical" aria-pressed="false">⑦ 疾患</button></nav>
+
+
+/* R012: explicit purine and pyrimidine catabolism routes */
+.degradation-lead{font-size:13px;line-height:1.7;color:#cbd5e1;margin:6px 0 11px}
+.degradation-branch-grid,.degradation-pyrimidine-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.degradation-branch,.degradation-pyrimidine-route{padding:10px;background:#111d30;border:1px solid var(--line);border-radius:9px;min-width:0}
+.degradation-branch h3,.degradation-pyrimidine-route h3{font-size:14px;margin:0 0 8px;color:#7dd3fc}
+.degradation-branch:last-child{grid-column:1 / -1}
+.degradation-steps{list-style:none;counter-reset:degradation-step;padding:0;margin:0;display:grid;gap:6px}
+.degradation-steps li{counter-increment:degradation-step;display:grid;grid-template-columns:23px minmax(0,1fr);gap:2px 7px;align-items:start;padding:7px;background:#14243a;border-radius:7px}
+.degradation-steps li:before{content:counter(degradation-step);grid-row:1 / span 2;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#263b52;color:#7dd3fc;font-size:10px;font-weight:800}
+.degradation-steps li strong{font-size:12px;line-height:1.5}
+.degradation-steps li small{font-size:11px;line-height:1.5;color:#94a3b8}
+.degradation-subheading{font-size:14px;margin:14px 0 7px}
+.degradation-convergence{display:grid;gap:5px;padding:10px;background:#14243a;border:1px solid #38516f;border-radius:9px;text-align:center}
+.degradation-structure-label{font-size:11px;color:#7dd3fc;font-weight:700}
+.degradation-convergence-note{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 10px;text-align:left;padding:8px;background:#111d30;border-radius:8px}
+.degradation-convergence-note strong{font-size:12px;color:#e2e8f0}
+.degradation-convergence-note span{font-size:11px;color:#94a3b8}
+.degradation-note{font-size:12px;line-height:1.65;color:#cbd5e1;margin:10px 0 0;padding:9px 11px;border-left:3px solid #a78bfa;background:#211e38;border-radius:6px}
+.degradation-clinical{margin-top:10px;padding-top:8px;border-top:1px solid var(--line)}
+.degradation-clinical>summary{font-size:13px;font-weight:700;min-height:40px;display:flex;align-items:center}
+.degradation-clinical-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.degradation-clinical-grid>div{padding:9px;background:#14243a;border-radius:8px}
+.degradation-clinical-grid strong{font-size:12px;color:#fbbf24}
+.degradation-clinical-grid p{font-size:12px;line-height:1.55;margin:5px 0 0}
+.degradation-base-start{display:grid;grid-template-columns:minmax(0,1fr) minmax(190px,.8fr);gap:10px;align-items:center;margin:10px 0}
+.degradation-base-start>div>span{font-size:11px;color:#7dd3fc;font-weight:700}
+.degradation-base-start>p{font-size:12px;line-height:1.6;color:#cbd5e1;margin:0}
+.degradation-enzyme-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:10px}
+.degradation-enzyme-summary span{display:grid;gap:3px;padding:8px;background:#14243a;border:1px solid var(--line);border-radius:8px;font-size:11px;color:#cbd5e1}
+.degradation-enzyme-summary strong{font-size:12px;color:#7dd3fc}
+@media(max-width:700px){
+ .degradation-branch-grid,.degradation-pyrimidine-grid,.degradation-clinical-grid{grid-template-columns:1fr}
+ .degradation-branch:last-child{grid-column:auto}
+ .degradation-base-start{grid-template-columns:1fr}
+ .degradation-enzyme-summary{grid-template-columns:1fr}
+ .degradation-convergence-note{grid-template-columns:1fr}
+}
+</style></head><body><main><a href="../biochemistry-atlas/" style="font-size:12px;display:inline-flex;min-height:44px;align-items:center">← Biochemistry Atlas</a><h1>ヌクレオチド代謝</h1><small>BIOCHEMISTRY ATLAS / R012 · 分解経路を反応順に整理（医学的独立検証前）</small><div class="legend"><span style="color:var(--n)">N 窒素</span><span style="color:var(--o)">O 酸素</span><span style="color:var(--p)">P リン酸</span><span>構造をタップ</span></div><nav aria-label="学習段階"><button data-tab="overview" aria-pressed="true">① 全体像</button><button data-tab="base" aria-pressed="false">② 構造</button><button data-tab="build" aria-pressed="false">③ 合成</button><button data-tab="salvage" aria-pressed="false">④ 再利用</button><button data-tab="break" aria-pressed="false">⑤ 分解</button><button data-tab="dna" aria-pressed="false">⑥ DNA</button><button data-tab="clinical" aria-pressed="false">⑦ 疾患</button></nav>
 
 <section id="overview">
   <div class="panel overview-start">
@@ -491,7 +530,44 @@
   </div>
 </section>
 
-<section id="break" hidden><div class="panel"><h2>プリン分解：酸素が増える</h2><div class="grid"><div class="node">AMP → アデノシン → イノシン<br><small>IMP → イノシン</small></div><div class="node">GMP → グアノシン</div></div><div class="grid"><div class="arrow">↓<small>糖が外れる</small></div><div class="arrow">↓<small>糖が外れる</small></div></div><div class="grid" id="start"></div><div class="grid"><div class="arrow">↓<small>C2を酸化</small></div><div class="arrow">↙<small>NH₂ → O</small></div></div><div id="xan" style="max-width:230px;margin:auto"></div><div class="arrow">↓<small>C8を酸化</small></div><div id="urate" style="max-width:230px;margin:auto"></div><details><summary>酵素・薬剤・疾患</summary>ヒポキサンチン → キサンチン → 尿酸：キサンチン酸化還元酵素。アロプリノールが阻害。尿酸塩結晶は痛風に関連。</details></div><div class="panel"><h2>ピリミジン分解：環が開く</h2><div class="node">ウラシル → β-アラニン<br>チミン → β-アミノイソ酪酸</div></div></section>
+<section id="break" hidden>
+  <div class="panel">
+    <h2>① プリン分解：プリン環を保ったまま尿酸へ</h2>
+    <p class="degradation-lead">ヒトではプリン環そのものは開裂せず、酸化されて尿酸になります。AMPからは2つの入口があり、どちらもイノシンで合流します。</p>
+    <div class="degradation-branch-grid">
+      <article class="degradation-branch"><h3>AMP → アデノシン経由</h3><ol class="degradation-steps"><li><strong>AMP → アデノシン</strong><small>5′-ヌクレオチダーゼ：リン酸を外す</small></li><li><strong>アデノシン → イノシン</strong><small>ADA：脱アミノ化</small></li><li><strong>イノシン → ヒポキサンチン</strong><small>PNP：リン酸分解でリボースを外す</small></li></ol></article>
+      <article class="degradation-branch"><h3>AMP → IMP経由</h3><ol class="degradation-steps"><li><strong>AMP → IMP</strong><small>AMP deaminase（AMPD）：脱アミノ化</small></li><li><strong>IMP → イノシン</strong><small>5′-ヌクレオチダーゼ：脱リン酸化</small></li><li><strong>イノシン → ヒポキサンチン</strong><small>PNP：リン酸分解</small></li></ol></article>
+      <article class="degradation-branch"><h3>GMP → グアニン経由</h3><ol class="degradation-steps"><li><strong>GMP → グアノシン</strong><small>5′-ヌクレオチダーゼ：脱リン酸化</small></li><li><strong>グアノシン → グアニン</strong><small>PNP：リン酸分解</small></li><li><strong>グアニン → キサンチン</strong><small>グアニンデアミナーゼ（GDA）：脱アミノ化</small></li></ol></article>
+    </div>
+    <h3 class="degradation-subheading">共通出口：ヒポキサンチン・グアニン → キサンチン → 尿酸</h3>
+    <div class="degradation-convergence">
+      <div class="degradation-structure-label">分岐して集まる塩基</div>
+      <div class="grid" id="start"></div>
+      <div class="degradation-convergence-note"><strong>ヒポキサンチン → キサンチン</strong><span>XOR（XO/XDH）による酸化</span><strong>グアニン → キサンチン</strong><span>GDAによる脱アミノ化</span></div>
+      <div class="arrow">↓<small>XOR（XO/XDH）：酸化</small></div>
+      <div id="xan" style="max-width:230px;margin:auto"></div>
+      <div class="arrow">↓<small>XOR（XO/XDH）：酸化</small></div>
+      <div id="urate" style="max-width:230px;margin:auto"></div>
+    </div>
+    <p class="degradation-note">ヒトにはウリカーゼがないため、尿酸がプリン分解の最終産物です。尿酸は主に腎臓と腸管から排泄されます。</p>
+    <details class="degradation-clinical"><summary>臨床・薬剤との接続</summary><div class="degradation-clinical-grid"><div><strong>XO/XOR阻害薬</strong><p>アロプリノール・フェブキソスタットはヒポキサンチン／キサンチンから尿酸を作る反応を抑えます。</p></div><div><strong>XDH欠損</strong><p>キサンチン尿症では尿酸が低下し、キサンチン結石を生じることがあります。</p></div></div></details>
+  </div>
+  <div class="panel">
+    <h2>② ピリミジン分解：環を開いて小分子へ</h2>
+    <p class="degradation-lead">プリンと違い、ピリミジン環は還元された後に開裂します。ウラシルはβ-アラニン、チミンはβ-アミノイソ酪酸になります。</p>
+    <div class="degradation-base-start"><div><span>分解される塩基</span><div class="grid" id="pyrimidineDegradationBases"></div></div><p>ウリジン・チミジンなどのヌクレオシドから糖が外れ、ウラシル・チミンになります。チミジン → チミンはTYMPが担当します。</p></div>
+    <div class="degradation-pyrimidine-grid">
+      <article class="degradation-pyrimidine-route"><h3>ウラシル → β-アラニン</h3><ol class="degradation-steps"><li><strong>ウラシル → ジヒドロウラシル</strong><small>DPYD（DPD）：NADPHを使って還元</small></li><li><strong>ジヒドロウラシル → N-カルバモイル-β-アラニン</strong><small>DPYS：環を開く</small></li><li><strong>→ β-アラニン ＋ NH₃ ＋ CO₂</strong><small>UPB1：カルバモイル基を除去</small></li></ol></article>
+      <article class="degradation-pyrimidine-route"><h3>チミン → β-アミノイソ酪酸</h3><ol class="degradation-steps"><li><strong>チミン → ジヒドロチミン</strong><small>DPYD（DPD）：NADPHを使って還元</small></li><li><strong>ジヒドロチミン → N-カルバモイル-β-アミノイソ酪酸</strong><small>DPYS：環を開く</small></li><li><strong>→ β-アミノイソ酪酸 ＋ NH₃ ＋ CO₂</strong><small>UPB1：カルバモイル基を除去</small></li></ol></article>
+    </div>
+    <div class="degradation-enzyme-summary"><span><strong>DPYD / DPD</strong> 最初の還元</span><span><strong>DPYS</strong> 環開裂</span><span><strong>UPB1</strong> 最終分解</span></div>
+    <details class="degradation-clinical"><summary>臨床との接続</summary><div class="degradation-clinical-grid"><div><strong>DPYD欠損・機能低下</strong><p>5-FU・カペシタビンの分解が低下し、重篤な粘膜障害・骨髄抑制などの毒性リスクが上がります。</p></div><div><strong>TYMP欠損</strong><p>チミジンが蓄積し、ミトコンドリアDNA維持障害を介してMNGIEを起こします。</p></div></div></details>
+  </div>
+  <div class="panel">
+    <h2>参考文献・経路確認</h2>
+    <ul class="build-sources"><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8247561/">Nucleotide Metabolism：ヒトのプリン分解と尿酸産生</a></li><li><a href="https://reactome.org/content/detail/R-HSA-73621">Reactome R-HSA-73621：ヒトのピリミジン分解</a></li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10138451/">Purine Metabolism Dysfunctions：AMPからIMP／イノシンへの分岐</a></li></ul>
+  </div>
+</section>
 <section id="dna" hidden><div class="panel"><h2>RNAの材料からDNAの材料へ</h2><div class="grid" id="dnagrid"></div><div class="node">NDP → dNDP（RNR）</div><small>2′位のOH → H。ヒドロキシウレアで阻害。</small></div><div class="panel"><h2>チミンの合成：C5位にメチル基</h2><div class="grid" id="thymine"></div><div class="node">dUMP → dTMP</div><details><summary>酵素・薬剤</summary>チミジル酸合成酵素：5,10-メチレンTHFから一炭素単位を供給。5-FUの代謝物FdUMPが阻害。MTXはDHFRを阻害。</details></div></section>
 
 <section id="clinical" hidden>
@@ -744,7 +820,7 @@ function sugar(deoxy,phos,base,prpp=false){let a=[28,112],b=[65,95],c=[103,112],
 const E={};for(let [k,m] of Object.entries(M))E[k]=[m[0],m[1],k,'base',m[6]];
 Object.assign(E,{inosine:['イノシン','C₁₀H₁₂N₄O₅','hyp','ns','ヒポキサンチン＋リボース。PNPでヒポキサンチンへ。'],guanosine:['グアノシン','C₁₀H₁₃N₅O₅','gua','ns','グアニン＋リボース。PNPでグアニンへ。'],uridine:['ウリジン','C₉H₁₂N₂O₆','ura','ns','ウラシル＋リボース。UCK1/2でUMPへ。'],cytidine:['シチジン','C₉H₁₃N₃O₅','cyt','ns','シトシン＋リボース。UCK1/2でCMPへ。'],thymidine:['チミジン','C₁₀H₁₄N₂O₅','thy','ns','チミン＋デオキシリボース。TK1/2でTMPへ。',true],deoxycytidine:['デオキシシチジン','C₉H₁₃N₃O₄','cyt','ns','シトシン＋デオキシリボース。dCKでdCMPへ。',true],cmp:['CMP','C₉H₁₄N₃O₈P','cyt','nt','シチジン一リン酸。'],tmp:['TMP','C₁₀H₁₅N₂O₈P','thy','nt','チミジン一リン酸。',true],dcmp:['dCMP','C₉H₁₃N₃O₇P','cyt','nt','デオキシシチジン一リン酸。',true],damp:['dAMP','C₁₀H₁₄N₅O₆P','ade','nt','デオキシアデノシン一リン酸。',true],dgmp:['dGMP','C₁₀H₁₄N₅O₇P','gua','nt','デオキシグアノシン一リン酸。',true],deoxyadenosine:['デオキシアデノシン','C₁₀H₁₃N₅O₃','ade','ns','DNA由来のデオキシプリンヌクレオシド。',true],deoxyguanosine:['デオキシグアノシン','C₁₀H₁₃N₅O₄','gua','ns','DNA由来のデオキシプリンヌクレオシド。',true],adenosine:['アデノシン','C₁₀H₁₃N₅O₄','ade','ns','アデニン＋リボース。リン酸なし。'],amp:['AMP','C₁₀H₁₄N₅O₇P','ade','nt','アデノシン一リン酸。'],imp:['IMP','C₁₀H₁₃N₄O₈P','hyp','nt','イノシン一リン酸。AMP/GMPに分岐。'],gmp:['GMP','C₁₀H₁₄N₅O₈P','gua','nt','グアノシン一リン酸。'],ump:['UMP','C₉H₁₃N₂O₉P','ura','nt','ウリジン一リン酸。'],dump:['dUMP','C₉H₁₃N₂O₈P','ura','nt','デオキシウリジン一リン酸。',true],dtmp:['dTMP','C₁₀H₁₅N₂O₈P','thy','nt','デオキシチミジン一リン酸。',true],rib:['リボース','C₅H₁₀O₅',null,'s','RNAの糖。2′位にOH。'],deox:['デオキシリボース','C₅H₁₀O₄',null,'s','DNAの糖。2′位にH。',true],prpp:['PRPP','C₅H₁₃O₁₄P₃',null,'prpp','5-ホスホリボシル-1-二リン酸。活性化リボース。'],omp:['OMP','C₁₀H₁₃N₂O₁₁P','oro','nt','オロチジン一リン酸。オロト酸にPRPP由来のリボースリン酸が付加した中間体。']});
 function card(k){let [name,,b,m,desc,d]=E[k],is=m==='base',s=is?structure(b):sugar(d,m==='nt'||m==='prpp',b,m==='prpp');return '<button class="mol '+(is?'':'nt')+'" data-mol="'+k+'" aria-pressed="false"><svg viewBox="'+(is?'-15 -25 225 175':'-122 -20 455 230')+'" role="img" aria-label="'+name+'の構造式">'+s+'</svg><b>'+name+'</b></button>'}
-const groups={core:['pur','pyr'],bases:['ade','gua','cyt','thy','ura'],adenosine:['ade','adenosine','amp'],sugars:['rib','deox'],prpp:['prpp'],imp:['imp'],ampgmp:['amp','gmp'],oro:['oro'],ump:['ump'],start:['hyp','gua'],xan:['xan'],urate:['urate'],dnagrid:['rib','deox'],thymine:['dump','dtmp']};for(let [id,keys] of Object.entries(groups))document.getElementById(id).innerHTML=keys.map(card).join('');
+const groups={core:['pur','pyr'],bases:['ade','gua','cyt','thy','ura'],adenosine:['ade','adenosine','amp'],sugars:['rib','deox'],prpp:['prpp'],imp:['imp'],ampgmp:['amp','gmp'],oro:['oro'],ump:['ump'],start:['hyp','gua'],xan:['xan'],urate:['urate'],pyrimidineDegradationBases:['ura','thy'],dnagrid:['rib','deox'],thymine:['dump','dtmp']};for(let [id,keys] of Object.entries(groups))document.getElementById(id).innerHTML=keys.map(card).join('');
 document.getElementById('salvagePrpp').innerHTML=card('prpp');
 function purineBaseLane(title,substrate,product,enzyme,equation,explain){
   return '<article class="salvage-lane"><h3>'+title+'</h3><div class="salvage-flow"><div><span class="salvage-kicker">遊離塩基</span>'+card(substrate)+'</div><div class="salvage-reaction"><span>＋ PRPP</span><div class="down">↓</div><strong>'+enzyme+'</strong><small>'+explain+'</small></div><div><span class="salvage-kicker">生成物</span>'+card(product)+'</div></div><div class="route-equation">'+equation+'</div></article>';
