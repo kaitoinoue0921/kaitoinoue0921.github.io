@@ -691,18 +691,19 @@ function renderOverview(){
           '<p>プリンとピリミジンでは、環を作る順序が違います。</p></article>'+
         '<article class="overview-master-card"><span class="overview-master-kicker">供給②</span><h3>サルベージ：分解産物を回収する</h3>'+
           '<div class="overview-master-branch"><strong>プリン</strong><span>遊離塩基 ＋ PRPP</span><b>AMP・IMP・GMP</b></div>'+
-          '<div class="overview-master-branch"><strong>ピリミジン</strong><span>ヌクレオシド ＋ ATP</span><b>UMP・CMP・TMP など</b></div>'+
+          '<div class="overview-master-branch"><strong>ピリミジン</strong><span>ウリジン・シチジン ＋ ATP</span><b>UMP・CMP</b></div>'+
+          '<div class="overview-master-branch"><strong>デオキシ体</strong><span>デオキシヌクレオシドをリン酸化</span><b>dNMP → dNTP（別ルート）</b></div>'+
           '<p>新しく環を作らず、既存の塩基・ヌクレオシドを再利用します。</p></article>'+
       '</div>'+
       '<div class="overview-master-merge"><b>↓</b><span>2つの供給経路が同じ場所に合流</span></div>'+
-      '<section class="overview-master-pool"><h3>共通NMPプール</h3><div class="overview-master-nmp"><span>AMP</span><span>GMP</span><span>CMP</span><span>UMP</span></div><p><strong>NMP → NDP → NTP</strong>：キナーゼがリン酸を追加し、RNA合成などに使える形へ変えます。</p></section>'+
+      '<section class="overview-master-pool"><h3>共通リボNMPプール</h3><div class="overview-master-nmp"><span>AMP</span><span>GMP</span><span>CMP</span><span>UMP</span></div><p><strong>NMP → NDP → NTP</strong>：キナーゼがリン酸を追加し、RNA合成などに使える形へ変えます。ここはAMP・GMP・CMP・UMPのプールです。</p></section>'+
       '<div class="overview-master-merge"><b>↓</b><span>必要な用途へ分岐</span></div>'+
       '<div class="overview-master-destination-grid">'+
         '<article class="overview-master-destination"><h3>RNA合成</h3><strong>NTP → RNA</strong><p>ATP・GTP・CTP・UTPを材料にします。</p></article>'+
-        '<article class="overview-master-destination"><h3>DNA合成</h3><strong>NDP → dNDP → dNTP → DNA</strong><p>RNRが2′位のOHをHに変え、DNA用材料を作ります。</p></article>'+
+        '<article class="overview-master-destination"><h3>DNA合成</h3><strong>NDP → dNDP → dNTP → DNA</strong><p>RNRがNDPをdNDPに還元します。デオキシヌクレオシドのサルベージからもdNMPを補えます。</p></article>'+
         '<article class="overview-master-destination"><h3>分解</h3><strong>プリン → 尿酸</strong><p>ピリミジンは環が開き、β-アラニンなどになります。</p></article>'+
       '</div>'+
-      '<p class="overview-master-footnote">まずは「2つの供給経路 → 共通NMPプール → RNA・DNA・分解」の順に理解してください。酵素名や中間体は、下の詳細経路で確認できます。</p>'+
+      '<p class="overview-master-footnote">まずは「新規合成・リボヌクレオシドの回収 → 共通リボNMPプール → RNA・DNA・分解」の順に理解してください。デオキシヌクレオシドの回収はdNMPからDNA材料へつながる別ルートです。酵素名や中間体は、下の詳細経路で確認できます。</p>'+
     '</article>'+
     '<details class="overview-detail-toggle"><summary>詳しい代謝経路を開く（構造式・中間体・酵素反応）</summary><div class="overview-detail-content">'+
     '<article class="overview-shared"><h2>共通入口：リボース5-リン酸 → PRPP</h2>'+
