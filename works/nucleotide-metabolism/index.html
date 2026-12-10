@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nucleotide Metabolism Lab R010</title><style>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nucleotide Metabolism Lab R011</title><style>
 :root{color-scheme:dark;--bg:#0f172a;--ink:#f8fafc;--mut:#94a3b8;--card:#1e293b;--line:#334155;--acc:#38bdf8;--n:#8ac5ff;--o:#ff9696;--p:#fbbf24}*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,sans-serif}main{max-width:1120px;margin:auto;padding:12px}h1{font-size:22px;margin:0}h2{font-size:16px;margin:0 0 8px}h3{font-size:14px;margin:0 0 6px}small{font-size:12px;color:var(--mut)}a{color:var(--acc)}nav{display:flex;gap:6px;position:sticky;top:0;background:var(--bg);padding:8px 0;z-index:2;overflow-x:auto;scrollbar-width:thin}button{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:6px;cursor:pointer}nav button{white-space:nowrap;flex:1 0 auto;min-width:86px;font-size:14px}button[aria-pressed=true]{border-color:var(--acc);background:#0c2a42}button:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:10px 0}.panel h2{font-size:17px;line-height:1.4}.panel p{margin:6px 0 10px}.grid,.three,.five{display:grid;gap:6px;grid-template-columns:repeat(2,minmax(0,1fr))}.three{grid-template-columns:repeat(3,minmax(0,1fr))}.five{grid-template-columns:repeat(5,minmax(0,1fr))}.mol{width:100%;background:#111d30;display:block;text-align:center;padding:5px}.mol svg{display:block;width:100%;height:140px;max-width:230px;margin:auto}.mol.nt svg{height:165px;max-width:380px}.mol b,.mol small{display:block}.mol b{font-size:13px}.node{background:#111d30;padding:8px;text-align:center;border:1px solid var(--line);border-radius:8px;font-weight:600}.arrow{text-align:center;font-size:21px;line-height:1.2;padding:4px;color:var(--mut)}.arrow small{display:block}.detail{border-left:3px solid var(--acc);background:#13263b;padding:9px 12px;border-radius:6px;min-height:50px;margin:7px 0;position:sticky;bottom:0;z-index:3}.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px}details{margin-top:8px}summary{color:var(--acc);cursor:pointer;min-height:40px;padding:8px 0}svg line{stroke:var(--ink);stroke-width:1.9;stroke-linecap:round}svg text{fill:var(--ink);font:600 13px Arial;dominant-baseline:middle;text-anchor:middle;stroke:#111d30;stroke-width:3px;paint-order:stroke}svg .N{fill:var(--n)}svg .O{fill:var(--o)}svg .P{fill:var(--p)}[hidden]{display:none!important}footer{font-size:12px;color:var(--mut);padding:10px 0}@media(max-width:600px){main{padding:8px}.panel{padding:7px}.five{grid-template-columns:repeat(2,minmax(0,1fr))}.three{grid-template-columns:1fr}.mol svg{height:130px}.mol.nt svg{height:145px}.mol b{font-size:13px}nav button{font-size:13px}.detail{font-size:12px}}
 
 .salvage-lead{font-size:15px;line-height:1.65;color:#dbeafe}
@@ -276,7 +276,46 @@
  .base-sequence-labels span{font-size:10px}
  .base-sugar-heading{align-items:flex-start;flex-direction:column;gap:2px}
 }
-</style></head><body><main><a href="../biochemistry-atlas/" style="font-size:12px;display:inline-flex;min-height:44px;align-items:center">← Biochemistry Atlas</a><h1>ヌクレオチド代謝</h1><small>BIOCHEMISTRY ATLAS / R010 · 構造式の読み方を整理（医学的独立検証前）</small><div class="legend"><span style="color:var(--n)">N 窒素</span><span style="color:var(--o)">O 酸素</span><span style="color:var(--p)">P リン酸</span><span>構造をタップ</span></div><nav aria-label="学習段階"><button data-tab="overview" aria-pressed="true">① 全体像</button><button data-tab="base" aria-pressed="false">② 構造</button><button data-tab="build" aria-pressed="false">③ 合成</button><button data-tab="salvage" aria-pressed="false">④ 再利用</button><button data-tab="break" aria-pressed="false">⑤ 分解</button><button data-tab="dna" aria-pressed="false">⑥ DNA</button><button data-tab="clinical" aria-pressed="false">⑦ 疾患</button></nav>
+
+
+/* R011: stepwise de novo synthesis pathways */
+.build-lead{font-size:13px;line-height:1.7;color:#cbd5e1;margin:6px 0 12px}
+.build-common-prpp{display:grid;grid-template-columns:minmax(0,1fr) minmax(170px,300px);gap:10px;align-items:center;padding:10px;background:#111d30;border:1px solid var(--line);border-radius:9px}
+.build-common-prpp>div:first-child{display:grid;gap:3px}
+.build-common-prpp strong{font-size:12px;color:#7dd3fc}
+.build-common-prpp span{font-size:13px}
+.build-summary-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
+.build-summary-card{padding:10px;background:#111d30;border:1px solid var(--line);border-radius:9px}
+.build-summary-card h3{font-size:15px;margin:0 0 4px}
+.build-summary-card>p{font-size:12px;color:#cbd5e1;margin:4px 0 8px}
+.build-steps-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}
+.build-step{display:grid;grid-template-columns:28px minmax(0,1fr);gap:5px 8px;align-items:start;padding:9px;background:#111d30;border:1px solid var(--line);border-radius:9px;min-width:0}
+.build-step-number{grid-row:1 / span 2;display:grid;place-items:center;width:27px;height:27px;border-radius:50%;background:#17314b;color:#7dd3fc;font-size:11px;font-weight:800}
+.build-step-main{display:grid;gap:3px;min-width:0}
+.build-step-main strong{font-size:13px;line-height:1.5;color:#f8fafc;overflow-wrap:anywhere}
+.build-step-main small{font-size:11px;line-height:1.45;color:#94a3b8}
+.build-step-detail{grid-column:2;display:grid;gap:2px;padding-top:5px;border-top:1px solid #334155}
+.build-step-detail b{font-size:12px;color:#7dd3fc}
+.build-step-detail span{font-size:11px;line-height:1.5;color:#cbd5e1}
+.build-note{font-size:12px;line-height:1.65;color:#cbd5e1;padding:9px 11px;border-left:3px solid #fbbf24;background:#332b18;border-radius:6px;margin:10px 0}
+.build-branch-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:10px}
+.build-branch-card{padding:10px;background:#14243a;border:1px solid #38516f;border-radius:9px}
+.build-branch-card h3{font-size:14px;margin:0 0 6px;color:#7dd3fc}
+.build-branch-card strong{font-size:13px;line-height:1.5}
+.build-branch-card p{font-size:12px;line-height:1.6;color:#cbd5e1;margin:6px 0 0}
+.build-pyrimidine-end{display:grid;gap:5px;padding:11px;background:#17314b;border:1px solid #47769d;border-radius:9px;margin-top:10px}
+.build-pyrimidine-end strong{font-size:15px;color:#fbbf24}
+.build-pyrimidine-end span{font-size:12px;line-height:1.6;color:#dbeafe}
+.build-sources{font-size:12px;line-height:1.8;padding-left:18px}
+.build-sources li{margin:4px 0}
+@media(max-width:700px){
+ .build-common-prpp{grid-template-columns:1fr}
+ .build-summary-grid,.build-steps-grid,.build-branch-grid{grid-template-columns:1fr}
+ .build-step{padding:8px}
+ .build-step-main strong{font-size:12px}
+ .build-step-detail span{font-size:11px}
+}
+</style></head><body><main><a href="../biochemistry-atlas/" style="font-size:12px;display:inline-flex;min-height:44px;align-items:center">← Biochemistry Atlas</a><h1>ヌクレオチド代謝</h1><small>BIOCHEMISTRY ATLAS / R011 · 新規合成の反応順序を整理（医学的独立検証前）</small><div class="legend"><span style="color:var(--n)">N 窒素</span><span style="color:var(--o)">O 酸素</span><span style="color:var(--p)">P リン酸</span><span>構造をタップ</span></div><nav aria-label="学習段階"><button data-tab="overview" aria-pressed="true">① 全体像</button><button data-tab="base" aria-pressed="false">② 構造</button><button data-tab="build" aria-pressed="false">③ 合成</button><button data-tab="salvage" aria-pressed="false">④ 再利用</button><button data-tab="break" aria-pressed="false">⑤ 分解</button><button data-tab="dna" aria-pressed="false">⑥ DNA</button><button data-tab="clinical" aria-pressed="false">⑦ 疾患</button></nav>
 
 <section id="overview">
   <div class="panel overview-start">
@@ -344,7 +383,59 @@
     <div class="base-phosphate-count"><strong>リン酸の数</strong><span>NMP＝1個</span><span>NDP＝2個</span><span>NTP＝3個</span></div>
   </div>
 </section>
-<section id="build" hidden><div class="panel"><h2>共通材料：PRPP（活性化リボース）</h2><div id="prpp" style="max-width:360px;margin:auto"></div><div class="grid"><div><h3>プリン：糖の上に環を作る</h3><div class="node">PRPP</div><div class="arrow">↓<small>多段階反応</small></div><div id="imp"></div><div class="arrow">↙　↘</div><div class="grid" id="ampgmp"></div></div><div><h3>ピリミジン：環を先に作る</h3><div class="node">グルタミン・CO₂・アスパラギン酸</div><div class="arrow">↓<small>多段階反応</small></div><div id="oro"></div><div class="arrow">↓<small>＋ PRPP（OMP経由）</small></div><div id="ump"></div><div class="arrow">↓</div><div class="node">UDP → UTP → CTP</div></div></div></div></section>
+<section id="build" hidden>
+  <div class="panel">
+    <h2>新規合成の全体像：プリンとピリミジンの作り方は違う</h2>
+    <p class="build-lead">どちらも最終的にヌクレオチドを作りますが、環を作る順番が異なります。プリンはPRPPの上に環を組み立て、ピリミジンは環を先に作ってからPRPP由来の糖を付けます。</p>
+    <div class="build-common-prpp"><div><strong>共通材料</strong><span>リボース5-リン酸 → PRPP</span></div><div id="prpp" style="max-width:300px;margin:auto"></div></div>
+    <div class="build-summary-grid">
+      <div class="build-summary-card"><h3>プリン</h3><p>糖の上に環を組み立てる</p><div class="node">PRPP → IMP</div><div class="arrow">↙　↘</div><div class="grid" id="ampgmp"></div></div>
+      <div class="build-summary-card"><h3>ピリミジン</h3><p>環を先に作り、最後に糖を付ける</p><div class="node">グルタミン・HCO₃⁻・アスパラギン酸</div><div class="arrow">↓<small>環を形成 → オロト酸</small></div><div id="oro"></div><div class="arrow">↓<small>＋ PRPP → OMP → UMP</small></div><div id="ump"></div></div>
+    </div>
+  </div>
+  <div class="panel">
+    <h2>① プリン新規合成：PRPPからIMPまでの10反応</h2>
+    <p class="build-lead">グルタミン・グリシン・アスパラギン酸・CO₂・N¹⁰-formyl-THFを順番に使い、プリン環を完成させます。最初のPRPP → PRA（PPAT）が新規合成のコミット段階です。</p>
+    <div class="build-steps-grid">
+      <article class="build-step"><span class="build-step-number">01</span><div class="build-step-main"><strong>PRPP → PRA</strong><small>5-ホスホリボシルアミン</small></div><div class="build-step-detail"><b>PPAT</b><span>グルタミン由来の窒素を導入</span></div></article>
+      <article class="build-step"><span class="build-step-number">02</span><div class="build-step-main"><strong>PRA → GAR</strong><small>グリシンアミドリボヌクレオチド</small></div><div class="build-step-detail"><b>GART（GARS活性）</b><span>グリシンをATP依存的に付加</span></div></article>
+      <article class="build-step"><span class="build-step-number">03</span><div class="build-step-main"><strong>GAR → FGAR</strong><small>N-ホルミルグリシンアミドリボヌクレオチド</small></div><div class="build-step-detail"><b>GART（transformylase活性）</b><span>N¹⁰-formyl-THFから一炭素単位を付加</span></div></article>
+      <article class="build-step"><span class="build-step-number">04</span><div class="build-step-main"><strong>FGAR → FGAM</strong><small>N-ホルミルグリシンアミジンリボヌクレオチド</small></div><div class="build-step-detail"><b>PFAS（FGAMS）</b><span>グルタミン由来の窒素とATPを使用</span></div></article>
+      <article class="build-step"><span class="build-step-number">05</span><div class="build-step-main"><strong>FGAM → AIR</strong><small>アミノイミダゾールリボヌクレオチド</small></div><div class="build-step-detail"><b>GART（AIRS活性）</b><span>ATPを使って環を閉じる</span></div></article>
+      <article class="build-step"><span class="build-step-number">06</span><div class="build-step-main"><strong>AIR → CAIR</strong><small>カルボキシアミノイミダゾールリボヌクレオチド</small></div><div class="build-step-detail"><b>PAICS（carboxylase活性）</b><span>CO₂由来の炭素を付加</span></div></article>
+      <article class="build-step"><span class="build-step-number">07</span><div class="build-step-main"><strong>CAIR → SAICAR</strong><small>スクシニルアミノイミダゾールカルボキサミドリボヌクレオチド</small></div><div class="build-step-detail"><b>PAICS（SAICAR synthetase活性）</b><span>アスパラギン酸とATPを使用</span></div></article>
+      <article class="build-step"><span class="build-step-number">08</span><div class="build-step-main"><strong>SAICAR → AICAR</strong><small>アミノイミダゾールカルボキサミドリボヌクレオチド</small></div><div class="build-step-detail"><b>ADSL</b><span>フマル酸を遊離</span></div></article>
+      <article class="build-step"><span class="build-step-number">09</span><div class="build-step-main"><strong>AICAR → FAICAR</strong><small>ホルムアミドイミダゾールカルボキサミドリボヌクレオチド</small></div><div class="build-step-detail"><b>ATIC（AICAR transformylase活性）</b><span>N¹⁰-formyl-THFから一炭素単位を付加</span></div></article>
+      <article class="build-step"><span class="build-step-number">10</span><div class="build-step-main"><strong>FAICAR → IMP</strong><small>イノシン一リン酸</small></div><div class="build-step-detail"><b>ATIC（IMP cyclohydrolase活性）</b><span>環を閉じ、最初のプリンヌクレオチドIMPが完成</span></div></article>
+    </div>
+    <p class="build-note">10反応を6つの酵素が担当します。GART・PAICS・ATICは複数の反応を触媒します。ADSLはこの経路のSAICAR → AICARに加え、IMP → AMPの分岐でも働きます。</p>
+    <div class="build-branch-grid">
+      <article class="build-branch-card"><h3>IMP → AMP</h3><strong>IMP → アデニロコハク酸 → AMP</strong><p>アデニロコハク酸合成酵素（ADSS）がアスパラギン酸とGTPを使い、ADSLがフマル酸を遊離してAMPを作ります。</p></article>
+      <article class="build-branch-card"><h3>IMP → GMP</h3><strong>IMP → XMP → GMP</strong><p>IMPDHがNAD⁺を使ってXMPを作り、GMP synthetaseがグルタミンとATPを使ってGMPにします。</p></article>
+    </div>
+  </div>
+  <div class="panel">
+    <h2>② ピリミジン新規合成：6反応でUMPを作る</h2>
+    <p class="build-lead">グルタミン・HCO₃⁻・アスパラギン酸から環を作り、オロト酸になってからPRPP由来のリボースリン酸を付けます。</p>
+    <div class="build-steps-grid">
+      <article class="build-step"><span class="build-step-number">01</span><div class="build-step-main"><strong>グルタミン＋HCO₃⁻＋2 ATP → カルバモイルリン酸</strong><small>ピリミジン環の材料を準備</small></div><div class="build-step-detail"><b>CAD（CPS II活性）</b><span>グルタミンから窒素を供給</span></div></article>
+      <article class="build-step"><span class="build-step-number">02</span><div class="build-step-main"><strong>カルバモイルリン酸＋アスパラギン酸 → カルバモイルアスパラギン酸</strong><small>環を構成する原子を追加</small></div><div class="build-step-detail"><b>CAD（ATCase活性）</b><span>カルバモイル基をアスパラギン酸へ転移</span></div></article>
+      <article class="build-step"><span class="build-step-number">03</span><div class="build-step-main"><strong>カルバモイルアスパラギン酸 → ジヒドロオロト酸</strong><small>ピリミジン環を閉じる</small></div><div class="build-step-detail"><b>CAD（DHOase活性）</b><span>環状構造を形成</span></div></article>
+      <article class="build-step"><span class="build-step-number">04</span><div class="build-step-main"><strong>ジヒドロオロト酸 → オロト酸</strong><small>酸化反応</small></div><div class="build-step-detail"><b>DHODH</b><span>ミトコンドリア内膜でユビキノンへ電子を渡す</span></div></article>
+      <article class="build-step"><span class="build-step-number">05</span><div class="build-step-main"><strong>オロト酸＋PRPP → OMP</strong><small>オロチジン一リン酸</small></div><div class="build-step-detail"><b>UMPS（OPRT活性）</b><span>PRPP由来のリボースリン酸を付加</span></div></article>
+      <article class="build-step"><span class="build-step-number">06</span><div class="build-step-main"><strong>OMP → UMP＋CO₂</strong><small>ウリジン一リン酸</small></div><div class="build-step-detail"><b>UMPS（OMP decarboxylase活性）</b><span>脱炭酸してUMPが完成</span></div></article>
+    </div>
+    <div class="build-pyrimidine-end"><strong>UMP → UDP → UTP → CTP</strong><span>UMP kinase・NDP kinaseがリン酸化し、CTP synthetaseがグルタミンとATPを使ってCTPを作ります。</span></div>
+    <p class="build-note">酵素のまとまり：CAD＝CPS II・ATCase・DHOaseの3活性、UMPS＝OPRT・OMP decarboxylaseの2活性。DHODHだけがミトコンドリア内膜に局在し、ほかの新規合成反応は主に細胞質で進みます。</p>
+  </div>
+  <div class="panel">
+    <h2>参考文献・経路確認</h2>
+    <ul class="build-sources">
+      <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9035706/">Human de novo purine biosynthesis：PRPPからIMPまでの10反応と酵素</a></li>
+      <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8442968/">De novo pyrimidine synthesis：CAD・DHODH・UMPSの6反応と細胞内局在</a></li>
+    </ul>
+  </div>
+</section>
 
 <section id="salvage" hidden>
   <div class="panel">
