@@ -51,8 +51,8 @@ if(!visible(i)&&s.mode!=="exam"){
 let switcher=btn(s.essayStyle==="split"?"まとめて記述に切替":"分割記述に切替",()=>{s.essayStyle=s.essayStyle==="split"?"free":"split";save();render()});a.append(switcher);
 }
 if(s.essayStyle==="split"&&!visible(i)&&s.mode!=="exam"){
-let panel=node("div",undefined,"splitFields");(essayPrompts[i]||[]).forEach((prompt,j)=>{let label=node("label",undefined,"splitField");label.append(node("strong",(j+1)+"．"+prompt));let t=node("textarea");t.rows=2;t.placeholder="ここに回答";t.value=(s.parts[i]||{})[j]||"";t.addEventListener("input",()=>{s.parts[i]={...(s.parts[i]||{}),[j]:t.value};save();renderNav()});label.append(t);panel.append(label)});a.append(panel);
-if(s.essay[i])a.append(node("p","以前のまとめ答案："+s.essay[i],"yourAnswer"));
+let panel=node("div",undefined,"splitFields");(essayPrompts[i]||[]).forEach((prompt,j)=>{let label=node("label",undefined,"splitField");label.append(node("strong","回答 "+(j+1)));let t=node("textarea");t.rows=2;t.placeholder="ここに回答";t.value=(s.parts[i]||{})[j]||"";t.addEventListener("input",()=>{s.parts[i]={...(s.parts[i]||{}),[j]:t.value};save();renderNav()});label.append(t);panel.append(label)});a.append(panel);
+if(s.essay[i]){let previous=node("details");previous.append(node("summary","以前のまとめ答案（任意で表示）"),node("p",s.essay[i],"yourAnswer"));a.append(previous)}
 }else if(visible(i)&&Object.keys(s.parts[i]||{}).length){let details=node("details");details.append(node("summary","自分の分割答案"));(essayPrompts[i]||[]).forEach((p,j)=>details.append(node("p",p+"："+((s.parts[i]||{})[j]||"未回答"))));if(s.essay[i])details.append(node("p",s.essay[i]));a.append(details)}
 else{let t=node("textarea");t.placeholder="答案を入力（紙や口頭で答えても可）";t.value=s.essay[i]||"";t.disabled=visible(i);t.addEventListener("input",()=>{s.essay[i]=t.value;save();renderNav()});a.append(t)}
 }
