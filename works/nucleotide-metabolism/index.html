@@ -82,6 +82,7 @@
     <div class="salvage-step-list" id="purineNucleosideRoutes"></div>
     <details><summary>デオキシプリンヌクレオシドの再利用</summary>
       <p>デオキシアデノシン・デオキシグアノシンは、DCK（デオキシシチジンキナーゼ）やミトコンドリアのDGUOK（デオキシグアノシンキナーゼ）などにより、それぞれdAMP・dGMPへリン酸化される。DNA材料の回収に関わる。</p>
+      <div class="salvage-step-list" id="deoxyPurineRoutes"></div>
     </details>
   </div>
   <div class="panel">
@@ -107,7 +108,7 @@
   <div class="panel">
     <h2>再利用されたヌクレオチドの行き先</h2>
     <div class="final-flow"><span>NMP</span><b>→</b><span>NDP</span><b>→</b><span>NTP</span></div>
-    <p class="salvage-note">リン酸化を重ねてATP・GTP・UTP・CTPなどになり、RNA合成やエネルギー代謝に使われる。DNA用のデオキシヌクレオチドは、対応する経路でdNTPへ供給される。</p>
+    <p class="salvage-note">NMP kinaseがNMPをNDPへ、NDP kinaseがNDPをNTPへリン酸化する。ATP・GTP・UTP・CTPはRNA合成などに使われ、dNTPはDNA合成に使われる。</p>
   </div>
 </section>
 
@@ -158,6 +159,13 @@ document.getElementById('purineNucleosideRoutes').innerHTML=[
  directPurineNucleosideLane(),
  purineNucleosideLane('inosine','hyp','imp','IMP'),
  purineNucleosideLane('guanosine','gua','gmp','GMP')
+].join('');
+function deoxyPurineLane(substrate,product,enzyme,explain){
+ return '<article class="salvage-step-row"><div><span class="salvage-kicker">デオキシヌクレオシド</span>'+card(substrate)+'</div><div class="salvage-middle"><strong>'+enzyme+'</strong><div class="down">↓</div>ATP → ADP<br><small>'+explain+'</small></div><div><span class="salvage-kicker">デオキシヌクレオチド</span>'+card(product)+'</div></article>';
+}
+document.getElementById('deoxyPurineRoutes').innerHTML=[
+ deoxyPurineLane('deoxyadenosine','damp','DCK / ADK','細胞質でのリン酸化'),
+ deoxyPurineLane('deoxyguanosine','dgmp','DCK / DGUOK','DGUOKはミトコンドリア')
 ].join('');
 function pyrimidineKinaseLane(title,substrate,product,enzyme,explain){
  return '<article class="salvage-lane"><h3>'+title+'</h3><div class="salvage-flow"><div><span class="salvage-kicker">ヌクレオシド</span>'+card(substrate)+'</div><div class="salvage-reaction"><span>ATP → ADP</span><div class="down">↓</div><strong>'+enzyme+'</strong><small>'+explain+'</small></div><div><span class="salvage-kicker">ヌクレオチド</span>'+card(product)+'</div></div></article>';
