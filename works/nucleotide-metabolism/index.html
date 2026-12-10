@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nucleotide Metabolism Lab R006</title><style>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nucleotide Metabolism Lab R007</title><style>
 :root{color-scheme:dark;--bg:#0f172a;--ink:#f8fafc;--mut:#94a3b8;--card:#1e293b;--line:#334155;--acc:#38bdf8;--n:#8ac5ff;--o:#ff9696;--p:#fbbf24}*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,sans-serif}main{max-width:1120px;margin:auto;padding:12px}h1{font-size:22px;margin:0}h2{font-size:16px;margin:0 0 8px}h3{font-size:14px;margin:0 0 6px}small{font-size:12px;color:var(--mut)}a{color:var(--acc)}nav{display:flex;gap:6px;position:sticky;top:0;background:var(--bg);padding:8px 0;z-index:2;overflow-x:auto;scrollbar-width:thin}button{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:6px;cursor:pointer}nav button{white-space:nowrap;flex:1 0 auto;min-width:86px;font-size:14px}button[aria-pressed=true]{border-color:var(--acc);background:#0c2a42}button:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:10px 0}.panel h2{font-size:17px;line-height:1.4}.panel p{margin:6px 0 10px}.grid,.three,.five{display:grid;gap:6px;grid-template-columns:repeat(2,minmax(0,1fr))}.three{grid-template-columns:repeat(3,minmax(0,1fr))}.five{grid-template-columns:repeat(5,minmax(0,1fr))}.mol{width:100%;background:#111d30;display:block;text-align:center;padding:5px}.mol svg{display:block;width:100%;height:140px;max-width:230px;margin:auto}.mol.nt svg{height:165px;max-width:380px}.mol b,.mol small{display:block}.mol b{font-size:13px}.node{background:#111d30;padding:8px;text-align:center;border:1px solid var(--line);border-radius:8px;font-weight:600}.arrow{text-align:center;font-size:21px;line-height:1.2;padding:4px;color:var(--mut)}.arrow small{display:block}.detail{border-left:3px solid var(--acc);background:#13263b;padding:9px 12px;border-radius:6px;min-height:50px;margin:7px 0;position:sticky;bottom:0;z-index:3}.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px}details{margin-top:8px}summary{color:var(--acc);cursor:pointer;min-height:40px;padding:8px 0}svg line{stroke:var(--ink);stroke-width:1.9;stroke-linecap:round}svg text{fill:var(--ink);font:600 13px Arial;dominant-baseline:middle;text-anchor:middle;stroke:#111d30;stroke-width:3px;paint-order:stroke}svg .N{fill:var(--n)}svg .O{fill:var(--o)}svg .P{fill:var(--p)}[hidden]{display:none!important}footer{font-size:12px;color:var(--mut);padding:10px 0}@media(max-width:600px){main{padding:8px}.panel{padding:7px}.five{grid-template-columns:repeat(2,minmax(0,1fr))}.three{grid-template-columns:1fr}.mol svg{height:130px}.mol.nt svg{height:145px}.mol b{font-size:13px}nav button{font-size:13px}.detail{font-size:12px}}
 
 .salvage-lead{font-size:15px;line-height:1.65;color:#dbeafe}
@@ -123,8 +123,77 @@
  .pathway-trigger{min-height:44px}
 }
 
-</style></head><body><main><a href="../biochemistry-atlas/" style="font-size:12px;display:inline-flex;min-height:44px;align-items:center">← Biochemistry Atlas</a><h1>ヌクレオチド代謝</h1><small>BIOCHEMISTRY ATLAS / R006 · 疾患ごとの障害経路図を追加（独立検証前）</small><div class="legend"><span style="color:var(--n)">N 窒素</span><span style="color:var(--o)">O 酸素</span><span style="color:var(--p)">P リン酸</span><span>構造をタップ</span></div><nav aria-label="学習段階"><button data-tab="base" aria-pressed="true">① 構造</button><button data-tab="build" aria-pressed="false">② 合成</button><button data-tab="salvage" aria-pressed="false">③ 再利用</button><button data-tab="break" aria-pressed="false">④ 分解</button><button data-tab="dna" aria-pressed="false">⑤ DNA</button><button data-tab="clinical" aria-pressed="false">⑥ 疾患</button></nav>
-<section id="base"><div class="panel"><h2>プリン：2環 / ピリミジン：1環</h2><div class="grid" id="core"></div><div class="five" id="bases" style="margin-top:6px"></div></div><div class="panel"><h2>塩基 → ヌクレオシド → ヌクレオチド</h2><div class="three" id="adenosine"></div><div class="grid" id="sugars" style="margin-top:8px"></div></div></section>
+
+/* R007: one shared metabolic map, reusing the existing structural-formula renderer */
+.overview-map{display:grid;gap:10px}
+.overview-shared,.overview-route{background:#111d30;border:1px solid var(--line);border-radius:12px;padding:12px}
+.overview-shared h2,.overview-route h3{margin:0 0 5px}
+.overview-route h3{font-size:16px}
+.overview-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.overview-track{display:flex;align-items:stretch;gap:6px;overflow-x:auto;padding:8px 2px 12px;scrollbar-width:thin}
+.overview-node{flex:0 0 132px;display:flex;align-items:center;flex-direction:column;border:1px solid var(--line);border-radius:9px;padding:5px;background:#0f1a2d;min-height:145px}
+.overview-node .mol{width:100%;max-width:122px;background:transparent;border:0;padding:2px;min-height:120px}
+.overview-node .mol svg,.overview-node .mol.nt svg{height:96px;max-width:122px}
+.overview-arrow{flex:0 0 92px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;color:var(--mut);padding:3px;border:1px solid transparent;border-radius:8px}
+.overview-arrow b{font-size:20px;color:var(--acc)}
+.overview-arrow small{font-size:11px;line-height:1.35}
+.overview-arrow em{font-size:10px;line-height:1.3;color:#cbd5e1;font-style:normal}
+.overview-step,.overview-metabolite{flex:0 0 142px;display:flex;flex-direction:column;justify-content:center;gap:6px;padding:9px;background:#1b2b43;border:1px solid #38516f;border-radius:9px;text-align:center}
+.overview-step strong,.overview-metabolite strong{font-size:13px}
+.overview-step small,.overview-metabolite small{font-size:11px;color:var(--mut);line-height:1.4}
+.overview-branch-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:6px}
+.overview-branch{display:grid;grid-template-columns:minmax(0,1fr) 132px;align-items:center;gap:8px;background:#14243a;border:1px solid var(--line);border-radius:9px;padding:8px}
+.overview-branch .overview-node{min-height:120px}
+.overview-branch .overview-node .mol{min-height:108px}
+.overview-subgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:8px}
+.overview-subroute{background:#14243a;border:1px solid var(--line);border-radius:9px;padding:8px;min-width:0}
+.overview-subroute h4{font-size:13px;margin:0 0 5px}
+.overview-subroute .overview-node{flex-basis:110px;min-height:120px}
+.overview-subroute .overview-node .mol{min-height:105px}
+.overview-subroute .overview-node .mol svg,.overview-subroute .overview-node .mol.nt svg{height:86px}
+.overview-pool-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.overview-pool{background:#14243a;border:1px solid var(--line);border-radius:9px;padding:10px}
+.overview-pool h4{margin:0 0 6px;font-size:14px}
+.overview-pool p{font-size:13px;line-height:1.5;margin:4px 0}
+.overview-focus-controls{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.overview-focus-controls button{min-height:36px;font-size:12px;padding:5px 9px}
+.overview-focus-controls button[aria-pressed=true]{border-color:#f59e0b;background:#422b13}
+.overview-focus-note{font-size:13px;line-height:1.55;color:#dbeafe;margin:8px 0 0}
+.overview-node.is-focus,.overview-step.is-focus,.overview-arrow.is-focus,.overview-metabolite.is-focus{border-color:#f59e0b!important;box-shadow:0 0 0 2px rgba(245,158,11,.25);background:#3a2a17!important}
+.overview-note{font-size:13px;line-height:1.6;color:#cbd5e1;margin:6px 0 0}
+.pathway-reuse-note{padding:10px;border-radius:8px;background:#13263b;border-left:3px solid var(--acc);font-size:13px;line-height:1.6}
+@media(max-width:700px){.overview-grid,.overview-subgrid,.overview-pool-grid{grid-template-columns:1fr}.overview-branch-grid{grid-template-columns:1fr}.overview-branch{grid-template-columns:minmax(0,1fr) 120px}.overview-shared,.overview-route{padding:9px}.overview-track{margin:0 -4px}.overview-focus-controls button{flex:1 0 auto}}
+</style></head><body><main><a href="../biochemistry-atlas/" style="font-size:12px;display:inline-flex;min-height:44px;align-items:center">← Biochemistry Atlas</a><h1>ヌクレオチド代謝</h1><small>BIOCHEMISTRY ATLAS / R007 · 合成・再利用・分解・DNA合成を統合（独立検証前）</small><div class="legend"><span style="color:var(--n)">N 窒素</span><span style="color:var(--o)">O 酸素</span><span style="color:var(--p)">P リン酸</span><span>構造をタップ</span></div><nav aria-label="学習段階"><button data-tab="overview" aria-pressed="true">① 全体像</button><button data-tab="base" aria-pressed="false">② 構造</button><button data-tab="build" aria-pressed="false">③ 合成</button><button data-tab="salvage" aria-pressed="false">④ 再利用</button><button data-tab="break" aria-pressed="false">⑤ 分解</button><button data-tab="dna" aria-pressed="false">⑥ DNA</button><button data-tab="clinical" aria-pressed="false">⑦ 疾患</button></nav>
+
+<section id="overview">
+  <div class="panel">
+    <h2>全体像：合成・再利用・分解は同じヌクレオチドプールにつながる</h2>
+    <p>まず共通材料のPRPPからプリン・ピリミジンを作り、サルベージで回収し、RNA・DNA合成へ送る流れを一枚で追います。分解経路は同じ分子から枝分かれする出口として配置しました。</p>
+    <div class="legend"><span>青：合成・供給</span><span>橙：サルベージ</span><span>紫：分解</span><span>黄：DNA前駆体</span><span>構造式をタップすると説明を表示</span></div>
+    <h3 style="margin-top:10px">疾患・薬剤で遮断点を確認</h3>
+    <div class="overview-focus-controls" id="overviewFocusControls"></div>
+    <p class="overview-focus-note" id="overviewFocusNote" aria-live="polite">疾患・薬剤を選ぶと、下の共通経路図の該当反応が強調されます。別の経路図を作らず、同じ反応マップを使います。</p>
+  </div>
+    <div class="panel pathway-panel" id="pathwayPanel" hidden role="region" aria-live="polite" aria-labelledby="pathwayTitle">
+    <div class="pathway-head">
+      <div><h2 id="pathwayTitle">代謝経路</h2><p id="pathwaySubtitle">疾患カードの「経路図を見る」を押すと、障害箇所を表示します。</p></div>
+      <button type="button" class="pathway-close" id="pathwayClose">閉じる</button>
+    </div>
+    <div class="pathway-legend">
+      <span class="legend-block">赤：反応が遮断・阻害</span>
+      <span class="legend-up">橙：上流物質が蓄積・増加</span>
+      <span class="legend-down">青：下流産物が不足</span>
+    </div>
+    <div id="pathwayRows"></div>
+    <div class="pathway-facts" id="pathwayFacts"></div>
+    <p class="pathway-note" id="pathwayNote"></p>
+  </div>
+
+
+  <div id="overviewMap" class="overview-map" aria-label="ヌクレオチド代謝の統合経路図"></div>
+</section>
+
+<section id="base" hidden><div class="panel"><h2>プリン：2環 / ピリミジン：1環</h2><div class="grid" id="core"></div><div class="five" id="bases" style="margin-top:6px"></div></div><div class="panel"><h2>塩基 → ヌクレオシド → ヌクレオチド</h2><div class="three" id="adenosine"></div><div class="grid" id="sugars" style="margin-top:8px"></div></div></section>
 <section id="build" hidden><div class="panel"><h2>共通材料：PRPP（活性化リボース）</h2><div id="prpp" style="max-width:360px;margin:auto"></div><div class="grid"><div><h3>プリン：糖の上に環を作る</h3><div class="node">PRPP</div><div class="arrow">↓<small>多段階反応</small></div><div id="imp"></div><div class="arrow">↙　↘</div><div class="grid" id="ampgmp"></div></div><div><h3>ピリミジン：環を先に作る</h3><div class="node">グルタミン・CO₂・アスパラギン酸</div><div class="arrow">↓<small>多段階反応</small></div><div id="oro"></div><div class="arrow">↓<small>＋ PRPP（OMP経由）</small></div><div id="ump"></div><div class="arrow">↓</div><div class="node">UDP → UTP → CTP</div></div></div></div></section>
 
 <section id="salvage" hidden>
@@ -192,21 +261,6 @@
     <div class="disease-note"><strong>読み方：</strong>遺伝性の酵素欠損、部分的な機能低下、薬剤による阻害は同じではない。薬剤阻害は治療目的で利用されることもあり、遺伝性疾患と分けて整理する。</div>
   </div>
 
-
-  <div class="panel pathway-panel" id="pathwayPanel" hidden role="region" aria-live="polite" aria-labelledby="pathwayTitle">
-    <div class="pathway-head">
-      <div><h2 id="pathwayTitle">代謝経路</h2><p id="pathwaySubtitle">疾患カードの「経路図を見る」を押すと、障害箇所を表示します。</p></div>
-      <button type="button" class="pathway-close" id="pathwayClose">閉じる</button>
-    </div>
-    <div class="pathway-legend">
-      <span class="legend-block">赤：反応が遮断・阻害</span>
-      <span class="legend-up">橙：上流物質が蓄積・増加</span>
-      <span class="legend-down">青：下流産物が不足</span>
-    </div>
-    <div id="pathwayRows"></div>
-    <div class="pathway-facts" id="pathwayFacts"></div>
-    <p class="pathway-note" id="pathwayNote"></p>
-  </div>
 
   <div class="panel">
     <h2>1. プリン新規合成・サルベージ</h2>
@@ -437,7 +491,8 @@ urate:['尿酸','C₅H₄N₄O₃','p',['45'],[1,3,7,9],{2:'O',6:'O',8:'O'},'C2�
 cyt:['シトシン','C₄H₅N₃O','y',['34','56'],[1],{2:'O',4:'NH₂'},'C2位にO、C4位にNH₂。DNA・RNA。'],
 ura:['ウラシル','C₄H₄N₂O₂','y',['56'],[1,3],{2:'O',4:'O'},'C2・C4位にO。RNA。'],
 thy:['チミン','C₅H₆N₂O₂','y',['56'],[1,3],{2:'O',4:'O',5:'CH₃'},'ウラシルのC5位にCH₃。DNA。'],
-oro:['オロト酸','C₅H₄N₂O₄','y',['56'],[1,3],{2:'O',4:'O',6:'COOH'},'ウラシルのC6位にCOOH。UMPの前駆体。']};
+oro:['オロト酸','C₅H₄N₂O₄','y',['56'],[1,3],{2:'O',4:'O',6:'COOH'},'ウラシルのC6位にCOOH。UMPの前駆体。'],
+dho:['ジヒドロオロト酸','C₅H₆N₂O₄','y',[],[1,3],{2:'O',4:'O',6:'COOH'},'DHODHで酸化されてオロト酸になる。']};
 const P=[[0,0],[30,75],[30,35],[65,15],[100,35],[100,75],[65,95],[138,88],[161,55],[138,22]],Y=[[0,0],[40,85],[75,105],[110,85],[110,45],[75,25],[40,45]];
 function L(a,b,d=false){let dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy),x=-dy/l*2,y=dx/l*2;return(d?[-1,1]:[0]).map(k=>'<line x1="'+(a[0]+k*x)+'" y1="'+(a[1]+k*y)+'" x2="'+(b[0]+k*x)+'" y2="'+(b[1]+k*y)+'"/>').join('')}
 function T(a,t,c='C'){return '<text x="'+a[0]+'" y="'+a[1]+'" class="'+c+'">'+t+'</text>'}
@@ -446,7 +501,7 @@ for(let n of(p?[1,3,7,9]:[1,3]))s+=T(v[n],m[4].includes(n)&&!(linked&&n===(p?9:1
 for(let [n,g] of Object.entries(m[5])){let a=v[n],c=p?(linked?(+n===8?[85,55]:[125,55]):(+n===8?[105,55]:[65,55])):[75,65],dx=a[0]-c[0],dy=a[1]-c[1],l=Math.hypot(dx,dy),b=[a[0]+dx/l*29,a[1]+dy/l*29];s+=L(a,b,g==='O')+T(b,g,g==='O'||g==='COOH'?'O':g==='NH₂'?'N':'C')}return s}
 function sugar(deoxy,phos,base,prpp=false){let a=[28,112],b=[65,95],c=[103,112],d=[92,157],e=[39,157],s=L(a,b)+L(b,c)+L(c,d)+L(d,e)+L(e,a)+T(b,'O','O');s+=L(d,[103,181])+T([107,190],deoxy?'H':'OH',deoxy?'C':'O')+L(e,[29,181])+T([25,190],'OH','O');s+=L(a,[0,88])+T([-5,83],'CH₂')+L([-15,79],[-34,79])+T([-38,79],phos?'O':'OH','O');if(phos)s+=L([-46,79],[-63,79])+T([-66,79],'P','P')+L([-66,70],[-66,53],true)+T([-66,44],'O','O')+L([-66,88],[-66,103])+T([-66,113],'OH','O')+L([-75,79],[-92,79])+T([-103,79],'OH','O');if(base){let v=M[base][2]==='p'?P.map(([x,y])=>[190-x,y]):Y,at=M[base][2]==='p'?v[9]:v[1],x=167-at[0]*.9,y=88-at[1]*.9;s+=L(c,[167,88])+'<g transform="translate('+x+' '+y+') scale(.9)">'+structure(base,true)+'</g>'}else if(prpp){s+=L(c,[133,88])+T([145,85],'O','O')+L([153,85],[173,85])+T([185,85],'P','P')+L([185,76],[185,60],true)+T([185,51],'O','O')+L([185,94],[185,111])+T([185,120],'OH','O')+L([194,85],[210,85])+T([218,85],'O','O')+L([227,85],[245,85])+T([255,85],'P','P')+L([255,76],[255,60],true)+T([255,51],'O','O')+L([255,94],[255,111])+T([255,120],'OH','O')+L([264,85],[278,85])+T([290,85],'OH','O')}else s+=L(c,[126,88])+T([135,85],'OH','O');return s}
 const E={};for(let [k,m] of Object.entries(M))E[k]=[m[0],m[1],k,'base',m[6]];
-Object.assign(E,{inosine:['イノシン','C₁₀H₁₂N₄O₅','hyp','ns','ヒポキサンチン＋リボース。PNPでヒポキサンチンへ。'],guanosine:['グアノシン','C₁₀H₁₃N₅O₅','gua','ns','グアニン＋リボース。PNPでグアニンへ。'],uridine:['ウリジン','C₉H₁₂N₂O₆','ura','ns','ウラシル＋リボース。UCK1/2でUMPへ。'],cytidine:['シチジン','C₉H₁₃N₃O₅','cyt','ns','シトシン＋リボース。UCK1/2でCMPへ。'],thymidine:['チミジン','C₁₀H₁₄N₂O₅','thy','ns','チミン＋デオキシリボース。TK1/2でTMPへ。',true],deoxycytidine:['デオキシシチジン','C₉H₁₃N₃O₄','cyt','ns','シトシン＋デオキシリボース。dCKでdCMPへ。',true],cmp:['CMP','C₉H₁₄N₃O₈P','cyt','nt','シチジン一リン酸。'],tmp:['TMP','C₁₀H₁₅N₂O₈P','thy','nt','チミジン一リン酸。',true],dcmp:['dCMP','C₉H₁₃N₃O₇P','cyt','nt','デオキシシチジン一リン酸。',true],damp:['dAMP','C₁₀H₁₄N₅O₆P','ade','nt','デオキシアデノシン一リン酸。',true],dgmp:['dGMP','C₁₀H₁₄N₅O₇P','gua','nt','デオキシグアノシン一リン酸。',true],deoxyadenosine:['デオキシアデノシン','C₁₀H₁₃N₅O₃','ade','ns','DNA由来のデオキシプリンヌクレオシド。',true],deoxyguanosine:['デオキシグアノシン','C₁₀H₁₃N₅O₄','gua','ns','DNA由来のデオキシプリンヌクレオシド。',true],adenosine:['アデノシン','C₁₀H₁₃N₅O₄','ade','ns','アデニン＋リボース。リン酸なし。'],amp:['AMP','C₁₀H₁₄N₅O₇P','ade','nt','アデノシン一リン酸。'],imp:['IMP','C₁₀H₁₃N₄O₈P','hyp','nt','イノシン一リン酸。AMP/GMPに分岐。'],gmp:['GMP','C₁₀H₁₄N₅O₈P','gua','nt','グアノシン一リン酸。'],ump:['UMP','C₉H₁₃N₂O₉P','ura','nt','ウリジン一リン酸。'],dump:['dUMP','C₉H₁₃N₂O₈P','ura','nt','デオキシウリジン一リン酸。',true],dtmp:['dTMP','C₁₀H₁₅N₂O₈P','thy','nt','デオキシチミジン一リン酸。',true],rib:['リボース','C₅H₁₀O₅',null,'s','RNAの糖。2′位にOH。'],deox:['デオキシリボース','C₅H₁₀O₄',null,'s','DNAの糖。2′位にH。',true],prpp:['PRPP','C₅H₁₃O₁₄P₃',null,'prpp','5-ホスホリボシル-1-二リン酸。活性化リボース。']});
+Object.assign(E,{inosine:['イノシン','C₁₀H₁₂N₄O₅','hyp','ns','ヒポキサンチン＋リボース。PNPでヒポキサンチンへ。'],guanosine:['グアノシン','C₁₀H₁₃N₅O₅','gua','ns','グアニン＋リボース。PNPでグアニンへ。'],uridine:['ウリジン','C₉H₁₂N₂O₆','ura','ns','ウラシル＋リボース。UCK1/2でUMPへ。'],cytidine:['シチジン','C₉H₁₃N₃O₅','cyt','ns','シトシン＋リボース。UCK1/2でCMPへ。'],thymidine:['チミジン','C₁₀H₁₄N₂O₅','thy','ns','チミン＋デオキシリボース。TK1/2でTMPへ。',true],deoxycytidine:['デオキシシチジン','C₉H₁₃N₃O₄','cyt','ns','シトシン＋デオキシリボース。dCKでdCMPへ。',true],cmp:['CMP','C₉H₁₄N₃O₈P','cyt','nt','シチジン一リン酸。'],tmp:['TMP','C₁₀H₁₅N₂O₈P','thy','nt','チミジン一リン酸。',true],dcmp:['dCMP','C₉H₁₃N₃O₇P','cyt','nt','デオキシシチジン一リン酸。',true],damp:['dAMP','C₁₀H₁₄N₅O₆P','ade','nt','デオキシアデノシン一リン酸。',true],dgmp:['dGMP','C₁₀H₁₄N₅O₇P','gua','nt','デオキシグアノシン一リン酸。',true],deoxyadenosine:['デオキシアデノシン','C₁₀H₁₃N₅O₃','ade','ns','DNA由来のデオキシプリンヌクレオシド。',true],deoxyguanosine:['デオキシグアノシン','C₁₀H₁₃N₅O₄','gua','ns','DNA由来のデオキシプリンヌクレオシド。',true],adenosine:['アデノシン','C₁₀H₁₃N₅O₄','ade','ns','アデニン＋リボース。リン酸なし。'],amp:['AMP','C₁₀H₁₄N₅O₇P','ade','nt','アデノシン一リン酸。'],imp:['IMP','C₁₀H₁₃N₄O₈P','hyp','nt','イノシン一リン酸。AMP/GMPに分岐。'],gmp:['GMP','C₁₀H₁₄N₅O₈P','gua','nt','グアノシン一リン酸。'],ump:['UMP','C₉H₁₃N₂O₉P','ura','nt','ウリジン一リン酸。'],dump:['dUMP','C₉H₁₃N₂O₈P','ura','nt','デオキシウリジン一リン酸。',true],dtmp:['dTMP','C₁₀H₁₅N₂O₈P','thy','nt','デオキシチミジン一リン酸。',true],rib:['リボース','C₅H₁₀O₅',null,'s','RNAの糖。2′位にOH。'],deox:['デオキシリボース','C₅H₁₀O₄',null,'s','DNAの糖。2′位にH。',true],prpp:['PRPP','C₅H₁₃O₁₄P₃',null,'prpp','5-ホスホリボシル-1-二リン酸。活性化リボース。'],omp:['OMP','C₁₀H₁₃N₂O₁₁P','oro','nt','オロチジン一リン酸。オロト酸にPRPP由来のリボースリン酸が付加した中間体。']});
 function card(k){let [name,,b,m,desc,d]=E[k],is=m==='base',s=is?structure(b):sugar(d,m==='nt'||m==='prpp',b,m==='prpp');return '<button class="mol '+(is?'':'nt')+'" data-mol="'+k+'" aria-pressed="false"><svg viewBox="'+(is?'-15 -25 225 175':'-122 -20 455 230')+'" role="img" aria-label="'+name+'の構造式">'+s+'</svg><b>'+name+'</b></button>'}
 const groups={core:['pur','pyr'],bases:['ade','gua','cyt','thy','ura'],adenosine:['ade','adenosine','amp'],sugars:['rib','deox'],prpp:['prpp'],imp:['imp'],ampgmp:['amp','gmp'],oro:['oro'],ump:['ump'],start:['hyp','gua'],xan:['xan'],urate:['urate'],dnagrid:['rib','deox'],thymine:['dump','dtmp']};for(let [id,keys] of Object.entries(groups))document.getElementById(id).innerHTML=keys.map(card).join('');
 document.getElementById('salvagePrpp').innerHTML=card('prpp');
@@ -493,7 +548,145 @@ document.getElementById('pyrimidineBaseRoutes').innerHTML=[
  pyrimidineBaseLane('thy','thymidine','tmp','TYMP','＋ deoxyribose-1-P','TK1/2')
 ].join('');
 
-let detail=document.getElementById('detail');document.addEventListener('click',e=>{let b=e.target.closest('button');if(!b)return;if(b.dataset.tab){document.querySelectorAll('[data-tab]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));document.querySelectorAll('main>section').forEach(x=>x.hidden=x.id!==b.dataset.tab);detail.textContent='構造を選ぶと、原子配置と代謝上の役割を確認できます。'}if(b.dataset.mol){document.querySelectorAll('[data-mol]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));let item=E[b.dataset.mol];detail.textContent=item[0]+' ｜ '+item[4]}});
+
+/* R007: one connected pathway; all molecule cards reuse the existing structure() and sugar() renderers. */
+const OVERVIEW_FOCUS = {
+  all:{label:"全体",note:"全経路を表示しています。分子カードは既存の構造式描画関数を再利用し、同じ分子を合成・回収・分解の各位置で共通表示します。"},
+  prps1:{label:"PRPS1過活性",note:"リボース5-リン酸→PRPPが過剰になり、プリン新規合成へ流入が増える。尿酸産生も増加しうる。"},
+  adsl:{label:"ADSL欠損",note:"ADSLはSAICAR→AICARとアデニロコハク酸→AMPの2反応を触媒する。両方の位置をプリン新規合成上で強調。"},
+  hgprt:{label:"HGPRT欠損",note:"ヒポキサンチン→IMP、グアニン→GMPの回収が止まる。PRPPが余り、de novo合成と尿酸産生が増える。"},
+  aprt:{label:"APRT欠損",note:"アデニン＋PRPP→AMPが止まり、アデニンが2,8-DHAへ流れて結晶性腎症・結石の原因になる。"},
+  ada:{label:"ADA欠損",note:"アデノシン／デオキシアデノシン→イノシン系の分解が止まる。dATP蓄積がRNRを阻害し、DNA合成とリンパ球が障害される。"},
+  pnp:{label:"PNP欠損",note:"イノシン・グアノシンから塩基を取り出す反応が止まる。デオキシグアノシン由来dGTPの蓄積がT細胞障害につながる。"},
+  xdh:{label:"XDH欠損",note:"ヒポキサンチン→キサンチン→尿酸が止まり、キサンチンが蓄積、尿酸は低下する。"},
+  xo:{label:"XO阻害薬",note:"アロプリノール／フェブキソスタットはヒポキサンチン→キサンチン→尿酸を薬理学的に阻害し、尿酸産生を低下させる。"},
+  cad:{label:"CAD欠損",note:"ピリミジン環を作る入口のCPS II・ATCase・DHOase反応が障害され、UMP供給が低下する。"},
+  dhodh:{label:"DHODH機能低下",note:"ジヒドロオロト酸→オロト酸の酸化反応が障害される。Miller症候群との接続点。"},
+  umps:{label:"UMPS欠損",note:"オロト酸＋PRPP→OMP→UMPの2段階が障害され、オロト酸が蓄積しUMPが不足する。"},
+  dpyd:{label:"DPYD欠損",note:"ウラシル・チミン・5-FUの分解初段階が低下する。5-FU／カペシタビンの曝露が過剰となり重篤毒性につながる。"},
+  tymp:{label:"TYMP欠損",note:"チミジン→チミンの分解が止まり、チミジン・デオキシウリジンが蓄積。mtDNAのdNTPバランスが崩れMNGIEを生じる。"},
+  tk2:{label:"TK2欠損",note:"ミトコンドリア内でデオキシチミジン／デオキシシチジンをリン酸化できず、mtDNA用dNTPが不足する。"},
+  dguok:{label:"DGUOK欠損",note:"ミトコンドリア内でデオキシアデノシン／デオキシグアノシンをリン酸化できず、プリンdNTP不足からmtDNA枯渇を来す。"},
+  rnr:{label:"RNR阻害",note:"NDP→dNDP（リボース2′位のOHをHへ還元）が止まり、DNA用dNTPの供給が低下する。ヒドロキシウレアの作用点。"},
+  ts:{label:"TS阻害",note:"dUMP→dTMPが止まり、dTTP不足からDNA合成が障害される。5-FU由来FdUMPの作用点。"},
+  mtx:{label:"MTX／DHFR阻害",note:"DHF→THFの再生が低下し、一炭素単位が不足。プリン新規合成とdTMP合成の両方に波及する。"}
+};
+function overviewNode(key,focus){
+  return '<div class="overview-node" data-focus="'+(focus||'')+'">'+card(key)+'</div>';
+}
+function overviewMetabolite(title,subtitle,focus){
+  return '<div class="overview-metabolite" data-focus="'+(focus||'')+'"><strong>'+title+'</strong><small>'+subtitle+'</small></div>';
+}
+function overviewStep(title,subtitle,focus){
+  return '<div class="overview-step" data-focus="'+(focus||'')+'"><strong>'+title+'</strong><small>'+subtitle+'</small></div>';
+}
+function overviewArrow(label,enzyme,focus){
+  return '<div class="overview-arrow" data-focus="'+(focus||'')+'"><b>→</b><small>'+label+'</small><em>'+enzyme+'</em></div>';
+}
+function overviewFlow(parts){
+  return '<div class="overview-track">'+parts.join('')+'</div>';
+}
+function renderOverview(){
+  const map=document.getElementById('overviewMap');
+  map.innerHTML =
+    '<article class="overview-shared"><h2>共通入口：リボース5-リン酸 → PRPP</h2>'+
+    overviewFlow([
+      overviewMetabolite('リボース5-リン酸','ペントースリン酸経路から供給','prps1'),
+      overviewArrow('ATP → AMP','PRPP synthetase（PRPS1）','prps1'),
+      overviewNode('prpp','prps1')
+    ])+
+    '<p class="overview-note">PRPPは活性化リボース。プリン新規合成では環を糖の上に組み立て、プリン塩基のサルベージでは既存の環にリボースリン酸を渡す。ピリミジン新規合成では、先に作った環へPRPP由来の糖を付ける。</p></article>'+
+    '<div class="overview-grid">'+
+      '<article class="overview-route"><h3>① プリン新規合成｜環を糖の上に作る</h3><p class="overview-note">PRPPにグルタミン・グリシン・アスパラギン酸・CO₂・N¹⁰-formyl-THF由来の一炭素単位を順次加え、IMPを作る。</p>'+
+        overviewFlow([overviewNode('prpp','adsl mtx'),overviewArrow('環を順次組み立てる','多段階反応','adsl mtx'),overviewNode('imp','adsl')])+
+        '<div class="overview-step" data-focus="adsl"><strong>ADSLの2つの反応</strong><small>SAICAR → AICAR ／ アデニロコハク酸 → AMP</small></div>'+
+        '<div class="overview-branch-grid">'+
+          '<div class="overview-branch"><div><div class="overview-step" data-focus="adsl"><strong>IMP → AMP</strong><small>アデニロコハク酸経由。GTP・アスパラギン酸を使用。ADSLが最終段階を触媒。</small></div></div>'+overviewNode('amp','adsl')+'</div>'+
+          '<div class="overview-branch"><div><div class="overview-step"><strong>IMP → GMP</strong><small>IMP dehydrogenase → GMP synthetase。ATP・グルタミンを使用。</small></div></div>'+overviewNode('gmp','')+'</div>'+
+        '</div><p class="overview-note">IMPがプリン新規合成の分岐点。AMPとGMPはそれぞれNDP・NTPへリン酸化される。</p></article>'+
+      '<article class="overview-route"><h3>② ピリミジン新規合成｜環を先に作る</h3><p class="overview-note">グルタミン由来窒素・HCO₃⁻・アスパラギン酸からピリミジン環を作り、最後にPRPP由来の糖を付ける。</p>'+
+        overviewFlow([
+          overviewMetabolite('グルタミン + HCO₃⁻ + アスパラギン酸','原料','cad'),
+          overviewArrow('CAD','CPS II → ATCase → DHOase','cad'),
+          overviewNode('dho','cad dhodh'),
+          overviewArrow('酸化','DHODH','dhodh'),
+          overviewNode('oro','dhodh umps'),
+          overviewArrow('+ PRPP','OPRT（UMPS）','umps'),
+          overviewNode('omp','umps'),
+          overviewArrow('脱炭酸','OMP decarboxylase（UMPS）','umps'),
+          overviewNode('ump','umps')
+        ])+
+        '<div class="overview-step" data-focus="umps"><strong>UMP → UDP → UTP → CTP</strong><small>UTPからCTP synthetaseがCTPを作る。ATP・グルタミンを使用。</small></div>'+
+        '<p class="overview-note">ピリミジンは「環を作ってから糖を付ける」。オロト酸＋PRPP→OMP→UMPが重要な接続点。</p></article>'+
+    '</div>'+
+    '<article class="overview-route"><h3>③ サルベージ｜分解でできた塩基・ヌクレオシドを同じプールへ戻す</h3>'+
+      '<div class="overview-subgrid">'+
+        '<div class="overview-subroute"><h4>プリン塩基＋PRPP</h4>'+
+          overviewFlow([overviewNode('ade','aprt'),overviewArrow('+ PRPP','APRT','aprt'),overviewNode('amp','aprt')])+
+          overviewFlow([overviewNode('hyp','hgprt'),overviewArrow('+ PRPP','HGPRT','hgprt'),overviewNode('imp','hgprt')])+
+          overviewFlow([overviewNode('gua','hgprt'),overviewArrow('+ PRPP','HGPRT','hgprt'),overviewNode('gmp','hgprt')])+
+          '<p class="overview-note">APRTはアデニン、HGPRTはヒポキサンチンとグアニンを回収。</p></div>'+
+        '<div class="overview-subroute"><h4>プリンヌクレオシド</h4>'+
+          overviewFlow([overviewNode('adenosine','ada'),overviewArrow('ATP → ADP','ADK','ada'),overviewNode('amp','ada')])+
+          overviewFlow([overviewNode('inosine','pnp'),overviewArrow('Pi','PNP','pnp'),overviewNode('hyp','pnp'),overviewArrow('+ PRPP','HGPRT','hgprt'),overviewNode('imp','hgprt')])+
+          overviewFlow([overviewNode('guanosine','pnp'),overviewArrow('Pi','PNP','pnp'),overviewNode('gua','pnp'),overviewArrow('+ PRPP','HGPRT','hgprt'),overviewNode('gmp','hgprt')])+
+          '<p class="overview-note">アデノシンはADKで直接AMPへ。イノシン・グアノシンはPNPで塩基に戻してからHGPRTで回収。</p></div>'+
+        '<div class="overview-subroute"><h4>ピリミジンヌクレオシド</h4>'+
+          overviewFlow([overviewNode('uridine',''),overviewArrow('ATP → ADP','UCK1/2',''),overviewNode('ump','')])+
+          overviewFlow([overviewNode('cytidine',''),overviewArrow('ATP → ADP','UCK1/2',''),overviewNode('cmp','')])+
+          overviewFlow([overviewNode('thymidine','tk2 tymp'),overviewArrow('ATP → ADP','TK1（細胞質）/ TK2（ミトコンドリア）','tk2'),overviewNode('tmp','tk2')])+
+          overviewFlow([overviewNode('deoxycytidine','tk2'),overviewArrow('ATP → ADP','dCK（細胞質）/ TK2（ミトコンドリア）','tk2'),overviewNode('dcmp','tk2')])+
+          '<p class="overview-note">ピリミジンは主にヌクレオシドをキナーゼでリン酸化。プリン塩基のPRPP直接回収とは入口が異なる。</p></div>'+
+        '<div class="overview-subroute"><h4>ミトコンドリアDNA材料の回収</h4>'+
+          overviewFlow([overviewNode('deoxyadenosine','dguok'),overviewArrow('ATP → ADP','DGUOK','dguok'),overviewNode('damp','dguok')])+
+          overviewFlow([overviewNode('deoxyguanosine','dguok'),overviewArrow('ATP → ADP','DGUOK','dguok'),overviewNode('dgmp','dguok')])+
+          overviewFlow([overviewNode('thymidine','tk2'),overviewArrow('ATP → ADP','TK2','tk2'),overviewNode('tmp','tk2')])+
+          overviewFlow([overviewNode('deoxycytidine','tk2'),overviewArrow('ATP → ADP','TK2 / dCK','tk2'),overviewNode('dcmp','tk2')])+
+          '<p class="overview-note">DGUOKはプリン側、TK2はピリミジン側のミトコンドリアdNTP供給に関与。</p></div>'+
+      '</div></article>'+
+    '<article class="overview-route"><h3>④ 共通ヌクレオチドプール → RNA・DNA</h3>'+
+      '<div class="overview-pool-grid">'+
+        '<div class="overview-pool"><h4>RNAへ</h4><p>NMP → NDP → NTP → RNA</p><p>ATP・GTP・UTP・CTPをRNAポリメラーゼが使用。</p></div>'+
+        '<div class="overview-pool"><h4>DNAへ</h4><p>NDP → dNDP → dNTP → DNA</p><p>リボヌクレオチド還元酵素（RNR）が2′位のOHをHへ変える。</p></div>'+
+      '</div>'+
+      overviewFlow([overviewNode('rib','rnr'),overviewArrow('2′-OH → H','RNR（ヒドロキシウレアで阻害）','rnr'),overviewNode('deox','rnr')])+
+      overviewFlow([overviewNode('dump','ts'),overviewArrow('5,10-メチレンTHF','チミジル酸合成酵素（5-FU由来FdUMPで阻害）','ts mtx'),overviewNode('dtmp','ts')])+
+      '<div class="overview-step" data-focus="mtx"><strong>葉酸回路との接続</strong><small>DHFRがDHF → THFを再生。MTXはTHFを減らし、プリン新規合成とdTMP合成の両方を低下させる。</small></div>'+
+      '<p class="overview-note">リボースの2′位にOHがあればRNA材料、HならDNA材料。dUMP→dTMPはDNA合成に必要なチミン側の分岐。</p></article>'+
+    '<article class="overview-route"><h3>⑤ 分解｜同じヌクレオチドから別の出口へ</h3>'+
+      '<div class="overview-subgrid">'+
+        '<div class="overview-subroute"><h4>プリン分解：尿酸へ</h4>'+
+          overviewFlow([overviewNode('amp',''),overviewArrow('脱リン酸化','5′-ヌクレオチダーゼ',''),overviewNode('adenosine','ada'),overviewArrow('脱アミノ化','ADA','ada'),overviewNode('inosine','pnp'),overviewArrow('糖を外す','PNP','pnp'),overviewNode('hyp','xo'),overviewArrow('酸化','XO / XDH','xo xdh'),overviewNode('xan','xo xdh'),overviewArrow('酸化','XO / XDH','xo xdh'),overviewNode('urate','xo xdh')])+
+          overviewFlow([overviewNode('gmp',''),overviewArrow('脱リン酸化','5′-ヌクレオチダーゼ',''),overviewNode('guanosine','pnp'),overviewArrow('糖を外す','PNP','pnp'),overviewNode('gua','pnp'),overviewArrow('脱アミノ化','グアニンデアミナーゼ',''),overviewNode('xan','xo xdh')])+
+          '<p class="overview-note">プリン環は開裂せず、酸化が進んで尿酸になる。XO阻害薬は最後の2段階を抑える。</p></div>'+
+        '<div class="overview-subroute"><h4>ピリミジン分解：環を開く</h4>'+
+          overviewFlow([overviewNode('ura','dpyd'),overviewArrow('還元・環開裂','DPD（DPYD）など','dpyd'),overviewMetabolite('β-アラニン','ウラシル由来','dpyd')])+
+          overviewFlow([overviewNode('thy','dpyd'),overviewArrow('還元・環開裂','DPD（DPYD）など','dpyd'),overviewMetabolite('β-アミノイソ酪酸','チミン由来','dpyd')])+
+          overviewFlow([overviewNode('thymidine','tymp'),overviewArrow('リン酸分解','TYMP','tymp'),overviewNode('thy','tymp')])+
+          '<p class="overview-note">ピリミジン環は開裂し、β-アラニン／β-アミノイソ酪酸へ。プリンの尿酸産生とは対照的。</p></div>'+
+      '</div></article>';
+}
+function focusOverview(id){
+  const key=OVERVIEW_FOCUS[id]?id:'all';
+  const root=document.getElementById('overviewMap');
+  root.querySelectorAll('[data-focus]').forEach(function(el){
+    const tags=(el.dataset.focus||'').split(' ').filter(Boolean);
+    el.classList.toggle('is-focus',key!=='all'&&tags.includes(key));
+  });
+  document.querySelectorAll('[data-overview-focus]').forEach(function(button){
+    button.setAttribute('aria-pressed',String(button.dataset.overviewFocus===key));
+  });
+  document.getElementById('overviewFocusNote').textContent=OVERVIEW_FOCUS[key].note;
+}
+document.getElementById('overviewFocusControls').innerHTML=
+  '<button type="button" data-overview-focus="all" aria-pressed="true">全体表示</button>'+
+  Object.keys(OVERVIEW_FOCUS).filter(function(key){return key!=='all';}).map(function(key){
+    return '<button type="button" data-overview-focus="'+key+'" aria-pressed="false">'+OVERVIEW_FOCUS[key].label+'</button>';
+  }).join('');
+renderOverview();
+focusOverview('all');
+
+let detail=document.getElementById('detail');document.addEventListener('click',e=>{let b=e.target.closest('button');if(!b)return;if(b.dataset.overviewFocus){focusOverview(b.dataset.overviewFocus);return;}if(b.dataset.tab){document.querySelectorAll('[data-tab]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));document.querySelectorAll('main>section').forEach(x=>x.hidden=x.id!==b.dataset.tab);if(b.dataset.tab!=='overview')closePathway();detail.textContent='構造を選ぶと、原子配置と代謝上の役割を確認できます。'}if(b.dataset.mol){document.querySelectorAll('[data-mol]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));let item=E[b.dataset.mol];detail.textContent=item[0]+' ｜ '+item[4]}});
 
 /* R006 interactive disease-to-pathway diagrams */
 const PATHWAY_DATA = {
@@ -768,10 +961,13 @@ function renderPathwayRow(row,pathId,rowIndex){
 function showPathway(pathId){
   const data=PATHWAY_DATA[pathId];
   if(!data)return;
+  document.querySelectorAll("main>section").forEach(function(section){section.hidden=section.id!=="overview";});
+  document.querySelectorAll("[data-tab]").forEach(function(button){button.setAttribute("aria-pressed",String(button.dataset.tab==="overview"));});
+  focusOverview(pathId);
   const panel=document.getElementById("pathwayPanel");
   document.getElementById("pathwayTitle").textContent=data.title;
   document.getElementById("pathwaySubtitle").textContent=data.subtitle;
-  document.getElementById("pathwayRows").innerHTML=data.rows.map(function(row,i){return renderPathwayRow(row,pathId,i);}).join("");
+  document.getElementById("pathwayRows").innerHTML='<div class="pathway-reuse-note">独立した別図ではなく、下の統合代謝マップを共通の土台として、該当する分子・反応だけを強調しています。反応の前後関係は全体図の中で確認してください。</div>';
   const facts=[
     ["遮断・変化する反応",data.block],
     ["上流で起こること",data.upstream],
@@ -787,6 +983,7 @@ function showPathway(pathId){
 function closePathway(){
   document.getElementById("pathwayPanel").hidden=true;
   document.querySelectorAll("[data-pathway]").forEach(function(button){button.setAttribute("aria-expanded","false");});
+  if(document.getElementById("overviewMap"))focusOverview("all");
 }
 const pathwayMatchers=[
   ["ADSL","adsl"],["HGPRT","hgprt"],["APRT","aprt"],["PRPS1","prps1"],
