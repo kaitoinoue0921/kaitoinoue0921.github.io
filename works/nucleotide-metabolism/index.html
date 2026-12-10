@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nucleotide Metabolism Lab R007</title><style>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nucleotide Metabolism Lab R008</title><style>
 :root{color-scheme:dark;--bg:#0f172a;--ink:#f8fafc;--mut:#94a3b8;--card:#1e293b;--line:#334155;--acc:#38bdf8;--n:#8ac5ff;--o:#ff9696;--p:#fbbf24}*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,sans-serif}main{max-width:1120px;margin:auto;padding:12px}h1{font-size:22px;margin:0}h2{font-size:16px;margin:0 0 8px}h3{font-size:14px;margin:0 0 6px}small{font-size:12px;color:var(--mut)}a{color:var(--acc)}nav{display:flex;gap:6px;position:sticky;top:0;background:var(--bg);padding:8px 0;z-index:2;overflow-x:auto;scrollbar-width:thin}button{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:6px;cursor:pointer}nav button{white-space:nowrap;flex:1 0 auto;min-width:86px;font-size:14px}button[aria-pressed=true]{border-color:var(--acc);background:#0c2a42}button:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:10px 0}.panel h2{font-size:17px;line-height:1.4}.panel p{margin:6px 0 10px}.grid,.three,.five{display:grid;gap:6px;grid-template-columns:repeat(2,minmax(0,1fr))}.three{grid-template-columns:repeat(3,minmax(0,1fr))}.five{grid-template-columns:repeat(5,minmax(0,1fr))}.mol{width:100%;background:#111d30;display:block;text-align:center;padding:5px}.mol svg{display:block;width:100%;height:140px;max-width:230px;margin:auto}.mol.nt svg{height:165px;max-width:380px}.mol b,.mol small{display:block}.mol b{font-size:13px}.node{background:#111d30;padding:8px;text-align:center;border:1px solid var(--line);border-radius:8px;font-weight:600}.arrow{text-align:center;font-size:21px;line-height:1.2;padding:4px;color:var(--mut)}.arrow small{display:block}.detail{border-left:3px solid var(--acc);background:#13263b;padding:9px 12px;border-radius:6px;min-height:50px;margin:7px 0;position:sticky;bottom:0;z-index:3}.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px}details{margin-top:8px}summary{color:var(--acc);cursor:pointer;min-height:40px;padding:8px 0}svg line{stroke:var(--ink);stroke-width:1.9;stroke-linecap:round}svg text{fill:var(--ink);font:600 13px Arial;dominant-baseline:middle;text-anchor:middle;stroke:#111d30;stroke-width:3px;paint-order:stroke}svg .N{fill:var(--n)}svg .O{fill:var(--o)}svg .P{fill:var(--p)}[hidden]{display:none!important}footer{font-size:12px;color:var(--mut);padding:10px 0}@media(max-width:600px){main{padding:8px}.panel{padding:7px}.five{grid-template-columns:repeat(2,minmax(0,1fr))}.three{grid-template-columns:1fr}.mol svg{height:130px}.mol.nt svg{height:145px}.mol b{font-size:13px}nav button{font-size:13px}.detail{font-size:12px}}
 
 .salvage-lead{font-size:15px;line-height:1.65;color:#dbeafe}
@@ -170,16 +170,52 @@
 .overview-nmp-pool .overview-node{min-height:118px}
 .overview-nmp-pool .overview-node .mol{min-height:105px}
 @media(max-width:700px){.overview-nmp-pool{grid-template-columns:repeat(2,minmax(0,1fr))}}
-</style></head><body><main><a href="../biochemistry-atlas/" style="font-size:12px;display:inline-flex;min-height:44px;align-items:center">← Biochemistry Atlas</a><h1>ヌクレオチド代謝</h1><small>BIOCHEMISTRY ATLAS / R007 · 合成・再利用・分解・DNA合成を統合（独立検証前）</small><div class="legend"><span style="color:var(--n)">N 窒素</span><span style="color:var(--o)">O 酸素</span><span style="color:var(--p)">P リン酸</span><span>構造をタップ</span></div><nav aria-label="学習段階"><button data-tab="overview" aria-pressed="true">① 全体像</button><button data-tab="base" aria-pressed="false">② 構造</button><button data-tab="build" aria-pressed="false">③ 合成</button><button data-tab="salvage" aria-pressed="false">④ 再利用</button><button data-tab="break" aria-pressed="false">⑤ 分解</button><button data-tab="dna" aria-pressed="false">⑥ DNA</button><button data-tab="clinical" aria-pressed="false">⑦ 疾患</button></nav>
+
+
+/* R008: clearer learning sequence and reduced first-screen cognitive load */
+.overview-start{border-color:#3b526d}
+.overview-intro-lead{font-size:15px;line-height:1.75;color:#e2e8f0;margin:7px 0 12px!important}
+.overview-principles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:10px 0 12px}
+.overview-principle{display:grid;grid-template-columns:28px minmax(0,1fr);column-gap:7px;row-gap:2px;align-items:center;padding:9px;background:#111d30;border:1px solid var(--line);border-radius:9px}
+.overview-principle span{grid-row:1 / span 2;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#17314b;color:#7dd3fc;font-size:11px;font-weight:800}
+.overview-principle strong{font-size:13px;line-height:1.35}
+.overview-principle small{font-size:11px;line-height:1.4;color:var(--mut)}
+.overview-scroll-hint{margin:8px 0 0!important;font-size:12px;color:#cbd5e1}
+.overview-advanced{margin-top:10px;padding-top:7px;border-top:1px solid var(--line)}
+.overview-advanced>summary{font-size:13px;font-weight:650;min-height:42px;display:flex;align-items:center}
+.overview-advanced[open]{padding-bottom:4px}
+.overview-advanced h3{margin:4px 0 7px;font-size:13px}
+.overview-track{scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;scroll-padding-inline:8px}
+.overview-node,.overview-step,.overview-metabolite{scroll-snap-align:start}
+.overview-track:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.detail[hidden]{display:none!important}
+@media(max-width:700px){
+  .overview-principles{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  .overview-principle{padding:8px 6px}
+  .overview-principle strong{font-size:12px}
+  .overview-principle small{font-size:10px}
+  .overview-intro-lead{font-size:14px}
+}
+</style></head><body><main><a href="../biochemistry-atlas/" style="font-size:12px;display:inline-flex;min-height:44px;align-items:center">← Biochemistry Atlas</a><h1>ヌクレオチド代謝</h1><small>BIOCHEMISTRY ATLAS / R008 · 学習導線を整理（医学的独立検証前）</small><div class="legend"><span style="color:var(--n)">N 窒素</span><span style="color:var(--o)">O 酸素</span><span style="color:var(--p)">P リン酸</span><span>構造をタップ</span></div><nav aria-label="学習段階"><button data-tab="overview" aria-pressed="true">① 全体像</button><button data-tab="base" aria-pressed="false">② 構造</button><button data-tab="build" aria-pressed="false">③ 合成</button><button data-tab="salvage" aria-pressed="false">④ 再利用</button><button data-tab="break" aria-pressed="false">⑤ 分解</button><button data-tab="dna" aria-pressed="false">⑥ DNA</button><button data-tab="clinical" aria-pressed="false">⑦ 疾患</button></nav>
 
 <section id="overview">
-  <div class="panel">
-    <h2>全体像：合成・再利用・分解は同じヌクレオチドプールにつながる</h2>
-    <p>まず共通材料のPRPPからプリン・ピリミジンを作り、サルベージで回収し、RNA・DNA合成へ送る流れを一枚で追います。分解経路は同じ分子から枝分かれする出口として配置しました。</p>
-    <div class="legend"><span>青：合成・供給</span><span>橙：サルベージ</span><span>紫：分解</span><span>黄：DNA前駆体</span><span>構造式をタップすると説明を表示</span></div>
-    <h3 style="margin-top:10px">疾患・薬剤で遮断点を確認</h3>
-    <div class="overview-focus-controls" id="overviewFocusControls"></div>
-    <p class="overview-focus-note" id="overviewFocusNote" aria-live="polite">疾患・薬剤を選ぶと、下の共通経路図の該当反応が強調されます。別の経路図を作らず、同じ反応マップを使います。</p>
+  <div class="panel overview-start">
+    <h2>まずは全体の流れをつかむ</h2>
+    <p class="overview-intro-lead">ヌクレオチド代謝は「材料を作る・回収する・使う・分解する」という4つの流れです。最初は細かい酵素名を覚えず、どこから始まり、どこへ合流するかを確認します。</p>
+    <div class="overview-principles" aria-label="ヌクレオチド代謝の4つの流れ">
+      <div class="overview-principle"><span>01</span><strong>材料を知る</strong><small>塩基・糖・リン酸</small></div>
+      <div class="overview-principle"><span>02</span><strong>新しく作る</strong><small>プリン・ピリミジン合成</small></div>
+      <div class="overview-principle"><span>03</span><strong>回収して使う</strong><small>サルベージ → RNA・DNA</small></div>
+      <div class="overview-principle"><span>04</span><strong>分解する</strong><small>プリン → 尿酸など</small></div>
+    </div>
+    <div class="legend"><span>青：新規合成・供給</span><span>橙：サルベージ</span><span>紫：分解</span><span>黄：DNA前駆体</span><span>構造式を選ぶと下部に説明</span></div>
+    <p class="overview-scroll-hint">図の横長の部分は左右にスクロールできます。上のタブから各段階の詳細にも移動できます。</p>
+    <details class="overview-advanced">
+      <summary>疾患・薬剤から代謝経路の遮断点を確認する（発展）</summary>
+      <h3>疾患・薬剤を選択</h3>
+      <div class="overview-focus-controls" id="overviewFocusControls"></div>
+      <p class="overview-focus-note" id="overviewFocusNote" aria-live="polite">疾患・薬剤を選ぶと、下の共通経路図の該当反応が強調されます。別の経路図を作らず、同じ反応マップを使います。</p>
+    </details>
   </div>
     <div class="panel pathway-panel" id="pathwayPanel" hidden role="region" aria-live="polite" aria-labelledby="pathwayTitle">
     <div class="pathway-head">
@@ -484,7 +520,7 @@
   </div>
 </section>
 
-<div class="detail" id="detail" role="status" aria-live="polite">構造を選ぶと、原子配置と代謝上の役割を確認できます。</div><footer>主経路を表示。分子式は表示しない。骨格式では炭素と炭素上のHを省略し、N・O・Pと置換基を明示。糖・リン酸との結合は模式表示、立体化学は省略。医学教育用・独立検証前。<br>参考：<a href="https://reactome.org/content/detail/R-HSA-74217">Reactome: Purine salvage</a> / <a href="https://reactome.org/content/detail/R-HSA-73614">Reactome: Pyrimidine salvage</a> / <a href="https://www.ncbi.nlm.nih.gov/books/NBK1149/">GeneReviews: HPRT1 Disorders</a> / <a href="https://www.ncbi.nlm.nih.gov/books/NBK100238/">GeneReviews: APRT Deficiency</a></footer></main>
+<div class="detail" id="detail" role="status" aria-live="polite" hidden>構造を選ぶと、原子配置と代謝上の役割を確認できます。</div><footer>主経路を表示。分子式は表示しない。骨格式では炭素と炭素上のHを省略し、N・O・Pと置換基を明示。糖・リン酸との結合は模式表示、立体化学は省略。医学教育用・独立検証前。<br>参考：<a href="https://reactome.org/content/detail/R-HSA-74217">Reactome: Purine salvage</a> / <a href="https://reactome.org/content/detail/R-HSA-73614">Reactome: Pyrimidine salvage</a> / <a href="https://www.ncbi.nlm.nih.gov/books/NBK1149/">GeneReviews: HPRT1 Disorders</a> / <a href="https://www.ncbi.nlm.nih.gov/books/NBK100238/">GeneReviews: APRT Deficiency</a></footer></main>
 <script>
 'use strict';
 const M={
@@ -698,7 +734,7 @@ document.getElementById('overviewFocusControls').innerHTML=
 renderOverview();
 focusOverview('all');
 
-let detail=document.getElementById('detail');document.addEventListener('click',e=>{let b=e.target.closest('button');if(!b)return;if(b.dataset.overviewFocus){focusOverview(b.dataset.overviewFocus);return;}if(b.dataset.tab){document.querySelectorAll('[data-tab]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));document.querySelectorAll('main>section').forEach(x=>x.hidden=x.id!==b.dataset.tab);if(b.dataset.tab!=='overview')closePathway();detail.textContent='構造を選ぶと、原子配置と代謝上の役割を確認できます。'}if(b.dataset.mol){document.querySelectorAll('[data-mol]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));let item=E[b.dataset.mol];detail.textContent=item[0]+' ｜ '+item[4]}});
+let detail=document.getElementById('detail');document.addEventListener('click',e=>{let b=e.target.closest('button');if(!b)return;if(b.dataset.overviewFocus){focusOverview(b.dataset.overviewFocus);return;}if(b.dataset.tab){document.querySelectorAll('[data-tab]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));document.querySelectorAll('main>section').forEach(x=>x.hidden=x.id!==b.dataset.tab);if(b.dataset.tab!=='overview')closePathway();detail.hidden=true;detail.textContent='構造を選ぶと、原子配置と代謝上の役割を確認できます。'}if(b.dataset.mol){document.querySelectorAll('[data-mol]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));let item=E[b.dataset.mol];detail.hidden=false;detail.textContent=item[0]+' ｜ '+item[4]}});
 
 /* R006 interactive disease-to-pathway diagrams */
 const PATHWAY_DATA = {
