@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nucleotide Metabolism Lab R018</title><style>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nucleotide Metabolism Lab R019</title><style>
 :root{color-scheme:dark;--bg:#0f172a;--ink:#f8fafc;--mut:#94a3b8;--card:#1e293b;--line:#334155;--acc:#38bdf8;--n:#8ac5ff;--o:#ff9696;--p:#fbbf24}*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,sans-serif}main{max-width:1120px;margin:auto;padding:12px}h1{font-size:22px;margin:0}h2{font-size:16px;margin:0 0 8px}h3{font-size:14px;margin:0 0 6px}small{font-size:12px;color:var(--mut)}a{color:var(--acc)}nav{display:flex;gap:6px;position:sticky;top:0;background:var(--bg);padding:8px 0;z-index:2;overflow-x:auto;scrollbar-width:thin}button{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:6px;cursor:pointer}nav button{white-space:nowrap;flex:1 0 auto;min-width:86px;font-size:14px}button[aria-pressed=true]{border-color:var(--acc);background:#0c2a42}button:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:10px 0}.panel h2{font-size:17px;line-height:1.4}.panel p{margin:6px 0 10px}.grid,.three,.five{display:grid;gap:6px;grid-template-columns:repeat(2,minmax(0,1fr))}.three{grid-template-columns:repeat(3,minmax(0,1fr))}.five{grid-template-columns:repeat(5,minmax(0,1fr))}.mol{width:100%;background:#111d30;display:block;text-align:center;padding:5px}.mol svg{display:block;width:100%;height:140px;max-width:230px;margin:auto}.mol.nt svg{height:165px;max-width:380px}.mol b,.mol small{display:block}.mol b{font-size:13px}.node{background:#111d30;padding:8px;text-align:center;border:1px solid var(--line);border-radius:8px;font-weight:600}.arrow{text-align:center;font-size:21px;line-height:1.2;padding:4px;color:var(--mut)}.arrow small{display:block}.detail{border-left:3px solid var(--acc);background:#13263b;padding:9px 12px;border-radius:6px;min-height:50px;margin:7px 0;position:sticky;bottom:0;z-index:3}.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px}details{margin-top:8px}summary{color:var(--acc);cursor:pointer;min-height:40px;padding:8px 0}svg line{stroke:var(--ink);stroke-width:1.9;stroke-linecap:round}svg text{fill:var(--ink);font:600 13px Arial;dominant-baseline:middle;text-anchor:middle;stroke:#111d30;stroke-width:3px;paint-order:stroke}svg .N{fill:var(--n)}svg .O{fill:var(--o)}svg .P{fill:var(--p)}[hidden]{display:none!important}footer{font-size:12px;color:var(--mut);padding:10px 0}@media(max-width:600px){main{padding:8px}.panel{padding:7px}.five{grid-template-columns:repeat(2,minmax(0,1fr))}.three{grid-template-columns:1fr}.mol svg{height:130px}.mol.nt svg{height:145px}.mol b{font-size:13px}nav button{font-size:13px}.detail{font-size:12px}}
 
 .salvage-lead{font-size:15px;line-height:1.65;color:#dbeafe}
@@ -494,7 +494,15 @@
 .pool-route-row[data-kind="break"] .pool-route-kind{color:#c4b5fd}
 .pool-route-text strong{display:block;font-size:14px;color:var(--ink);overflow-wrap:anywhere}
 .pool-route-text small{display:block;font-size:12px;color:var(--mut);margin-top:3px}
-</style></head><body><main><a href="../biochemistry-atlas/" style="font-size:12px;display:inline-flex;min-height:44px;align-items:center">← Biochemistry Atlas</a><h1>ヌクレオチド代謝</h1><small>BIOCHEMISTRY ATLAS / R018 · 共通プールから合成・回収・分解を追跡（医学的独立検証前）</small><div class="legend"><span style="color:var(--n)">N 窒素</span><span style="color:var(--o)">O 酸素</span><span style="color:var(--p)">P リン酸</span><span>構造をタップ</span></div><nav aria-label="学習段階"><button data-tab="overview" aria-pressed="true">① 全体像</button><button data-tab="base" aria-pressed="false">② 構造</button><button data-tab="build" aria-pressed="false">③ 合成</button><button data-tab="salvage" aria-pressed="false">④ 再利用</button><button data-tab="break" aria-pressed="false">⑤ 分解</button><button data-tab="dna" aria-pressed="false">⑥ DNA</button><button data-tab="clinical" aria-pressed="false">⑦ 疾患</button></nav>
+
+/* R019: distinguish direct affected reaction from its surrounding pathway. */
+.overview-map .is-blocked{border-color:#fb7185!important;background:#4c1d2b!important;box-shadow:0 0 0 2px #fb718540!important}
+.overview-map .is-blocked::after{content:"遮断・阻害";display:block;font-size:11px;font-weight:800;color:#fda4af;margin-top:5px}
+.overview-map .is-overactive{border-color:#38bdf8!important;background:#15324a!important;box-shadow:0 0 0 2px #38bdf840!important}
+.overview-map .is-overactive::after{content:"過活性";display:block;font-size:11px;font-weight:800;color:#7dd3fc;margin-top:5px}
+.focus-jump{border-color:#38bdf8;color:#bae6fd;margin:8px 0;padding:6px 12px;min-height:44px}
+.overview-map [data-focus]{scroll-margin-top:80px}
+</style></head><body><main><a href="../biochemistry-atlas/" style="font-size:12px;display:inline-flex;min-height:44px;align-items:center">← Biochemistry Atlas</a><h1>ヌクレオチド代謝</h1><small>BIOCHEMISTRY ATLAS / R019 · 疾患から該当反応へ直接移動（医学的独立検証前）</small><div class="legend"><span style="color:var(--n)">N 窒素</span><span style="color:var(--o)">O 酸素</span><span style="color:var(--p)">P リン酸</span><span>構造をタップ</span></div><nav aria-label="学習段階"><button data-tab="overview" aria-pressed="true">① 全体像</button><button data-tab="base" aria-pressed="false">② 構造</button><button data-tab="build" aria-pressed="false">③ 合成</button><button data-tab="salvage" aria-pressed="false">④ 再利用</button><button data-tab="break" aria-pressed="false">⑤ 分解</button><button data-tab="dna" aria-pressed="false">⑥ DNA</button><button data-tab="clinical" aria-pressed="false">⑦ 疾患</button></nav>
 
 <section id="overview">
   <div class="panel overview-start">
@@ -511,7 +519,7 @@
     <details class="overview-advanced">
       <summary>疾患・薬剤から代謝経路の遮断点を確認する（発展）</summary>
       <h3>疾患・薬剤を選択</h3>
-      <div class="overview-focus-controls" id="overviewFocusControls"></div>
+      <div class="overview-focus-controls" id="overviewFocusControls"></div><button type="button" class="focus-jump" data-focus-jump hidden>該当反応へ移動</button>
       <p class="overview-focus-note" id="overviewFocusNote" aria-live="polite">疾患・薬剤を選ぶと、下の共通経路図の該当反応が強調されます。別の経路図を作らず、同じ反応マップを使います。</p>
     </details>
   </div>
@@ -521,11 +529,11 @@
       <button type="button" class="pathway-close" id="pathwayClose">閉じる</button>
     </div>
     <div class="pathway-legend">
-      <span class="legend-block">赤：反応が遮断・阻害</span>
-      <span class="legend-up">橙：上流物質が蓄積・増加</span>
-      <span class="legend-down">青：下流産物が不足</span>
+      <span class="legend-block">赤：直接の遮断・阻害点（表示できる範囲）</span>
+      <span class="legend-up">橙：関連する分子・経路</span>
+      <span class="legend-down">青：過活性の反応</span>
     </div>
-    <div id="pathwayRows"></div>
+    <div id="pathwayRows"></div><button type="button" class="focus-jump" data-focus-jump>該当反応へ移動（複数ある場合は順番に表示）</button>
     <div class="pathway-facts" id="pathwayFacts"></div>
     <p class="pathway-note" id="pathwayNote"></p>
   </div>
@@ -1287,6 +1295,30 @@ function renderOverview(){
           '<p class="overview-note">ピリミジン環は開裂し、β-アラニン／β-アミノイソ酪酸へ。プリンの尿酸産生とは対照的。</p></div>'+
       '</div></article></div></details>';
 }
+
+/* R019: only label direct reactions, not all molecules tagged with the disease. */
+let focusJumpIndex=0;
+function isDirectFocusReaction(el,key){
+ const t=el.textContent;
+ if(key==='adsl')return el.classList.contains('overview-step')&&t.includes('ADSLの2つの反応');
+ if(key==='mtx')return el.classList.contains('overview-step')&&t.includes('DHFRがDHF');
+ if(!el.classList.contains('overview-arrow'))return false;
+ const tokens={prps1:'PRPP synthetase',hgprt:'HGPRT',aprt:'APRT',ada:'ADA',pnp:'PNP',xdh:'XO / XDH',xo:'XO / XDH',cad:'CPS II',dhodh:'DHODH',umps:'UMPS',dpyd:'DPYD',tymp:'TYMP',dguok:'DGUOK',rnr:'RNR',ts:'チミジル酸合成酵素'};
+ if(key==='tk2')return el.querySelector('em')?.textContent.trim()==='TK2';
+ return !!tokens[key]&&t.includes(tokens[key]);
+}
+document.addEventListener('click',function(event){
+ if(!event.target.closest('[data-focus-jump]'))return;
+ const root=document.getElementById('overviewMap');
+ const detail=root.querySelector('.overview-detail-toggle');
+ if(detail)detail.open=true;
+ const direct=[...root.querySelectorAll('.is-blocked,.is-overactive')];
+ const items=direct.length?direct:[...root.querySelectorAll('.is-focus')];
+ if(!items.length)return;
+ const item=items[focusJumpIndex%items.length];focusJumpIndex++;
+ item.scrollIntoView({block:'center',inline:'center',behavior:'smooth'});
+});
+
 function focusOverview(id){
   const key=OVERVIEW_FOCUS[id]?id:'all';
   const detailMap=document.querySelector('.overview-detail-toggle');
@@ -1294,12 +1326,18 @@ function focusOverview(id){
   const root=document.getElementById('overviewMap');
   root.querySelectorAll('[data-focus]').forEach(function(el){
     const tags=(el.dataset.focus||'').split(' ').filter(Boolean);
-    el.classList.toggle('is-focus',key!=='all'&&tags.includes(key));
+    const active=key!=='all'&&tags.includes(key);
+    el.classList.toggle('is-focus',active);
+    const direct=active&&isDirectFocusReaction(el,key);
+    el.classList.toggle('is-blocked',direct&&key!=='prps1');
+    el.classList.toggle('is-overactive',direct&&key==='prps1');
   });
   document.querySelectorAll('[data-overview-focus]').forEach(function(button){
     button.setAttribute('aria-pressed',String(button.dataset.overviewFocus===key));
   });
   document.getElementById('overviewFocusNote').textContent=OVERVIEW_FOCUS[key].note;
+  focusJumpIndex=0;
+  document.querySelectorAll('[data-focus-jump]').forEach(b=>b.hidden=key==='all');
 }
 document.getElementById('overviewFocusControls').innerHTML=
   '<button type="button" data-overview-focus="all" aria-pressed="true">全体表示</button>'+
