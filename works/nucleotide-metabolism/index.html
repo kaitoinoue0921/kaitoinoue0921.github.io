@@ -163,6 +163,13 @@
 .overview-note{font-size:13px;line-height:1.6;color:#cbd5e1;margin:6px 0 0}
 .pathway-reuse-note{padding:10px;border-radius:8px;background:#13263b;border-left:3px solid var(--acc);font-size:13px;line-height:1.6}
 @media(max-width:700px){.overview-grid,.overview-subgrid,.overview-pool-grid{grid-template-columns:1fr}.overview-branch-grid{grid-template-columns:1fr}.overview-branch{grid-template-columns:minmax(0,1fr) 120px}.overview-shared,.overview-route{padding:9px}.overview-track{margin:0 -4px}.overview-focus-controls button{flex:1 0 auto}}
+
+.overview-join{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;padding:8px;background:#14243a;border:1px solid var(--line);border-radius:9px;font-size:13px}
+.overview-join strong{color:#7dd3fc;font-size:15px}
+.overview-nmp-pool{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:8px 0}
+.overview-nmp-pool .overview-node{min-height:118px}
+.overview-nmp-pool .overview-node .mol{min-height:105px}
+@media(max-width:700px){.overview-nmp-pool{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style></head><body><main><a href="../biochemistry-atlas/" style="font-size:12px;display:inline-flex;min-height:44px;align-items:center">← Biochemistry Atlas</a><h1>ヌクレオチド代謝</h1><small>BIOCHEMISTRY ATLAS / R007 · 合成・再利用・分解・DNA合成を統合（独立検証前）</small><div class="legend"><span style="color:var(--n)">N 窒素</span><span style="color:var(--o)">O 酸素</span><span style="color:var(--p)">P リン酸</span><span>構造をタップ</span></div><nav aria-label="学習段階"><button data-tab="overview" aria-pressed="true">① 全体像</button><button data-tab="base" aria-pressed="false">② 構造</button><button data-tab="build" aria-pressed="false">③ 合成</button><button data-tab="salvage" aria-pressed="false">④ 再利用</button><button data-tab="break" aria-pressed="false">⑤ 分解</button><button data-tab="dna" aria-pressed="false">⑥ DNA</button><button data-tab="clinical" aria-pressed="false">⑦ 疾患</button></nav>
 
 <section id="overview">
@@ -627,7 +634,7 @@ function renderOverview(){
           overviewFlow([overviewNode('gua','hgprt'),overviewArrow('+ PRPP','HGPRT','hgprt'),overviewNode('gmp','hgprt')])+
           '<p class="overview-note">APRTはアデニン、HGPRTはヒポキサンチンとグアニンを回収。</p></div>'+
         '<div class="overview-subroute"><h4>プリンヌクレオシド</h4>'+
-          overviewFlow([overviewNode('adenosine','ada'),overviewArrow('ATP → ADP','ADK','ada'),overviewNode('amp','ada')])+
+          overviewFlow([overviewNode('adenosine',''),overviewArrow('ATP → ADP','ADK',''),overviewNode('amp','')])+
           overviewFlow([overviewNode('inosine','pnp'),overviewArrow('Pi','PNP','pnp'),overviewNode('hyp','pnp'),overviewArrow('+ PRPP','HGPRT','hgprt'),overviewNode('imp','hgprt')])+
           overviewFlow([overviewNode('guanosine','pnp'),overviewArrow('Pi','PNP','pnp'),overviewNode('gua','pnp'),overviewArrow('+ PRPP','HGPRT','hgprt'),overviewNode('gmp','hgprt')])+
           '<p class="overview-note">アデノシンはADKで直接AMPへ。イノシン・グアノシンはPNPで塩基に戻してからHGPRTで回収。</p></div>'+
@@ -644,16 +651,21 @@ function renderOverview(){
           overviewFlow([overviewNode('deoxycytidine','tk2'),overviewArrow('ATP → ADP','TK2 / dCK','tk2'),overviewNode('dcmp','tk2')])+
           '<p class="overview-note">DGUOKはプリン側、TK2はピリミジン側のミトコンドリアdNTP供給に関与。</p></div>'+
       '</div></article>'+
-    '<article class="overview-route"><h3>④ 共通ヌクレオチドプール → RNA・DNA</h3>'+
+    '<article class="overview-route"><h3>④ 合成・サルベージの合流点：共通NMPプール</h3>'+
+      '<div class="overview-join"><span>de novo 合成</span><b>↘</b><strong>AMP・GMP・CMP・UMP</strong><b>↗</b><span>サルベージ</span></div>'+
+      '<div class="overview-nmp-pool">'+overviewNode('amp','')+overviewNode('gmp','')+overviewNode('cmp','')+overviewNode('ump','')+'</div>'+
+      overviewFlow([overviewMetabolite('NMP','AMP / GMP / CMP / UMP',''),overviewArrow('ATP → ADP','NMP kinase',''),overviewMetabolite('NDP','ADP / GDP / CDP / UDP',''),overviewArrow('ATP → ADP','NDP kinase',''),overviewMetabolite('NTP','ATP / GTP / CTP / UTP','')])+
+      '<p class="overview-note">新規合成でもサルベージでも、同じAMP・GMP・CMP・UMPへ合流します。NMP→NDP→NTPのリン酸化後、RNA合成やDNA前駆体合成に使われます。</p></article>'+
+    '<article class="overview-route"><h3>⑤ 共通ヌクレオチドプール → RNA・DNA</h3>'+
       '<div class="overview-pool-grid">'+
-        '<div class="overview-pool"><h4>RNAへ</h4><p>NMP → NDP → NTP → RNA</p><p>ATP・GTP・UTP・CTPをRNAポリメラーゼが使用。</p></div>'+
+        '<div class="overview-pool"><h4>RNAへ</h4><p>NTP → RNA</p><p>ATP・GTP・UTP・CTPをRNAポリメラーゼが使用。</p></div>'+
         '<div class="overview-pool"><h4>DNAへ</h4><p>NDP → dNDP → dNTP → DNA</p><p>リボヌクレオチド還元酵素（RNR）が2′位のOHをHへ変える。</p></div>'+
       '</div>'+
       overviewFlow([overviewNode('rib','rnr'),overviewArrow('2′-OH → H','RNR（ヒドロキシウレアで阻害）','rnr'),overviewNode('deox','rnr')])+
       overviewFlow([overviewNode('dump','ts'),overviewArrow('5,10-メチレンTHF','チミジル酸合成酵素（5-FU由来FdUMPで阻害）','ts mtx'),overviewNode('dtmp','ts')])+
       '<div class="overview-step" data-focus="mtx"><strong>葉酸回路との接続</strong><small>DHFRがDHF → THFを再生。MTXはTHFを減らし、プリン新規合成とdTMP合成の両方を低下させる。</small></div>'+
       '<p class="overview-note">リボースの2′位にOHがあればRNA材料、HならDNA材料。dUMP→dTMPはDNA合成に必要なチミン側の分岐。</p></article>'+
-    '<article class="overview-route"><h3>⑤ 分解｜同じヌクレオチドから別の出口へ</h3>'+
+    '<article class="overview-route"><h3>⑥ 分解｜同じヌクレオチドから別の出口へ</h3>'+
       '<div class="overview-subgrid">'+
         '<div class="overview-subroute"><h4>プリン分解：尿酸へ</h4>'+
           overviewFlow([overviewNode('amp',''),overviewArrow('脱リン酸化','5′-ヌクレオチダーゼ',''),overviewNode('adenosine','ada'),overviewArrow('脱アミノ化','ADA','ada'),overviewNode('inosine','pnp'),overviewArrow('糖を外す','PNP','pnp'),overviewNode('hyp','xo'),overviewArrow('酸化','XO / XDH','xo xdh'),overviewNode('xan','xo xdh'),overviewArrow('酸化','XO / XDH','xo xdh'),overviewNode('urate','xo xdh')])+
@@ -662,7 +674,7 @@ function renderOverview(){
         '<div class="overview-subroute"><h4>ピリミジン分解：環を開く</h4>'+
           overviewFlow([overviewNode('ura','dpyd'),overviewArrow('還元・環開裂','DPD（DPYD）など','dpyd'),overviewMetabolite('β-アラニン','ウラシル由来','dpyd')])+
           overviewFlow([overviewNode('thy','dpyd'),overviewArrow('還元・環開裂','DPD（DPYD）など','dpyd'),overviewMetabolite('β-アミノイソ酪酸','チミン由来','dpyd')])+
-          overviewFlow([overviewNode('thymidine','tymp'),overviewArrow('リン酸分解','TYMP','tymp'),overviewNode('thy','tymp')])+
+          overviewFlow([overviewNode('thymidine','tymp'),overviewArrow('ホスホロリシス（Pi）','TYMP','tymp'),overviewNode('thy','tymp')])+
           '<p class="overview-note">ピリミジン環は開裂し、β-アラニン／β-アミノイソ酪酸へ。プリンの尿酸産生とは対照的。</p></div>'+
       '</div></article>';
 }
