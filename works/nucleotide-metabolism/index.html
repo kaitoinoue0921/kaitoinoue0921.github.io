@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nucleotide Metabolism Lab R004</title><style>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nucleotide Metabolism Lab R005</title><style>
 :root{color-scheme:dark;--bg:#0f172a;--ink:#f8fafc;--mut:#94a3b8;--card:#1e293b;--line:#334155;--acc:#38bdf8;--n:#8ac5ff;--o:#ff9696;--p:#fbbf24}*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,sans-serif}main{max-width:1120px;margin:auto;padding:12px}h1{font-size:22px;margin:0}h2{font-size:16px;margin:0 0 8px}h3{font-size:14px;margin:0 0 6px}small{font-size:12px;color:var(--mut)}a{color:var(--acc)}nav{display:flex;gap:6px;position:sticky;top:0;background:var(--bg);padding:8px 0;z-index:2;overflow-x:auto;scrollbar-width:thin}button{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:6px;cursor:pointer}nav button{white-space:nowrap;flex:1 0 auto;min-width:86px;font-size:14px}button[aria-pressed=true]{border-color:var(--acc);background:#0c2a42}button:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:10px 0}.panel h2{font-size:17px;line-height:1.4}.panel p{margin:6px 0 10px}.grid,.three,.five{display:grid;gap:6px;grid-template-columns:repeat(2,minmax(0,1fr))}.three{grid-template-columns:repeat(3,minmax(0,1fr))}.five{grid-template-columns:repeat(5,minmax(0,1fr))}.mol{width:100%;background:#111d30;display:block;text-align:center;padding:5px}.mol svg{display:block;width:100%;height:140px;max-width:230px;margin:auto}.mol.nt svg{height:165px;max-width:380px}.mol b,.mol small{display:block}.mol b{font-size:13px}.node{background:#111d30;padding:8px;text-align:center;border:1px solid var(--line);border-radius:8px;font-weight:600}.arrow{text-align:center;font-size:21px;line-height:1.2;padding:4px;color:var(--mut)}.arrow small{display:block}.detail{border-left:3px solid var(--acc);background:#13263b;padding:9px 12px;border-radius:6px;min-height:50px;margin:7px 0;position:sticky;bottom:0;z-index:3}.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px}details{margin-top:8px}summary{color:var(--acc);cursor:pointer;min-height:40px;padding:8px 0}svg line{stroke:var(--ink);stroke-width:1.9;stroke-linecap:round}svg text{fill:var(--ink);font:600 13px Arial;dominant-baseline:middle;text-anchor:middle;stroke:#111d30;stroke-width:3px;paint-order:stroke}svg .N{fill:var(--n)}svg .O{fill:var(--o)}svg .P{fill:var(--p)}[hidden]{display:none!important}footer{font-size:12px;color:var(--mut);padding:10px 0}@media(max-width:600px){main{padding:8px}.panel{padding:7px}.five{grid-template-columns:repeat(2,minmax(0,1fr))}.three{grid-template-columns:1fr}.mol svg{height:130px}.mol.nt svg{height:145px}.mol b{font-size:13px}nav button{font-size:13px}.detail{font-size:12px}}
 
 .salvage-lead{font-size:15px;line-height:1.65;color:#dbeafe}
@@ -54,7 +54,27 @@
   .route-equation{font-size:13px}
   .final-flow{flex-direction:column}.final-flow b{transform:rotate(90deg)}
 }
-</style></head><body><main><a href="../biochemistry-atlas/" style="font-size:12px;display:inline-flex;min-height:44px;align-items:center">← Biochemistry Atlas</a><h1>ヌクレオチド代謝</h1><small>BIOCHEMISTRY ATLAS / R004 · 独立検証前（unverified）</small><div class="legend"><span style="color:var(--n)">N 窒素</span><span style="color:var(--o)">O 酸素</span><span style="color:var(--p)">P リン酸</span><span>構造をタップ</span></div><nav aria-label="学習段階"><button data-tab="base" aria-pressed="true">① 構造</button><button data-tab="build" aria-pressed="false">② 合成</button><button data-tab="salvage" aria-pressed="false">③ 再利用</button><button data-tab="break" aria-pressed="false">④ 分解</button><button data-tab="dna" aria-pressed="false">⑤ DNA</button></nav>
+
+.disease-lead{font-size:14px;line-height:1.7;color:#dbeafe}
+.disease-chain{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin:12px 0}
+.disease-chain span{background:#111d30;border:1px solid #38516f;border-radius:8px;padding:8px 11px;font-weight:650}
+.disease-chain b{color:#7dd3fc;font-size:18px}
+.disease-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.disease-card{background:#111d30;border:1px solid var(--line);border-radius:10px;padding:11px;min-width:0}
+.disease-card h3{font-size:15px;color:#7dd3fc;margin:0 0 8px}
+.disease-tag{display:inline-block;font-size:11px;color:#bfdbfe;background:#17314b;border:1px solid #38516f;border-radius:99px;padding:2px 8px;margin-bottom:6px}
+.disease-block,.disease-result{border-radius:7px;padding:8px 9px;margin:7px 0;font-size:13px;line-height:1.55}
+.disease-block{background:#1b2b43}
+.disease-result{background:#172c2d;border-left:3px solid #4ade80}
+.disease-block strong,.disease-result strong{display:block;color:#cbd5e1;font-size:11px;margin-bottom:2px}
+.disease-card p{font-size:13px;line-height:1.65;margin:7px 0}
+.disease-card .exam{border-left:3px solid var(--acc);padding:7px 9px;background:#13263b;border-radius:5px;color:#dbeafe}
+.disease-note{border-left:3px solid #fbbf24;background:#332b18;border-radius:6px;padding:9px 11px;margin:10px 0;font-size:13px;line-height:1.65}
+.disease-sources{font-size:13px;line-height:1.8;padding-left:20px}
+.disease-sources li{margin:3px 0}
+@media(max-width:600px){.disease-grid{grid-template-columns:1fr}.disease-chain{flex-direction:column}.disease-chain b{transform:rotate(90deg)}.disease-card{padding:10px}}
+
+</style></head><body><main><a href="../biochemistry-atlas/" style="font-size:12px;display:inline-flex;min-height:44px;align-items:center">← Biochemistry Atlas</a><h1>ヌクレオチド代謝</h1><small>BIOCHEMISTRY ATLAS / R005 · 疾患対応表を追加（独立検証前）</small><div class="legend"><span style="color:var(--n)">N 窒素</span><span style="color:var(--o)">O 酸素</span><span style="color:var(--p)">P リン酸</span><span>構造をタップ</span></div><nav aria-label="学習段階"><button data-tab="base" aria-pressed="true">① 構造</button><button data-tab="build" aria-pressed="false">② 合成</button><button data-tab="salvage" aria-pressed="false">③ 再利用</button><button data-tab="break" aria-pressed="false">④ 分解</button><button data-tab="dna" aria-pressed="false">⑤ DNA</button><button data-tab="clinical" aria-pressed="false">⑥ 疾患</button></nav>
 <section id="base"><div class="panel"><h2>プリン：2環 / ピリミジン：1環</h2><div class="grid" id="core"></div><div class="five" id="bases" style="margin-top:6px"></div></div><div class="panel"><h2>塩基 → ヌクレオシド → ヌクレオチド</h2><div class="three" id="adenosine"></div><div class="grid" id="sugars" style="margin-top:8px"></div></div></section>
 <section id="build" hidden><div class="panel"><h2>共通材料：PRPP（活性化リボース）</h2><div id="prpp" style="max-width:360px;margin:auto"></div><div class="grid"><div><h3>プリン：糖の上に環を作る</h3><div class="node">PRPP</div><div class="arrow">↓<small>多段階反応</small></div><div id="imp"></div><div class="arrow">↙　↘</div><div class="grid" id="ampgmp"></div></div><div><h3>ピリミジン：環を先に作る</h3><div class="node">グルタミン・CO₂・アスパラギン酸</div><div class="arrow">↓<small>多段階反応</small></div><div id="oro"></div><div class="arrow">↓<small>＋ PRPP（OMP経由）</small></div><div id="ump"></div><div class="arrow">↓</div><div class="node">UDP → UTP → CTP</div></div></div></div></section>
 
@@ -114,6 +134,230 @@
 
 <section id="break" hidden><div class="panel"><h2>プリン分解：酸素が増える</h2><div class="grid"><div class="node">AMP → アデノシン → イノシン<br><small>IMP → イノシン</small></div><div class="node">GMP → グアノシン</div></div><div class="grid"><div class="arrow">↓<small>糖が外れる</small></div><div class="arrow">↓<small>糖が外れる</small></div></div><div class="grid" id="start"></div><div class="grid"><div class="arrow">↓<small>C2を酸化</small></div><div class="arrow">↙<small>NH₂ → O</small></div></div><div id="xan" style="max-width:230px;margin:auto"></div><div class="arrow">↓<small>C8を酸化</small></div><div id="urate" style="max-width:230px;margin:auto"></div><details><summary>酵素・薬剤・疾患</summary>ヒポキサンチン → キサンチン → 尿酸：キサンチン酸化還元酵素。アロプリノールが阻害。尿酸塩結晶は痛風に関連。</details></div><div class="panel"><h2>ピリミジン分解：環が開く</h2><div class="node">ウラシル → β-アラニン<br>チミン → β-アミノイソ酪酸</div></div></section>
 <section id="dna" hidden><div class="panel"><h2>RNAの材料からDNAの材料へ</h2><div class="grid" id="dnagrid"></div><div class="node">NDP → dNDP（RNR）</div><small>2′位のOH → H。ヒドロキシウレアで阻害。</small></div><div class="panel"><h2>チミンの合成：C5位にメチル基</h2><div class="grid" id="thymine"></div><div class="node">dUMP → dTMP</div><details><summary>酵素・薬剤</summary>チミジル酸合成酵素：5,10-メチレンTHFから一炭素単位を供給。5-FUの代謝物FdUMPが阻害。MTXはDHFRを阻害。</details></div></section>
+
+<section id="clinical" hidden>
+  <div class="panel">
+    <h2>経路遮断と疾患：どこで止まると何が起こる？</h2>
+    <p class="disease-lead">代謝経路は「酵素が働かない」だけでなく、上流物質の蓄積・下流産物の不足・別経路への流入によって病態が決まる。各カードは、遮断点から代謝変化、疾患、臨床像までを一続きで確認する。</p>
+    <div class="disease-chain"><span>酵素・経路の障害</span><b>→</b><span>基質↑／産物↓</span><b>→</b><span>細胞・臓器の障害</span><b>→</b><span>疾患・症状</span></div>
+    <div class="disease-note"><strong>読み方：</strong>遺伝性の酵素欠損、部分的な機能低下、薬剤による阻害は同じではない。薬剤阻害は治療目的で利用されることもあり、遺伝性疾患と分けて整理する。</div>
+  </div>
+
+  <div class="panel">
+    <h2>1. プリン新規合成・サルベージ</h2>
+    <div class="disease-grid">
+      <article class="disease-card">
+        <span class="disease-tag">de novo purine synthesis</span>
+        <h3>ADSL欠損症（アデニロコハク酸リアーゼ欠損症）</h3>
+        <div class="disease-block"><strong>遮断点</strong>SAICAR → AICAR、およびアデニロコハク酸 → AMP の2反応。</div>
+        <div class="disease-result"><strong>代謝変化</strong>SAICAr・succinyladenosine（succinylpurines）が体液中に蓄積し、プリン新規合成が障害される。</div>
+        <p><strong>疾患・症状：</strong>発達遅滞、筋緊張低下、小頭症、てんかん、行動面の特徴を呈する神経代謝疾患。</p>
+        <p class="exam"><strong>手掛かり：</strong>乳幼児期からの神経症状＋尿・髄液などでsuccinylpurinesを検出。</p>
+      </article>
+      <article class="disease-card">
+        <span class="disease-tag">purine salvage</span>
+        <h3>HGPRT欠損症：Lesch–Nyhan症候群</h3>
+        <div class="disease-block"><strong>遮断点</strong>ヒポキサンチン → IMP、グアニン → GMP（HGPRT反応）。</div>
+        <div class="disease-result"><strong>代謝変化</strong>IMP・GMP↓、PRPP↑ → プリン新規合成↑ → 尿酸産生↑。</div>
+        <p><strong>疾患・症状：</strong>重症型では高尿酸血症、尿路結石・痛風に加え、ジストニアなどの神経症状や自傷行為を認める。</p>
+        <p class="exam"><strong>手掛かり：</strong>高尿酸血症＋神経症状・自傷行為。部分欠損では高尿酸血症・痛風が主体となり、Kelley–Seegmiller型などの表現型をとる。</p>
+      </article>
+      <article class="disease-card">
+        <span class="disease-tag">purine salvage</span>
+        <h3>APRT欠損症</h3>
+        <div class="disease-block"><strong>遮断点</strong>アデニン + PRPP → AMP（APRT反応）。</div>
+        <div class="disease-result"><strong>代謝変化</strong>再利用されないアデニンが代謝され、難溶性の2,8-ジヒドロキシアデニン（2,8-DHA）が増加。</div>
+        <p><strong>疾患・症状：</strong>2,8-DHA結石、結晶性腎症、急性腎障害、進行性慢性腎臓病。</p>
+        <p class="exam"><strong>手掛かり：</strong>尿酸結石と誤認されることがある。結石の主成分は尿酸ではなく2,8-DHA。</p>
+      </article>
+      <article class="disease-card">
+        <span class="disease-tag">逆に流量が増える例</span>
+        <h3>PRPP synthetase（PRPS1）過活性</h3>
+        <div class="disease-block"><strong>障害の方向</strong>遮断ではなく、リボース5-リン酸 → PRPP の反応が過剰になる。</div>
+        <div class="disease-result"><strong>代謝変化</strong>PRPP↑ → プリン新規合成↑ → 尿酸・尿中尿酸↑。</div>
+        <p><strong>疾患・症状：</strong>高尿酸血症、尿路結石、若年発症痛風。重症型では発達遅滞、感音難聴、筋緊張低下、運動失調を伴う。</p>
+        <p class="exam"><strong>手掛かり：</strong>「代謝経路の異常＝必ず低下」ではない。律速・調節点の過活性でも疾患になる。</p>
+      </article>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>2. プリン分解：免疫不全・尿酸低下</h2>
+    <div class="disease-grid">
+      <article class="disease-card">
+        <span class="disease-tag">purine degradation</span>
+        <h3>ADA欠損症（アデノシンデアミナーゼ欠損症）</h3>
+        <div class="disease-block"><strong>遮断点</strong>アデノシン → イノシン、デオキシアデノシン → デオキシイノシン。</div>
+        <div class="disease-result"><strong>代謝変化</strong>デオキシアデノシン・dATP↑。dATPがリボヌクレオチド還元酵素（RNR）を阻害し、DNA合成が障害される。</div>
+        <p><strong>疾患・症状：</strong>ADA-SCID。T・B・NK細胞が障害され、乳児期から重篤な反復感染を起こす。</p>
+        <p class="exam"><strong>手掛かり：</strong>プリン分解異常なのに、dATP蓄積を介してDNA合成とリンパ球成熟が障害される。</p>
+      </article>
+      <article class="disease-card">
+        <span class="disease-tag">purine degradation</span>
+        <h3>PNP欠損症（プリンヌクレオシドホスホリラーゼ欠損症）</h3>
+        <div class="disease-block"><strong>遮断点</strong>イノシン → ヒポキサンチン、グアノシン → グアニン（PNP反応）。</div>
+        <div class="disease-result"><strong>代謝変化</strong>デオキシグアノシン由来のdGTPなどが蓄積し、特にT細胞系に毒性を示す。</div>
+        <p><strong>疾患・症状：</strong>T細胞優位の免疫不全。反復感染を起こし、重症例では複合免疫不全の表現型をとる。</p>
+        <p class="exam"><strong>手掛かり：</strong>ADA欠損症は広範なリンパ球障害、PNP欠損症はT細胞障害が目立つ。</p>
+      </article>
+      <article class="disease-card">
+        <span class="disease-tag">purine degradation</span>
+        <h3>キサンチン尿症（XDH / MOCOS関連）</h3>
+        <div class="disease-block"><strong>遮断点</strong>ヒポキサンチン → キサンチン → 尿酸（キサンチン酸化還元酵素）。</div>
+        <div class="disease-result"><strong>代謝変化</strong>キサンチン↑、尿酸↓（血中・尿中尿酸が著しく低値）。</div>
+        <p><strong>疾患・症状：</strong>キサンチン結石・尿路結石、腎障害。無症状のこともある。</p>
+        <p class="exam"><strong>手掛かり：</strong>痛風とは逆に尿酸が低い。結石成分はキサンチン。</p>
+      </article>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>3. ピリミジン新規合成</h2>
+    <div class="disease-grid">
+      <article class="disease-card">
+        <span class="disease-tag">de novo pyrimidine synthesis</span>
+        <h3>CAD欠損症</h3>
+        <div class="disease-block"><strong>遮断点</strong>CADが担うカルバモイルリン酸合成酵素II・アスパラギン酸トランスカルバモイラーゼ・ジヒドロオロターゼの反応。</div>
+        <div class="disease-result"><strong>代謝変化</strong>ピリミジン新規合成↓ → UMPなどの供給不足。</div>
+        <p><strong>疾患・症状：</strong>発達遅滞、難治性てんかん、赤血球異形成を伴う貧血など。ウリジンのサルベージで迂回できる病態がある。</p>
+        <p class="exam"><strong>手掛かり：</strong>てんかん＋発達遅滞＋貧血。CAD欠損症はウリジン補充に反応する例が報告されている。</p>
+      </article>
+      <article class="disease-card">
+        <span class="disease-tag">de novo pyrimidine synthesis / mitochondria</span>
+        <h3>DHODH機能低下：Miller症候群</h3>
+        <div class="disease-block"><strong>遮断点</strong>ジヒドロオロト酸 → オロト酸（DHODH反応）。</div>
+        <div class="disease-result"><strong>代謝変化</strong>ピリミジン新規合成の一段階が障害される。疾患関連変異では残存酵素活性を認めることが多い。</div>
+        <p><strong>疾患・症状：</strong>Miller症候群（肢後軸性顔面骨異形成）。小顎、口唇口蓋裂、頬骨低形成、尺骨・腓骨や第5指・趾などの四肢形成異常。</p>
+        <p class="exam"><strong>手掛かり：</strong>ピリミジン合成酵素の異常が、顔面・四肢の先天奇形と関連する。発生機序の詳細は未解明。</p>
+      </article>
+      <article class="disease-card">
+        <span class="disease-tag">de novo pyrimidine synthesis</span>
+        <h3>UMPS欠損症：遺伝性オロト酸尿症</h3>
+        <div class="disease-block"><strong>遮断点</strong>オロト酸 → OMP → UMP（UMPSの2つの酵素活性）。</div>
+        <div class="disease-result"><strong>代謝変化</strong>オロト酸↑、UMP・下流ピリミジンヌクレオチド↓。</div>
+        <p><strong>疾患・症状：</strong>巨赤芽球性貧血、成長障害、発達遅滞、感染反復など。</p>
+        <p class="exam"><strong>鑑別：</strong>OTC欠損症でも尿中オロト酸は増えるが、OTC欠損症では高アンモニア血症を伴う。UMPS欠損症では高アンモニア血症を基本所見としない。</p>
+      </article>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>4. ピリミジン分解</h2>
+    <div class="disease-grid">
+      <article class="disease-card">
+        <span class="disease-tag">pyrimidine degradation / pharmacogenetics</span>
+        <h3>DPYD欠損症（DPD欠損症）</h3>
+        <div class="disease-block"><strong>遮断点</strong>ウラシル・チミンの分解初段階（ジヒドロピリミジンデヒドロゲナーゼ）。</div>
+        <div class="disease-result"><strong>代謝変化</strong>ピリミジン分解↓。5-FU・カペシタビンを十分に分解できず、薬剤曝露が過剰になる。</div>
+        <p><strong>臨床上の問題：</strong>フルオロピリミジン系薬剤の重篤な毒性。口内炎・消化管粘膜障害、下痢、好中球減少、血小板減少、神経毒性など。</p>
+        <p class="exam"><strong>手掛かり：</strong>5-FU投与後の予想外に強い粘膜障害・骨髄抑制。先天性の重度欠損では神経発達症状を伴うこともある。</p>
+      </article>
+      <article class="disease-card">
+        <span class="disease-tag">pyrimidine degradation / mtDNA maintenance</span>
+        <h3>TYMP欠損症：MNGIE</h3>
+        <div class="disease-block"><strong>遮断点</strong>チミジン → チミン（チミジンホスホリラーゼ）。</div>
+        <div class="disease-result"><strong>代謝変化</strong>チミジン・デオキシウリジン↑ → ミトコンドリアdNTPプールの不均衡 → mtDNAの欠乏・多重欠失。</div>
+        <p><strong>疾患・症状：</strong>MNGIE（ミトコンドリア神経胃腸脳症）。消化管運動障害、著明なやせ、末梢神経障害、外眼筋麻痺、白質脳症など。</p>
+        <p class="exam"><strong>手掛かり：</strong>消化管症状＋末梢神経障害＋眼筋麻痺。核DNAよりもmtDNAの維持障害が中心。</p>
+      </article>
+    </div>
+    <details><summary>その他の希少なピリミジン分解異常</summary>
+      <p>DPYS（ジヒドロピリミジナーゼ）欠損ではジヒドロウラシル・ジヒドロチミン、UPB1（β-ウレイドプロピオナーゼ）欠損ではウレイドプロピオン酸・ウレイドイソ酪酸が蓄積する。臨床像は幅があり、無症状例から神経発達症状まで一定しない。</p>
+    </details>
+  </div>
+
+  <div class="panel">
+    <h2>5. ミトコンドリアDNAのヌクレオチド・サルベージ</h2>
+    <div class="disease-grid">
+      <article class="disease-card">
+        <span class="disease-tag">mitochondrial pyrimidine salvage</span>
+        <h3>TK2欠損症</h3>
+        <div class="disease-block"><strong>遮断点</strong>ミトコンドリア内でのデオキシチミジン・デオキシシチジンのリン酸化（TK2）。</div>
+        <div class="disease-result"><strong>代謝変化</strong>ミトコンドリア内のdNTP供給↓ → mtDNAコピー数低下・維持障害。</div>
+        <p><strong>疾患・症状：</strong>TK2関連ミトコンドリアDNA維持異常（ミオパチー型）。筋力低下、筋緊張低下、運動機能の退行、呼吸不全など。</p>
+        <p class="exam"><strong>手掛かり：</strong>進行性筋力低下＋mtDNA depletion。乳児発症から成人発症まで幅がある。</p>
+      </article>
+      <article class="disease-card">
+        <span class="disease-tag">mitochondrial purine salvage</span>
+        <h3>DGUOK欠損症</h3>
+        <div class="disease-block"><strong>遮断点</strong>ミトコンドリア内でのデオキシアデノシン・デオキシグアノシンのリン酸化（DGUOK）。</div>
+        <div class="disease-result"><strong>代謝変化</strong>ミトコンドリアのプリンdNTP供給↓ → mtDNA depletion。</div>
+        <p><strong>疾患・症状：</strong>肝脳型ミトコンドリアDNA枯渇症候群。肝障害・胆汁うっ滞、筋緊張低下、眼振、発達遅滞、乳酸アシドーシスなど。</p>
+        <p class="exam"><strong>手掛かり：</strong>乳児期からの肝障害＋神経症状。TK2欠損症は筋症状が前景に出やすい。</p>
+      </article>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>6. 薬剤で代謝を遮断する場合</h2>
+    <div class="disease-grid">
+      <article class="disease-card">
+        <span class="disease-tag">薬剤阻害 / DNA precursor</span>
+        <h3>ヒドロキシウレア：RNR阻害</h3>
+        <div class="disease-block"><strong>遮断点</strong>NDP → dNDP（リボヌクレオチド還元酵素）。</div>
+        <div class="disease-result"><strong>代謝変化</strong>dNTP供給↓ → DNA合成・S期進行を抑制。</div>
+        <p><strong>臨床：</strong>細胞増殖を抑える薬理作用。骨髄抑制などの有害事象が起こりうる。</p>
+        <p class="exam"><strong>対応：</strong>RNA材料（NDP）からDNA材料（dNDP）を作る段階を止める。</p>
+      </article>
+      <article class="disease-card">
+        <span class="disease-tag">薬剤阻害 / dTMP synthesis</span>
+        <h3>5-FU（FdUMP）：チミジル酸合成酵素阻害</h3>
+        <div class="disease-block"><strong>遮断点</strong>dUMP → dTMP（チミジル酸合成酵素）。</div>
+        <div class="disease-result"><strong>代謝変化</strong>dTMP・dTTP↓ → DNA合成障害。</div>
+        <p><strong>臨床：</strong>抗腫瘍作用。正常増殖細胞にも影響し、骨髄抑制・粘膜障害などを起こしうる。</p>
+        <p class="exam"><strong>対応：</strong>DPYD欠損は5-FUの「分解障害」、FdUMPは「標的酵素阻害」。同じ5-FU関連でも機序が異なる。</p>
+      </article>
+      <article class="disease-card">
+        <span class="disease-tag">薬剤阻害 / folate cycle</span>
+        <h3>メトトレキサート：DHFR阻害</h3>
+        <div class="disease-block"><strong>遮断点</strong>DHF → THF（ジヒドロ葉酸還元酵素）。</div>
+        <div class="disease-result"><strong>代謝変化</strong>THF・一炭素転移反応↓ → プリン新規合成とdTMP合成の両方が低下。</div>
+        <p><strong>臨床：</strong>抗腫瘍・免疫抑制作用。用量や腎機能などに応じて骨髄抑制、口内炎・粘膜障害などが起こりうる。</p>
+        <p class="exam"><strong>対応：</strong>葉酸回路の遮断は、プリンとチミジル酸の両方の合成に波及する。</p>
+      </article>
+      <article class="disease-card">
+        <span class="disease-tag">薬剤阻害 / purine degradation</span>
+        <h3>アロプリノール・フェブキソスタット：XO阻害</h3>
+        <div class="disease-block"><strong>遮断点</strong>ヒポキサンチン → キサンチン → 尿酸（キサンチン酸化還元酵素）。</div>
+        <div class="disease-result"><strong>代謝変化</strong>尿酸産生↓。上流のキサンチンなどは増えうる。</div>
+        <p><strong>臨床：</strong>高尿酸血症・痛風の治療に用いる薬理学的阻害。</p>
+        <p class="exam"><strong>対応：</strong>先天性XDH欠損によるキサンチン尿症と、治療目的のXO阻害薬は区別する。</p>
+      </article>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>試験で結びつける最小セット</h2>
+    <div class="disease-chain"><span>HGPRT</span><b>→</b><span>Lesch–Nyhan</span></div>
+    <div class="disease-chain"><span>ADA</span><b>→</b><span>SCID</span></div>
+    <div class="disease-chain"><span>UMPS</span><b>→</b><span>オロト酸尿症</span></div>
+    <div class="disease-chain"><span>DHODH</span><b>→</b><span>Miller症候群</span></div>
+    <div class="disease-chain"><span>DPYD</span><b>→</b><span>5-FU重篤毒性</span></div>
+    <div class="disease-chain"><span>TYMP</span><b>→</b><span>MNGIE</span></div>
+    <div class="disease-chain"><span>TK2 / DGUOK</span><b>→</b><span>mtDNA枯渇</span></div>
+    <div class="disease-note"><strong>重要：</strong>酵素欠損があっても、症状の強さは残存活性・組織ごとの代謝依存性・代替経路の有無で変わる。「その酵素が止まれば必ず同じ重症度になる」とは限らない。</div>
+    <details><summary>出典・確認に使った資料</summary>
+      <ul class="disease-sources">
+        <li><a href="https://www.ncbi.nlm.nih.gov/books/NBK1149/">GeneReviews: HPRT1 Disorders</a>（HGPRT欠損・Lesch–Nyhanスペクトラム）</li>
+        <li><a href="https://www.ncbi.nlm.nih.gov/books/NBK100238/">GeneReviews: Adenine Phosphoribosyltransferase Deficiency</a>（APRT欠損・2,8-DHA腎症）</li>
+        <li><a href="https://medlineplus.gov/genetics/condition/adenylosuccinate-lyase-deficiency/">MedlinePlus: Adenylosuccinate lyase deficiency</a>（ADSL欠損）</li>
+        <li><a href="https://www.ncbi.nlm.nih.gov/books/NBK1483/">GeneReviews: Adenosine Deaminase Deficiency</a>（ADA-SCID）</li>
+        <li><a href="https://medlineplus.gov/genetics/condition/purine-nucleoside-phosphorylase-deficiency/">MedlinePlus: Purine nucleoside phosphorylase deficiency</a>（PNP欠損）</li>
+        <li><a href="https://medlineplus.gov/genetics/condition/hereditary-xanthinuria/">MedlinePlus: Hereditary xanthinuria</a>（XDH経路）</li>
+        <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7012989/">Frontiers in Neurology: CAD deficiency responsive to uridine</a>（CAD欠損）</li>
+        <li><a href="https://medlineplus.gov/genetics/condition/miller-syndrome/">MedlinePlus: Miller syndrome</a>（DHODH）</li>
+        <li><a href="https://www.orpha.net/en/disease/detail/30">Orphanet: Hereditary orotic aciduria</a>（UMPS欠損）</li>
+        <li><a href="https://www.msdmanuals.com/professional/multimedia/table/pyrimidine-metabolism-disorders">MSD Manual: Pyrimidine Metabolism Disorders</a>（DPYD・DPYS・UPB1など）</li>
+        <li><a href="https://medlineplus.gov/genetics/condition/dihydropyrimidine-dehydrogenase-deficiency/">MedlinePlus: Dihydropyrimidine dehydrogenase deficiency</a>（5-FU毒性）</li>
+        <li><a href="https://www.ncbi.nlm.nih.gov/books/NBK1179/">GeneReviews: MNGIE</a>（TYMP欠損）</li>
+        <li><a href="https://www.ncbi.nlm.nih.gov/books/NBK114628/">GeneReviews: TK2-related mtDNA maintenance defect</a>（TK2欠損）</li>
+        <li><a href="https://www.ncbi.nlm.nih.gov/books/NBK7040/">GeneReviews: Deoxyguanosine Kinase Deficiency</a>（DGUOK欠損）</li>
+        <li><a href="https://www.ncbi.nlm.nih.gov/books/NBK1973/">GeneReviews: PRPP Synthetase Superactivity</a>（PRPS1過活性）</li>
+      </ul>
+    </details>
+  </div>
+</section>
+
 <div class="detail" id="detail" role="status" aria-live="polite">構造を選ぶと、原子配置と代謝上の役割を確認できます。</div><footer>主経路を表示。分子式は表示しない。骨格式では炭素と炭素上のHを省略し、N・O・Pと置換基を明示。糖・リン酸との結合は模式表示、立体化学は省略。医学教育用・独立検証前。<br>参考：<a href="https://reactome.org/content/detail/R-HSA-74217">Reactome: Purine salvage</a> / <a href="https://reactome.org/content/detail/R-HSA-73614">Reactome: Pyrimidine salvage</a> / <a href="https://www.ncbi.nlm.nih.gov/books/NBK1149/">GeneReviews: HPRT1 Disorders</a> / <a href="https://www.ncbi.nlm.nih.gov/books/NBK100238/">GeneReviews: APRT Deficiency</a></footer></main>
 <script>
 'use strict';
