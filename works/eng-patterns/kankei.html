@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#09090b">
+<title>高校英文法 パターン図鑑 関係詞</title>
+<meta name="claude:search" content="高校英文法「関係詞」を、関係詞節は名詞を後ろから飾る、節の中の穴で関係詞を選ぶ、whatは先行詞ごと・カンマは補足という根本原理と図から7つのパターンに分けた図鑑。主格・目的格、whose、前置詞＋which、関係副詞との見分け、what、非制限用法、複合関係詞。">
+<style>
+:root{--serif-ja:"Hiragino Mincho ProN","Hiragino Mincho Pro","Yu Mincho","YuMincho","Noto Serif CJK JP","Noto Serif JP",serif;--serif-en:"Baskerville","Times New Roman","Georgia",serif;--sans:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic UI","Yu Gothic","Noto Sans CJK JP",Meiryo,sans-serif;--mono:ui-monospace,SFMono-Regular,Consolas,monospace;--top:64px;--rail:258px;
+color-scheme:dark;--bg:#09090a;--surface:#121213;--raised:#19191c;--line:#303032;--ink:#f4f2ed;--sub:#c8c6c2;--mute:#a6a4a0;--gold:#c2aa86;--figbg:#0e0e12;
+--red:#ec8a80;--blue:#8fbbe3;--grn:#7fd1a4;--amb:#e6b06a;--rs:#2a1b1b;--bs:#16212d;--hl:#4a4224;--soft:#161618;--card:#121213}
+:root[data-theme=light]{color-scheme:light;--bg:#f6f4ef;--surface:#ffffff;--raised:#efece5;--line:#d9d5cc;--ink:#17161a;--sub:#45434a;--mute:#6c6a70;--gold:#8a6d3b;--figbg:#fbfaf7;
+--red:#b4261e;--blue:#1d5a94;--grn:#1e7a4f;--amb:#9a5a00;--rs:#fbecea;--bs:#e8f0f8;--hl:#fff0a6;--soft:#f6f4ef;--card:#ffffff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.85 var(--sans);letter-spacing:.015em;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3,h4{margin:0;line-height:1.4}
+sub,sup{font-size:.7em;line-height:0}
+i.v{font-family:var(--serif-en);font-size:1.08em}
+button,input{font:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+/* top */
+header.top{height:var(--top);position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:14px;padding:0 22px;background:color-mix(in srgb,var(--bg) 94%,transparent);border-bottom:1px solid var(--line);backdrop-filter:blur(16px)}
+.brand{display:flex;align-items:center;gap:11px;font:600 16px var(--serif-en);letter-spacing:.08em;white-space:nowrap;text-decoration:none}
+.logo{width:29px;height:29px;border:1px solid var(--ink);display:grid;place-items:center;font:400 19px var(--serif-en);border-radius:2px}
+.brand small{font:500 10px var(--sans);letter-spacing:.14em;color:var(--mute)}
+.tbtn{min-height:40px;background:var(--surface);border:1px solid var(--line);border-radius:8px;color:var(--sub);padding:6px 12px;font-size:13px;cursor:pointer;white-space:nowrap}
+.tbtn:hover{border-color:var(--mute);color:var(--ink)}
+.tbtn[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#menu{display:none}
+.tools{margin-left:auto;display:flex;gap:8px;align-items:center}
+#q{min-height:40px;width:min(36vw,240px);background:var(--surface);border:1px solid var(--line);border-radius:8px;color:var(--ink);padding:6px 12px;font-size:16px}
+/* layout */
+.layout{max-width:1510px;margin:auto;display:grid;grid-template-columns:var(--rail) minmax(0,1fr)}
+.side{position:sticky;top:var(--top);height:calc(100dvh - var(--top));overflow-y:auto;border-right:1px solid var(--line);padding:22px 14px 40px}
+.side .grp{font:700 10px var(--sans);color:var(--mute);letter-spacing:.15em;margin:20px 10px 6px}
+.side a{display:flex;gap:12px;align-items:baseline;font-size:13px;line-height:1.5;padding:10px;color:var(--sub);border-radius:6px;text-decoration:none}
+.side a:hover,.side a.cur{background:var(--raised);color:var(--ink)}
+.side a.cur{box-shadow:inset 2px 0 var(--ink)}
+.side a.done .num::after{content:" ✓";color:var(--grn)}
+.side a small{display:block;color:var(--mute);font-size:11px}
+.num{font:11px var(--mono);color:var(--mute);flex:none}
+.overlay{display:none}
+.main{min-width:0;max-width:1160px;padding:48px clamp(20px,4.5vw,64px) 90px}
+/* hero */
+.crumbs{display:flex;gap:9px;font-size:12px;color:var(--mute);margin-bottom:22px}
+.eyebrow{font:600 11px var(--mono);letter-spacing:.18em;color:var(--mute);margin-bottom:14px}
+.hero{border-bottom:1px solid var(--line);padding:6px 0 30px}
+.hero h1{font:400 clamp(52px,7vw,90px)/.98 var(--serif-en);letter-spacing:-.05em}
+.hero .jp{font:600 22px/1.5 var(--serif-ja);letter-spacing:.08em;margin:20px 0 10px}
+.hero p{font-size:14px;color:var(--sub);max-width:640px;margin:0}
+.stats{display:flex;gap:24px;margin:20px 0 0;color:var(--mute);font-size:12px}
+.stats b{color:var(--ink);font:600 20px var(--mono);margin-right:7px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 20px;margin:14px 0 0;font-size:13px;color:var(--mute)}
+.legend span::before{content:"";display:inline-block;width:22px;height:3px;vertical-align:middle;margin-right:6px;background:currentColor}
+.legend .lr{color:var(--red)}.legend .lb{color:var(--blue)}
+.group-head{display:flex;justify-content:space-between;align-items:baseline;margin:38px 0 12px}
+.group-head h2{font:600 22px/1.5 var(--serif-ja);letter-spacing:.045em}
+.group-head span{font:11px var(--mono);color:var(--mute)}
+.map{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.tile{display:flex;flex-direction:column;text-decoration:none;background:var(--surface);border:1px solid var(--line);border-radius:5px;padding:14px 16px;transition:border-color .15s,background .15s}
+.tile:hover{border-color:var(--mute);background:var(--raised)}
+.tile svg{display:block;width:100%;height:auto;margin:8px 0 10px}
+.tile .card-top{display:flex;justify-content:space-between;font:11px var(--mono);color:var(--mute);letter-spacing:.04em}
+.tile.done .card-top span:last-child{color:var(--grn)}
+.tile b{font:600 17px/1.5 var(--serif-ja);letter-spacing:.04em}
+.tile small{font-size:12px;color:var(--sub);margin-top:4px}
+.finder{margin-top:12px;border:1px solid var(--line);border-radius:5px;background:var(--surface);padding:6px 18px}
+.cuelist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 22px;margin:0;padding:0;list-style:none}
+.cuelist li{display:flex;gap:10px;align-items:baseline;border-bottom:1px solid var(--line);padding:10px 2px;font-size:14px}
+.cuelist li:nth-last-child(-n+1){border-bottom:0}
+.cuelist q{flex:1;color:var(--sub)}
+.cuelist q::before,.cuelist q::after{content:""}
+.cuelist a{flex:none;font:12px var(--mono);color:var(--gold);text-decoration:none;min-height:32px;display:inline-flex;align-items:center}
+.cuelist a:hover{text-decoration:underline}
+.cnt{margin:10px 0 0;font-size:13px;color:var(--mute)}.cnt:empty{margin:0}
+/* sections */
+.sechead{margin:44px 0 6px;padding-top:12px;border-top:1px solid var(--line)}
+.sechead h2{font:600 clamp(26px,4vw,40px)/1.45 var(--serif-ja);letter-spacing:.045em}
+.sechead p{margin:8px 0 0;color:var(--sub);font-size:15px}
+.sit{background:var(--surface);border:1px solid var(--line);border-radius:5px;margin:14px 0;padding:26px 28px;scroll-margin-top:80px}
+.sh{display:flex;gap:14px;align-items:flex-start;padding-bottom:16px;border-bottom:1px solid var(--line);margin-bottom:20px}
+.sh .n{flex:none;font:12px var(--mono);color:var(--mute);padding-top:9px}
+.sh>div{flex:1}
+.sh h3{font:600 24px/1.55 var(--serif-ja);letter-spacing:.025em}
+.cue{margin:6px 0 0;color:var(--sub);font-size:14px}
+.gist{margin:10px 0 0;border-left:2px solid var(--ink);padding:2px 0 2px 13px;font:600 17px/1.8 var(--serif-ja)}
+.gist b{font-weight:600}
+.gist::before{content:"合言葉";display:block;font:700 10px var(--sans);letter-spacing:.1em;color:var(--gold)}
+.got{flex:none;display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mute);min-height:40px;cursor:pointer;border:1px solid var(--line);border-radius:6px;padding:0 11px}
+.got input{width:18px;height:18px;accent-color:var(--grn)}
+.got:has(input:checked){color:var(--grn);border-color:var(--grn)}
+.body{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(18px,3vw,34px);align-items:start}
+.dg{margin:0;padding:14px 14px 10px;border:1px solid var(--line);border-radius:8px;background:var(--figbg)}
+.dg figcaption{font-size:12px;line-height:1.75;color:var(--sub);margin-top:8px}
+svg.d{display:block;width:100%;height:auto}
+svg text{font-family:var(--sans);font-size:13px;fill:var(--ink)}
+svg .r{fill:var(--red)}svg .b{fill:var(--blue)}svg .m{fill:var(--mute)}svg .g{fill:var(--grn)}svg .a{fill:var(--amb)}
+svg .big{font-size:16px;font-weight:700}
+svg .ln{stroke:var(--ink);stroke-width:1.6;fill:none}
+svg .ax{stroke:var(--mute);stroke-width:1.2;fill:none}
+svg .aux{stroke:var(--mute);stroke-width:1.3;stroke-dasharray:5 4;fill:none}
+svg .cr{stroke:var(--red);stroke-width:2.6;fill:none}
+svg .cb{stroke:var(--blue);stroke-width:2.6;fill:none}
+svg .ck{stroke:var(--ink);stroke-width:2.6;fill:none}
+svg .arR{stroke:var(--red);stroke-width:2.2;fill:none;marker-end:url(#mR)}
+svg .arB{stroke:var(--blue);stroke-width:2.2;fill:none;marker-end:url(#mB)}
+svg .arK{stroke:var(--ink);stroke-width:1.6;fill:none;marker-end:url(#mK)}
+svg .fr{fill:var(--rs);stroke:var(--red);stroke-width:1.5}
+svg .fb{fill:var(--bs);stroke:var(--blue);stroke-width:1.5}
+svg .fh{fill:var(--hl);stroke:none}
+svg .fk{fill:var(--raised);stroke:var(--line);stroke-width:1.4}
+svg .band-p{fill:color-mix(in srgb,#d6338a 20%,transparent)}
+svg .band-o{fill:color-mix(in srgb,var(--amb) 24%,transparent)}
+.txt h4{display:flex;align-items:baseline;gap:9px;margin:0 0 8px;font:700 12px var(--sans);letter-spacing:.06em;color:var(--ink)}
+.txt h4::before{content:"";width:14px;height:1px;background:var(--gold);align-self:center}
+.txt h4:not(:first-child){margin-top:20px}
+.pt{padding-left:1.4em;margin:0;font:15px/1.95 var(--serif-ja);letter-spacing:.02em}
+.pt li{margin:3px 0}
+.pt b{font-weight:700;text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:4px}
+.eq{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:10px 14px;font:600 16px/1.8 var(--serif-ja)}
+.eq small{display:block;color:var(--mute);font:400 12px/1.7 var(--sans);margin-top:4px}
+.why{margin:0;font:15px/2 var(--serif-ja);letter-spacing:.03em;color:var(--ink)}
+.trap{margin:18px 0 0;padding:12px 0 0;border-top:1px solid var(--mute);font-size:13px;line-height:1.85;color:var(--sub)}
+.trap::before{content:"ひっかけ注意";display:block;font:700 12px var(--sans);letter-spacing:.06em;color:var(--red);margin-bottom:4px}
+table{border-collapse:collapse;width:100%;font-size:13px;margin:10px 0 0;border:1px solid var(--line)}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line);border-right:1px solid var(--line)}
+th{background:var(--raised);font-weight:700}
+td:last-child,th:last-child{border-right:0}
+.ex{margin-top:22px;border-top:1px solid var(--line);padding-top:16px}
+.ex h4{display:flex;align-items:baseline;gap:9px;margin:14px 0 6px;font:700 12px var(--sans);letter-spacing:.06em}
+.ex h4:first-child{margin-top:0}
+.ex h4::before{content:"";width:14px;height:1px;background:var(--gold);align-self:center}
+.pr{background:var(--raised);border:1px solid var(--line);border-radius:7px;margin:8px 0}
+.pr>summary{display:flex;gap:12px;align-items:baseline;padding:11px 14px;min-height:44px;cursor:pointer;font-size:14px;line-height:1.75;list-style:none}
+.pr>summary::-webkit-details-marker{display:none}
+.pr>summary::after{content:"答え";margin-left:auto;flex:none;font:11px var(--mono);color:var(--gold);border:1px solid var(--line);border-radius:4px;padding:1px 7px}
+.pr[open]>summary::after{content:"閉じる"}
+.pr .k{flex:none;font:11px var(--mono);color:var(--mute)}
+.ans{padding:4px 16px 12px;border-top:1px solid var(--line);font:14px/1.95 var(--serif-ja)}
+.ans p{margin:.5em 0}
+.res{background:var(--hl);color:var(--ink);padding:0 6px;border-radius:3px;font-weight:700;white-space:nowrap}
+.hide{display:none!important}
+.lead{font-size:14px;color:var(--sub);max-width:680px;margin:10px 0 0}
+.chipkey{display:flex;flex-wrap:wrap;gap:6px 16px;margin:12px 0 0;font-size:12px;color:var(--mute)}
+.chipkey span{display:inline-flex;align-items:center;gap:6px}
+.roots{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:14px}
+.root{background:var(--surface);border:1px solid var(--line);border-radius:5px;padding:18px 18px 14px;scroll-margin-top:80px;display:flex;flex-direction:column}
+.root .rh{display:flex;align-items:baseline;gap:12px}
+.root .L{font:400 40px/1 var(--serif-en);color:var(--gold)}
+.root h3{font:600 18px/1.5 var(--serif-ja);letter-spacing:.03em}
+.root .rg{margin:10px 0;border-left:2px solid var(--ink);padding:2px 0 2px 12px;font:600 15px/1.8 var(--serif-ja)}
+.root svg{margin:4px 0 8px;background:var(--figbg);border:1px solid var(--line);border-radius:6px;padding:8px}
+.root p{margin:0;font:14px/1.95 var(--serif-ja);color:var(--ink)}
+.root .ru{margin-top:auto;padding-top:10px;font:12px var(--sans);color:var(--mute)}
+.ru a,.uses a{font:12px var(--mono);color:var(--gold);text-decoration:none;border:1px solid var(--line);border-radius:4px;padding:1px 7px;margin-left:4px;display:inline-block;min-height:24px}
+.uses{margin:10px 0 0;font-size:12px;color:var(--mute)}
+.scene{margin:0 0 22px;padding:14px 16px 12px}
+.scene .kick{margin:0 0 10px;font:700 11px var(--sans);letter-spacing:.1em;color:var(--gold)}
+.stages{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px 22px}
+.st{position:relative;text-align:center}
+.st svg{max-width:230px;margin:0 auto}
+.stl{line-height:1.45;margin-bottom:4px}
+.stl b{display:block;font:600 14px var(--serif-ja)}
+.stl small{display:block;font-size:12px;color:var(--mute);min-height:1.45em}
+.stc{font-size:12px;color:var(--sub);margin-top:2px}
+@media(min-width:760px){.st:not(:last-child)::after{content:"→";position:absolute;right:-17px;top:52%;color:var(--mute);font-size:14px}}
+.scene figcaption{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.scene .snote{margin:8px 0 0;font-size:12px;color:var(--mute)}
+svg .fs{fill:none;stroke:var(--mute);stroke-width:1.2;stroke-dasharray:3 3}
+svg .fx{fill:var(--figbg);stroke:var(--gold);stroke-width:1.4}
+svg .gd{fill:var(--gold)}
+svg .bk{fill:none;stroke:var(--sub);stroke-width:2;stroke-linejoin:round}
+svg .lq{fill:color-mix(in srgb,var(--blue) 9%,transparent)}
+svg .tk{font-size:12.5px;font-weight:600}
+body.quick .scene,body.quick .roots .root>p:not(.rg),body.quick .root svg{display:none}
+
+body.quick .body .dg,body.quick .why,body.quick .trap,body.quick .ex,body.quick .eqh,body.quick .eq,body.quick .whyh,body.quick table{display:none}
+body.quick .body{grid-template-columns:minmax(0,1fr)}
+.footer{border-top:1px solid var(--line);margin-top:45px;padding-top:20px;font-size:12px;color:var(--mute)}
+.footer p{max-width:60em}
+.nav-bottom{display:flex;justify-content:space-between;gap:12px;margin-top:30px}
+.nav-bottom a{padding:10px 14px;border:1px solid var(--line);border-radius:7px;font-size:13px;text-decoration:none}
+@media(max-width:1000px){.body{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:850px){:root{--top:58px}.layout{display:block}.main{padding:26px 16px 60px}
+.side{position:fixed;z-index:15;top:var(--top);left:0;width:min(320px,86vw);height:calc(100dvh - var(--top));background:var(--bg);transform:translateX(-105%);transition:transform .2s}
+.menu-open .side{transform:none}.menu-open .overlay{display:block;position:fixed;inset:var(--top) 0 0;background:#0009;z-index:14}
+#menu{display:inline-block}header.top{padding:0 12px;gap:8px}.brand small{display:none}
+.sit{padding:18px 15px}.sh{flex-wrap:wrap}.sh h3{font-size:20px}.got{margin-left:auto}
+.cuelist{grid-template-columns:minmax(0,1fr)}.cuelist li:nth-last-child(-n+1){border-bottom:0}
+.hero h1{font-size:clamp(46px,12vw,64px)}.hero .jp{font-size:18px}}
+@media(max-width:560px){.brand{font-size:13px}.brand .tx{display:none}#q{width:min(40vw,150px)}.map{grid-template-columns:repeat(2,minmax(0,1fr))}.tile{padding:10px}.tile small{display:none}.tile b{font-size:14px}}
+@media print{:root{--bg:#fff;--surface:#fff;--ink:#111}header.top,.side,.map,.finder,.got,.overlay{display:none!important}.layout{display:block}.sit{break-inside:avoid}}
+
+svg .fe{fill:color-mix(in srgb,var(--amb) 16%,var(--figbg));stroke:var(--amb);stroke-width:1.5}
+svg .pl{fill:var(--raised);stroke:var(--sub);stroke-width:1.4}
+svg .dep{fill:#b87333;stroke:none}
+svg .arA{stroke:var(--amb);stroke-width:2.2;fill:none;marker-end:url(#mA)}
+.sbox{border:1px solid var(--line);border-radius:6px;background:var(--bg);padding:12px 10px;font:600 15px/1.9 var(--serif-ja);min-height:96px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:2px}
+.sbox small{font:400 12px/1.6 var(--sans);color:var(--mute)}
+.sbox .hl{background:var(--hl);border-radius:3px;padding:0 3px}
+.body.one{grid-template-columns:minmax(0,1fr)}
+.halfs td{font-family:var(--serif-ja)}
+.st.wide svg{max-width:560px}
+svg .wire{stroke:var(--sub);stroke-width:1.8;fill:none}
+svg .bat{stroke:var(--ink);stroke-width:2.4}
+</style>
+<script>try{var t=localStorage.getItem("pattern-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<marker id="mR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--red)"/></marker>
+<marker id="mB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--blue)"/></marker>
+<marker id="mK" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--ink)"/></marker>
+<marker id="mA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--amb)"/></marker>
+</defs></svg>
+<header class="top"><button class="tbtn" id="menu" type="button" aria-controls="side" aria-expanded="false" aria-label="パターンの目次">☰</button><a class="brand" href="#top"><span class="logo">E</span><span class="tx">ENGLISH</span> <small>PATTERNS / 関係詞</small></a>
+<div class="tools"><input id="q" type="search" placeholder="言葉で探す" aria-label="パターンを言葉で探す"><button id="quick" class="tbtn" type="button" aria-pressed="false">合言葉だけ</button><button id="theme" class="tbtn" type="button" aria-label="明るい表示と暗い表示を切り替える">明るく</button></div></header>
+<div class="overlay" id="ov"></div>
+<div class="layout">
+<nav class="side" id="side" aria-label="パターンの目次"><a href="#top">INDEX / パターン一覧</a><div class="grp">根本原理</div><a href="#rA"><span class="num">A</span><span>関係詞節は、名詞を後ろから飾る</span></a><a href="#rB"><span class="num">B</span><span>節の中の「穴」で関係詞を選ぶ</span></a><a href="#rC"><span class="num">C</span><span>what は先行詞ごと、カンマは補足</span></a><div class="grp">パターン</div><div id="sidelist"></div><div class="grp">ほかの資料</div><a href="./bunshi.html"><span class="num">←</span><span>分詞・分詞構文<small>前の単元</small></span></a><a href="./hikaku.html"><span class="num">→</span><span>比較<small>次の単元</small></span></a><a href="./index.html"><span class="num">≡</span><span>英文法パターン図鑑の目次<small>単元の一覧</small></span></a><a href="../eng-grammar-notes/"><span class="num">REF</span><span>英文法ノート<small>用法の表と例文の辞書</small></span></a></nav>
+<main class="main" id="top">
+<div class="crumbs"><span>英文法</span><span>/</span><span>文をつなぐ</span><span>/</span><span>関係詞</span></div>
+<section class="hero"><div class="eyebrow">PATTERN BOOK / RELATIVES</div><h1>Patterns.</h1><div class="jp">節の中の「穴」で読む。</div>
+<p>関係詞の問題は、ほぼ 7 つのパターンでできています。どれも「関係詞節は名詞を後ろから飾る」「節の中の穴で関係詞を選ぶ」「what は先行詞ごと、カンマは補足」の 3 つで説明がつきます。</p>
+<div class="stats"><span><b>03</b>原理</span><span><b>07</b>パターン</span><span><b>14</b>問</span></div>
+<p class="legend"><span class="r">赤のブロック</span><span class="m">関係詞</span><span class="r">点線の穴</span><span class="m">先行詞が抜けた場所</span><span class="a">黄の弧</span><span class="m">先行詞と穴を結ぶ</span></p></section>
+<div class="group-head" id="roots"><h2>根本原理</h2><span>3 PRINCIPLES</span></div><p class="lead">7 つのパターンは、どれもこの 3 つから出てきます。関係詞の問題は「先行詞があるか」「後ろの文のどこに穴があるか」の 2 つを見るだけで、ほとんど決まります。</p><div class="roots"><section class="root" id="rA"><div class="rh"><span class="L">A</span><h3>関係詞節は、名詞を後ろから飾る</h3></div>
+<p class="rg">関係詞節は「どんな名詞か」を後ろから説明する形容詞のかたまり。飾られる名詞（先行詞）は、もともと節の中のどこかにあったものが前に出たもの。</p>
+<svg class="d" viewBox="0 0 360 110" role="img" aria-label="先行詞と穴"><rect x="12.0" y="31.0" width="66.2" height="26" rx="5" class="fe" style="opacity:.55"/><text x="45.1" y="48.7" text-anchor="middle" class="" style="font-size:13px">the book</text><text x="45.1" y="25.0" text-anchor="middle" class="a" style="font-size:11px">O</text><rect x="84.2" y="31.0" width="51.6" height="26" rx="5" class="fr" style="opacity:.55"/><text x="110.0" y="48.7" text-anchor="middle" class="" style="font-size:13px">which</text><rect x="141.8" y="31.0" width="24.6" height="26" rx="5" class="fb" style="opacity:.55"/><text x="154.1" y="48.7" text-anchor="middle" class="" style="font-size:13px">I</text><text x="154.1" y="25.0" text-anchor="middle" class="b" style="font-size:11px">S</text><rect x="172.4" y="31.0" width="55.3" height="26" rx="5" class="fr" style="opacity:.55"/><text x="200.0" y="48.7" text-anchor="middle" class="" style="font-size:13px">bought</text><text x="200.0" y="25.0" text-anchor="middle" class="r" style="font-size:11px">V</text><rect x="233.6" y="31.0" width="29.0" height="26" rx="5" class="fs" style="opacity:1"/><text x="248.1" y="48.7" text-anchor="middle" class="" style="font-size:13px">＿</text><text x="248.1" y="25.0" text-anchor="middle" class="r" style="font-size:11px">穴</text><rect x="268.6" y="31.0" width="76.3" height="26" rx="5" class="fs" style="opacity:1"/><text x="306.8" y="48.7" text-anchor="middle" class="" style="font-size:13px">yesterday</text><text x="306.8" y="25.0" text-anchor="middle" class="m" style="font-size:11px">M</text><path class="arA" d="M248.1 57.0Q146.6 83.0 45.1 57.0" style="fill:none"/><text x="146.6" y="94.0" text-anchor="middle" class="a" style="font-size:11px">bought the book の the book が前に出た</text></svg>
+<p>だから関係詞節の中には、先行詞が抜けた「穴」が 1 つある。I bought the book. の the book が前に出ると、bought の後ろが空く。日本語の「私がきのう買った本」と同じで、本は「買った」の目的語。</p>
+<p class="ru">使うパターン <a href="#p01">01</a> <a href="#p02">02</a> <a href="#p03">03</a></p></section><section class="root" id="rB"><div class="rh"><span class="L">B</span><h3>節の中の「穴」で関係詞を選ぶ</h3></div>
+<p class="rg">関係詞の後ろを読み、何が欠けているかで選ぶ。主語が欠けていれば主格、目的語なら目的格、「～の」なら whose。何も欠けていない完全な文なら関係副詞（where, when, why）か 前置詞 ＋ which。</p>
+<svg class="d" viewBox="0 0 340 132" role="img" aria-label="穴の種類"><text x="14.0" y="22.0" text-anchor="start" class="b" style="font-size:12px">穴が S → who / which / that</text><text x="14.0" y="46.0" text-anchor="start" class="b" style="font-size:12px">穴が O → whom / which / that（省略できる）</text><text x="14.0" y="70.0" text-anchor="start" class="b" style="font-size:12px">穴が所有（～の）→ whose</text><text x="14.0" y="94.0" text-anchor="start" class="a" style="font-size:12px">穴がない（完全な文）→ where / when / why</text><text x="170.0" y="122.0" text-anchor="middle" class="tk" style="font-size:10px">関係詞を消して、残りに何が欠けているかを見る</text></svg>
+<p>先行詞が場所だから where、と決めるのは誤りのもと。the city which I visited は visited の O が欠けているので which、the city where I live は live が O を取らず完全なので where。先行詞ではなく後ろの文の形で決める。</p>
+<p class="ru">使うパターン <a href="#p01">01</a> <a href="#p02">02</a> <a href="#p03">03</a> <a href="#p04">04</a></p></section><section class="root" id="rC"><div class="rh"><span class="L">C</span><h3>what は先行詞ごと、カンマは補足</h3></div>
+<p class="rg">what は「～すること・もの」（the thing which）で、先行詞を自分の中に含む。だから前に名詞がなく、what 節そのものが S・O・C になる。カンマつきの関係詞（非制限用法）は、先行詞に補足説明を足す。</p>
+<svg class="d" viewBox="0 0 340 148" role="img" aria-label="what と非制限用法"><rect x="14.0" y="23.0" width="44.6" height="26" rx="5" class="fr" style="opacity:.55"/><text x="36.3" y="40.7" text-anchor="middle" class="" style="font-size:13px">What</text><rect x="64.6" y="23.0" width="59.2" height="26" rx="5" class="fs" style="opacity:1"/><text x="94.2" y="40.7" text-anchor="middle" class="" style="font-size:13px">he said</text><text x="94.2" y="17.0" text-anchor="middle" class="m" style="font-size:11px">M</text><rect x="129.8" y="23.0" width="76.3" height="26" rx="5" class="fr" style="opacity:.55"/><text x="167.9" y="40.7" text-anchor="middle" class="" style="font-size:13px">surprised</text><text x="167.9" y="17.0" text-anchor="middle" class="r" style="font-size:11px">V</text><rect x="212.1" y="23.0" width="33.4" height="26" rx="5" class="fe" style="opacity:.55"/><text x="228.8" y="40.7" text-anchor="middle" class="" style="font-size:13px">me</text><text x="228.8" y="17.0" text-anchor="middle" class="a" style="font-size:11px">O</text><text x="80.0" y="72.0" text-anchor="middle" class="a" style="font-size:11px">＝ the thing which he said</text><rect x="14.0" y="91.0" width="90.4" height="26" rx="5" class="fk" style="opacity:.55"/><text x="59.2" y="108.7" text-anchor="middle" class="" style="font-size:13px">He was late,</text><rect x="110.4" y="91.0" width="51.6" height="26" rx="5" class="fr" style="opacity:.55"/><text x="136.2" y="108.7" text-anchor="middle" class="" style="font-size:13px">which</text><rect x="168.0" y="91.0" width="111.4" height="26" rx="5" class="fs" style="opacity:1"/><text x="223.7" y="108.7" text-anchor="middle" class="" style="font-size:13px">made her angry</text><text x="170.0" y="138.0" text-anchor="middle" class="tk" style="font-size:10px">カンマの which は前の文全体も指せる</text></svg>
+<p>非制限用法では that が使えない。, which は前の名詞だけでなく、前の文全体を指せる。-ever のつく複合関係詞（whoever, whatever, however）は「～する人はだれでも」「たとえ～でも」と、先行詞を含んだ名詞節や譲歩の副詞節になる。</p>
+<p class="ru">使うパターン <a href="#p05">05</a> <a href="#p06">06</a> <a href="#p07">07</a></p></section></div>
+<div class="group-head"><h2>パターン一覧</h2><span>07 PATTERNS</span></div>
+<nav class="map" id="map" aria-label="パターンの一覧"></nav>
+<div class="group-head"><h2>問題文の言葉から引く</h2><span>CUE → PATTERN</span></div>
+<section class="finder" aria-label="問題文の言葉から引く"><ul class="cuelist"><li><q>名詞 ＋ ? ＋ 動詞</q><a href="#p01">→ 01</a></li><li><q>名詞 ＋ ? ＋ 名詞</q><a href="#p02">→ 02</a></li><li><q>前置詞 ＋ ?</q><a href="#p03">→ 03</a></li><li><q>where か which か</q><a href="#p04">→ 04</a></li><li><q>前に名詞がない</q><a href="#p05">→ 05</a></li><li><q>カンマ ＋ ?</q><a href="#p06">→ 06</a></li><li><q>Whoever / However</q><a href="#p07">→ 07</a></li></ul></section>
+<p class="cnt" id="cnt" role="status"></p>
+<div class="sechead"><h2>関係詞</h2><p>先行詞があるか、後ろの文のどこに穴があるか。</p></div>
+<section class="sit" id="p01" data-k="関係代名詞 主格 目的格 who which that whom 省略"><div class="sh"><span class="n">PATTERN 01</span><div><h3>主格・目的格の関係代名詞</h3><p class="cue">合図：名詞 ＋ ( ) ＋ 動詞 ／ 名詞 ＋ ( ) ＋ S V</p><p class="gist"><b>直後が動詞なら主格、S V が続いて O が欠けていれば目的格（省略可）</b></p><p class="uses">使う原理<a href="#rA">A 関係詞節は、名詞を後ろから飾る</a><a href="#rB">B 節の中の「穴」で関係詞を選ぶ</a></p></div><label class="got"><input type="checkbox" data-id="p01">覚えた</label></div><figure class="dg scene"><p class="kick">先行詞と関係詞節のあいだで起きていること</p><div class="stages"><div class="st wide"><div class="stl"><b>穴は S か O か</b><small></small></div><svg class="d" viewBox="0 0 330 100" role="img" aria-label="穴は S か O か "><rect x="10.0" y="23.0" width="80.0" height="26" rx="5" class="fe" style="opacity:.55"/><text x="50.0" y="40.7" text-anchor="middle" class="" style="font-size:13px">the woman</text><text x="50.0" y="17.0" text-anchor="middle" class="a" style="font-size:11px">O</text><rect x="96.0" y="23.0" width="40.4" height="26" rx="5" class="fr" style="opacity:.55"/><text x="116.2" y="40.7" text-anchor="middle" class="" style="font-size:13px">who</text><rect x="142.4" y="23.0" width="29.0" height="26" rx="5" class="fs" style="opacity:1"/><text x="156.9" y="40.7" text-anchor="middle" class="" style="font-size:13px">＿</text><text x="156.9" y="17.0" text-anchor="middle" class="r" style="font-size:11px">穴</text><rect x="177.4" y="23.0" width="106.5" height="26" rx="5" class="fr" style="opacity:.55"/><text x="230.6" y="40.7" text-anchor="middle" class="" style="font-size:13px">lives next door</text><text x="230.6" y="17.0" text-anchor="middle" class="r" style="font-size:11px">V</text><path class="arA" d="M156.9 49.0Q103.4 75.0 50.0 49.0" style="fill:none"/><text x="103.4" y="86.0" text-anchor="middle" class="a" style="font-size:11px">穴が S → who</text></svg><div class="stc">人なら who、物なら which</div></div><div class="st"><div class="stl"><b>目的格は省ける</b><small></small></div><div class="sbox">the movie (which) we saw ＿<small>後ろに S ＋ V が続いて O が欠けていれば、関係詞を省略できる</small></div><div class="stc"></div></div></div><figcaption><p class="why">lives の主語が欠けているので主格。先行詞が人なので who（原理 B）。that は人にも物にも使える。目的格（穴が O）の関係詞は省略できるので、名詞の直後に S ＋ V が来たら関係詞が隠れている。</p></figcaption></figure><div class="body one"><div class="txt"><h4>解き方の型</h4><ol class="pt"><li>関係詞の後ろを読み、欠けているものを探す</li><li>S が欠けている → 主格、O が欠けている → 目的格</li><li>先行詞が人 → who(m)、物 → which、どちらでも that</li></ol><h4 class="eqh">立てる式</h4><div class="eq">人 → who、物 → which、両方 → that<small></small></div><p class="trap">目的格の省略で、名詞の直後に S V が来ることを見落とさない。</p></div></div><div class="ex"><h4>例題</h4><details class="pr"><summary><span class="k">例1</span><span>The woman (who / which) lives next door is a doctor.</span></summary><div class="ans"><p><span class="res">who</span></p></div></details><h4>確認問題</h4><details class="pr"><summary><span class="k">問</span><span>The movie (which / who) we saw last night was long.</span></summary><div class="ans"><p><span class="res">which</span></p></div></details></div></section><section class="sit" id="p02" data-k="関係代名詞 所有格 whose"><div class="sh"><span class="n">PATTERN 02</span><div><h3>whose</h3><p class="cue">合図：名詞 ＋ ( ) ＋ 名詞 ＋ 動詞</p><p class="gist"><b>先行詞が後ろの名詞の持ち主なら whose ＋ 名詞</b></p><p class="uses">使う原理<a href="#rB">B 節の中の「穴」で関係詞を選ぶ</a></p></div><label class="got"><input type="checkbox" data-id="p02">覚えた</label></div><figure class="dg scene"><p class="kick">先行詞と関係詞節のあいだで起きていること</p><div class="stages"><div class="st wide"><div class="stl"><b>「～の」が穴</b><small></small></div><svg class="d" viewBox="0 0 330 100" role="img" aria-label="「～の」が穴 "><rect x="10.0" y="23.0" width="66.2" height="26" rx="5" class="fe" style="opacity:.55"/><text x="43.1" y="40.7" text-anchor="middle" class="" style="font-size:13px">a friend</text><text x="43.1" y="17.0" text-anchor="middle" class="a" style="font-size:11px">O</text><rect x="82.2" y="23.0" width="54.5" height="26" rx="5" class="fr" style="opacity:.55"/><text x="109.4" y="40.7" text-anchor="middle" class="" style="font-size:13px">whose</text><rect x="142.7" y="23.0" width="55.3" height="26" rx="5" class="fb" style="opacity:.55"/><text x="170.3" y="40.7" text-anchor="middle" class="" style="font-size:13px">father</text><text x="170.3" y="17.0" text-anchor="middle" class="b" style="font-size:11px">S</text><rect x="203.9" y="23.0" width="27.2" height="26" rx="5" class="fr" style="opacity:.55"/><text x="217.5" y="40.7" text-anchor="middle" class="" style="font-size:13px">is</text><text x="217.5" y="17.0" text-anchor="middle" class="r" style="font-size:11px">V</text><rect x="237.1" y="23.0" width="53.4" height="26" rx="5" class="fx" style="opacity:.55"/><text x="263.8" y="40.7" text-anchor="middle" class="" style="font-size:13px">a pilot</text><text x="263.8" y="17.0" text-anchor="middle" class="" style="font-size:11px">C</text><path class="arA" d="M109.4 49.0Q76.3 75.0 43.1 49.0" style="fill:none"/><text x="76.3" y="86.0" text-anchor="middle" class="a" style="font-size:11px">a friend's father</text></svg><div class="stc">whose ＋ 名詞</div></div><div class="st"><div class="stl"><b>見分け</b><small></small></div><div class="sbox">whose の直後には名詞（冠詞なし）<small>the house whose roof is red ＝ その家の屋根</small></div><div class="stc"></div></div></div><figcaption><p class="why">「友だちの父親」の「友だちの」が穴（原理 B）。whose の直後には必ず名詞が来て、whose ＋ 名詞 が節の中の S や O になる。後ろが S V C とそろっていても、所有の関係なら whose。</p></figcaption></figure><div class="body one"><div class="txt"><h4>解き方の型</h4><ol class="pt"><li>関係詞の直後が名詞か</li><li>先行詞 ＋ 's ＋ その名詞 で意味が通るか</li><li>通れば whose</li></ol><h4 class="eqh">立てる式</h4><div class="eq">先行詞 whose ＋ 名詞 ～<small></small></div><p class="trap">whose の直後に the や a を置かない。</p></div></div><div class="ex"><h4>例題</h4><details class="pr"><summary><span class="k">例1</span><span>I have a friend (who / whose) father is a pilot.</span></summary><div class="ans"><p><span class="res">whose</span></p></div></details><h4>確認問題</h4><details class="pr"><summary><span class="k">問</span><span>That is the house (whose / which) roof is red.</span></summary><div class="ans"><p><span class="res">whose</span></p></div></details></div></section><section class="sit" id="p03" data-k="前置詞 関係代名詞 in which on which with whom 関係副詞"><div class="sh"><span class="n">PATTERN 03</span><div><h3>前置詞 ＋ 関係代名詞</h3><p class="cue">合図：名詞 ＋ in / on / with / to ＋ ( ) ～、文末に残った前置詞</p><p class="gist"><b>前置詞の目的語が先行詞なら、前置詞 ＋ which（whom）。後ろは完全な文</b></p><p class="uses">使う原理<a href="#rA">A 関係詞節は、名詞を後ろから飾る</a><a href="#rB">B 節の中の「穴」で関係詞を選ぶ</a></p></div><label class="got"><input type="checkbox" data-id="p03">覚えた</label></div><figure class="dg scene"><p class="kick">先行詞と関係詞節のあいだで起きていること</p><div class="stages"><div class="st wide"><div class="stl"><b>前置詞ごと前へ</b><small></small></div><svg class="d" viewBox="0 0 340 114" role="img" aria-label="前置詞ごと前へ "><text x="14.0" y="24.0" text-anchor="start" class="b" style="font-size:12px">I was born in the town.</text><rect x="14.0" y="51.0" width="66.7" height="26" rx="5" class="fe" style="opacity:.55"/><text x="47.4" y="68.7" text-anchor="middle" class="" style="font-size:13px">the town</text><rect x="86.7" y="51.0" width="66.7" height="26" rx="5" class="fr" style="opacity:.55"/><text x="120.1" y="68.7" text-anchor="middle" class="" style="font-size:13px">in which</text><rect x="159.4" y="51.0" width="84.9" height="26" rx="5" class="fs" style="opacity:1"/><text x="201.9" y="68.7" text-anchor="middle" class="" style="font-size:13px">I was born</text><text x="170.0" y="104.0" text-anchor="middle" class="a" style="font-size:11px">in which ＝ where（場所）</text></svg><div class="stc">前置詞 ＋ which</div></div><div class="st"><div class="stl"><b>残すこともできる</b><small></small></div><div class="sbox">the town which I was born <span class="hl">in</span><br>× the town which I was born<small>in which の後ろは完全な文</small></div><div class="stc"></div></div></div><figcaption><p class="why">in the town の the town が前に出るとき、前置詞 in もいっしょに前に出せる（原理 A）。前置詞 ＋ which の後ろは完全な文なので、関係副詞 where と言いかえられる。in を後ろに残すなら which（that も可）で、in を落とすと誤り。</p></figcaption></figure><div class="body one"><div class="txt"><h4>解き方の型</h4><ol class="pt"><li>先行詞をもとの文に戻すと前置詞の後ろに入るか</li><li>前置詞を前に出すなら 前置詞 ＋ which / whom</li><li>後ろに残すなら which / that（前置詞を落とさない）</li></ol><h4 class="eqh">立てる式</h4><div class="eq">前置詞 ＋ which ＝ 関係副詞<small></small></div><p class="trap">前置詞 ＋ that、前置詞 ＋ who は使わない。</p></div></div><div class="ex"><h4>例題</h4><details class="pr"><summary><span class="k">例1</span><span>This is the town (which / in which) I was born.</span></summary><div class="ans"><p><span class="res">in which</span></p></div></details><h4>確認問題</h4><details class="pr"><summary><span class="k">問</span><span>the town in which I was born ＝ the town (　) I was born</span></summary><div class="ans"><p><span class="res">where</span></p></div></details></div></section><section class="sit" id="p04" data-k="関係副詞 where when why how 関係代名詞 which 見分け"><div class="sh"><span class="n">PATTERN 04</span><div><h3>関係副詞と関係代名詞</h3><p class="cue">合図：場所・時の名詞 ＋ ( ) ＋ S V ～</p><p class="gist"><b>後ろに O などの欠けがあれば which、完全な文なら where / when</b></p><p class="uses">使う原理<a href="#rB">B 節の中の「穴」で関係詞を選ぶ</a></p></div><label class="got"><input type="checkbox" data-id="p04">覚えた</label></div><figure class="dg scene"><p class="kick">先行詞と関係詞節のあいだで起きていること</p><div class="stages"><div class="st wide"><div class="stl"><b>後ろの文で決める</b><small></small></div><svg class="d" viewBox="0 0 340 168" role="img" aria-label="後ろの文で決める "><rect x="10.0" y="23.0" width="87.0" height="26" rx="5" class="fe" style="opacity:.55"/><text x="53.5" y="40.7" text-anchor="middle" class="" style="font-size:13px">the museum</text><text x="53.5" y="17.0" text-anchor="middle" class="a" style="font-size:11px">O</text><rect x="103.0" y="23.0" width="51.6" height="26" rx="5" class="fr" style="opacity:.55"/><text x="128.8" y="40.7" text-anchor="middle" class="" style="font-size:13px">which</text><rect x="160.6" y="23.0" width="77.9" height="26" rx="5" class="fs" style="opacity:1"/><text x="199.5" y="40.7" text-anchor="middle" class="" style="font-size:13px">we visited</text><text x="199.5" y="17.0" text-anchor="middle" class="m" style="font-size:11px">M</text><rect x="244.5" y="23.0" width="29.0" height="26" rx="5" class="fs" style="opacity:1"/><text x="259.0" y="40.7" text-anchor="middle" class="" style="font-size:13px">＿</text><text x="259.0" y="17.0" text-anchor="middle" class="r" style="font-size:11px">穴</text><path class="arA" d="M259.0 49.0Q156.2 75.0 53.5 49.0" style="fill:none"/><text x="156.2" y="86.0" text-anchor="middle" class="a" style="font-size:11px">O が欠ける → which</text><rect x="10.0" y="113.0" width="87.0" height="26" rx="5" class="fe" style="opacity:.55"/><text x="53.5" y="130.7" text-anchor="middle" class="" style="font-size:13px">the museum</text><rect x="103.0" y="113.0" width="54.5" height="26" rx="5" class="fr" style="opacity:.55"/><text x="130.2" y="130.7" text-anchor="middle" class="" style="font-size:13px">where</text><rect x="163.5" y="113.0" width="135.3" height="26" rx="5" class="fs" style="opacity:1"/><text x="231.1" y="130.7" text-anchor="middle" class="" style="font-size:13px">we saw the painting</text><text x="170.0" y="158.0" text-anchor="middle" class="a" style="font-size:11px">完全な文 → where</text></svg><div class="stc">先行詞が場所でも which のことがある</div></div><div class="st"><div class="stl"><b>関係副詞</b><small></small></div><div class="sbox">場所 → where　時 → when<br>理由 → why（the reason why）<br>方法 → how（the way と並べない）</div><div class="stc"></div></div></div><figcaption><p class="why">visit は O を取る動詞なので、the museum が visited の O として欠けていれば which（原理 B）。where を使うのは、後ろの文が S V O などそろっていて、何も欠けていないとき。how と the way は並べず、どちらか一方だけ使う。</p></figcaption></figure><div class="body one"><div class="txt"><h4>解き方の型</h4><ol class="pt"><li>関係詞の後ろの動詞が O を取るか確かめる</li><li>O が欠けている → which / that</li><li>何も欠けていない → where / when / why</li></ol><h4 class="eqh">立てる式</h4><div class="eq">穴あり → which ／ 完全 → where<small></small></div><p class="trap">the way how は使わない。the way か how のどちらか。</p></div></div><div class="ex"><h4>例題</h4><details class="pr"><summary><span class="k">例1</span><span>This is the museum (which / where) we visited last summer.</span></summary><div class="ans"><p>visited の O が欠ける　→　<span class="res">which</span></p></div></details><h4>確認問題</h4><details class="pr"><summary><span class="k">問</span><span>Do you remember the day (which / when) we first met?</span></summary><div class="ans"><p>完全な文　→　<span class="res">when</span></p></div></details></div></section><section class="sit" id="p05" data-k="関係代名詞 what the thing which 名詞節 that との違い"><div class="sh"><span class="n">PATTERN 05</span><div><h3>what</h3><p class="cue">合図：前に名詞がなく ( ) ＋ 不完全な文、文頭の ( ) ～ ＋ 動詞</p><p class="gist"><b>先行詞がないのに後ろに穴がある → what（～すること・もの）</b></p><p class="uses">使う原理<a href="#rC">C what は先行詞ごと、カンマは補足</a></p></div><label class="got"><input type="checkbox" data-id="p05">覚えた</label></div><figure class="dg scene"><p class="kick">先行詞と関係詞節のあいだで起きていること</p><div class="stages"><div class="st wide"><div class="stl"><b>先行詞を含む</b><small></small></div><svg class="d" viewBox="0 0 320 96" role="img" aria-label="先行詞を含む "><rect x="14.0" y="23.0" width="44.6" height="26" rx="5" class="fr" style="opacity:.55"/><text x="36.3" y="40.7" text-anchor="middle" class="" style="font-size:13px">What</text><rect x="64.6" y="23.0" width="59.2" height="26" rx="5" class="fs" style="opacity:1"/><text x="94.2" y="40.7" text-anchor="middle" class="" style="font-size:13px">he said</text><text x="94.2" y="17.0" text-anchor="middle" class="m" style="font-size:11px">M</text><rect x="129.8" y="23.0" width="76.3" height="26" rx="5" class="fr" style="opacity:.55"/><text x="167.9" y="40.7" text-anchor="middle" class="" style="font-size:13px">surprised</text><text x="167.9" y="17.0" text-anchor="middle" class="r" style="font-size:11px">V</text><rect x="212.1" y="23.0" width="33.4" height="26" rx="5" class="fe" style="opacity:.55"/><text x="228.8" y="40.7" text-anchor="middle" class="" style="font-size:13px">me</text><text x="228.8" y="17.0" text-anchor="middle" class="a" style="font-size:11px">O</text><text x="14.0" y="84.0" text-anchor="start" class="a" style="font-size:11px">＝ The thing which he said surprised me.</text></svg><div class="stc">what 節が S</div></div><div class="st"><div class="stl"><b>見分け</b><small></small></div><div class="sbox">前に名詞がない ＋ 後ろに穴 → what<br>前に名詞がある → which / that<br>後ろが完全な文 → that（接続詞）</div><div class="stc"></div></div></div><figcaption><p class="why">said の O が欠けているのに、前に先行詞がない（原理 C）。先行詞ごと含む what で「彼が言ったこと」。名詞節を作る接続詞 that は、後ろが完全な文のときに使う。</p></figcaption></figure><div class="body one"><div class="txt"><h4>解き方の型</h4><ol class="pt"><li>空所の前に先行詞（名詞）があるか</li><li>なくて、後ろに穴があれば what</li><li>後ろが完全な文なら接続詞 that</li></ol><h4 class="eqh">立てる式</h4><div class="eq">what ＝ the thing which<small></small></div><p class="trap">the thing what のように先行詞と並べない。</p></div></div><div class="ex"><h4>例題</h4><details class="pr"><summary><span class="k">例1</span><span>(What / That) he said surprised me.</span></summary><div class="ans"><p>said の O が欠ける　→　<span class="res">What</span></p></div></details><h4>確認問題</h4><details class="pr"><summary><span class="k">問</span><span>This is (what / which) I wanted.</span></summary><div class="ans"><p>先行詞なし　→　<span class="res">what</span></p></div></details></div></section><section class="sit" id="p06" data-k="非制限用法 継続用法 カンマ which 文全体 that 不可"><div class="sh"><span class="n">PATTERN 06</span><div><h3>非制限用法</h3><p class="cue">合図：カンマ ＋ ( )、前の文全体を受ける ～, which ...</p><p class="gist"><b>カンマつきは補足説明。, which は文全体も指せる。that は使えない</b></p><p class="uses">使う原理<a href="#rC">C what は先行詞ごと、カンマは補足</a></p></div><label class="got"><input type="checkbox" data-id="p06">覚えた</label></div><figure class="dg scene"><p class="kick">先行詞と関係詞節のあいだで起きていること</p><div class="stages"><div class="st wide"><div class="stl"><b>補足と文全体</b><small></small></div><svg class="d" viewBox="0 0 340 100" role="img" aria-label="補足と文全体 "><rect x="10.0" y="23.0" width="140.3" height="26" rx="5" class="fk" style="opacity:.55"/><text x="80.1" y="40.7" text-anchor="middle" class="" style="font-size:13px">He said he was sick,</text><rect x="156.3" y="23.0" width="51.6" height="26" rx="5" class="fr" style="opacity:.55"/><text x="182.1" y="40.7" text-anchor="middle" class="" style="font-size:13px">which</text><rect x="213.9" y="23.0" width="91.7" height="26" rx="5" class="fs" style="opacity:1"/><text x="259.7" y="40.7" text-anchor="middle" class="" style="font-size:13px">was not true</text><path class="arA" d="M170 52Q100 86 30 52" style="fill:none"/><text x="100.0" y="92.0" text-anchor="middle" class="a" style="font-size:11px">前の文全体を指す</text></svg><div class="stc">, which</div></div><div class="st"><div class="stl"><b>制限と非制限</b><small></small></div><div class="sbox">I have two brothers <span class="hl">who</span> live in Osaka.<small>大阪に住む兄弟が 2 人（ほかにもいるかもしれない）</small>I have two brothers<span class="hl">, who</span> live in Osaka.<small>兄弟は 2 人で、2 人とも大阪に住む</small></div><div class="stc"></div></div></div><figcaption><p class="why">カンマつきの関係詞は、先行詞に情報を足すだけ（原理 C）。, which は前の文全体も指せる。非制限用法には that を使わない。カンマの有無で「兄弟が何人いるか」の意味が変わる。</p></figcaption></figure><div class="body one"><div class="txt"><h4>解き方の型</h4><ol class="pt"><li>空所の前にカンマがあるか</li><li>あれば that は使えない（who / which）</li><li>前の文全体を受けるなら , which</li></ol><h4 class="eqh">立てる式</h4><div class="eq">, which ／ , who<small></small></div><p class="trap">, that は誤り。</p></div></div><div class="ex"><h4>例題</h4><details class="pr"><summary><span class="k">例1</span><span>He said he was sick, (which / that) was not true.</span></summary><div class="ans"><p><span class="res">which</span></p></div></details><h4>確認問題</h4><details class="pr"><summary><span class="k">問</span><span>I have two brothers, (who / that) live in Osaka.</span></summary><div class="ans"><p><span class="res">who</span></p></div></details></div></section><section class="sit" id="p07" data-k="複合関係詞 whoever whatever however no matter 譲歩"><div class="sh"><span class="n">PATTERN 07</span><div><h3>複合関係詞</h3><p class="cue">合図：文頭の Whoever / Whatever / Whichever / However / Wherever ～</p><p class="gist"><b>名詞節なら「～する人・ものは何でも」、譲歩なら「たとえ～でも」（no matter ～）</b></p><p class="uses">使う原理<a href="#rC">C what は先行詞ごと、カンマは補足</a></p></div><label class="got"><input type="checkbox" data-id="p07">覚えた</label></div><figure class="dg scene"><p class="kick">先行詞と関係詞節のあいだで起きていること</p><div class="stages"><div class="st wide"><div class="stl"><b>-ever の 2 つの顔</b><small></small></div><svg class="d" viewBox="0 0 330 96" role="img" aria-label="-ever の 2 つの顔 "><rect x="14.0" y="23.0" width="68.5" height="26" rx="5" class="fr" style="opacity:.55"/><text x="48.3" y="40.7" text-anchor="middle" class="" style="font-size:13px">Whoever</text><rect x="88.5" y="23.0" width="87.8" height="26" rx="5" class="fs" style="opacity:1"/><text x="132.4" y="40.7" text-anchor="middle" class="" style="font-size:13px">comes first</text><text x="132.4" y="17.0" text-anchor="middle" class="m" style="font-size:11px">M</text><rect x="182.3" y="23.0" width="61.0" height="26" rx="5" class="fr" style="opacity:.55"/><text x="212.8" y="40.7" text-anchor="middle" class="" style="font-size:13px">will get</text><text x="212.8" y="17.0" text-anchor="middle" class="r" style="font-size:11px">V</text><rect x="249.3" y="23.0" width="59.2" height="26" rx="5" class="fe" style="opacity:.55"/><text x="278.8" y="40.7" text-anchor="middle" class="" style="font-size:13px">a prize</text><text x="278.8" y="17.0" text-anchor="middle" class="a" style="font-size:11px">O</text><text x="14.0" y="84.0" text-anchor="start" class="a" style="font-size:11px">＝ Anyone who comes first ...（名詞節）</text></svg><div class="stc">主語になる</div></div><div class="st"><div class="stl"><b>譲歩</b><small></small></div><div class="sbox"><span class="hl">However</span> hard you try, ～（どんなに～でも）<br><span class="hl">Whatever</span> happens, ～（何が起きても）<small>＝ No matter how ／ No matter what</small></div><div class="stc"></div></div></div><figcaption><p class="why">Whoever は先行詞 anyone を含み「～する人はだれでも」（原理 C）。主節の前に置かれて「たとえ～でも」の意味なら譲歩で、no matter ～ と言いかえられる。However の直後には形容詞・副詞が来る（However hard）。</p></figcaption></figure><div class="body one"><div class="txt"><h4>解き方の型</h4><ol class="pt"><li>-ever 節が文の S・O か、文の外の飾りか</li><li>S・O なら「～する人／ものは何でも」</li><li>飾りなら「たとえ～でも」。However の後ろは形容詞・副詞</li></ol><h4 class="eqh">立てる式</h4><div class="eq">-ever ＝ any ～ ／ no matter ～<small></small></div><p class="trap">However you try hard ではなく However hard you try。</p></div></div><div class="ex"><h4>例題</h4><details class="pr"><summary><span class="k">例1</span><span>(Whoever / Whomever) comes first will get a prize.</span></summary><div class="ans"><p>comes の S　→　<span class="res">Whoever</span></p></div></details><h4>確認問題</h4><details class="pr"><summary><span class="k">問</span><span>(However / Whatever) hard you try, you cannot finish it in a day.</span></summary><div class="ans"><p>直後に形容詞　→　<span class="res">However</span></p></div></details></div></section>
+<div class="footer"><p>例文はこの図鑑のために作ったものです。</p><p>「覚えた」の印と表示の明暗は、このブラウザにだけ保存されます。</p></div>
+</main></div>
+<script>
+{
+const P=[
+ ["p01","主格・目的格の関係代名詞","穴が S か O か"],
+ ["p02","whose","「～の」が穴、直後に名詞"],
+ ["p03","前置詞 ＋ 関係代名詞","前置詞ごと前へ、後ろは完全な文"],
+ ["p04","関係副詞と関係代名詞","先行詞ではなく後ろの文で決める"],
+ ["p05","what","先行詞なし、後ろに穴"],
+ ["p06","非制限用法","カンマは補足、that は不可"],
+ ["p07","複合関係詞","だれでも・何でも・どんなに～でも"]];
+const MINI={
+p01:'<rect x="14" y="30" width="44" height="24" rx="5" class="fe" style="opacity:.55"/><rect x="62" y="30" width="30" height="24" rx="5" class="fr" style="opacity:.55"/><rect x="96" y="30" width="40" height="24" rx="5" class="fk"/><rect x="140" y="30" width="30" height="24" rx="5" class="fs"/><path class="arA" d="M155 58Q100 82 36 58" style="fill:none"/>',
+p02:'<rect x="14" y="30" width="44" height="24" rx="5" class="fe" style="opacity:.55"/><rect x="62" y="30" width="30" height="24" rx="5" class="fr" style="opacity:.55"/><rect x="96" y="30" width="40" height="24" rx="5" class="fk"/><rect x="140" y="30" width="30" height="24" rx="5" class="fs"/><path class="arA" d="M155 58Q100 82 36 58" style="fill:none"/>',
+p03:'<rect x="14" y="30" width="44" height="24" rx="5" class="fe" style="opacity:.55"/><rect x="62" y="30" width="30" height="24" rx="5" class="fr" style="opacity:.55"/><rect x="96" y="30" width="40" height="24" rx="5" class="fk"/><rect x="140" y="30" width="30" height="24" rx="5" class="fs"/><path class="arA" d="M155 58Q100 82 36 58" style="fill:none"/>',
+p04:'<rect x="14" y="30" width="44" height="24" rx="5" class="fe" style="opacity:.55"/><rect x="62" y="30" width="30" height="24" rx="5" class="fr" style="opacity:.55"/><rect x="96" y="30" width="40" height="24" rx="5" class="fk"/><rect x="140" y="30" width="30" height="24" rx="5" class="fs"/><path class="arA" d="M155 58Q100 82 36 58" style="fill:none"/>',
+p05:'<rect x="14" y="30" width="40" height="24" rx="5" class="fr" style="opacity:.55"/><rect x="58" y="30" width="56" height="24" rx="5" class="fs"/><rect x="118" y="30" width="40" height="24" rx="5" class="fr" style="opacity:.3"/><path class="aux" d="M14 64H114"/>',
+p06:'<rect x="14" y="30" width="80" height="24" rx="5" class="fk"/><text x="100" y="50" class="m" style="font-size:16px">,</text><rect x="110" y="30" width="70" height="24" rx="5" class="fs"/><path class="arA" d="M140 58Q90 80 50 58" style="fill:none"/>',
+p07:'<rect x="14" y="30" width="40" height="24" rx="5" class="fr" style="opacity:.55"/><rect x="58" y="30" width="56" height="24" rx="5" class="fs"/><rect x="118" y="30" width="40" height="24" rx="5" class="fr" style="opacity:.3"/><path class="aux" d="M14 64H114"/>'};
+const map=document.getElementById('map');
+map.innerHTML=P.map(([id,t,g])=>`<a class="tile" href="#${id}" data-id="${id}"><span class="card-top"><span>${id.slice(1)} / PATTERN</span><span></span></span><svg viewBox="0 0 200 84" aria-hidden="true">${MINI[id]}</svg><b>${t}</b><small>${g}</small></a>`).join('');
+document.getElementById('sidelist').innerHTML=P.map(([id,t])=>`<a href="#${id}" data-id="${id}"><span class="num">${id.slice(1)}</span><span>${t}</span></a>`).join('');
+/* menu */
+const mb=document.getElementById('menu'),ov=document.getElementById('ov');
+const setMenu=o=>{document.body.classList.toggle('menu-open',o);mb.setAttribute('aria-expanded',o)};
+mb.addEventListener('click',()=>setMenu(!document.body.classList.contains('menu-open')));
+ov.addEventListener('click',()=>setMenu(false));
+document.getElementById('side').addEventListener('click',e=>{if(e.target.closest('a'))setMenu(false)});
+/* theme */
+const tb=document.getElementById('theme'),root=document.documentElement;
+const label=()=>{tb.textContent=root.dataset.theme==='light'?'暗く':'明るく'};
+tb.addEventListener('click',()=>{root.dataset.theme=root.dataset.theme==='light'?'dark':'light';try{localStorage.setItem('pattern-theme',root.dataset.theme)}catch(e){}label()});
+label();
+/* current in side */
+const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){document.querySelectorAll('#sidelist a').forEach(a=>a.classList.toggle('cur',a.dataset.id===en.target.id))}})},{rootMargin:'-40% 0px -55% 0px'});
+document.querySelectorAll('.sit').forEach(c=>io.observe(c));
+/* 覚えた */
+let got={};try{got=JSON.parse(localStorage.getItem('eng-pat-kankei')||'{}')}catch(e){}
+const sync=()=>{document.querySelectorAll('.tile').forEach(a=>{a.classList.toggle('done',!!got[a.dataset.id]);a.querySelector('.card-top span:last-child').textContent=got[a.dataset.id]?'覚えた':''});document.querySelectorAll('#sidelist a').forEach(a=>a.classList.toggle('done',!!got[a.dataset.id]))};
+document.querySelectorAll('.got input').forEach(c=>{c.checked=!!got[c.dataset.id];c.addEventListener('change',()=>{got[c.dataset.id]=c.checked;try{localStorage.setItem('eng-pat-kankei',JSON.stringify(got))}catch(e){}sync()})});
+sync();
+/* 合言葉だけ */
+const qb=document.getElementById('quick');
+qb.addEventListener('click',()=>{const on=qb.getAttribute('aria-pressed')!=='true';qb.setAttribute('aria-pressed',on);document.body.classList.toggle('quick',on)});
+/* 検索 */
+const q=document.getElementById('q'),cnt=document.getElementById('cnt'),cards=[...document.querySelectorAll('.sit')];
+q.addEventListener('input',()=>{const w=q.value.trim().toLowerCase();let n=0;
+ cards.forEach(c=>{const hit=!w||(c.dataset.k+' '+c.textContent).toLowerCase().includes(w);c.classList.toggle('hide',!hit);
+  const tile=map.querySelector(`[data-id="${c.id}"]`);if(tile)tile.classList.toggle('hide',!hit);if(hit)n++});
+ cnt.textContent=w?`「${q.value.trim()}」に当てはまるパターン：${n}`:''});
+}
+
+</script>
+</body>
+</html>

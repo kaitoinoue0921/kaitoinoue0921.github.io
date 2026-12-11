@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#09090b">
+<title>高校英文法 パターン図鑑 接続詞・前置詞</title>
+<meta name="claude:search" content="高校英文法「接続詞・前置詞」を、接続詞の後ろはS＋V・前置詞の後ろは名詞、並べるものは同じ形・動詞は近い方に一致、前置詞は点・面・中と期限・継続の絵という根本原理と図から7つのパターンに分けた図鑑。because と because of、that と whether、相関接続詞、unless、at on in、by と until、so と such。">
+<style>
+:root{--serif-ja:"Hiragino Mincho ProN","Hiragino Mincho Pro","Yu Mincho","YuMincho","Noto Serif CJK JP","Noto Serif JP",serif;--serif-en:"Baskerville","Times New Roman","Georgia",serif;--sans:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic UI","Yu Gothic","Noto Sans CJK JP",Meiryo,sans-serif;--mono:ui-monospace,SFMono-Regular,Consolas,monospace;--top:64px;--rail:258px;
+color-scheme:dark;--bg:#09090a;--surface:#121213;--raised:#19191c;--line:#303032;--ink:#f4f2ed;--sub:#c8c6c2;--mute:#a6a4a0;--gold:#c2aa86;--figbg:#0e0e12;
+--red:#ec8a80;--blue:#8fbbe3;--grn:#7fd1a4;--amb:#e6b06a;--rs:#2a1b1b;--bs:#16212d;--hl:#4a4224;--soft:#161618;--card:#121213}
+:root[data-theme=light]{color-scheme:light;--bg:#f6f4ef;--surface:#ffffff;--raised:#efece5;--line:#d9d5cc;--ink:#17161a;--sub:#45434a;--mute:#6c6a70;--gold:#8a6d3b;--figbg:#fbfaf7;
+--red:#b4261e;--blue:#1d5a94;--grn:#1e7a4f;--amb:#9a5a00;--rs:#fbecea;--bs:#e8f0f8;--hl:#fff0a6;--soft:#f6f4ef;--card:#ffffff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.85 var(--sans);letter-spacing:.015em;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3,h4{margin:0;line-height:1.4}
+sub,sup{font-size:.7em;line-height:0}
+i.v{font-family:var(--serif-en);font-size:1.08em}
+button,input{font:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+/* top */
+header.top{height:var(--top);position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:14px;padding:0 22px;background:color-mix(in srgb,var(--bg) 94%,transparent);border-bottom:1px solid var(--line);backdrop-filter:blur(16px)}
+.brand{display:flex;align-items:center;gap:11px;font:600 16px var(--serif-en);letter-spacing:.08em;white-space:nowrap;text-decoration:none}
+.logo{width:29px;height:29px;border:1px solid var(--ink);display:grid;place-items:center;font:400 19px var(--serif-en);border-radius:2px}
+.brand small{font:500 10px var(--sans);letter-spacing:.14em;color:var(--mute)}
+.tbtn{min-height:40px;background:var(--surface);border:1px solid var(--line);border-radius:8px;color:var(--sub);padding:6px 12px;font-size:13px;cursor:pointer;white-space:nowrap}
+.tbtn:hover{border-color:var(--mute);color:var(--ink)}
+.tbtn[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#menu{display:none}
+.tools{margin-left:auto;display:flex;gap:8px;align-items:center}
+#q{min-height:40px;width:min(36vw,240px);background:var(--surface);border:1px solid var(--line);border-radius:8px;color:var(--ink);padding:6px 12px;font-size:16px}
+/* layout */
+.layout{max-width:1510px;margin:auto;display:grid;grid-template-columns:var(--rail) minmax(0,1fr)}
+.side{position:sticky;top:var(--top);height:calc(100dvh - var(--top));overflow-y:auto;border-right:1px solid var(--line);padding:22px 14px 40px}
+.side .grp{font:700 10px var(--sans);color:var(--mute);letter-spacing:.15em;margin:20px 10px 6px}
+.side a{display:flex;gap:12px;align-items:baseline;font-size:13px;line-height:1.5;padding:10px;color:var(--sub);border-radius:6px;text-decoration:none}
+.side a:hover,.side a.cur{background:var(--raised);color:var(--ink)}
+.side a.cur{box-shadow:inset 2px 0 var(--ink)}
+.side a.done .num::after{content:" ✓";color:var(--grn)}
+.side a small{display:block;color:var(--mute);font-size:11px}
+.num{font:11px var(--mono);color:var(--mute);flex:none}
+.overlay{display:none}
+.main{min-width:0;max-width:1160px;padding:48px clamp(20px,4.5vw,64px) 90px}
+/* hero */
+.crumbs{display:flex;gap:9px;font-size:12px;color:var(--mute);margin-bottom:22px}
+.eyebrow{font:600 11px var(--mono);letter-spacing:.18em;color:var(--mute);margin-bottom:14px}
+.hero{border-bottom:1px solid var(--line);padding:6px 0 30px}
+.hero h1{font:400 clamp(52px,7vw,90px)/.98 var(--serif-en);letter-spacing:-.05em}
+.hero .jp{font:600 22px/1.5 var(--serif-ja);letter-spacing:.08em;margin:20px 0 10px}
+.hero p{font-size:14px;color:var(--sub);max-width:640px;margin:0}
+.stats{display:flex;gap:24px;margin:20px 0 0;color:var(--mute);font-size:12px}
+.stats b{color:var(--ink);font:600 20px var(--mono);margin-right:7px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 20px;margin:14px 0 0;font-size:13px;color:var(--mute)}
+.legend span::before{content:"";display:inline-block;width:22px;height:3px;vertical-align:middle;margin-right:6px;background:currentColor}
+.legend .lr{color:var(--red)}.legend .lb{color:var(--blue)}
+.group-head{display:flex;justify-content:space-between;align-items:baseline;margin:38px 0 12px}
+.group-head h2{font:600 22px/1.5 var(--serif-ja);letter-spacing:.045em}
+.group-head span{font:11px var(--mono);color:var(--mute)}
+.map{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.tile{display:flex;flex-direction:column;text-decoration:none;background:var(--surface);border:1px solid var(--line);border-radius:5px;padding:14px 16px;transition:border-color .15s,background .15s}
+.tile:hover{border-color:var(--mute);background:var(--raised)}
+.tile svg{display:block;width:100%;height:auto;margin:8px 0 10px}
+.tile .card-top{display:flex;justify-content:space-between;font:11px var(--mono);color:var(--mute);letter-spacing:.04em}
+.tile.done .card-top span:last-child{color:var(--grn)}
+.tile b{font:600 17px/1.5 var(--serif-ja);letter-spacing:.04em}
+.tile small{font-size:12px;color:var(--sub);margin-top:4px}
+.finder{margin-top:12px;border:1px solid var(--line);border-radius:5px;background:var(--surface);padding:6px 18px}
+.cuelist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 22px;margin:0;padding:0;list-style:none}
+.cuelist li{display:flex;gap:10px;align-items:baseline;border-bottom:1px solid var(--line);padding:10px 2px;font-size:14px}
+.cuelist li:nth-last-child(-n+1){border-bottom:0}
+.cuelist q{flex:1;color:var(--sub)}
+.cuelist q::before,.cuelist q::after{content:""}
+.cuelist a{flex:none;font:12px var(--mono);color:var(--gold);text-decoration:none;min-height:32px;display:inline-flex;align-items:center}
+.cuelist a:hover{text-decoration:underline}
+.cnt{margin:10px 0 0;font-size:13px;color:var(--mute)}.cnt:empty{margin:0}
+/* sections */
+.sechead{margin:44px 0 6px;padding-top:12px;border-top:1px solid var(--line)}
+.sechead h2{font:600 clamp(26px,4vw,40px)/1.45 var(--serif-ja);letter-spacing:.045em}
+.sechead p{margin:8px 0 0;color:var(--sub);font-size:15px}
+.sit{background:var(--surface);border:1px solid var(--line);border-radius:5px;margin:14px 0;padding:26px 28px;scroll-margin-top:80px}
+.sh{display:flex;gap:14px;align-items:flex-start;padding-bottom:16px;border-bottom:1px solid var(--line);margin-bottom:20px}
+.sh .n{flex:none;font:12px var(--mono);color:var(--mute);padding-top:9px}
+.sh>div{flex:1}
+.sh h3{font:600 24px/1.55 var(--serif-ja);letter-spacing:.025em}
+.cue{margin:6px 0 0;color:var(--sub);font-size:14px}
+.gist{margin:10px 0 0;border-left:2px solid var(--ink);padding:2px 0 2px 13px;font:600 17px/1.8 var(--serif-ja)}
+.gist b{font-weight:600}
+.gist::before{content:"合言葉";display:block;font:700 10px var(--sans);letter-spacing:.1em;color:var(--gold)}
+.got{flex:none;display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mute);min-height:40px;cursor:pointer;border:1px solid var(--line);border-radius:6px;padding:0 11px}
+.got input{width:18px;height:18px;accent-color:var(--grn)}
+.got:has(input:checked){color:var(--grn);border-color:var(--grn)}
+.body{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(18px,3vw,34px);align-items:start}
+.dg{margin:0;padding:14px 14px 10px;border:1px solid var(--line);border-radius:8px;background:var(--figbg)}
+.dg figcaption{font-size:12px;line-height:1.75;color:var(--sub);margin-top:8px}
+svg.d{display:block;width:100%;height:auto}
+svg text{font-family:var(--sans);font-size:13px;fill:var(--ink)}
+svg .r{fill:var(--red)}svg .b{fill:var(--blue)}svg .m{fill:var(--mute)}svg .g{fill:var(--grn)}svg .a{fill:var(--amb)}
+svg .big{font-size:16px;font-weight:700}
+svg .ln{stroke:var(--ink);stroke-width:1.6;fill:none}
+svg .ax{stroke:var(--mute);stroke-width:1.2;fill:none}
+svg .aux{stroke:var(--mute);stroke-width:1.3;stroke-dasharray:5 4;fill:none}
+svg .cr{stroke:var(--red);stroke-width:2.6;fill:none}
+svg .cb{stroke:var(--blue);stroke-width:2.6;fill:none}
+svg .ck{stroke:var(--ink);stroke-width:2.6;fill:none}
+svg .arR{stroke:var(--red);stroke-width:2.2;fill:none;marker-end:url(#mR)}
+svg .arB{stroke:var(--blue);stroke-width:2.2;fill:none;marker-end:url(#mB)}
+svg .arK{stroke:var(--ink);stroke-width:1.6;fill:none;marker-end:url(#mK)}
+svg .fr{fill:var(--rs);stroke:var(--red);stroke-width:1.5}
+svg .fb{fill:var(--bs);stroke:var(--blue);stroke-width:1.5}
+svg .fh{fill:var(--hl);stroke:none}
+svg .fk{fill:var(--raised);stroke:var(--line);stroke-width:1.4}
+svg .band-p{fill:color-mix(in srgb,#d6338a 20%,transparent)}
+svg .band-o{fill:color-mix(in srgb,var(--amb) 24%,transparent)}
+.txt h4{display:flex;align-items:baseline;gap:9px;margin:0 0 8px;font:700 12px var(--sans);letter-spacing:.06em;color:var(--ink)}
+.txt h4::before{content:"";width:14px;height:1px;background:var(--gold);align-self:center}
+.txt h4:not(:first-child){margin-top:20px}
+.pt{padding-left:1.4em;margin:0;font:15px/1.95 var(--serif-ja);letter-spacing:.02em}
+.pt li{margin:3px 0}
+.pt b{font-weight:700;text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:4px}
+.eq{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:10px 14px;font:600 16px/1.8 var(--serif-ja)}
+.eq small{display:block;color:var(--mute);font:400 12px/1.7 var(--sans);margin-top:4px}
+.why{margin:0;font:15px/2 var(--serif-ja);letter-spacing:.03em;color:var(--ink)}
+.trap{margin:18px 0 0;padding:12px 0 0;border-top:1px solid var(--mute);font-size:13px;line-height:1.85;color:var(--sub)}
+.trap::before{content:"ひっかけ注意";display:block;font:700 12px var(--sans);letter-spacing:.06em;color:var(--red);margin-bottom:4px}
+table{border-collapse:collapse;width:100%;font-size:13px;margin:10px 0 0;border:1px solid var(--line)}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line);border-right:1px solid var(--line)}
+th{background:var(--raised);font-weight:700}
+td:last-child,th:last-child{border-right:0}
+.ex{margin-top:22px;border-top:1px solid var(--line);padding-top:16px}
+.ex h4{display:flex;align-items:baseline;gap:9px;margin:14px 0 6px;font:700 12px var(--sans);letter-spacing:.06em}
+.ex h4:first-child{margin-top:0}
+.ex h4::before{content:"";width:14px;height:1px;background:var(--gold);align-self:center}
+.pr{background:var(--raised);border:1px solid var(--line);border-radius:7px;margin:8px 0}
+.pr>summary{display:flex;gap:12px;align-items:baseline;padding:11px 14px;min-height:44px;cursor:pointer;font-size:14px;line-height:1.75;list-style:none}
+.pr>summary::-webkit-details-marker{display:none}
+.pr>summary::after{content:"答え";margin-left:auto;flex:none;font:11px var(--mono);color:var(--gold);border:1px solid var(--line);border-radius:4px;padding:1px 7px}
+.pr[open]>summary::after{content:"閉じる"}
+.pr .k{flex:none;font:11px var(--mono);color:var(--mute)}
+.ans{padding:4px 16px 12px;border-top:1px solid var(--line);font:14px/1.95 var(--serif-ja)}
+.ans p{margin:.5em 0}
+.res{background:var(--hl);color:var(--ink);padding:0 6px;border-radius:3px;font-weight:700;white-space:nowrap}
+.hide{display:none!important}
+.lead{font-size:14px;color:var(--sub);max-width:680px;margin:10px 0 0}
+.chipkey{display:flex;flex-wrap:wrap;gap:6px 16px;margin:12px 0 0;font-size:12px;color:var(--mute)}
+.chipkey span{display:inline-flex;align-items:center;gap:6px}
+.roots{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:14px}
+.root{background:var(--surface);border:1px solid var(--line);border-radius:5px;padding:18px 18px 14px;scroll-margin-top:80px;display:flex;flex-direction:column}
+.root .rh{display:flex;align-items:baseline;gap:12px}
+.root .L{font:400 40px/1 var(--serif-en);color:var(--gold)}
+.root h3{font:600 18px/1.5 var(--serif-ja);letter-spacing:.03em}
+.root .rg{margin:10px 0;border-left:2px solid var(--ink);padding:2px 0 2px 12px;font:600 15px/1.8 var(--serif-ja)}
+.root svg{margin:4px 0 8px;background:var(--figbg);border:1px solid var(--line);border-radius:6px;padding:8px}
+.root p{margin:0;font:14px/1.95 var(--serif-ja);color:var(--ink)}
+.root .ru{margin-top:auto;padding-top:10px;font:12px var(--sans);color:var(--mute)}
+.ru a,.uses a{font:12px var(--mono);color:var(--gold);text-decoration:none;border:1px solid var(--line);border-radius:4px;padding:1px 7px;margin-left:4px;display:inline-block;min-height:24px}
+.uses{margin:10px 0 0;font-size:12px;color:var(--mute)}
+.scene{margin:0 0 22px;padding:14px 16px 12px}
+.scene .kick{margin:0 0 10px;font:700 11px var(--sans);letter-spacing:.1em;color:var(--gold)}
+.stages{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px 22px}
+.st{position:relative;text-align:center}
+.st svg{max-width:230px;margin:0 auto}
+.stl{line-height:1.45;margin-bottom:4px}
+.stl b{display:block;font:600 14px var(--serif-ja)}
+.stl small{display:block;font-size:12px;color:var(--mute);min-height:1.45em}
+.stc{font-size:12px;color:var(--sub);margin-top:2px}
+@media(min-width:760px){.st:not(:last-child)::after{content:"→";position:absolute;right:-17px;top:52%;color:var(--mute);font-size:14px}}
+.scene figcaption{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.scene .snote{margin:8px 0 0;font-size:12px;color:var(--mute)}
+svg .fs{fill:none;stroke:var(--mute);stroke-width:1.2;stroke-dasharray:3 3}
+svg .fx{fill:var(--figbg);stroke:var(--gold);stroke-width:1.4}
+svg .gd{fill:var(--gold)}
+svg .bk{fill:none;stroke:var(--sub);stroke-width:2;stroke-linejoin:round}
+svg .lq{fill:color-mix(in srgb,var(--blue) 9%,transparent)}
+svg .tk{font-size:12.5px;font-weight:600}
+body.quick .scene,body.quick .roots .root>p:not(.rg),body.quick .root svg{display:none}
+
+body.quick .body .dg,body.quick .why,body.quick .trap,body.quick .ex,body.quick .eqh,body.quick .eq,body.quick .whyh,body.quick table{display:none}
+body.quick .body{grid-template-columns:minmax(0,1fr)}
+.footer{border-top:1px solid var(--line);margin-top:45px;padding-top:20px;font-size:12px;color:var(--mute)}
+.footer p{max-width:60em}
+.nav-bottom{display:flex;justify-content:space-between;gap:12px;margin-top:30px}
+.nav-bottom a{padding:10px 14px;border:1px solid var(--line);border-radius:7px;font-size:13px;text-decoration:none}
+@media(max-width:1000px){.body{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:850px){:root{--top:58px}.layout{display:block}.main{padding:26px 16px 60px}
+.side{position:fixed;z-index:15;top:var(--top);left:0;width:min(320px,86vw);height:calc(100dvh - var(--top));background:var(--bg);transform:translateX(-105%);transition:transform .2s}
+.menu-open .side{transform:none}.menu-open .overlay{display:block;position:fixed;inset:var(--top) 0 0;background:#0009;z-index:14}
+#menu{display:inline-block}header.top{padding:0 12px;gap:8px}.brand small{display:none}
+.sit{padding:18px 15px}.sh{flex-wrap:wrap}.sh h3{font-size:20px}.got{margin-left:auto}
+.cuelist{grid-template-columns:minmax(0,1fr)}.cuelist li:nth-last-child(-n+1){border-bottom:0}
+.hero h1{font-size:clamp(46px,12vw,64px)}.hero .jp{font-size:18px}}
+@media(max-width:560px){.brand{font-size:13px}.brand .tx{display:none}#q{width:min(40vw,150px)}.map{grid-template-columns:repeat(2,minmax(0,1fr))}.tile{padding:10px}.tile small{display:none}.tile b{font-size:14px}}
+@media print{:root{--bg:#fff;--surface:#fff;--ink:#111}header.top,.side,.map,.finder,.got,.overlay{display:none!important}.layout{display:block}.sit{break-inside:avoid}}
+
+svg .fe{fill:color-mix(in srgb,var(--amb) 16%,var(--figbg));stroke:var(--amb);stroke-width:1.5}
+svg .pl{fill:var(--raised);stroke:var(--sub);stroke-width:1.4}
+svg .dep{fill:#b87333;stroke:none}
+svg .arA{stroke:var(--amb);stroke-width:2.2;fill:none;marker-end:url(#mA)}
+.sbox{border:1px solid var(--line);border-radius:6px;background:var(--bg);padding:12px 10px;font:600 15px/1.9 var(--serif-ja);min-height:96px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:2px}
+.sbox small{font:400 12px/1.6 var(--sans);color:var(--mute)}
+.sbox .hl{background:var(--hl);border-radius:3px;padding:0 3px}
+.body.one{grid-template-columns:minmax(0,1fr)}
+.halfs td{font-family:var(--serif-ja)}
+.st.wide svg{max-width:560px}
+svg .wire{stroke:var(--sub);stroke-width:1.8;fill:none}
+svg .bat{stroke:var(--ink);stroke-width:2.4}
+</style>
+<script>try{var t=localStorage.getItem("pattern-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<marker id="mR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--red)"/></marker>
+<marker id="mB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--blue)"/></marker>
+<marker id="mK" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--ink)"/></marker>
+<marker id="mA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--amb)"/></marker>
+</defs></svg>
+<header class="top"><button class="tbtn" id="menu" type="button" aria-controls="side" aria-expanded="false" aria-label="パターンの目次">☰</button><a class="brand" href="#top"><span class="logo">E</span><span class="tx">ENGLISH</span> <small>PATTERNS / 接続詞・前置詞</small></a>
+<div class="tools"><input id="q" type="search" placeholder="言葉で探す" aria-label="パターンを言葉で探す"><button id="quick" class="tbtn" type="button" aria-pressed="false">合言葉だけ</button><button id="theme" class="tbtn" type="button" aria-label="明るい表示と暗い表示を切り替える">明るく</button></div></header>
+<div class="overlay" id="ov"></div>
+<div class="layout">
+<nav class="side" id="side" aria-label="パターンの目次"><a href="#top">INDEX / パターン一覧</a><div class="grp">根本原理</div><a href="#rA"><span class="num">A</span><span>接続詞の後ろは S ＋ V、前置詞の後ろは名詞</span></a><a href="#rB"><span class="num">B</span><span>並べるものは同じ形、動詞は近い方に合わせる</span></a><a href="#rC"><span class="num">C</span><span>前置詞は「点・面・中」と「期限・継続」の絵</span></a><div class="grp">パターン</div><div id="sidelist"></div><div class="grp">ほかの資料</div><a href="./hikaku.html"><span class="num">←</span><span>比較<small>前の単元</small></span></a><a href="./index.html"><span class="num">≡</span><span>英文法パターン図鑑の目次<small>単元の一覧</small></span></a><a href="../eng-grammar-notes/"><span class="num">REF</span><span>英文法ノート<small>用法の表と例文の辞書</small></span></a></nav>
+<main class="main" id="top">
+<div class="crumbs"><span>英文法</span><span>/</span><span>文をつなぐ</span><span>/</span><span>接続詞・前置詞</span></div>
+<section class="hero"><div class="eyebrow">PATTERN BOOK / CONJUNCTIONS & PREPOSITIONS</div><h1>Patterns.</h1><div class="jp">つなぎ目を、後ろの形と絵で読む。</div>
+<p>接続詞と前置詞の問題は、ほぼ 7 つのパターンでできています。どれも「接続詞の後ろは S ＋ V、前置詞の後ろは名詞」「並べるものは同じ形、動詞は近い方に合わせる」「前置詞は点・面・中と期限・継続の絵」の 3 つで説明がつきます。</p>
+<div class="stats"><span><b>03</b>原理</span><span><b>07</b>パターン</span><span><b>14</b>問</span></div>
+<p class="legend"><span class="b">青</span><span class="m">S（主語）</span><span class="r">赤</span><span class="m">V（動詞）・点・期限</span><span class="a">黄</span><span class="m">名詞・範囲</span></p></section>
+<div class="group-head" id="roots"><h2>根本原理</h2><span>3 PRINCIPLES</span></div><p class="lead">7 つのパターンは、どれもこの 3 つから出てきます。空所の後ろに動詞があるかをまず見て、前置詞なら点・面・中の絵を思い浮かべます。</p><div class="roots"><section class="root" id="rA"><div class="rh"><span class="L">A</span><h3>接続詞の後ろは S ＋ V、前置詞の後ろは名詞</h3></div>
+<p class="rg">同じ「～なので」「～の間」「～だけれど」でも、後ろが主語と動詞のそろった節なら接続詞、名詞（句）だけなら前置詞を使う。</p>
+<svg class="d" viewBox="0 0 340 142" role="img" aria-label="節か名詞か"><rect x="16.0" y="23.0" width="65.1" height="26" rx="5" class="fk" style="opacity:.55"/><text x="48.6" y="40.7" text-anchor="middle" class="" style="font-size:13px">because</text><rect x="87.1" y="23.0" width="24.3" height="26" rx="5" class="fb" style="opacity:.55"/><text x="99.3" y="40.7" text-anchor="middle" class="" style="font-size:13px">it</text><text x="99.3" y="17.0" text-anchor="middle" class="b" style="font-size:11px">S</text><rect x="117.5" y="23.0" width="55.3" height="26" rx="5" class="fr" style="opacity:.55"/><text x="145.1" y="40.7" text-anchor="middle" class="" style="font-size:13px">rained</text><text x="145.1" y="17.0" text-anchor="middle" class="r" style="font-size:11px">V</text><text x="260.0" y="40.0" text-anchor="middle" class="b" style="font-size:11px">接続詞 ＋ 節</text><rect x="16.0" y="83.0" width="83.1" height="26" rx="5" class="fk" style="opacity:.55"/><text x="57.5" y="100.7" text-anchor="middle" class="" style="font-size:13px">because of</text><rect x="105.1" y="83.0" width="63.3" height="26" rx="5" class="fe" style="opacity:.55"/><text x="136.7" y="100.7" text-anchor="middle" class="" style="font-size:13px">the rain</text><text x="136.7" y="77.0" text-anchor="middle" class="a" style="font-size:11px">O</text><text x="260.0" y="100.0" text-anchor="middle" class="a" style="font-size:11px">前置詞 ＋ 名詞</text><text x="170.0" y="132.0" text-anchor="middle" class="tk" style="font-size:10px">後ろに動詞があるかで決める</text></svg>
+<p>because ／ because of、while ／ during、although ／ despite（in spite of）が代表の組。空所の後ろに動詞（の変化形）があるかを見れば決まる。名詞節を作る that と whether も接続詞で、後ろは完全な文。</p>
+<p class="ru">使うパターン <a href="#p01">01</a> <a href="#p02">02</a> <a href="#p04">04</a> <a href="#p07">07</a></p></section><section class="root" id="rB"><div class="rh"><span class="L">B</span><h3>並べるものは同じ形、動詞は近い方に合わせる</h3></div>
+<p class="rg">and, but, or と、both A and B、either A or B、not only A but also B は、同じ形（名詞と名詞、動詞と動詞）を並べる。主語に使うとき、動詞の形は B（動詞に近い方）に合わせる。</p>
+<svg class="d" viewBox="0 0 340 130" role="img" aria-label="並べる形と一致"><text x="20.0" y="26.0" text-anchor="start" class="m" style="font-size:12px">Not only</text><rect x="86.0" y="9.0" width="83.6" height="26" rx="5" class="fb" style="opacity:.55"/><text x="127.8" y="26.7" text-anchor="middle" class="" style="font-size:13px">my brother</text><text x="20.0" y="64.0" text-anchor="start" class="m" style="font-size:12px">but also</text><rect x="86.0" y="47.0" width="83.6" height="26" rx="5" class="fb" style="opacity:.55"/><text x="127.8" y="64.7" text-anchor="middle" class="" style="font-size:13px">my parents</text><rect x="175.6" y="47.0" width="37.1" height="26" rx="5" class="fr" style="opacity:.55"/><text x="194.1" y="64.7" text-anchor="middle" class="" style="font-size:13px">are</text><text x="250.0" y="92.0" text-anchor="middle" class="a" style="font-size:10px">動詞は B（近い方）に合わせる</text><text x="170.0" y="120.0" text-anchor="middle" class="tk" style="font-size:10px">A と B は同じ形（名詞と名詞、to と to）</text></svg>
+<p>例外は both A and B で、2 つ合わせて複数扱い。A as well as B は A に合わせる（強調したいのは A）。</p>
+<p class="ru">使うパターン <a href="#p03">03</a></p></section><section class="root" id="rC"><div class="rh"><span class="L">C</span><h3>前置詞は「点・面・中」と「期限・継続」の絵</h3></div>
+<p class="rg">at は点、on は線や面に接する、in は中・範囲。時でも場所でも同じ絵で選ぶ。by は「その時までに」（期限）、until は「その時までずっと」（継続）。</p>
+<svg class="d" viewBox="0 0 340 122" role="img" aria-label="点・面・中"><circle cx="50" cy="50" r="6" class="fr"/><text x="50.0" y="86.0" text-anchor="middle" class="r" style="font-size:11px">at：点</text><path class="cb" d="M120 56H200" style="stroke-width:6;stroke-linecap:round"/><text x="160.0" y="86.0" text-anchor="middle" class="b" style="font-size:11px">on：線・面に接する</text><rect x="232" y="26" width="70" height="44" rx="4" class="fe" style="opacity:.6"/><text x="267.0" y="86.0" text-anchor="middle" class="a" style="font-size:11px">in：中・範囲</text><text x="170.0" y="112.0" text-anchor="middle" class="tk" style="font-size:11px">at 7:00 ／ on Monday ／ in May</text></svg>
+<p>for は「何時間・何日」という長さ、during は「夏休み・会議」という特定の期間。in two days は「今から 2 日後に」、within two days は「2 日以内に」。</p>
+<p class="ru">使うパターン <a href="#p05">05</a> <a href="#p06">06</a></p></section></div>
+<div class="group-head"><h2>パターン一覧</h2><span>07 PATTERNS</span></div>
+<nav class="map" id="map" aria-label="パターンの一覧"></nav>
+<div class="group-head"><h2>問題文の言葉から引く</h2><span>CUE → PATTERN</span></div>
+<section class="finder" aria-label="問題文の言葉から引く"><ul class="cuelist"><li><q>because / because of</q><a href="#p01">→ 01</a></li><li><q>that / whether</q><a href="#p02">→ 02</a></li><li><q>either A or B ＋ 動詞</q><a href="#p03">→ 03</a></li><li><q>unless / in case</q><a href="#p04">→ 04</a></li><li><q>at / on / in</q><a href="#p05">→ 05</a></li><li><q>by / until・for / during</q><a href="#p06">→ 06</a></li><li><q>so / such ～ that</q><a href="#p07">→ 07</a></li></ul></section>
+<p class="cnt" id="cnt" role="status"></p>
+<div class="sechead"><h2>接続詞・前置詞</h2><p>後ろに動詞があるか。前置詞なら点・面・中の絵。</p></div>
+<section class="sit" id="p01" data-k="接続詞 前置詞 because of during while although despite in spite of"><div class="sh"><span class="n">PATTERN 01</span><div><h3>接続詞か前置詞か</h3><p class="cue">合図：because / because of、while / during、although / despite ＋ 空所</p><p class="gist"><b>後ろに主語と動詞があれば接続詞、名詞だけなら前置詞</b></p><p class="uses">使う原理<a href="#rA">A 接続詞の後ろは S ＋ V、前置詞の後ろは名詞</a></p></div><label class="got"><input type="checkbox" data-id="p01">覚えた</label></div><figure class="dg scene"><p class="kick">語と語のつなぎ目で起きていること</p><div class="stages"><div class="st wide"><div class="stl"><b>後ろを見る</b><small></small></div><svg class="d" viewBox="0 0 320 112" role="img" aria-label="後ろを見る "><rect x="16.0" y="21.0" width="55.3" height="26" rx="5" class="fk" style="opacity:.55"/><text x="43.6" y="38.7" text-anchor="middle" class="" style="font-size:13px">during</text><rect x="77.3" y="21.0" width="73.7" height="26" rx="5" class="fe" style="opacity:.55"/><text x="114.1" y="38.7" text-anchor="middle" class="" style="font-size:13px">the movie</text><text x="114.1" y="15.0" text-anchor="middle" class="a" style="font-size:11px">O</text><text x="260.0" y="38.0" text-anchor="middle" class="a" style="font-size:11px">名詞</text><rect x="16.0" y="79.0" width="48.8" height="26" rx="5" class="fk" style="opacity:.55"/><text x="40.4" y="96.7" text-anchor="middle" class="" style="font-size:13px">while</text><rect x="70.8" y="79.0" width="24.6" height="26" rx="5" class="fb" style="opacity:.55"/><text x="83.1" y="96.7" text-anchor="middle" class="" style="font-size:13px">I</text><text x="83.1" y="73.0" text-anchor="middle" class="b" style="font-size:11px">S</text><rect x="101.3" y="79.0" width="110.4" height="26" rx="5" class="fr" style="opacity:.55"/><text x="156.5" y="96.7" text-anchor="middle" class="" style="font-size:13px">was watching it</text><text x="156.5" y="73.0" text-anchor="middle" class="r" style="font-size:11px">V</text><text x="260.0" y="96.0" text-anchor="middle" class="b" style="font-size:11px">S ＋ V</text></svg><div class="stc">同じ「～の間」</div></div><div class="st"><div class="stl"><b>組</b><small></small></div><div class="sbox">because ／ because of・due to<br>while ／ during<br>although・though ／ despite・in spite of</div><div class="stc"></div></div></div><figcaption><p class="why">the movie は名詞だけなので前置詞 during、I was watching it は S ＋ V なので接続詞 while（原理 A）。意味が同じ組を覚え、後ろの形で選ぶ。</p></figcaption></figure><div class="body one"><div class="txt"><h4>解き方の型</h4><ol class="pt"><li>空所の後ろに動詞があるか</li><li>あれば接続詞（because, while, although）</li><li>なければ前置詞（because of, during, despite）</li></ol><h4 class="eqh">立てる式</h4><div class="eq">接続詞 ＋ S V ／ 前置詞 ＋ 名詞<small></small></div><p class="trap">despite of は誤り。despite か in spite of。</p></div></div><div class="ex"><h4>例題</h4><details class="pr"><summary><span class="k">例1</span><span>(Because / Because of) the heavy rain, the game was canceled.</span></summary><div class="ans"><p>後ろが名詞　→　<span class="res">Because of</span></p></div></details><h4>確認問題</h4><details class="pr"><summary><span class="k">問</span><span>I fell asleep (during / while) the movie.</span></summary><div class="ans"><p><span class="res">during</span></p></div></details></div></section><section class="sit" id="p02" data-k="名詞節 that whether if かどうか what との違い"><div class="sh"><span class="n">PATTERN 02</span><div><h3>名詞節の that と whether</h3><p class="cue">合図：know / ask / wonder ＋ ( )、The problem is ( )、It is ～ ( )</p><p class="gist"><b>「～ということ」は that、「～かどうか」は whether（if）。後ろが完全な文</b></p><p class="uses">使う原理<a href="#rA">A 接続詞の後ろは S ＋ V、前置詞の後ろは名詞</a></p></div><label class="got"><input type="checkbox" data-id="p02">覚えた</label></div><figure class="dg scene"><p class="kick">語と語のつなぎ目で起きていること</p><div class="stages"><div class="st wide"><div class="stl"><b>名詞節の接続詞</b><small></small></div><svg class="d" viewBox="0 0 340 94" role="img" aria-label="名詞節の接続詞 "><rect x="16.0" y="23.0" width="24.6" height="26" rx="5" class="fb" style="opacity:.55"/><text x="28.3" y="40.7" text-anchor="middle" class="" style="font-size:13px">I</text><text x="28.3" y="17.0" text-anchor="middle" class="b" style="font-size:11px">S</text><rect x="46.6" y="23.0" width="80.7" height="26" rx="5" class="fr" style="opacity:.55"/><text x="87.0" y="40.7" text-anchor="middle" class="" style="font-size:13px">don't know</text><text x="87.0" y="17.0" text-anchor="middle" class="r" style="font-size:11px">V</text><rect x="133.3" y="23.0" width="145.7" height="26" rx="5" class="fe" style="opacity:.55"/><text x="206.2" y="40.7" text-anchor="middle" class="" style="font-size:13px">whether he will come</text><text x="206.2" y="17.0" text-anchor="middle" class="a" style="font-size:11px">O</text><text x="170.0" y="82.0" text-anchor="middle" class="a" style="font-size:11px">「～かどうか」の O → whether（if）</text></svg><div class="stc">後ろは完全な文</div></div><div class="st"><div class="stl"><b>that と what</b><small></small></div><div class="sbox">The problem is <span class="hl">that</span> we have no time.<small>後ろが完全 → that、後ろに穴 → what</small></div><div class="stc"></div></div></div><figcaption><p class="why">「彼が来るかどうか」は know の O になる名詞節（原理 A）。確かでないことは whether（if も可）、確かなことは that。that と what はどちらも名詞節を作るが、後ろが完全な文なら that、穴があれば what。</p></figcaption></figure><div class="body one"><div class="txt"><h4>解き方の型</h4><ol class="pt"><li>空所から始まる節が S・O・C になっているか</li><li>「～かどうか」→ whether / if、「～ということ」→ that</li><li>後ろに穴があれば what</li></ol><h4 class="eqh">立てる式</h4><div class="eq">that ＋ 完全な文 ／ whether ＋ 完全な文<small></small></div><p class="trap">主語の位置や前置詞の後ろでは if ではなく whether。</p></div></div><div class="ex"><h4>例題</h4><details class="pr"><summary><span class="k">例1</span><span>I don't know (that / whether) he will come.</span></summary><div class="ans"><p><span class="res">whether</span></p></div></details><h4>確認問題</h4><details class="pr"><summary><span class="k">問</span><span>The problem is (that / what) we have no time.</span></summary><div class="ans"><p>後ろが完全　→　<span class="res">that</span></p></div></details></div></section><section class="sit" id="p03" data-k="相関接続詞 either or neither nor not only but also both and 一致"><div class="sh"><span class="n">PATTERN 03</span><div><h3>相関接続詞と一致</h3><p class="cue">合図：either A or B、neither A nor B、not only A but also B、both A and B ＋ 動詞</p><p class="gist"><b>動詞は B に合わせる。both A and B は複数、A as well as B は A</b></p><p class="uses">使う原理<a href="#rB">B 並べるものは同じ形、動詞は近い方に合わせる</a></p></div><label class="got"><input type="checkbox" data-id="p03">覚えた</label></div><figure class="dg scene"><p class="kick">語と語のつなぎ目で起きていること</p><div class="stages"><div class="st wide"><div class="stl"><b>近い方に一致</b><small></small></div><svg class="d" viewBox="0 0 340 84" role="img" aria-label="近い方に一致 "><text x="16.0" y="26.0" text-anchor="start" class="m" style="font-size:12px">Either you or he</text><rect x="130.0" y="9.0" width="37.1" height="26" rx="5" class="fr" style="opacity:.55"/><text x="148.5" y="26.7" text-anchor="middle" class="" style="font-size:13px">has</text><text x="16.0" y="64.0" text-anchor="start" class="m" style="font-size:12px">Both Ken and Mai</text><rect x="140.0" y="47.0" width="37.1" height="26" rx="5" class="fr" style="opacity:.55"/><text x="158.5" y="64.7" text-anchor="middle" class="" style="font-size:13px">are</text><text x="230.0" y="26.0" text-anchor="start" class="a" style="font-size:10px">← he に合わせる</text><text x="230.0" y="64.0" text-anchor="start" class="a" style="font-size:10px">← 2 人で複数</text></svg><div class="stc">主語の一致</div></div><div class="st"><div class="stl"><b>一致の決まり</b><small></small></div><div class="sbox">either A or B ／ neither A nor B ／ not only A but also B → B<br>both A and B → 複数<br>A as well as B → A</div><div class="stc"></div></div></div><figcaption><p class="why">either A or B などは動詞に近い B に合わせる（原理 B）。both A and B だけは 2 つ合わせて複数。並べる A と B は同じ品詞・同じ形にそろえる。</p></figcaption></figure><div class="body one"><div class="txt"><h4>解き方の型</h4><ol class="pt"><li>主語が相関接続詞の組か</li><li>both → 複数、as well as → A</li><li>それ以外は B（動詞に近い方）に合わせる</li></ol><h4 class="eqh">立てる式</h4><div class="eq">either A or B → B に一致<small></small></div><p class="trap">Not only A but also B の強調は B。</p></div></div><div class="ex"><h4>例題</h4><details class="pr"><summary><span class="k">例1</span><span>Not only my brother but also my parents (is / are) coming.</span></summary><div class="ans"><p>parents に合わせる　→　<span class="res">are</span></p></div></details><h4>確認問題</h4><details class="pr"><summary><span class="k">問</span><span>Either you or he (have / has) to go.</span></summary><div class="ans"><p>he に合わせる　→　<span class="res">has</span></p></div></details></div></section><section class="sit" id="p04" data-k="unless in case as long as even if even though 条件 譲歩"><div class="sh"><span class="n">PATTERN 04</span><div><h3>条件・譲歩の接続詞</h3><p class="cue">合図：unless、as long as、in case、even if / even though ＋ S V</p><p class="gist"><b>unless ＝ if not、in case ＝ 念のため、even if ＝ 仮に～でも</b></p><p class="uses">使う原理<a href="#rA">A 接続詞の後ろは S ＋ V、前置詞の後ろは名詞</a></p></div><label class="got"><input type="checkbox" data-id="p04">覚えた</label></div><figure class="dg scene"><p class="kick">語と語のつなぎ目で起きていること</p><div class="stages"><div class="st"><div class="stl"><b>条件の向き</b><small></small></div><div class="sbox"><span class="hl">unless</span> ＝ if ～ not（～しない限り）<br><span class="hl">in case</span> ＝ ～するといけないから（念のため）<br><span class="hl">as long as</span> ＝ ～しさえすれば・～する限り</div><div class="stc"></div></div><div class="st"><div class="stl"><b>譲歩</b><small></small></div><div class="sbox"><span class="hl">even if</span>（仮に～でも）<br><span class="hl">even though</span>（実際～だけれど）<small>どれも後ろは S ＋ V。未来でも現在形</small></div><div class="stc"></div></div></div><figcaption><p class="why">unless は「～しない限り」で、if ～ not と同じ向き（原理 A）。in case は「～の場合に備えて」で、雨が降らなくても傘を持っていく。どれも時・条件の副詞節なので、未来のことも現在形で言う。</p></figcaption></figure><div class="body one"><div class="txt"><h4>解き方の型</h4><ol class="pt"><li>意味が「～しない限り」なら unless</li><li>「念のため」なら in case</li><li>未来のことも節の中は現在形</li></ol><h4 class="eqh">立てる式</h4><div class="eq">unless ＝ if ～ not<small></small></div><p class="trap">unless の節に not を重ねない。</p></div></div><div class="ex"><h4>例題</h4><details class="pr"><summary><span class="k">例1</span><span>You will miss the bus (unless / if) you hurry.</span></summary><div class="ans"><p><span class="res">unless</span></p></div></details><h4>確認問題</h4><details class="pr"><summary><span class="k">問</span><span>Take an umbrella (in case / unless) it rains.</span></summary><div class="ans"><p><span class="res">in case</span></p></div></details></div></section><section class="sit" id="p05" data-k="前置詞 at on in 時 場所 点 面 中"><div class="sh"><span class="n">PATTERN 05</span><div><h3>at・on・in</h3><p class="cue">合図：時刻・日付・月・年、地点・表面・内部 ＋ 空所</p><p class="gist"><b>時刻・地点 → at、日・曜日・面 → on、月・年・内部 → in</b></p><p class="uses">使う原理<a href="#rC">C 前置詞は「点・面・中」と「期限・継続」の絵</a></p></div><label class="got"><input type="checkbox" data-id="p05">覚えた</label></div><figure class="dg scene"><p class="kick">語と語のつなぎ目で起きていること</p><div class="stages"><div class="st wide"><div class="stl"><b>時の at / on / in</b><small></small></div><svg class="d" viewBox="0 0 340 84" role="img" aria-label="時の at / on / in "><text x="30.0" y="30.0" text-anchor="start" class="r" style="font-size:12px">at noon</text><circle cx="20" cy="26" r="4" class="fr"/><text x="130.0" y="30.0" text-anchor="start" class="b" style="font-size:12px">on May 5</text><path class="cb" d="M112 34H124" style="stroke-width:5"/><text x="240.0" y="30.0" text-anchor="start" class="a" style="font-size:12px">in May</text><rect x="220" y="16" width="14" height="16" rx="2" class="fe" style="opacity:.6"/><text x="170.0" y="72.0" text-anchor="middle" class="tk" style="font-size:10px">時刻 ← 点、日・曜日 ← 1 日の面、月・年・季節 ← 範囲</text></svg><div class="stc">同じ絵で選ぶ</div></div><div class="st"><div class="stl"><b>場所も同じ</b><small></small></div><div class="sbox">at the station（地点）<br>on the wall（面に接する）<br>in the box（中）</div><div class="stc"></div></div></div><figcaption><p class="why">5 月 5 日は特定の 1 日なので on、5 月は範囲なので in、正午は点なので at（原理 C）。on the morning of May 5 のように特定の日の朝も on。</p></figcaption></figure><div class="body one"><div class="txt"><h4>解き方の型</h4><ol class="pt"><li>その時・場所は点か、面（1 日）か、範囲か</li><li>点 → at、面 → on、範囲 → in</li><li>特定の日の朝・夜も on</li></ol><h4 class="eqh">立てる式</h4><div class="eq">at 点 ／ on 面 ／ in 中<small></small></div><p class="trap">in the morning だが on the morning of May 5。</p></div></div><div class="ex"><h4>例題</h4><details class="pr"><summary><span class="k">例1</span><span>I was born (in / on) May 5.</span></summary><div class="ans"><p>特定の 1 日　→　<span class="res">on</span></p></div></details><h4>確認問題</h4><details class="pr"><summary><span class="k">問</span><span>Let's meet (at / in) noon.</span></summary><div class="ans"><p>時刻　→　<span class="res">at</span></p></div></details></div></section><section class="sit" id="p06" data-k="前置詞 by until for during in within 期限 継続"><div class="sh"><span class="n">PATTERN 06</span><div><h3>by と until、for と during</h3><p class="cue">合図：finish / submit ＋ ( ) Friday、stay / wait ＋ ( ) Friday、( ) three days / the vacation</p><p class="gist"><b>1 回で済む動作 → by、続く動作 → until。数の長さ → for、名前の期間 → during</b></p><p class="uses">使う原理<a href="#rC">C 前置詞は「点・面・中」と「期限・継続」の絵</a></p></div><label class="got"><input type="checkbox" data-id="p06">覚えた</label></div><figure class="dg scene"><p class="kick">語と語のつなぎ目で起きていること</p><div class="stages"><div class="st wide"><div class="stl"><b>期限と継続</b><small></small></div><svg class="d" viewBox="0 0 320 150" role="img" aria-label="期限と継続 "><path class="ax" d="M20 40H300"/><path class="arK" d="M280 40H300"/><path class="cr" d="M60 30V50" style="stroke-width:2"/><text x="60.0" y="64.0" text-anchor="middle" class="r" style="font-size:11px">今</text><circle cx="240" cy="40" r="5" class="fr"/><text x="240.0" y="28.0" text-anchor="middle" class="m" style="font-size:10px">Friday</text><text x="150.0" y="72.0" text-anchor="middle" class="b" style="font-size:10px">by Friday：その時までのどこかで 1 回</text><path class="ax" d="M20 108H300"/><path class="arK" d="M280 108H300"/><path class="cr" d="M60 98V118" style="stroke-width:2"/><text x="60.0" y="132.0" text-anchor="middle" class="r" style="font-size:11px">今</text><path class="cb" d="M60.0 108.0H240.0" style="stroke-width:5;stroke-linecap:round"/><circle cx="240" cy="108" r="5" class="fr"/><text x="240.0" y="96.0" text-anchor="middle" class="m" style="font-size:10px">Friday</text><text x="150.0" y="140.0" text-anchor="middle" class="b" style="font-size:10px">until Friday：その時までずっと</text></svg><div class="stc">by ／ until</div></div><div class="st"><div class="stl"><b>長さと期間</b><small></small></div><div class="sbox">for three days（長さ）<br>during the vacation（特定の期間）<br>in two days（2 日後に）・within two days（以内に）</div><div class="stc"></div></div></div><figcaption><p class="why">finish（終える）は 1 回で済む動作なので「金曜までに」は by。stay（いる）は続く動作なので until（原理 C）。for は数で表す長さ、during は名前のついた期間。</p></figcaption></figure><div class="body one"><div class="txt"><h4>解き方の型</h4><ol class="pt"><li>動詞が 1 回で済むか、続くか</li><li>済む → by、続く → until</li><li>後ろが数の長さ → for、特定の期間 → during</li></ol><h4 class="eqh">立てる式</h4><div class="eq">by 期限 ／ until 継続<small></small></div><p class="trap">in two days は「2 日以内」ではなく「2 日後に」。</p></div></div><div class="ex"><h4>例題</h4><details class="pr"><summary><span class="k">例1</span><span>Please finish this (by / until) Friday.</span></summary><div class="ans"><p>1 回で済む　→　<span class="res">by</span></p></div></details><h4>確認問題</h4><details class="pr"><summary><span class="k">問</span><span>I stayed in Kyoto (for / during) three days.</span></summary><div class="ans"><p>数の長さ　→　<span class="res">for</span></p></div></details></div></section><section class="sit" id="p07" data-k="so that such that 結果 目的 so as to"><div class="sh"><span class="n">PATTERN 07</span><div><h3>so ～ that・such ～ that・so that</h3><p class="cue">合図：so / such ＋ ～ ＋ that、so that ＋ S ＋ can</p><p class="gist"><b>so ＋ 形容詞、such ＋ (a) 形容詞 ＋ 名詞。so that ＋ S can は目的</b></p><p class="uses">使う原理<a href="#rA">A 接続詞の後ろは S ＋ V、前置詞の後ろは名詞</a></p></div><label class="got"><input type="checkbox" data-id="p07">覚えた</label></div><figure class="dg scene"><p class="kick">語と語のつなぎ目で起きていること</p><div class="stages"><div class="st wide"><div class="stl"><b>so と such</b><small></small></div><svg class="d" viewBox="0 0 320 100" role="img" aria-label="so と such "><rect x="16.0" y="17.0" width="30.0" height="26" rx="5" class="fk" style="opacity:.55"/><text x="31.0" y="34.7" text-anchor="middle" class="" style="font-size:13px">so</text><rect x="52.0" y="17.0" width="34.2" height="26" rx="5" class="fx" style="opacity:.55"/><text x="69.1" y="34.7" text-anchor="middle" class="" style="font-size:13px">hot</text><text x="200.0" y="34.0" text-anchor="middle" class="a" style="font-size:11px">so ＋ 形容詞</text><rect x="16.0" y="65.0" width="44.1" height="26" rx="5" class="fk" style="opacity:.55"/><text x="38.0" y="82.7" text-anchor="middle" class="" style="font-size:13px">such</text><rect x="66.1" y="65.0" width="70.1" height="26" rx="5" class="fe" style="opacity:.55"/><text x="101.1" y="82.7" text-anchor="middle" class="" style="font-size:13px">a hot day</text><text x="200.0" y="82.0" text-anchor="middle" class="a" style="font-size:11px">such ＋ (a) 形容詞 ＋ 名詞</text></svg><div class="stc">後ろに名詞があれば such</div></div><div class="st"><div class="stl"><b>目的の so that</b><small></small></div><div class="sbox">He spoke slowly <span class="hl">so that</span> everyone could understand.<small>～するために（後ろは S ＋ can / will）。so as to の後ろは原形</small></div><div class="stc"></div></div></div><figcaption><p class="why">so ～ that は「とても～なので」。so の後ろは形容詞・副詞、such の後ろは（a ＋）形容詞 ＋ 名詞（原理 A）。so that ＋ S ＋ can は「～できるように」（目的）。</p></figcaption></figure><div class="body one"><div class="txt"><h4>解き方の型</h4><ol class="pt"><li>so / such の後ろに名詞があるか</li><li>あれば such、なければ so</li><li>「～できるように」なら so that ＋ S ＋ can</li></ol><h4 class="eqh">立てる式</h4><div class="eq">so 形容詞 that ／ such (a) 形容詞 名詞 that<small></small></div><p class="trap">so a hot day は誤り（so hot a day なら可）。</p></div></div><div class="ex"><h4>例題</h4><details class="pr"><summary><span class="k">例1</span><span>It was (so / such) a hot day that we stayed home.</span></summary><div class="ans"><p>後ろに名詞　→　<span class="res">such</span></p></div></details><h4>確認問題</h4><details class="pr"><summary><span class="k">問</span><span>He spoke slowly (so that / so as) everyone could understand.</span></summary><div class="ans"><p>後ろが S ＋ could　→　<span class="res">so that</span></p></div></details></div></section>
+<div class="footer"><p>例文はこの図鑑のために作ったものです。</p><p>「覚えた」の印と表示の明暗は、このブラウザにだけ保存されます。</p></div>
+</main></div>
+<script>
+{
+const P=[
+ ["p01","接続詞か前置詞か","後ろが S ＋ V か名詞か"],
+ ["p02","名詞節の that と whether","確かなら that、かどうかなら whether"],
+ ["p03","相関接続詞と一致","動詞は B に、both は複数"],
+ ["p04","条件・譲歩の接続詞","unless、in case、even if"],
+ ["p05","at・on・in","点・面・中"],
+ ["p06","by と until、for と during","期限か継続か、長さか期間か"],
+ ["p07","so ～ that・such ～ that・so that","後ろに名詞があれば such"]];
+const MINI={
+p01:'<rect x="14" y="16" width="50" height="22" rx="5" class="fk"/><rect x="70" y="16" width="20" height="22" rx="5" class="fb" style="opacity:.55"/><rect x="94" y="16" width="40" height="22" rx="5" class="fr" style="opacity:.55"/><rect x="14" y="48" width="70" height="22" rx="5" class="fk"/><rect x="90" y="48" width="50" height="22" rx="5" class="fe" style="opacity:.55"/>',
+p02:'<rect x="14" y="16" width="50" height="22" rx="5" class="fk"/><rect x="70" y="16" width="20" height="22" rx="5" class="fb" style="opacity:.55"/><rect x="94" y="16" width="40" height="22" rx="5" class="fr" style="opacity:.55"/><rect x="14" y="48" width="70" height="22" rx="5" class="fk"/><rect x="90" y="48" width="50" height="22" rx="5" class="fe" style="opacity:.55"/>',
+p03:'<rect x="20" y="16" width="60" height="22" rx="5" class="fb" style="opacity:.55"/><rect x="20" y="48" width="60" height="22" rx="5" class="fb" style="opacity:.55"/><rect x="90" y="48" width="30" height="22" rx="5" class="fr" style="opacity:.55"/>',
+p04:'<rect x="14" y="16" width="50" height="22" rx="5" class="fk"/><rect x="70" y="16" width="20" height="22" rx="5" class="fb" style="opacity:.55"/><rect x="94" y="16" width="40" height="22" rx="5" class="fr" style="opacity:.55"/><rect x="14" y="48" width="70" height="22" rx="5" class="fk"/><rect x="90" y="48" width="50" height="22" rx="5" class="fe" style="opacity:.55"/>',
+p05:'<circle cx="40" cy="42" r="6" class="fr"/><path class="cb" d="M80 42H120" style="stroke-width:6"/><rect x="146" y="26" width="40" height="32" rx="4" class="fe" style="opacity:.6"/>',
+p06:'<path class="ax" d="M14 30H186M14 62H186"/><circle cx="150" cy="30" r="5" class="fr"/><path class="cb" d="M30 62H150" style="stroke-width:5"/>',
+p07:'<rect x="14" y="16" width="50" height="22" rx="5" class="fk"/><rect x="70" y="16" width="20" height="22" rx="5" class="fb" style="opacity:.55"/><rect x="94" y="16" width="40" height="22" rx="5" class="fr" style="opacity:.55"/><rect x="14" y="48" width="70" height="22" rx="5" class="fk"/><rect x="90" y="48" width="50" height="22" rx="5" class="fe" style="opacity:.55"/>'};
+const map=document.getElementById('map');
+map.innerHTML=P.map(([id,t,g])=>`<a class="tile" href="#${id}" data-id="${id}"><span class="card-top"><span>${id.slice(1)} / PATTERN</span><span></span></span><svg viewBox="0 0 200 84" aria-hidden="true">${MINI[id]}</svg><b>${t}</b><small>${g}</small></a>`).join('');
+document.getElementById('sidelist').innerHTML=P.map(([id,t])=>`<a href="#${id}" data-id="${id}"><span class="num">${id.slice(1)}</span><span>${t}</span></a>`).join('');
+/* menu */
+const mb=document.getElementById('menu'),ov=document.getElementById('ov');
+const setMenu=o=>{document.body.classList.toggle('menu-open',o);mb.setAttribute('aria-expanded',o)};
+mb.addEventListener('click',()=>setMenu(!document.body.classList.contains('menu-open')));
+ov.addEventListener('click',()=>setMenu(false));
+document.getElementById('side').addEventListener('click',e=>{if(e.target.closest('a'))setMenu(false)});
+/* theme */
+const tb=document.getElementById('theme'),root=document.documentElement;
+const label=()=>{tb.textContent=root.dataset.theme==='light'?'暗く':'明るく'};
+tb.addEventListener('click',()=>{root.dataset.theme=root.dataset.theme==='light'?'dark':'light';try{localStorage.setItem('pattern-theme',root.dataset.theme)}catch(e){}label()});
+label();
+/* current in side */
+const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){document.querySelectorAll('#sidelist a').forEach(a=>a.classList.toggle('cur',a.dataset.id===en.target.id))}})},{rootMargin:'-40% 0px -55% 0px'});
+document.querySelectorAll('.sit').forEach(c=>io.observe(c));
+/* 覚えた */
+let got={};try{got=JSON.parse(localStorage.getItem('eng-pat-setsuzoku')||'{}')}catch(e){}
+const sync=()=>{document.querySelectorAll('.tile').forEach(a=>{a.classList.toggle('done',!!got[a.dataset.id]);a.querySelector('.card-top span:last-child').textContent=got[a.dataset.id]?'覚えた':''});document.querySelectorAll('#sidelist a').forEach(a=>a.classList.toggle('done',!!got[a.dataset.id]))};
+document.querySelectorAll('.got input').forEach(c=>{c.checked=!!got[c.dataset.id];c.addEventListener('change',()=>{got[c.dataset.id]=c.checked;try{localStorage.setItem('eng-pat-setsuzoku',JSON.stringify(got))}catch(e){}sync()})});
+sync();
+/* 合言葉だけ */
+const qb=document.getElementById('quick');
+qb.addEventListener('click',()=>{const on=qb.getAttribute('aria-pressed')!=='true';qb.setAttribute('aria-pressed',on);document.body.classList.toggle('quick',on)});
+/* 検索 */
+const q=document.getElementById('q'),cnt=document.getElementById('cnt'),cards=[...document.querySelectorAll('.sit')];
+q.addEventListener('input',()=>{const w=q.value.trim().toLowerCase();let n=0;
+ cards.forEach(c=>{const hit=!w||(c.dataset.k+' '+c.textContent).toLowerCase().includes(w);c.classList.toggle('hide',!hit);
+  const tile=map.querySelector(`[data-id="${c.id}"]`);if(tile)tile.classList.toggle('hide',!hit);if(hit)n++});
+ cnt.textContent=w?`「${q.value.trim()}」に当てはまるパターン：${n}`:''});
+}
+
+</script>
+</body>
+</html>
