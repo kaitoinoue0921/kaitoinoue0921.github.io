@@ -75,7 +75,7 @@
 
 .r14-map{border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--paper);display:grid;gap:9px}
 .r14-root{border:2px solid var(--green);border-radius:9px;padding:12px;text-align:center;background:var(--pale)}
-.r14-root b,.r14-root small{display:block}
+.r14-root b,.r14-root small{display:block}.r14-root{width:100%;font:inherit;color:var(--ink);cursor:pointer}.r14-root[aria-pressed="true"]{outline:2px solid var(--green);outline-offset:2px}
 .r14-root small{margin-top:4px}
 .r14-map-label{text-align:center;font-size:.85rem;color:var(--muted);font-weight:700}
 .r14-topic-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
@@ -135,7 +135,7 @@
 <details><summary>④ 主症状と処方の特徴を照合する</summary><p>例：項背部のこわばりは葛根湯、乾性咳嗽は麦門冬湯を考える際の手掛かり。ただし症状だけでは適応を決められない。</p><div class="chips"><button class="detail-link" data-detail-formula="001">葛根湯 ›</button><button class="detail-link" data-detail-formula="029">麦門冬湯 ›</button></div></details>
 </div></div>
 <div class="panel" id="r14Framework"><h2>証を組み立てる「ものさし」の関係</h2><p class="muted">各概念は同じ分類を別名で呼んでいるのではない。陰陽は上位概念、虚実・寒熱・表裏は具体的な評価軸。気血水・六病位・五臓は異なる角度から状態を捉える枠組み。</p>
-<div class="r14-map"><div class="r14-root"><b>陰陽（上位概念）</b><small>患者の闘病反応の質・全体的な傾向</small></div><div class="r14-map-label">陰陽を具体的に評価する軸</div><div class="r14-topic-grid" id="r14CoreTopics"><button type="button" data-r14-topic="虚実">虚実</button><button type="button" data-r14-topic="寒熱">寒熱</button><button type="button" data-r14-topic="表裏">表裏</button></div><div class="r14-map-label">別の角度から病態を統合する枠組み</div><div class="r14-topic-grid r14-parallel"><button type="button" data-r14-topic="気血水">気血水</button><button type="button" data-r14-topic="六病位">六病位</button><button type="button" data-r14-topic="五臓">五臓</button></div></div>
+<div class="r14-map"><button type="button" class="r14-root" data-r14-topic="陰陽"><b>陰陽（上位概念）</b><small>患者の闘病反応の質・全体的な傾向</small></button><div class="r14-map-label">陰陽を具体的に評価する軸</div><div class="r14-topic-grid" id="r14CoreTopics"><button type="button" data-r14-topic="虚実">虚実</button><button type="button" data-r14-topic="寒熱">寒熱</button><button type="button" data-r14-topic="表裏">表裏</button></div><div class="r14-map-label">別の角度から病態を統合する枠組み</div><div class="r14-topic-grid r14-parallel"><button type="button" data-r14-topic="気血水">気血水</button><button type="button" data-r14-topic="六病位">六病位</button><button type="button" data-r14-topic="五臓">五臓</button></div></div>
 <div id="r14TopicDetail" class="r14-topic-detail" aria-live="polite"><b>陰陽</b><p>上のボタンを押すと、各概念の意味・観察点・混同しやすい点を表示します。</p></div>
 <h3>気血水：6つの失調パターンを比較</h3><p class="muted">主な症候は学習上の手掛かり。単一所見だけで証を確定しない。</p><div id="r14PatternGrid" class="r14-pattern-grid"></div>
 <h3>複数の病態が重なる例</h3><div class="r14-combo-grid"><div><b>気虚 ＋ 血虚</b><p>気血両虚の学習例</p><button class="detail-link" data-detail-formula="048">十全大補湯の構成を見る ›</button></div><div><b>血虚 ＋ 水滞</b><p>複数の観点を合わせる例</p><button class="detail-link" data-detail-formula="023">当帰芍薬散の構成を見る ›</button></div><div><b>気逆 ＋ 水滞</b><p>めまい・動悸などを考える例</p><button class="detail-link" data-detail-formula="039">苓桂朮甘湯の構成を見る ›</button></div></div>
@@ -310,7 +310,7 @@ function initR13(){let index=0,score=0,answered=false;const render=()=>{const q=
 
 
 const R14_TOPICS={
-'陰陽':{title:'陰陽（上位概念）',definition:'患者の闘病反応の質を全体として捉える上位概念。一般に、陽証は活動性・熱性・比較的反応が強い傾向、陰証は非活動性・寒性・反応が弱い傾向として整理する。',observe:'寒がり／暑がり、温熱の好み、活動性、顔色、体温の傾向などを複数組み合わせる。',caution:'陰陽は体温だけで決める分類ではない。また「陰証」と、潤いの不足を表す「陰虚」は同じ意味ではない。'},
+'陰陽':{title:'陰陽（上位概念）',definition:'患者の闘病反応の質を全体として捉える上位概念。一般に、陽証は活動性・熱性・比較的反応が強い傾向、陰証は非活動性・寒性・反応が弱い傾向として整理する。典型的には「陰・寒・虚」「陽・熱・実」の組み合わせが多いが、固定的な一対一対応として扱わない。',observe:'寒がり／暑がり、温熱の好み、活動性、顔色、体温の傾向などを複数組み合わせる。',caution:'陰陽は体温だけで決める分類ではない。また「陰証」と、潤いの不足を表す「陰虚」は同じ意味ではない。'},
 '虚実':{title:'虚実',definition:'生体の抵抗力・反応力、闘病反応の強弱を捉える軸。反応が弱い傾向を虚、充実して強い傾向を実と整理する。',observe:'普段の体力・体質、病気になった際の反応、消化機能、腹力や脈力などを総合する。',caution:'体格・BMI・筋力だけで決めない。虚実は患者の状態をまとめたパターンで、単一所見で判定しない。'},
 '寒熱':{title:'寒熱',definition:'病態に冷えの性質が強いか、熱の性質が強いかを捉える軸。',observe:'本人の寒がり・暑がり、手足や腹部の冷え、熱感、温める／冷やすことで症状がどう変化するかを問う。',caution:'体温計の数値だけで決めない。発熱がなくても寒証を考える場合があり、体温上昇があっても全体像で評価する。'},
 '表裏':{title:'表裏',definition:'闘病反応が現れている部位・深さを捉える軸。表は皮膚・皮下組織・表層筋・四肢・頭部・鼻・関節など、裏は消化管や腹部内臓などの身体深部を指す。',observe:'皮膚・鼻・関節など表層の症候か、腹満・便通異常など身体深部の症候かを確認する。半表半裏は両者の中間として、胸部症状、悪心・嘔吐、口苦、胸脇苦満、往来寒熱などを手掛かりにする。',caution:'表裏は単純な解剖学的位置だけで機械的に分類しない。半表半裏も特定の一臓器の名称ではない。'},
