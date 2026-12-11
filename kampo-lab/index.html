@@ -555,7 +555,7 @@ function initR17(){
   const saved=JSON.parse(localStorage.getItem(STORAGE_KEY)||'{}');
   if(saved&&typeof saved==='object'&&saved.answers&&typeof saved.answers==='object'){
    Object.entries(saved.answers).forEach(([key,value])=>{
-    const match=key.match(/^(\\d+):(\\d+)$/);
+    const match=key.match(/^(\d+):(\d+)$/);
     if(!match)return;
     const ci=Number(match[1]),si=Number(match[2]),selected=value&&value.selected;
     if(ci>=0&&ci<R17_CASES.length&&si>=0&&si<3&&Number.isInteger(selected)&&selected>=0&&selected<3)answers[key]={selected};
