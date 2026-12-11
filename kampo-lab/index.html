@@ -129,7 +129,7 @@
 .r17-case-buttons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .r17-case-buttons button{border:1px solid var(--line);border-radius:8px;padding:10px;text-align:left;background:var(--paper);color:var(--ink)}
 .r17-case-buttons button b{display:block}
-.r17-case-buttons button small{display:block;margin-top:4px;color:var(--muted)}
+.r17-case-buttons button small{display:block;margin-top:4px;color:var(--sub)}
 .r17-case-buttons button[aria-pressed="true"]{outline:2px solid var(--green);background:var(--pale)}
 .r17-case-detail{border:1px solid var(--line);border-radius:9px;padding:12px;margin-top:10px;background:var(--pale)}
 .r17-case-detail h3{margin:0 0 8px}
@@ -142,6 +142,7 @@
 @media(max-width:450px){.r17-case-buttons{grid-template-columns:1fr}}
 
 .r17-case-meta{font-size:12px;font-weight:700;color:var(--sub);letter-spacing:.02em}
+.r17-progress{padding:8px 10px;margin:8px 0;border-radius:7px;background:var(--paper);border:1px solid var(--line);font-size:13px}
 .r17-step{margin-top:12px;padding:12px;border:1px solid var(--line);border-radius:9px;background:var(--paper)}
 .r17-step h4{margin:0 0 9px}
 .r17-options{display:grid;gap:8px}
@@ -201,7 +202,7 @@
 <p class="r14-caution">注意：気虚は慢性疲労症候群、血虚は血液検査上の貧血、瘀血は血栓症、水滞は心不全などの体液過剰と同義ではない。漢方医学上の病態概念であり、現代医学的な鑑別・検査を置き換えない。</p>
 <h3>理解チェック</h3><div class="r14-quiz"><b id="r14QCount">1 / 4</b><h4 id="r14Question">問題</h4><div id="r14Options" class="r14-options"></div><div id="r14Feedback" class="r14-feedback" aria-live="polite">選択すると根拠を表示します。</div><div class="r14-controls"><button type="button" class="primary" id="r14Next" disabled>次の問題</button><button type="button" class="secondary" id="r14Reset">最初から</button></div></div>
 <div class="r14-sources"><b>補足の参考資料</b><p><a href="https://www.jstage.jst.go.jp/article/kampomed/73/3/73_247/_pdf/-char/ja" target="_blank" rel="noopener">高山ほか：漢方共通模擬講義（日東医誌 2022;73:247–262）</a></p><p><a href="https://www.jsom.or.jp/kampo/consultation/inyou.html" target="_blank" rel="noopener">日本東洋医学会：基本概念・陰陽</a> ／ <a href="https://www.jsom.or.jp/kampo/about/note01.html" target="_blank" rel="noopener">日本東洋医学会：四診・血・水の解説</a></p><small>ここはR011〜R013の講義スライド由来の要点に、上記資料を用いた補足説明を加えた箇所。</small></div></div>
-<div class="panel" id="r17Cases"><h2>症例から証を組み立てる</h2><p class="muted">5つの架空症例を3段階で解く。①次に集める情報 ②漢方医学的な仮説 ③現代医学的な安全確認。各段階で選択すると、正誤だけでなく判断根拠を表示する。</p><div id="r17CaseButtons" class="r17-case-buttons"></div><div id="r17CaseDetail" class="r17-case-detail" aria-live="polite"></div><p class="r17-caution">これは診断・処方を行う教材ではない。危険徴候や器質的疾患の評価を優先し、情報がない軸を無理に埋めない。漢方医学的な仮説と現代医学的な診断は分けて考える。</p></div><div class="panel"><h3>講義スライドにある症状の手掛かり</h3><div class="r12-clue-grid"><div><b>肩こり・項背部のこわばり</b><p>葛根湯を考える手掛かり</p><button type="button" class="detail-link" data-detail-formula="001">葛根湯の構成・特徴を見る ›</button></div><div><b>空咳</b><p>麦門冬湯などを考える手掛かり</p><button type="button" class="detail-link" data-detail-formula="029">麦門冬湯の構成・特徴を見る ›</button></div></div><p class="muted">講義スライド p.47 の例。キーワードは処方を想起する入口であり、単独で証や処方を確定するものではない。</p></div>
+<div class="panel" id="r17Cases"><h2>症例から証を組み立てる</h2><p class="muted">5つの架空症例を3段階で解く。①次に集める情報 ②漢方医学的な仮説 ③現代医学的な安全確認。各段階で選択すると、正誤だけでなく判断根拠を表示する。</p><div id="r17Progress" class="r17-progress" aria-live="polite"></div><div id="r17CaseButtons" class="r17-case-buttons"></div><div id="r17CaseDetail" class="r17-case-detail" aria-live="polite"></div><p class="r17-caution">これは診断・処方を行う教材ではない。危険徴候や器質的疾患の評価を優先し、情報がない軸を無理に埋めない。漢方医学的な仮説と現代医学的な診断は分けて考える。</p></div><div class="panel"><h3>講義スライドにある症状の手掛かり</h3><div class="r12-clue-grid"><div><b>肩こり・項背部のこわばり</b><p>葛根湯を考える手掛かり</p><button type="button" class="detail-link" data-detail-formula="001">葛根湯の構成・特徴を見る ›</button></div><div><b>空咳</b><p>麦門冬湯などを考える手掛かり</p><button type="button" class="detail-link" data-detail-formula="029">麦門冬湯の構成・特徴を見る ›</button></div></div><p class="muted">講義スライド p.47 の例。キーワードは処方を想起する入口であり、単独で証や処方を確定するものではない。</p></div>
 <div class="panel"><h3>思考プロセスの確認</h3><p>主訴が「肩こり」だけの場合、次に行う判断として最も適切なのは？</p><div id="r12CheckChoices" class="r12-check"><button type="button" data-r12-answer="a">A. 葛根湯をすぐに決める</button><button type="button" data-r12-answer="b">B. 四診で情報を集め、陰陽・六病位・虚実・気血水を評価する</button><button type="button" data-r12-answer="c">C. 肩こりという症状だけで診断を終える</button></div><div id="r12CheckFeedback" aria-live="polite" class="r12-feedback">選択すると判断根拠を表示します。</div></div>
 <div class="panel" id="r11Stages"><h2>六病位（傷寒論の病態分類）</h2><p class="muted">三陽病・三陰病の典型像を比較する。すべての患者がこの順序をたどるわけではなく、現代医学の重症度分類でもない。</p><div class="r11-stagegrid" id="r11StageGrid"></div><div id="r11StageDetail" class="r11-stage-detail" aria-live="polite"></div><div class="r11-tablewrap"><table class="r9-table r11-table"><thead><tr><th scope="col">病位</th><th scope="col">症候の手掛かり</th><th scope="col">代表所見</th><th scope="col">位置</th></tr></thead><tbody id="r11StageTable"></tbody></table></div></div>
 <div class="panel"><h3>六病位の確認問題</h3><p class="muted">講義スライドの症候・所見を使った6問。正解しても病位だけで処方を決めるものではありません。</p><div class="r13-progress"><b id="r13Count">1 / 6</b><div class="r13-track"><div id="r13Bar"></div></div></div><h4 id="r13Question">問題</h4><div id="r13Options" class="r13-options"></div><div id="r13Feedback" class="r13-feedback" aria-live="polite">選択肢を選ぶと解説が表示されます。</div><div class="r13-controls"><button type="button" class="primary" id="r13Next" disabled>次の問題</button><button type="button" class="secondary" id="r13Reset">最初から</button></div></div><div class="panel"><h3>出典・学習上の注意</h3><p>提供された講義「漢方医学入門」18・46・47頁の内容を参考に、診断手順を独自に再構成した学習図・比較表。講義画像は転載していない。治療反応の解釈には西洋医学的な鑑別・安全性評価も必要。</p></div>
@@ -495,7 +496,7 @@ const R17_STEPS=[
 ],
 [
 {prompt:'まず確認したい情報の組み合わせは？',options:[
-{label:'月経量・出血歴、食事・栄養、疲労、顔色',correct:true,why:'血虚を考える際は乾燥や爪の変化だけでなく、月経・出血歴、栄養状態、全身所見を合わせて確認する。'},
+{label:'月経歴（該当する場合）・出血歴、食事・栄養、疲労、顔色',correct:true,why:'血虚を考える際は乾燥や爪の変化だけでなく、月経・出血歴、栄養状態、全身所見を合わせて確認する。'},
 {label:'皮膚乾燥だけで貧血と診断する',correct:false,why:'皮膚乾燥は非特異的であり、検査上の貧血を診断する所見ではない。'},
 {label:'爪の変化だけで血虚と確定する',correct:false,why:'爪の変化は手掛かりの一つ。ほかの四診や現代医学的な評価と照合する。'}
 ]},
@@ -541,42 +542,119 @@ const R17_STEPS=[
 {prompt:'並行して考える現代医学的な評価は？',options:[
 {label:'貧血・栄養障害・慢性炎症・内分泌疾患など',correct:true,why:'複合的な症状には複数の原因が関与し得る。病歴・身体所見に応じて血算や栄養・内分泌などを評価する。'},
 {label:'漢方の複合証が立てば原因検索は不要',correct:false,why:'漢方医学的な仮説は現代医学的な原因検索を代替しない。'},
-{label:'月経・出血歴は確認しない',correct:false,why:'月経量や出血歴は貧血・鉄欠乏などを評価するうえで重要な情報。'}
+{label:'月経・出血歴は確認しない',correct:false,why:'該当する場合の月経歴や出血歴は、貧血・鉄欠乏などを評価するうえで重要な情報。'}
 ]}
 ]
 ];
 function initR17(){
  const buttons=$('r17CaseButtons'),detail=$('r17CaseDetail');
+ const STORAGE_KEY='mqh.kampo.r017.case-progress';
  let caseIndex=0,stepIndex=0;
+ let answers={};
+ try{
+  const saved=JSON.parse(localStorage.getItem(STORAGE_KEY)||'{}');
+  if(saved&&typeof saved==='object'&&saved.answers&&typeof saved.answers==='object'){
+   Object.entries(saved.answers).forEach(([key,value])=>{
+    const match=key.match(/^(\\d+):(\\d+)$/);
+    if(!match)return;
+    const ci=Number(match[1]),si=Number(match[2]),selected=value&&value.selected;
+    if(ci>=0&&ci<R17_CASES.length&&si>=0&&si<3&&Number.isInteger(selected)&&selected>=0&&selected<3)answers[key]={selected};
+   });
+   if(Number.isInteger(saved.caseIndex)&&saved.caseIndex>=0&&saved.caseIndex<R17_CASES.length)caseIndex=saved.caseIndex;
+   if(Number.isInteger(saved.stepIndex)&&saved.stepIndex>=0&&saved.stepIndex<=3)stepIndex=saved.stepIndex;
+  }
+ }catch(e){}
+ function persist(){
+  try{localStorage.setItem(STORAGE_KEY,JSON.stringify({caseIndex,stepIndex,answers}))}catch(e){}
+ }
+ function key(ci,si){return ci+':'+si}
+ function caseStats(ci){
+  const rows=R17_STEPS[ci].map((q,si)=>{
+   const a=answers[key(ci,si)];
+   return a?{question:q,selected:a.selected,correct:q.options[a.selected].correct}:null;
+  }).filter(Boolean);
+  return {answered:rows.length,correct:rows.filter(x=>x.correct).length,wrong:rows.filter(x=>!x.correct),rows};
+ }
+ function overallStats(){
+  const all=R17_STEPS.flatMap((steps,ci)=>steps.map((q,si)=>{
+   const a=answers[key(ci,si)];
+   return a?{question:q,selected:a.selected,correct:q.options[a.selected].correct}:null;
+  })).filter(Boolean);
+  return {answered:all.length,correct:all.filter(x=>x.correct).length};
+ }
+ function firstIncomplete(ci){
+  const i=R17_STEPS[ci].findIndex((q,si)=>!answers[key(ci,si)]);
+  return i<0?3:i;
+ }
  function renderButtons(){
-  buttons.innerHTML=R17_CASES.map((c,i)=>'<button type="button" data-r17-case="'+i+'" aria-pressed="'+(i===caseIndex)+'"><b>'+c.title+'</b><small>'+(i===caseIndex?'選択中':'3段階の症例')+'</small></button>').join('');
-  buttons.querySelectorAll('button').forEach(b=>b.onclick=()=>{caseIndex=Number(b.dataset.r17Case);stepIndex=0;render()});
+  const total=overallStats();
+  const summary=$('r17Progress');
+  if(summary)summary.innerHTML='<b>解答進捗：</b>'+total.answered+' / 15問　・　正解 '+total.correct+'問';
+  buttons.innerHTML=R17_CASES.map((c,i)=>{
+   const st=caseStats(i);
+   return '<button type="button" data-r17-case="'+i+'" aria-pressed="'+(i===caseIndex)+'"><b>'+c.title+'</b><small>'+st.answered+'/3問 ・ 正解 '+st.correct+'問</small></button>';
+  }).join('');
+  buttons.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+   caseIndex=Number(b.dataset.r17Case);
+   stepIndex=firstIncomplete(caseIndex);
+   persist();render();
+  });
  }
  function showSummary(){
-  const c=R17_CASES[caseIndex];
-  detail.innerHTML='<div class="r17-summary"><small class="r17-case-meta">症例 '+(caseIndex+1)+' / '+R17_CASES.length+' ・ 3 / 3 完了</small><h3>この症例のまとめ：'+c.title+'</h3><p><b>主訴・経過：</b>'+c.scenario+'</p><h4>漢方医学的な仮説</h4><p>'+c.hypothesis+'</p><h4>まだ決められないこと</h4><p>'+c.unknown+'</p><h4>次に集める情報</h4><p>'+c.next+'</p><h4>現代医学的に外さないこと</h4><p>'+c.safety+'</p><div class="r17-actions"><button type="button" class="secondary" id="r17Again">この症例をもう一度</button><button type="button" class="primary" id="r17NextCase">次の症例へ</button></div></div>';
-  $('r17Again').onclick=()=>{stepIndex=0;render()};
-  $('r17NextCase').onclick=()=>{caseIndex=(caseIndex+1)%R17_CASES.length;stepIndex=0;render()};
+  const c=R17_CASES[caseIndex],st=caseStats(caseIndex),total=overallStats();
+  const wrongReview=st.wrong.length
+   ?'<h4>今回、復習したい判断</h4><ol>'+st.wrong.map(x=>{
+     const selected=x.question.options[x.selected],correct=x.question.options.find(o=>o.correct);
+     return '<li><b>'+x.question.prompt+'</b><p>選んだ回答：'+selected.label+'</p><p>正解：'+correct.label+'</p><p>誤答の理由：'+selected.why+'</p><p>正解の根拠：'+correct.why+'</p></li>';
+    }).join('')+'</ol>'
+   :'<p>この症例では全段階で適切に判断できた。</p>';
+  detail.innerHTML='<div class="r17-summary"><small class="r17-case-meta">症例 '+(caseIndex+1)+' / '+R17_CASES.length+' ・ 完了</small><h3>この症例のまとめ：'+c.title+'</h3><p><b>今回の結果：</b>'+st.correct+' / 3問正解</p><p><b>全症例の進捗：</b>'+total.answered+' / 15問　・　正解 '+total.correct+'問</p><p><b>主訴・経過：</b>'+c.scenario+'</p><h4>漢方医学的な仮説</h4><p>'+c.hypothesis+'</p><h4>まだ決められないこと</h4><p>'+c.unknown+'</p><h4>次に集める情報</h4><p>'+c.next+'</p><h4>現代医学的に外さないこと</h4><p>'+c.safety+'</p>'+wrongReview+'<div class="r17-actions"><button type="button" class="secondary" id="r17Again">この症例を最初から解き直す</button><button type="button" class="primary" id="r17NextCase">次の症例へ</button></div></div>';
+  $('r17Again').onclick=()=>{
+   R17_STEPS[caseIndex].forEach((q,si)=>delete answers[key(caseIndex,si)]);
+   stepIndex=0;persist();render();
+  };
+  $('r17NextCase').onclick=()=>{
+   caseIndex=(caseIndex+1)%R17_CASES.length;
+   stepIndex=firstIncomplete(caseIndex);
+   persist();render();
+  };
  }
  function render(){
+  if(stepIndex>=R17_STEPS[caseIndex].length){showSummary();renderButtons();return}
   renderButtons();
-  const c=R17_CASES[caseIndex],q=R17_STEPS[caseIndex][stepIndex];
-  detail.innerHTML='<div class="r17-case-intro"><small class="r17-case-meta">症例 '+(caseIndex+1)+' / '+R17_CASES.length+' ・ STEP '+(stepIndex+1)+' / 3</small><h3>'+c.title+'｜'+c.subtitle+'</h3><p>'+c.scenario+'</p><details class="r17-observed"><summary>提示された所見を確認する</summary><ul>'+c.observed.map(x=>'<li>'+x+'</li>').join('')+'</ul></details></div><div class="r17-step"><h4>'+q.prompt+'</h4><div class="r17-options">'+q.options.map((o,i)=>'<button type="button" data-r17-choice="'+i+'" aria-pressed="false">'+String.fromCharCode(65+i)+'. '+o.label+'</button>').join('')+'</div><div id="r17Feedback" class="r17-feedback" aria-live="polite" hidden></div><div class="r17-actions"><button type="button" class="primary" id="r17Next" disabled>次の段階へ</button></div></div>';
+  const c=R17_CASES[caseIndex],q=R17_STEPS[caseIndex][stepIndex],saved=answers[key(caseIndex,stepIndex)];
+  detail.innerHTML='<div class="r17-case-intro"><small class="r17-case-meta">症例 '+(caseIndex+1)+' / '+R17_CASES.length+' ・ STEP '+(stepIndex+1)+' / 3</small><h3>'+c.title+'｜'+c.subtitle+'</h3><p>'+c.scenario+'</p><details class="r17-observed"><summary>提示された所見を確認する</summary><ul>'+c.observed.map(x=>'<li>'+x+'</li>').join('')+'</ul></details></div><div class="r17-step"><h4>'+q.prompt+'</h4><div class="r17-options">'+q.options.map((o,i)=>'<button type="button" data-r17-choice="'+i+'" aria-pressed="'+(saved&&saved.selected===i)+'">'+String.fromCharCode(65+i)+'. '+o.label+'</button>').join('')+'</div><div id="r17Feedback" class="r17-feedback" aria-live="polite" role="status" '+(saved?'':'hidden')+'></div><div class="r17-actions"><button type="button" class="primary" id="r17Next" '+(saved?'':'disabled')+'>'+(stepIndex===2?'症例のまとめを見る':'次の段階へ')+'</button></div></div>';
   const choices=detail.querySelectorAll('[data-r17-choice]');
-  choices.forEach(b=>b.onclick=()=>{
-   if(b.disabled)return;
-   const selected=Number(b.dataset.r17Choice),answer=q.options[selected];
-   choices.forEach((x,i)=>{x.disabled=true;x.setAttribute('aria-pressed',String(i===selected));if(q.options[i].correct)x.dataset.correct='true';if(i===selected&&!answer.correct)x.dataset.wrong='true'});
+  function showFeedback(selected){
+   const answer=q.options[selected],correct=q.options.find(o=>o.correct);
+   choices.forEach((x,i)=>{
+    x.disabled=true;
+    x.setAttribute('aria-pressed',String(i===selected));
+    if(q.options[i].correct){x.dataset.correct='true';x.setAttribute('aria-label','正解：'+q.options[i].label)}
+    if(i===selected&&!answer.correct)x.dataset.wrong='true';
+   });
    const feedback=$('r17Feedback');
    feedback.hidden=false;feedback.dataset.correct=String(answer.correct);
-   feedback.innerHTML='<b>'+(answer.correct?'適切な判断。':'この選択は不十分。')+'</b><p>'+answer.why+'</p>';
-   $('r17Next').disabled=false;
+   feedback.innerHTML=answer.correct
+    ?'<b>適切な判断。</b><p>判断根拠：'+answer.why+'</p>'
+    :'<b>この選択は不十分。</b><p>選んだ回答の問題点：'+answer.why+'</p><p><b>正解：</b>'+correct.label+'</p><p>正解の根拠：'+correct.why+'</p>';
+  }
+  choices.forEach(b=>b.onclick=()=>{
+   if(b.disabled)return;
+   const selected=Number(b.dataset.r17Choice);
+   answers[key(caseIndex,stepIndex)]={selected};
+   persist();showFeedback(selected);renderButtons();
   });
-  $('r17Next').onclick=()=>{stepIndex++;if(stepIndex<R17_STEPS[caseIndex].length)render();else showSummary()};
+  if(saved)showFeedback(saved.selected);
+  $('r17Next').onclick=()=>{
+   if(!answers[key(caseIndex,stepIndex)])return;
+   stepIndex++;persist();render();
+  };
  }
- render();
+ if(stepIndex===3&&firstIncomplete(caseIndex)<3)stepIndex=firstIncomplete(caseIndex);
+ if(stepIndex===3&&firstIncomplete(caseIndex)===3)showSummary();
+ else render();
 }
-
 
 initHerbDialog();initR9();initR10();initR11();initR13();initR14();initR15();initR17();showPattern(selectedPattern);formulas();$('herbs').innerHTML=H.map(h=>`<article class="tile"><h3><button type="button" class="herb-name" data-herb="${h[0]}">${h[0]} ›</button> <small>${h[1]}</small></h3>${herbPhoto(h[0])}<p>${h[2]}</p><span class="chip">${h[3]}</span><p class="warn">${h[4]}</p></article>`).join('');const KEY='mqh.kampo.r001.quiz';let answers={};try{let data=JSON.parse(localStorage.getItem(KEY)||'{}');if(data&&typeof data==='object')for(let i=0;i<Q.length;i++)if(Number.isInteger(data[i])&&data[i]>=0&&data[i]<Q[i][1].length)answers[i]=data[i]}catch(e){}let index=Q.findIndex((q,i)=>answers[i]===undefined);if(index<0)index=Q.length;function persist(){try{localStorage.setItem(KEY,JSON.stringify(answers))}catch(e){}}function render(){let n=Object.keys(answers).length,correct=Q.filter((q,i)=>answers[i]===q[2]).length;$('overall').textContent=`小テスト ${n}/${Q.length}`;$('progress').style.width=100*n/Q.length+'%';$('score').textContent=`正解 ${correct} / 解答 ${n}`;if(index>=Q.length){$('qnum').textContent='演習終了';$('question').textContent=`結果：${correct} / ${Q.length}`;$('choices').innerHTML='';$('feedback').textContent='間違えた生薬・処方を図鑑で確認し、もう一度挑戦できます。';$('next').disabled=true;return}let q=Q[index],a=answers[index];$('qnum').textContent=`問題 ${index+1} / ${Q.length}`;$('question').textContent=q[0];$('choices').innerHTML='';q[1].forEach((c,i)=>{let b=document.createElement('button');b.className='choice';b.textContent=String.fromCharCode(65+i)+'. '+c;if(a!==undefined){b.disabled=true;if(i===q[2])b.classList.add('correct');else if(i===a)b.classList.add('wrong')}b.onclick=()=>{if(answers[index]!==undefined)return;answers[index]=i;persist();render()};$('choices').append(b)});$('feedback').textContent=a===undefined?'選択肢を選ぶと解説を表示します。':(a===q[2]?'正解。':'不正解。正解：'+q[1][q[2]]+'。')+' '+q[3];$('next').disabled=a===undefined;$('next').textContent=index===Q.length-1?'結果を見る':'次の問題'}$('next').onclick=()=>{if(answers[index]===undefined)return;index++;render()};$('reset').onclick=()=>{if(!confirm('漢方Labの演習記録をリセットしますか？'))return;answers={};index=0;persist();render()};render();
 </script>
