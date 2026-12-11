@@ -332,7 +332,7 @@ const cards=fs.map(f=>{
 }).join('');
 const notes='<div class="r9-summary"><p><b>全処方に共通：</b>'+(common.map(r9Herb).join(' ・ ')||'同一表記の共通生薬なし')+'</p><small>比較内で固有の生薬は、選択した処方群の中で他の処方に含まれない生薬。生薬名の表記差は自動統合しない。</small></div>';
 const table='<table class="r9-table"><thead><tr><th scope="col">生薬</th>'+fs.map(f=>'<th scope="col">'+formulaLink(f)+'<br><small>'+r9Herbs(f).length+'種</small></th>').join('')+'</tr></thead><tbody>'+counts.map(([h,n])=>'<tr class="'+(n===fs.length?'r9-all':'r9-part')+'"><td>'+r9Herb(h)+'</td>'+fs.map(f=>r9Herbs(f).includes(h)?'<td class="r9-present">あり</td>':'<td class="r9-absent">—</td>').join('')+'</tr>').join('')+'</tbody></table>';
-out.innerHTML+(ids.length!==fs.length?'<p class="warn">同じ処方は1件として比較します。</p>':'')+'<div class="r17-compare-grid">'+cards+'</div>'+duplicateBlock+notes+table;
+out.innerHTML=(ids.length!==fs.length?'<p class="warn">同じ処方は1件として比較します。</p>':'')+'<div class="r17-compare-grid">'+cards+'</div>'+duplicateBlock+notes+table;
 }
 function initR9(){const options=F.map(f=>'<option value="'+f[0]+'">TJ-'+Number(f[0])+' '+f[1]+'</option>').join('');['r9a','r9b','r9c'].forEach((id,i)=>{const el=$(id);el.innerHTML=(i===2?'<option value="">選択なし</option>':'')+options;el.onchange=renderR9Comparison});$('r9Presets').innerHTML=R9_PRESETS.map((p,i)=>'<button class="secondary" type="button" data-r9-preset="'+i+'">'+p[0]+'</button>').join('');$('r9Presets').classList.add('r9-presets');$('r9Presets').querySelectorAll('button').forEach(b=>b.onclick=()=>r9Set(R9_PRESETS[Number(b.dataset.r9Preset)][1]));r9Set(R9_PRESETS[0][1])}
 function renderPatternMap(p){const fs=p.ids.map(id=>F.find(f=>f[0]===id)).filter(Boolean);const counts=r9Counts(fs);const shared=counts.filter(x=>x[1]>1).slice(0,8);
