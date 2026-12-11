@@ -202,7 +202,7 @@ body.traps .sit{padding-bottom:18px}
 @media(max-width:560px){header.top .brand{display:none}.tools{flex:1;min-width:0}#q{flex:1 1 60px;width:auto;min-width:0}.tools .tbtn{padding:6px 8px;font-size:12px}}
 
 .howto{margin:10px 0 0;font-size:13px;line-height:1.8;color:var(--sub)}
-</style>
+.cq{border:1px solid var(--line);border-radius:10px;padding:14px 16px;background:var(--surface);margin-top:12px}.cq-lead{margin:0;font-size:13px;color:var(--sub);line-height:1.8}.cq-sc{margin:10px 0 0;font-size:12px;color:var(--mute);font-family:var(--mono)}.cq-q{margin:4px 0 10px;font-size:16px;line-height:1.7;color:var(--ink)}.cq-q:empty,.cq-sc:empty,.cq-fb:empty{display:none}.cq-ch{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:6px}.cq-ch:empty{display:none}.cq-ch button{display:flex;gap:8px;align-items:baseline;text-align:left;min-height:40px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font-size:13px;line-height:1.5;cursor:pointer}.cq-ch button:disabled{cursor:default;opacity:1;color:var(--ink)}.cq-ch button span{font-family:var(--mono);color:var(--mute);font-size:11px}.cq-ch button.ok{border-color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue)}.cq-ch button.ng{border-color:var(--red);box-shadow:inset 0 0 0 1px var(--red)}.cq-fb{margin:10px 0 0;font-size:14px;line-height:1.9}.cq-fb .y{color:var(--blue)}.cq-fb .n{color:var(--red)}.cq-fb a{color:var(--blue);margin:0 8px}.cq-start{margin-top:10px}</style>
 <script>try{var t=localStorage.getItem("pattern-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body>
@@ -257,6 +257,7 @@ body.traps .sit{padding-bottom:18px}
 <li><q>水溶液が酸性（塩基性）を示す塩はどれか</q><a href="#p07">→ 07</a></li>
 </ul>
 </section>
+<div class="group-head"><h2>合図クイズ</h2><span>CUE QUIZ</span></div><section class="cq" id="cq" aria-label="合図クイズ"><p class="cq-lead">問題文の言葉を見て、どのパターンで解くかを選びます。上の一覧の合図が、順番を変えて出ます。</p><p class="cq-sc" aria-live="polite"></p><p class="cq-q"></p><div class="cq-ch"></div><p class="cq-fb" aria-live="polite"></p><button type="button" class="tbtn cq-start">はじめる</button></section>
 <p class="cnt" id="cnt" role="status"></p>
 <div class="sechead"><h2>酸と塩基</h2><p>まず H<sup>+</sup> と OH<sup>−</sup> の「数」を数える。式はそのあと。</p></div>
 
@@ -608,6 +609,23 @@ q.addEventListener('input',()=>{const w=q.value.trim().toLowerCase();let n=0;
 }
 
 {/* ミスだけ */const tb=document.getElementById('traps'),qb2=document.getElementById('quick');const set=(b,cls,on)=>{b.setAttribute('aria-pressed',on);document.body.classList.toggle(cls,on)};tb.addEventListener('click',()=>{const on=tb.getAttribute('aria-pressed')!=='true';set(tb,'traps',on);if(on)set(qb2,'quick',false)});qb2.addEventListener('click',()=>{if(qb2.getAttribute('aria-pressed')==='true')set(tb,'traps',false)});try{if(new URLSearchParams(location.search).get('view')==='traps')tb.click()}catch(e){}}
+
+{/* 合図クイズ */const box=document.getElementById('cq');if(box){
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const C=[...document.querySelectorAll('.cuelist li')].map(li=>{const a=li.querySelector('a'),q=li.querySelector('q');return{q:q?q.textContent:'',id:a?(a.getAttribute('href')||'').slice(1):''}}).filter(x=>x.q&&x.id);
+const T={};document.querySelectorAll('section.sit').forEach(s=>{const h=s.querySelector('h3');if(h&&s.id)T[s.id]=h.textContent});
+const ids=Object.keys(T);let order=[],k=0,ok=0;
+const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const q=box.querySelector('.cq-q'),ch=box.querySelector('.cq-ch'),fb=box.querySelector('.cq-fb'),sc=box.querySelector('.cq-sc'),st=box.querySelector('.cq-start');
+const show=()=>{fb.innerHTML='';if(k>=order.length){sc.textContent='';q.textContent=order.length+' 問中 '+ok+' 問正解。';ch.innerHTML='';st.textContent='もう一度';st.hidden=false;return}
+const c=order[k];sc.textContent=(k+1)+' / '+order.length;q.textContent='「'+c.q+'」';
+ch.innerHTML=ids.map(id=>'<button type="button" data-id="'+esc(id)+'"><span>'+esc(id.slice(1))+'</span>'+esc(T[id])+'</button>').join('')};
+ch.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const c=order[k],right=b.dataset.id===c.id;if(right)ok++;
+ch.querySelectorAll('button').forEach(x=>{x.disabled=true;if(x.dataset.id===c.id)x.classList.add('ok');else if(x===b)x.classList.add('ng')});
+fb.innerHTML=(right?'<b class="y">○ 正解</b>':'<b class="n">× 正しくは '+esc(c.id.slice(1))+' '+esc(T[c.id]||'')+'</b>')+'<a href="#'+esc(c.id)+'">カードを見る</a><button type="button" class="tbtn cq-next">'+(k+1<order.length?'次へ':'結果を見る')+'</button>';
+const nx=fb.querySelector('.cq-next');if(nx)nx.focus()});
+fb.addEventListener('click',e=>{if(e.target.closest('.cq-next')){k++;show()}});
+st.addEventListener('click',()=>{order=shuf(C.filter(c=>T[c.id]));k=0;ok=0;st.hidden=true;show()});}}
 </script>
 </body>
 </html>
