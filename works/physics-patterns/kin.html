@@ -209,6 +209,11 @@ svg .arA{stroke:var(--amb);stroke-width:2.2;fill:none;marker-end:url(#mA)}
 svg .wire{stroke:var(--sub);stroke-width:1.8;fill:none}
 svg .bat{stroke:var(--ink);stroke-width:2.4}
 svg .hal{paint-order:stroke;stroke:var(--figbg);stroke-width:3px;stroke-linejoin:round}
+
+body.traps .sit>.dg.scene,body.traps .sit>.ex,body.traps .sh .uses,body.traps .txt>:not(.trap){display:none}
+body.traps .trap{margin-top:0;padding-top:0;border-top:0;font-size:14px;color:var(--ink)}
+body.traps .sit{padding-bottom:18px}
+@media(max-width:560px){header.top .brand{display:none}.tools{flex:1;min-width:0}#q{flex:1 1 60px;width:auto;min-width:0}.tools .tbtn{padding:6px 8px;font-size:12px}}
 </style>
 <script>try{var t=localStorage.getItem("pattern-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
@@ -220,7 +225,7 @@ svg .hal{paint-order:stroke;stroke:var(--figbg);stroke-width:3px;stroke-linejoin
 <marker id="mA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--amb)"/></marker>
 </defs></svg>
 <header class="top"><button class="tbtn" id="menu" type="button" aria-controls="side" aria-expanded="false" aria-label="パターンの目次">☰</button><a class="brand" href="#top"><span class="logo">P</span><span class="tx">PHYSICS</span> <small>PATTERNS / 等加速度・放物運動</small></a>
-<div class="tools"><input id="q" type="search" placeholder="言葉で探す" aria-label="パターンを言葉で探す"><button id="quick" class="tbtn" type="button" aria-pressed="false">合言葉だけ</button><button id="theme" class="tbtn" type="button" aria-label="明るい表示と暗い表示を切り替える">明るく</button></div></header>
+<div class="tools"><input id="q" type="search" placeholder="言葉で探す" aria-label="パターンを言葉で探す"><button id="quick" class="tbtn" type="button" aria-pressed="false">合言葉だけ</button><button id="traps" class="tbtn" type="button" aria-pressed="false" title="各パターンのやりがちなミスだけを表示">ミスだけ</button><button id="theme" class="tbtn" type="button" aria-label="明るい表示と暗い表示を切り替える">明るく</button></div></header>
 <div class="overlay" id="ov"></div>
 <div class="layout">
 <nav class="side" id="side" aria-label="パターンの目次"><a href="#top">INDEX / パターン一覧</a><div class="grp">根本原理</div><a href="#rA"><span class="num">A</span><span>速度は傾き、変位は面積</span></a><a href="#rB"><span class="num">B</span><span>加速度一定なら 3 つの式</span></a><a href="#rC"><span class="num">C</span><span>横と縦は別々に動く</span></a><div class="grp">パターン</div><div id="sidelist"></div><div class="grp">ほかの資料</div><a href="./index.html"><span class="num">≡</span><span>物理パターン図鑑の目次<small>単元の一覧</small></span></a><a href="../physics-notes/"><span class="num">REF</span><span>高校物理ノート<small>要点と項目の辞書</small></span></a><a href="./force.html"><span class="num">→</span><span>パターン図鑑 力と運動方程式<small>次の単元</small></span></a></nav>
@@ -301,6 +306,8 @@ q.addEventListener('input',()=>{const w=q.value.trim().toLowerCase();let n=0;
  cnt.textContent=w?`「${q.value.trim()}」に当てはまるパターン：${n}`:''});
 }
 
+
+{/* ミスだけ */const tb=document.getElementById('traps'),qb2=document.getElementById('quick');const set=(b,cls,on)=>{b.setAttribute('aria-pressed',on);document.body.classList.toggle(cls,on)};tb.addEventListener('click',()=>{const on=tb.getAttribute('aria-pressed')!=='true';set(tb,'traps',on);if(on)set(qb2,'quick',false)});qb2.addEventListener('click',()=>{if(qb2.getAttribute('aria-pressed')==='true')set(tb,'traps',false)})}
 </script>
 </body>
 </html>
