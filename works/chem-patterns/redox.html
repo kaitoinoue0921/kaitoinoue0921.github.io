@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#09090b">
+<title>高校化学 パターン図鑑 酸化還元</title>
+<meta name="claude:search" content="高校化学の「酸化還元」を、電子の受け渡しという根本原理と問題文の合図から6つのパターンに分けた図鑑。各パターンにビーカーの中の図、解き方の型、ひっかけ、例題と確認問題がある。">
+<style>
+:root{--serif-ja:"Hiragino Mincho ProN","Hiragino Mincho Pro","Yu Mincho","YuMincho","Noto Serif CJK JP","Noto Serif JP",serif;--serif-en:"Baskerville","Times New Roman","Georgia",serif;--sans:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic UI","Yu Gothic","Noto Sans CJK JP",Meiryo,sans-serif;--mono:ui-monospace,SFMono-Regular,Consolas,monospace;--top:64px;--rail:258px;
+color-scheme:dark;--bg:#09090a;--surface:#121213;--raised:#19191c;--line:#303032;--ink:#f4f2ed;--sub:#c8c6c2;--mute:#a6a4a0;--gold:#c2aa86;--figbg:#0e0e12;
+--red:#ec8a80;--blue:#8fbbe3;--grn:#7fd1a4;--amb:#e6b06a;--rs:#2a1b1b;--bs:#16212d;--hl:#4a4224;--soft:#161618;--card:#121213}
+:root[data-theme=light]{color-scheme:light;--bg:#f6f4ef;--surface:#ffffff;--raised:#efece5;--line:#d9d5cc;--ink:#17161a;--sub:#45434a;--mute:#6c6a70;--gold:#8a6d3b;--figbg:#fbfaf7;
+--red:#b4261e;--blue:#1d5a94;--grn:#1e7a4f;--amb:#9a5a00;--rs:#fbecea;--bs:#e8f0f8;--hl:#fff0a6;--soft:#f6f4ef;--card:#ffffff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.85 var(--sans);letter-spacing:.015em;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3,h4{margin:0;line-height:1.4}
+sub,sup{font-size:.7em;line-height:0}
+i.v{font-family:var(--serif-en);font-size:1.08em}
+button,input{font:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+/* top */
+header.top{height:var(--top);position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:14px;padding:0 22px;background:color-mix(in srgb,var(--bg) 94%,transparent);border-bottom:1px solid var(--line);backdrop-filter:blur(16px)}
+.brand{display:flex;align-items:center;gap:11px;font:600 16px var(--serif-en);letter-spacing:.08em;white-space:nowrap;text-decoration:none}
+.logo{width:29px;height:29px;border:1px solid var(--ink);display:grid;place-items:center;font:400 19px var(--serif-en);border-radius:2px}
+.brand small{font:500 10px var(--sans);letter-spacing:.14em;color:var(--mute)}
+.tbtn{min-height:40px;background:var(--surface);border:1px solid var(--line);border-radius:8px;color:var(--sub);padding:6px 12px;font-size:13px;cursor:pointer;white-space:nowrap}
+.tbtn:hover{border-color:var(--mute);color:var(--ink)}
+.tbtn[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#menu{display:none}
+.tools{margin-left:auto;display:flex;gap:8px;align-items:center}
+#q{min-height:40px;width:min(36vw,240px);background:var(--surface);border:1px solid var(--line);border-radius:8px;color:var(--ink);padding:6px 12px;font-size:16px}
+/* layout */
+.layout{max-width:1510px;margin:auto;display:grid;grid-template-columns:var(--rail) minmax(0,1fr)}
+.side{position:sticky;top:var(--top);height:calc(100dvh - var(--top));overflow-y:auto;border-right:1px solid var(--line);padding:22px 14px 40px}
+.side .grp{font:700 10px var(--sans);color:var(--mute);letter-spacing:.15em;margin:20px 10px 6px}
+.side a{display:flex;gap:12px;align-items:baseline;font-size:13px;line-height:1.5;padding:10px;color:var(--sub);border-radius:6px;text-decoration:none}
+.side a:hover,.side a.cur{background:var(--raised);color:var(--ink)}
+.side a.cur{box-shadow:inset 2px 0 var(--ink)}
+.side a.done .num::after{content:" ✓";color:var(--grn)}
+.side a small{display:block;color:var(--mute);font-size:11px}
+.num{font:11px var(--mono);color:var(--mute);flex:none}
+.overlay{display:none}
+.main{min-width:0;max-width:1160px;padding:48px clamp(20px,4.5vw,64px) 90px}
+/* hero */
+.crumbs{display:flex;gap:9px;font-size:12px;color:var(--mute);margin-bottom:22px}
+.eyebrow{font:600 11px var(--mono);letter-spacing:.18em;color:var(--mute);margin-bottom:14px}
+.hero{border-bottom:1px solid var(--line);padding:6px 0 30px}
+.hero h1{font:400 clamp(52px,7vw,90px)/.98 var(--serif-en);letter-spacing:-.05em}
+.hero .jp{font:600 22px/1.5 var(--serif-ja);letter-spacing:.08em;margin:20px 0 10px}
+.hero p{font-size:14px;color:var(--sub);max-width:640px;margin:0}
+.stats{display:flex;gap:24px;margin:20px 0 0;color:var(--mute);font-size:12px}
+.stats b{color:var(--ink);font:600 20px var(--mono);margin-right:7px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 20px;margin:14px 0 0;font-size:13px;color:var(--mute)}
+.legend span::before{content:"";display:inline-block;width:22px;height:3px;vertical-align:middle;margin-right:6px;background:currentColor}
+.legend .lr{color:var(--red)}.legend .lb{color:var(--blue)}
+.group-head{display:flex;justify-content:space-between;align-items:baseline;margin:38px 0 12px}
+.group-head h2{font:600 22px/1.5 var(--serif-ja);letter-spacing:.045em}
+.group-head span{font:11px var(--mono);color:var(--mute)}
+.map{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.tile{display:flex;flex-direction:column;text-decoration:none;background:var(--surface);border:1px solid var(--line);border-radius:5px;padding:14px 16px;transition:border-color .15s,background .15s}
+.tile:hover{border-color:var(--mute);background:var(--raised)}
+.tile svg{display:block;width:100%;height:auto;margin:8px 0 10px}
+.tile .card-top{display:flex;justify-content:space-between;font:11px var(--mono);color:var(--mute);letter-spacing:.04em}
+.tile.done .card-top span:last-child{color:var(--grn)}
+.tile b{font:600 17px/1.5 var(--serif-ja);letter-spacing:.04em}
+.tile small{font-size:12px;color:var(--sub);margin-top:4px}
+.finder{margin-top:12px;border:1px solid var(--line);border-radius:5px;background:var(--surface);padding:6px 18px}
+.cuelist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 22px;margin:0;padding:0;list-style:none}
+.cuelist li{display:flex;gap:10px;align-items:baseline;border-bottom:1px solid var(--line);padding:10px 2px;font-size:14px}
+.cuelist li:nth-last-child(-n+1){border-bottom:0}
+.cuelist q{flex:1;color:var(--sub)}
+.cuelist q::before,.cuelist q::after{content:""}
+.cuelist a{flex:none;font:12px var(--mono);color:var(--gold);text-decoration:none;min-height:32px;display:inline-flex;align-items:center}
+.cuelist a:hover{text-decoration:underline}
+.cnt{margin:10px 0 0;font-size:13px;color:var(--mute)}.cnt:empty{margin:0}
+/* sections */
+.sechead{margin:44px 0 6px;padding-top:12px;border-top:1px solid var(--line)}
+.sechead h2{font:600 clamp(26px,4vw,40px)/1.45 var(--serif-ja);letter-spacing:.045em}
+.sechead p{margin:8px 0 0;color:var(--sub);font-size:15px}
+.sit{background:var(--surface);border:1px solid var(--line);border-radius:5px;margin:14px 0;padding:26px 28px;scroll-margin-top:80px}
+.sh{display:flex;gap:14px;align-items:flex-start;padding-bottom:16px;border-bottom:1px solid var(--line);margin-bottom:20px}
+.sh .n{flex:none;font:12px var(--mono);color:var(--mute);padding-top:9px}
+.sh>div{flex:1}
+.sh h3{font:600 24px/1.55 var(--serif-ja);letter-spacing:.025em}
+.cue{margin:6px 0 0;color:var(--sub);font-size:14px}
+.gist{margin:10px 0 0;border-left:2px solid var(--ink);padding:2px 0 2px 13px;font:600 17px/1.8 var(--serif-ja)}
+.gist b{font-weight:600}
+.gist::before{content:"合言葉";display:block;font:700 10px var(--sans);letter-spacing:.1em;color:var(--gold)}
+.got{flex:none;display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mute);min-height:40px;cursor:pointer;border:1px solid var(--line);border-radius:6px;padding:0 11px}
+.got input{width:18px;height:18px;accent-color:var(--grn)}
+.got:has(input:checked){color:var(--grn);border-color:var(--grn)}
+.body{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(18px,3vw,34px);align-items:start}
+.dg{margin:0;padding:14px 14px 10px;border:1px solid var(--line);border-radius:8px;background:var(--figbg)}
+.dg figcaption{font-size:12px;line-height:1.75;color:var(--sub);margin-top:8px}
+svg.d{display:block;width:100%;height:auto}
+svg text{font-family:var(--sans);font-size:13px;fill:var(--ink)}
+svg .r{fill:var(--red)}svg .b{fill:var(--blue)}svg .m{fill:var(--mute)}svg .g{fill:var(--grn)}svg .a{fill:var(--amb)}
+svg .big{font-size:16px;font-weight:700}
+svg .ln{stroke:var(--ink);stroke-width:1.6;fill:none}
+svg .ax{stroke:var(--mute);stroke-width:1.2;fill:none}
+svg .aux{stroke:var(--mute);stroke-width:1.3;stroke-dasharray:5 4;fill:none}
+svg .cr{stroke:var(--red);stroke-width:2.6;fill:none}
+svg .cb{stroke:var(--blue);stroke-width:2.6;fill:none}
+svg .ck{stroke:var(--ink);stroke-width:2.6;fill:none}
+svg .arR{stroke:var(--red);stroke-width:2.2;fill:none;marker-end:url(#mR)}
+svg .arB{stroke:var(--blue);stroke-width:2.2;fill:none;marker-end:url(#mB)}
+svg .arK{stroke:var(--ink);stroke-width:1.6;fill:none;marker-end:url(#mK)}
+svg .fr{fill:var(--rs);stroke:var(--red);stroke-width:1.5}
+svg .fb{fill:var(--bs);stroke:var(--blue);stroke-width:1.5}
+svg .fh{fill:var(--hl);stroke:none}
+svg .fk{fill:var(--raised);stroke:var(--line);stroke-width:1.4}
+svg .band-p{fill:color-mix(in srgb,#d6338a 20%,transparent)}
+svg .band-o{fill:color-mix(in srgb,var(--amb) 24%,transparent)}
+.txt h4{display:flex;align-items:baseline;gap:9px;margin:0 0 8px;font:700 12px var(--sans);letter-spacing:.06em;color:var(--ink)}
+.txt h4::before{content:"";width:14px;height:1px;background:var(--gold);align-self:center}
+.txt h4:not(:first-child){margin-top:20px}
+.pt{padding-left:1.4em;margin:0;font:15px/1.95 var(--serif-ja);letter-spacing:.02em}
+.pt li{margin:3px 0}
+.pt b{font-weight:700;text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:4px}
+.eq{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:10px 14px;font:600 16px/1.8 var(--serif-ja)}
+.eq small{display:block;color:var(--mute);font:400 12px/1.7 var(--sans);margin-top:4px}
+.why{margin:0;font:15px/2 var(--serif-ja);letter-spacing:.03em;color:var(--ink)}
+.trap{margin:18px 0 0;padding:12px 0 0;border-top:1px solid var(--mute);font-size:13px;line-height:1.85;color:var(--sub)}
+.trap::before{content:"ひっかけ注意";display:block;font:700 12px var(--sans);letter-spacing:.06em;color:var(--red);margin-bottom:4px}
+table{border-collapse:collapse;width:100%;font-size:13px;margin:10px 0 0;border:1px solid var(--line)}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line);border-right:1px solid var(--line)}
+th{background:var(--raised);font-weight:700}
+td:last-child,th:last-child{border-right:0}
+.ex{margin-top:22px;border-top:1px solid var(--line);padding-top:16px}
+.ex h4{display:flex;align-items:baseline;gap:9px;margin:14px 0 6px;font:700 12px var(--sans);letter-spacing:.06em}
+.ex h4:first-child{margin-top:0}
+.ex h4::before{content:"";width:14px;height:1px;background:var(--gold);align-self:center}
+.pr{background:var(--raised);border:1px solid var(--line);border-radius:7px;margin:8px 0}
+.pr>summary{display:flex;gap:12px;align-items:baseline;padding:11px 14px;min-height:44px;cursor:pointer;font-size:14px;line-height:1.75;list-style:none}
+.pr>summary::-webkit-details-marker{display:none}
+.pr>summary::after{content:"答え";margin-left:auto;flex:none;font:11px var(--mono);color:var(--gold);border:1px solid var(--line);border-radius:4px;padding:1px 7px}
+.pr[open]>summary::after{content:"閉じる"}
+.pr .k{flex:none;font:11px var(--mono);color:var(--mute)}
+.ans{padding:4px 16px 12px;border-top:1px solid var(--line);font:14px/1.95 var(--serif-ja)}
+.ans p{margin:.5em 0}
+.res{background:var(--hl);color:var(--ink);padding:0 6px;border-radius:3px;font-weight:700;white-space:nowrap}
+.hide{display:none!important}
+.lead{font-size:14px;color:var(--sub);max-width:680px;margin:10px 0 0}
+.chipkey{display:flex;flex-wrap:wrap;gap:6px 16px;margin:12px 0 0;font-size:12px;color:var(--mute)}
+.chipkey span{display:inline-flex;align-items:center;gap:6px}
+.roots{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:14px}
+.root{background:var(--surface);border:1px solid var(--line);border-radius:5px;padding:18px 18px 14px;scroll-margin-top:80px;display:flex;flex-direction:column}
+.root .rh{display:flex;align-items:baseline;gap:12px}
+.root .L{font:400 40px/1 var(--serif-en);color:var(--gold)}
+.root h3{font:600 18px/1.5 var(--serif-ja);letter-spacing:.03em}
+.root .rg{margin:10px 0;border-left:2px solid var(--ink);padding:2px 0 2px 12px;font:600 15px/1.8 var(--serif-ja)}
+.root svg{margin:4px 0 8px;background:var(--figbg);border:1px solid var(--line);border-radius:6px;padding:8px}
+.root p{margin:0;font:14px/1.95 var(--serif-ja);color:var(--ink)}
+.root .ru{margin-top:auto;padding-top:10px;font:12px var(--sans);color:var(--mute)}
+.ru a,.uses a{font:12px var(--mono);color:var(--gold);text-decoration:none;border:1px solid var(--line);border-radius:4px;padding:1px 7px;margin-left:4px;display:inline-block;min-height:24px}
+.uses{margin:10px 0 0;font-size:12px;color:var(--mute)}
+.scene{margin:0 0 22px;padding:14px 16px 12px}
+.scene .kick{margin:0 0 10px;font:700 11px var(--sans);letter-spacing:.1em;color:var(--gold)}
+.stages{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px 22px}
+.st{position:relative;text-align:center}
+.st svg{max-width:230px;margin:0 auto}
+.stl{line-height:1.45;margin-bottom:4px}
+.stl b{display:block;font:600 14px var(--serif-ja)}
+.stl small{display:block;font-size:12px;color:var(--mute);min-height:1.45em}
+.stc{font-size:12px;color:var(--sub);margin-top:2px}
+@media(min-width:760px){.st:not(:last-child)::after{content:"→";position:absolute;right:-17px;top:52%;color:var(--mute);font-size:14px}}
+.scene figcaption{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.scene .snote{margin:8px 0 0;font-size:12px;color:var(--mute)}
+svg .fs{fill:none;stroke:var(--mute);stroke-width:1.2;stroke-dasharray:3 3}
+svg .fx{fill:var(--figbg);stroke:var(--gold);stroke-width:1.4}
+svg .gd{fill:var(--gold)}
+svg .bk{fill:none;stroke:var(--sub);stroke-width:2;stroke-linejoin:round}
+svg .lq{fill:color-mix(in srgb,var(--blue) 9%,transparent)}
+svg .tk{font-size:12.5px;font-weight:600}
+body.quick .scene,body.quick .roots .root>p:not(.rg),body.quick .root svg{display:none}
+
+body.quick .body .dg,body.quick .why,body.quick .trap,body.quick .ex,body.quick .eqh,body.quick .eq,body.quick .whyh,body.quick table{display:none}
+body.quick .body{grid-template-columns:minmax(0,1fr)}
+.footer{border-top:1px solid var(--line);margin-top:45px;padding-top:20px;font-size:12px;color:var(--mute)}
+.footer p{max-width:60em}
+.nav-bottom{display:flex;justify-content:space-between;gap:12px;margin-top:30px}
+.nav-bottom a{padding:10px 14px;border:1px solid var(--line);border-radius:7px;font-size:13px;text-decoration:none}
+@media(max-width:1000px){.body{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:850px){:root{--top:58px}.layout{display:block}.main{padding:26px 16px 60px}
+.side{position:fixed;z-index:15;top:var(--top);left:0;width:min(320px,86vw);height:calc(100dvh - var(--top));background:var(--bg);transform:translateX(-105%);transition:transform .2s}
+.menu-open .side{transform:none}.menu-open .overlay{display:block;position:fixed;inset:var(--top) 0 0;background:#0009;z-index:14}
+#menu{display:inline-block}header.top{padding:0 12px;gap:8px}.brand small{display:none}
+.sit{padding:18px 15px}.sh{flex-wrap:wrap}.sh h3{font-size:20px}.got{margin-left:auto}
+.cuelist{grid-template-columns:minmax(0,1fr)}.cuelist li:nth-last-child(-n+1){border-bottom:0}
+.hero h1{font-size:clamp(46px,12vw,64px)}.hero .jp{font-size:18px}}
+@media(max-width:560px){.brand{font-size:13px}.brand .tx{display:none}#q{width:min(40vw,150px)}.map{grid-template-columns:repeat(2,minmax(0,1fr))}.tile{padding:10px}.tile small{display:none}.tile b{font-size:14px}}
+@media print{:root{--bg:#fff;--surface:#fff;--ink:#111}header.top,.side,.map,.finder,.got,.overlay{display:none!important}.layout{display:block}.sit{break-inside:avoid}}
+
+svg .fe{fill:color-mix(in srgb,var(--amb) 16%,var(--figbg));stroke:var(--amb);stroke-width:1.5}
+svg .pl{fill:var(--raised);stroke:var(--sub);stroke-width:1.4}
+svg .dep{fill:#b87333;stroke:none}
+svg .arA{stroke:var(--amb);stroke-width:2.2;fill:none;marker-end:url(#mA)}
+.sbox{border:1px solid var(--line);border-radius:6px;background:var(--bg);padding:12px 10px;font:600 15px/1.9 var(--serif-ja);min-height:96px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:2px}
+.sbox small{font:400 12px/1.6 var(--sans);color:var(--mute)}
+.sbox .hl{background:var(--hl);border-radius:3px;padding:0 3px}
+.body.one{grid-template-columns:minmax(0,1fr)}
+.halfs td{font-family:var(--serif-ja)}
+.st.wide svg{max-width:560px}
+svg .wire{stroke:var(--sub);stroke-width:1.8;fill:none}
+svg .bat{stroke:var(--ink);stroke-width:2.4}
+</style>
+<script>try{var t=localStorage.getItem("pattern-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<marker id="mR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--red)"/></marker>
+<marker id="mB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--blue)"/></marker>
+<marker id="mK" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--ink)"/></marker>
+<marker id="mA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--amb)"/></marker>
+</defs></svg>
+<header class="top"><button class="tbtn" id="menu" type="button" aria-controls="side" aria-expanded="false" aria-label="パターンの目次">☰</button><a class="brand" href="#top"><span class="logo">C</span><span class="tx">CHEMISTRY</span> <small>PATTERNS / 酸化還元</small></a>
+<div class="tools"><input id="q" type="search" placeholder="言葉で探す" aria-label="パターンを言葉で探す"><button id="quick" class="tbtn" type="button" aria-pressed="false">合言葉だけ</button><button id="theme" class="tbtn" type="button" aria-label="明るい表示と暗い表示を切り替える">明るく</button></div></header>
+<div class="overlay" id="ov"></div>
+<div class="layout">
+<nav class="side" id="side" aria-label="パターンの目次"><a href="#top">INDEX / パターン一覧</a><div class="grp">根本原理</div><a href="#rA"><span class="num">A</span><span>e⁻ の受け渡し</span></a><a href="#rB"><span class="num">B</span><span>酸化数は e⁻ の帳簿</span></a><a href="#rC"><span class="num">C</span><span>e⁻ の手放しやすさ</span></a><div class="grp">パターン</div><div id="sidelist"></div><div class="grp">ほかの資料</div><a href="./index.html"><span class="num">≡</span><span>化学パターン図鑑の目次<small>単元の一覧</small></span></a><a href="./electro.html"><span class="num">→</span><span>パターン図鑑 電池と電気分解<small>次の単元</small></span></a><a href="../chem-atlas/"><span class="num">REF</span><span>化学Atlas<small>用語と知識の辞書</small></span></a><a href="./acid-base.html"><span class="num">←</span><span>パターン図鑑 酸と塩基<small>同じ形の前の単元</small></span></a></nav>
+<main class="main" id="top">
+<div class="crumbs"><span>化学</span><span>/</span><span>理論化学</span><span>/</span><span>酸化還元</span></div>
+<section class="hero"><div class="eyebrow">PATTERN BOOK / REDOX</div><h1>Patterns.</h1><div class="jp">酸化還元を、パターンで解く。</div>
+<p>酸化還元の問題は、ほぼ 6 つのパターンでできています。どのパターンも「e⁻ がどこからどこへ移るか」を見れば説明がつきます。まず 3 つの根本原理を読み、問題を解くときは「合図」からパターンを選んでください。</p>
+<div class="stats"><span><b>03</b>原理</span><span><b>06</b>パターン</span><span><b>17</b>問</span></div>
+<p class="legend"><span class="lb">還元剤（渡す側）</span><span class="lr">酸化剤（受け取る側）</span><span style="color:var(--amb)">e⁻（電子）</span></p></section>
+<div class="group-head" id="roots"><h2>根本原理</h2><span>3 PRINCIPLES</span></div><p class="lead">6 つのパターンは、どれもこの 3 つから出てきます。酸と塩基で H<sup>+</sup> の受け渡しを見たのと同じように、ここでは e⁻（電子）の受け渡しを見ます。</p><div class="chipkey" aria-label="図の見方"><span><svg viewBox="0 0 42 24" width="42" height="24" aria-hidden="true"><rect x="2.0" y="1.0" width="38.0" height="22" rx="11" class="fb"/><text x="21.0" y="16.5" text-anchor="middle" class="tk b">Fe²⁺</text></svg>還元剤（e⁻ を渡す）</span><span><svg viewBox="0 0 50 24" width="50" height="24" aria-hidden="true"><rect x="2.0" y="1.0" width="46.0" height="22" rx="11" class="fr"/><text x="25.0" y="16.5" text-anchor="middle" class="tk r">MnO₄⁻</text></svg>酸化剤（e⁻ を受け取る）</span><span><svg viewBox="0 0 34 24" width="34" height="24" aria-hidden="true"><rect x="2.0" y="1.0" width="30.0" height="22" rx="11" class="fe"/><text x="17.0" y="16.5" text-anchor="middle" class="tk a">e⁻</text></svg>電子</span><span><svg viewBox="0 0 42 24" width="42" height="24" aria-hidden="true"><rect x="2.0" y="1.0" width="38.0" height="22" rx="11" class="fk"/><text x="21.0" y="16.5" text-anchor="middle" class="tk">Mn²⁺</text></svg>反応でできたもの</span><span><svg viewBox="0 0 47 24" width="47" height="24" aria-hidden="true"><rect x="2.0" y="1.0" width="43.0" height="22" rx="11" class="fs"/><text x="23.5" y="16.5" text-anchor="middle" class="tk m">SO₄²⁻</text></svg>見ているだけのイオン</span><span><svg viewBox="0 0 34 24" width="34" height="24" aria-hidden="true"><rect x="2.0" y="1.0" width="30.0" height="22" rx="11" class="fx"/><text x="17.0" y="16.5" text-anchor="middle" class="tk gd">I₂</text></svg>そのほかの粒子</span></div><div class="roots"><section class="root" id="rA"><div class="rh"><span class="L">A</span><h3>e⁻ の受け渡し</h3></div>
+<p class="rg">酸化還元は、e⁻（電子）が還元剤から酸化剤へ渡されるだけの反応。</p>
+<svg class="d" viewBox="0 0 300 128" role="img" aria-label="Zn が Cu2+ に電子を2個渡す図"><text x="40" y="16" text-anchor="middle" class="m">還元剤（渡す）</text><text x="160" y="16" text-anchor="middle" class="m">酸化剤（受け取る）</text><rect x="25.0" y="33.0" width="30.0" height="22" rx="11" class="fb"/><text x="40.0" y="48.5" text-anchor="middle" class="tk b">Zn</text><path class="arA" d="M62 44H128"/><text x="95" y="36" text-anchor="middle" class="a tk">2e⁻</text><rect x="141.0" y="33.0" width="38.0" height="22" rx="11" class="fr"/><text x="160.0" y="48.5" text-anchor="middle" class="tk r">Cu²⁺</text><text x="190" y="49" class="m">→</text><text x="208" y="49">Zn²⁺ ＋ Cu</text><text x="16" y="88" class="b" style="font-size:12px">Zn：e⁻ を失った ＝ 酸化された</text><text x="16" y="110" class="r" style="font-size:12px">Cu²⁺：e⁻ を得た ＝ 還元された</text></svg>
+<p>e⁻ を失うことを「酸化された」、受け取ることを「還元された」という。渡す側がいれば必ず受け取る側がいるので、酸化と還元は同時に起こる。量の計算は、酸と塩基の H<sup>+</sup> と同じように「渡した e⁻ の数 ＝ 受け取った e⁻ の数」を数えればよい。</p>
+<p class="ru">使うパターン <a href="#p02">02</a> <a href="#p03">03</a> <a href="#p04">04</a> <a href="#p05">05</a> <a href="#p06">06</a></p></section><section class="root" id="rB"><div class="rh"><span class="L">B</span><h3>酸化数は e⁻ の帳簿</h3></div>
+<p class="rg">酸化数が上がった原子は e⁻ を失い、下がった原子は e⁻ を得た。</p>
+<svg class="d" viewBox="0 0 300 172" role="img" aria-label="酸化数の目盛りで、MnO4- が5下がり Fe2+ が1上がる図"><path class="ax" d="M52 24V150"/><path class="ax" d="M48 150H56"/><text x="42" y="154" text-anchor="end" class="m" style="font-size:11px">−2</text><path class="ax" d="M48 136H56"/><text x="42" y="140" text-anchor="end" class="m" style="font-size:11px">−1</text><path class="ax" d="M48 122H56"/><text x="42" y="126" text-anchor="end" class="m" style="font-size:11px">0</text><path class="ax" d="M48 108H56"/><text x="42" y="112" text-anchor="end" class="m" style="font-size:11px">＋1</text><path class="ax" d="M48 94H56"/><text x="42" y="98" text-anchor="end" class="m" style="font-size:11px">＋2</text><path class="ax" d="M48 80H56"/><text x="42" y="84" text-anchor="end" class="m" style="font-size:11px">＋3</text><path class="ax" d="M48 66H56"/><text x="42" y="70" text-anchor="end" class="m" style="font-size:11px">＋4</text><path class="ax" d="M48 52H56"/><text x="42" y="56" text-anchor="end" class="m" style="font-size:11px">＋5</text><path class="ax" d="M48 38H56"/><text x="42" y="42" text-anchor="end" class="m" style="font-size:11px">＋6</text><path class="ax" d="M48 24H56"/><text x="42" y="28" text-anchor="end" class="m" style="font-size:11px">＋7</text><text x="14" y="18" class="m" style="font-size:11px">酸化数</text><path class="arR" d="M92 26V90"/><text x="100" y="29" class="tk">MnO₄⁻ の Mn</text><text x="100" y="99" class="tk">Mn²⁺</text><text x="100" y="64.0" class="r" style="font-size:12px">5 下がる＝e⁻ 5 個を得た</text><path class="arB" d="M206 92V84"/><text x="214" y="83" class="tk">Fe³⁺</text><text x="214" y="99" class="tk">Fe²⁺</text><text x="180" y="130" class="b" style="font-size:12px">1 上がる＝e⁻ 1 個を失った</text></svg>
+<p>e⁻ は目に見えないので、酸化数という数で帳簿をつける。結合の e⁻ は、引き寄せる力の強い原子（O など）がもらったと数える。変化した酸化数の大きさが、そのままやりとりした e⁻ の数になる。</p>
+<p class="ru">使うパターン <a href="#p01">01</a> <a href="#p02">02</a></p></section><section class="root" id="rC"><div class="rh"><span class="L">C</span><h3>e⁻ の手放しやすさ</h3></div>
+<p class="rg">e⁻ は、手放しやすい物質から手放しにくい物質へ移る。</p>
+<svg class="d" viewBox="0 0 300 140" role="img" aria-label="金属のイオン化列"><text x="16" y="18" class="b" style="font-size:12px">e⁻ を手放しやすい</text><text x="284" y="18" text-anchor="end" class="r" style="font-size:12px">手放しにくい</text><path class="arK" d="M16 28H282"/><text x="24" y="58" text-anchor="middle" class="tk">Li</text><text x="56" y="58" text-anchor="middle" class="tk">K</text><text x="88" y="58" text-anchor="middle" class="tk">Ca</text><text x="120" y="58" text-anchor="middle" class="tk">Na</text><text x="152" y="58" text-anchor="middle" class="tk">Mg</text><text x="184" y="58" text-anchor="middle" class="tk">Al</text><text x="216" y="58" text-anchor="middle" class="tk">Zn</text><text x="248" y="58" text-anchor="middle" class="tk">Fe</text><text x="280" y="58" text-anchor="middle" class="tk">Ni</text><text x="40" y="88" text-anchor="middle" class="tk">Sn</text><text x="72" y="88" text-anchor="middle" class="tk">Pb</text><text x="104" y="88" text-anchor="middle" class="tk m">(H₂)</text><text x="136" y="88" text-anchor="middle" class="tk">Cu</text><text x="168" y="88" text-anchor="middle" class="tk">Hg</text><text x="200" y="88" text-anchor="middle" class="tk">Ag</text><text x="232" y="88" text-anchor="middle" class="tk">Pt</text><text x="264" y="88" text-anchor="middle" class="tk">Au</text><text x="16" y="122" class="m" style="font-size:12px">左の金属は、右の金属のイオンに e⁻ を渡す</text></svg>
+<p>金属ではこの順をイオン化傾向という。Zn は Cu より e⁻ を手放しやすいので、Zn は Cu<sup>2+</sup> に e⁻ を渡せるが、Cu は Zn<sup>2+</sup> に渡せない。金属以外でも同じで、どちらが酸化剤になるかは相手との比べ合いで決まる。</p>
+<p class="ru">使うパターン <a href="#p05">05</a> <a href="#p06">06</a></p></section></div>
+<div class="group-head"><h2>パターン一覧</h2><span>06 PATTERNS</span></div>
+<nav class="map" id="map" aria-label="パターンの一覧"></nav>
+<div class="group-head"><h2>問題文の言葉から引く</h2><span>CUE → PATTERN</span></div>
+<section class="finder" aria-label="問題文の言葉から引く"><ul class="cuelist"><li><q>下線部の原子の酸化数／酸化された原子</q><a href="#p01">→ 01</a></li><li><q>イオン反応式（半反応式）を書け</q><a href="#p02">→ 02</a></li><li><q>KMnO₄ で滴定した／濃度を求めよ</q><a href="#p03">→ 03</a></li><li><q>KI を過剰に加え、チオ硫酸ナトリウムで滴定</q><a href="#p04">→ 04</a></li><li><q>金属を水溶液に浸すと／希塩酸に溶ける金属</q><a href="#p05">→ 05</a></li><li><q>酸化剤・還元剤のどちらとして働くか</q><a href="#p06">→ 06</a></li></ul></section>
+<p class="cnt" id="cnt" role="status"></p>
+<div class="sechead"><h2>酸化還元</h2><p>まず e⁻ を何個やりとりするかを数える。式はそのあと。</p></div>
+<section class="sit" id="p01" data-k="酸化数 酸化された 還元された 単体 化合物 イオン 過酸化水素 二クロム酸 チオ硫酸"><div class="sh"><span class="n">PATTERN 01</span><div><h3>酸化数を求める</h3><p class="cue">合図：「下線部の原子の酸化数」「酸化された原子はどれか」</p><p class="gist"><b>わかっている O −2、H ＋1 から、合計 0（イオンなら電荷）になるように逆算</b></p><p class="uses">使う原理<a href="#rB">B 酸化数は e⁻ の帳簿</a></p></div><label class="got"><input type="checkbox" data-id="p01">覚えた</label></div><figure class="dg scene"><p class="kick">数え方</p><div class="stages"><div class="st"><div class="stl"><b>① 決まっている数を書く</b><small>K は ＋1、O は −2</small></div><div class="sbox">K₂Cr₂O₇<small>K ＋1 × 2　Cr ?　O −2 × 7</small></div><div class="stc"></div></div><div class="st"><div class="stl"><b>② 合計を 0 にする</b><small>イオンなら電荷にする</small></div><div class="sbox">2(＋1) ＋ 2<i class="v">x</i> ＋ 7(−2) ＝ 0</div><div class="stc"></div></div><div class="st"><div class="stl"><b>③ 残りを求める</b><small></small></div><div class="sbox"><i class="v">x</i> ＝ <span class="hl">＋6</span><small>Cr は e⁻ を 6 個失った形</small></div><div class="stc"></div></div></div><figcaption><p class="why">酸化数は「その原子が e⁻ を何個失ったとみなすか」の帳簿（原理 B）。結合している e⁻ は、引き寄せる力の強い原子が全部もらったと数える。だから O は e⁻ を 2 個多く持った −2、H は 1 個失った ＋1 になる。物質全体では増えた分と減った分が打ち消し合うので合計は 0、イオンなら電荷に等しくなる。</p></figcaption></figure><div class="body one"><div class="txt"><h4>解き方の型</h4><ol class="pt"><li>単体なら 0。単原子イオンなら電荷そのもの</li><li>化合物の中では <b>H は ＋1、O は −2</b>（アルカリ金属は ＋1）</li><li>全部足して <b>0</b>（多原子イオンなら電荷）とおき、残りを求める</li><li>反応の前後で比べ、<b>上がった原子が酸化された</b>、下がった原子が還元された</li></ol><h4 class="eqh">立てる式</h4><div class="eq">（決まっている数の合計）＋（求める原子の数）×<i class="v">x</i> ＝ 0 または電荷<small>例：SO₄²⁻ の S は　<i class="v">x</i> ＋ 4(−2) ＝ −2　→　＋6</small></div><p class="trap">H<sub>2</sub>O<sub>2</sub> の O は −1、NaH の H は −1。O−O 結合や金属との結合では「決まっている数」が変わる。また、酸化数が変わらない反応（中和など）は酸化還元反応ではない。</p></div></div><div class="ex"><h4>例題</h4><details class="pr"><summary><span class="k">例1</span><span>K<sub>2</sub>Cr<sub>2</sub>O<sub>7</sub> の Cr の酸化数は。</span></summary><div class="ans"><p>2(＋1) ＋ 2<i class="v">x</i> ＋ 7(−2) ＝ 0　→　<i class="v">x</i> ＝ <span class="res">＋6</span></p></div></details><details class="pr"><summary><span class="k">例2</span><span>Cu ＋ 2H<sub>2</sub>SO<sub>4</sub>（濃）→ CuSO<sub>4</sub> ＋ SO<sub>2</sub> ＋ 2H<sub>2</sub>O で、酸化された原子と還元された原子は。</span></summary><div class="ans"><p>Cu：0 → ＋2（上がった）　S：＋6 → ＋4（下がった。CuSO<sub>4</sub> の S は ＋6 のまま）</p><p>酸化されたのは <span class="res">Cu</span>、還元されたのは <span class="res">SO₂ になった S</span>。</p></div></details><h4>確認問題</h4><details class="pr"><summary><span class="k">問</span><span>S<sub>2</sub>O<sub>3</sub><sup>2−</sup> の S の酸化数は（2 個の平均で答える）。</span></summary><div class="ans"><p>2<i class="v">x</i> ＋ 3(−2) ＝ −2　→　<i class="v">x</i> ＝ <span class="res">＋2</span></p></div></details></div></section><section class="sit" id="p02" data-k="半反応式 イオン反応式 電子 過マンガン酸カリウム 二クロム酸カリウム 過酸化水素 シュウ酸 組み合わせ"><div class="sh"><span class="n">PATTERN 02</span><div><h3>半反応式をつくる</h3><p class="cue">合図：「イオン反応式を書け」「MnO₄⁻ が Mn²⁺ になる変化を e⁻ を含む式で」</p><p class="gist"><b>O は H₂O、H は H⁺、電荷の差は e⁻ で合わせる</b></p><p class="uses">使う原理<a href="#rA">A e⁻ の受け渡し</a><a href="#rB">B 酸化数は e⁻ の帳簿</a></p></div><label class="got"><input type="checkbox" data-id="p02">覚えた</label></div><figure class="dg scene"><p class="kick">式の組み立て</p><div class="stages"><div class="st"><div class="stl"><b>① 変わる組を書く</b><small>酸化数 ＋7 → ＋2</small></div><div class="sbox">MnO₄⁻ → Mn²⁺</div><div class="stc"></div></div><div class="st"><div class="stl"><b>② O を H₂O で</b><small></small></div><div class="sbox">MnO₄⁻ → Mn²⁺ ＋ <span class="hl">4H₂O</span></div><div class="stc"></div></div><div class="st"><div class="stl"><b>③ H を H⁺ で</b><small></small></div><div class="sbox">MnO₄⁻ ＋ <span class="hl">8H⁺</span> → Mn²⁺ ＋ 4H₂O</div><div class="stc"></div></div><div class="st"><div class="stl"><b>④ 電荷を e⁻ で</b><small>左 ＋7、右 ＋2</small></div><div class="sbox">MnO₄⁻ ＋ 8H⁺ ＋ <span class="hl">5e⁻</span> → Mn²⁺ ＋ 4H₂O</div><div class="stc"></div></div></div><figcaption><p class="why">半反応式は、1 つの物質が e⁻ を何個やりとりするかを書いた式（原理 A）。酸性の水の中で起きるので、足りない O は H<sub>2</sub>O から、足りない H は H<sup>+</sup> から持ってくる。最後に左右の電荷の差を e⁻ で埋める。e⁻ の数は酸化数の変化（＋7 → ＋2 で 5）と必ず一致するので、検算に使える（原理 B）。</p></figcaption></figure><div class="body"><figure class="dg"><table class="halfs"><tr><th>酸化剤（受け取る）</th><th>e⁻</th></tr>
+<tr><td>MnO₄⁻ ＋ 8H⁺ ＋ 5e⁻ → Mn²⁺ ＋ 4H₂O</td><td>5</td></tr>
+<tr><td>Cr₂O₇²⁻ ＋ 14H⁺ ＋ 6e⁻ → 2Cr³⁺ ＋ 7H₂O</td><td>6</td></tr>
+<tr><td>H₂O₂ ＋ 2H⁺ ＋ 2e⁻ → 2H₂O</td><td>2</td></tr>
+<tr><td>I₂ ＋ 2e⁻ → 2I⁻</td><td>2</td></tr>
+<tr><th>還元剤（渡す）</th><th>e⁻</th></tr>
+<tr><td>(COOH)₂ → 2CO₂ ＋ 2H⁺ ＋ 2e⁻</td><td>2</td></tr>
+<tr><td>Fe²⁺ → Fe³⁺ ＋ e⁻</td><td>1</td></tr>
+<tr><td>H₂O₂ → O₂ ＋ 2H⁺ ＋ 2e⁻</td><td>2</td></tr>
+<tr><td>2S₂O₃²⁻ → S₄O₆²⁻ ＋ 2e⁻</td><td>1 個あたり 1</td></tr></table><figcaption>よく出る半反応式。暗記するのは左側の「何が何になるか」だけで、H₂O・H⁺・e⁻ はその場で合わせられる。</figcaption></figure><div class="txt"><h4>解き方の型</h4><ol class="pt"><li>何が何に変わるかを書く（ここだけ覚える）</li><li>中心の原子の数をそろえる</li><li><b>O</b> の過不足を H<sub>2</sub>O で合わせる</li><li><b>H</b> の過不足を H<sup>+</sup> で合わせる</li><li>左右の<b>電荷</b>の差を e⁻ で合わせる</li><li>2 つの半反応式を組み合わせるときは、<b>e⁻ の数をそろえて</b>足し、e⁻ を消す</li></ol><h4 class="eqh">立てる式</h4><div class="eq">e⁻ の数 ＝ 酸化数の変化 × その原子の数<small>Cr₂O₇²⁻ → 2Cr³⁺ なら（＋6 → ＋3）× 2 ＝ 6</small></div><p class="trap">KMnO<sub>4</sub> は中性・塩基性では Mn<sup>2+</sup> ではなく MnO<sub>2</sub>（e⁻ 3 個）になる。問題文の「硫酸酸性」を確認する。</p></div></div><div class="ex"><h4>例題</h4><details class="pr"><summary><span class="k">例1</span><span>Cr<sub>2</sub>O<sub>7</sub><sup>2−</sup> が Cr<sup>3+</sup> になる半反応式を書け。</span></summary><div class="ans"><p>Cr<sub>2</sub>O<sub>7</sub><sup>2−</sup> → 2Cr<sup>3+</sup>　→　O を合わせて ＋ 7H<sub>2</sub>O　→　左に 14H<sup>+</sup></p><p>電荷：左 −2 ＋ 14 ＝ ＋12、右 ＋6。差 6 を e⁻ で埋める。</p><p><span class="res">Cr₂O₇²⁻ ＋ 14H⁺ ＋ 6e⁻ → 2Cr³⁺ ＋ 7H₂O</span></p></div></details><details class="pr"><summary><span class="k">例2</span><span>硫酸酸性で MnO<sub>4</sub><sup>−</sup> と Fe<sup>2+</sup> が反応するイオン反応式は。</span></summary><div class="ans"><p>MnO<sub>4</sub><sup>−</sup> は e⁻ を 5 個受け取り、Fe<sup>2+</sup> は 1 個渡すので、Fe<sup>2+</sup> の式を 5 倍して足す。</p><p><span class="res">MnO₄⁻ ＋ 8H⁺ ＋ 5Fe²⁺ → Mn²⁺ ＋ 5Fe³⁺ ＋ 4H₂O</span></p></div></details><h4>確認問題</h4><details class="pr"><summary><span class="k">問</span><span>H<sub>2</sub>O<sub>2</sub> が還元剤として働き O<sub>2</sub> になる半反応式は。</span></summary><div class="ans"><p>H<sub>2</sub>O<sub>2</sub> → O<sub>2</sub>　→　H を H<sup>+</sup> で合わせて ＋ 2H<sup>+</sup>　→　電荷の差 2 を右に e⁻</p><p><span class="res">H₂O₂ → O₂ ＋ 2H⁺ ＋ 2e⁻</span></p></div></details></div></section><section class="sit" id="p03" data-k="酸化還元滴定 過マンガン酸カリウム 終点 シュウ酸 過酸化水素 硫酸鉄 濃度 硫酸酸性"><div class="sh"><span class="n">PATTERN 03</span><div><h3>酸化還元滴定の量</h3><p class="cue">合図：「KMnO₄ 水溶液で滴定した」「過不足なく反応した」「濃度を求めよ」</p><p class="gist"><b>渡した e⁻ の数 ＝ 受け取った e⁻ の数</b></p><p class="uses">使う原理<a href="#rA">A e⁻ の受け渡し</a></p></div><label class="got"><input type="checkbox" data-id="p03">覚えた</label></div><figure class="dg scene"><p class="kick">ビーカーの中で起きていること</p><div class="stages"><div class="st"><div class="stl"><b>① 三角フラスコ</b><small>Fe²⁺ の水溶液</small></div><svg class="d" viewBox="0 0 200 190" role="img" aria-label="① 三角フラスコ Fe²⁺ の水溶液"><path class="lq" d="M14 58.7H186V172Q186 184 174 184H26Q14 184 14 172Z"/><path class="bk" d="M7 6Q14 10 14 18V172Q14 184 26 184H174Q186 184 186 172V18Q186 10 193 6"/><rect x="38.0" y="128.0" width="38.0" height="22" rx="11" class="fb"/><text x="57.0" y="143.5" text-anchor="middle" class="tk b">Fe²⁺</text><rect x="81.0" y="128.0" width="38.0" height="22" rx="11" class="fb"/><text x="100.0" y="143.5" text-anchor="middle" class="tk b">Fe²⁺</text><rect x="124.0" y="128.0" width="38.0" height="22" rx="11" class="fb"/><text x="143.0" y="143.5" text-anchor="middle" class="tk b">Fe²⁺</text><rect x="59.5" y="154.0" width="38.0" height="22" rx="11" class="fb"/><text x="78.5" y="169.5" text-anchor="middle" class="tk b">Fe²⁺</text><rect x="102.5" y="154.0" width="38.0" height="22" rx="11" class="fb"/><text x="121.5" y="169.5" text-anchor="middle" class="tk b">Fe²⁺</text></svg><div class="stc">渡せる e⁻ 5</div></div><div class="st"><div class="stl"><b>② KMnO₄ を 1 個分</b><small>赤紫色はすぐ消える</small></div><svg class="d" viewBox="0 0 200 190" role="img" aria-label="② KMnO₄ を 1 個分 赤紫色はすぐ消える"><path class="lq" d="M14 58.7H186V172Q186 184 174 184H26Q14 184 14 172Z"/><path class="bk" d="M7 6Q14 10 14 18V172Q14 184 26 184H174Q186 184 186 172V18Q186 10 193 6"/><rect x="38.0" y="128.0" width="38.0" height="22" rx="11" class="fk"/><text x="57.0" y="143.5" text-anchor="middle" class="tk">Fe³⁺</text><rect x="81.0" y="128.0" width="38.0" height="22" rx="11" class="fk"/><text x="100.0" y="143.5" text-anchor="middle" class="tk">Fe³⁺</text><rect x="124.0" y="128.0" width="38.0" height="22" rx="11" class="fk"/><text x="143.0" y="143.5" text-anchor="middle" class="tk">Fe³⁺</text><rect x="38.0" y="154.0" width="38.0" height="22" rx="11" class="fk"/><text x="57.0" y="169.5" text-anchor="middle" class="tk">Fe³⁺</text><rect x="81.0" y="154.0" width="38.0" height="22" rx="11" class="fk"/><text x="100.0" y="169.5" text-anchor="middle" class="tk">Fe³⁺</text><rect x="124.0" y="154.0" width="38.0" height="22" rx="11" class="fk"/><text x="143.0" y="169.5" text-anchor="middle" class="tk">Mn²⁺</text></svg><div class="stc">MnO₄⁻ 1 個が e⁻ 5 個を受け取った</div></div><div class="st"><div class="stl"><b>③ もう 1 滴</b><small>受け取れる e⁻ がもうない</small></div><svg class="d" viewBox="0 0 200 190" role="img" aria-label="③ もう 1 滴 受け取れる e⁻ がもうない"><path class="lq" d="M14 58.7H186V172Q186 184 174 184H26Q14 184 14 172Z"/><path class="bk" d="M7 6Q14 10 14 18V172Q14 184 26 184H174Q186 184 186 172V18Q186 10 193 6"/><rect x="38.0" y="102.0" width="38.0" height="22" rx="11" class="fk"/><text x="57.0" y="117.5" text-anchor="middle" class="tk">Fe³⁺</text><rect x="81.0" y="102.0" width="38.0" height="22" rx="11" class="fk"/><text x="100.0" y="117.5" text-anchor="middle" class="tk">Fe³⁺</text><rect x="124.0" y="102.0" width="38.0" height="22" rx="11" class="fk"/><text x="143.0" y="117.5" text-anchor="middle" class="tk">Fe³⁺</text><rect x="38.0" y="128.0" width="38.0" height="22" rx="11" class="fk"/><text x="57.0" y="143.5" text-anchor="middle" class="tk">Fe³⁺</text><rect x="81.0" y="128.0" width="38.0" height="22" rx="11" class="fk"/><text x="100.0" y="143.5" text-anchor="middle" class="tk">Fe³⁺</text><rect x="124.0" y="128.0" width="38.0" height="22" rx="11" class="fk"/><text x="143.0" y="143.5" text-anchor="middle" class="tk">Mn²⁺</text><rect x="77.0" y="154.0" width="46.0" height="22" rx="11" class="fr"/><text x="100.0" y="169.5" text-anchor="middle" class="tk r">MnO₄⁻</text></svg><div class="stc">赤紫色が消えずに残る → 終点</div></div></div><figcaption><p class="why">フラスコの Fe<sup>2+</sup> は e⁻ を 1 個ずつ渡せる。ビュレットから落ちた MnO<sub>4</sub><sup>−</sup> は、入るとすぐ e⁻ を 5 個受け取って Mn<sup>2+</sup>（ほぼ無色）になるので、赤紫色はすぐ消える（原理 A）。渡せる e⁻ がなくなると MnO<sub>4</sub><sup>−</sup> がそのまま残り、うすい赤紫色が消えなくなる。そこが終点。数えるのは「渡せる e⁻ の数」と「受け取れる e⁻ の数」で、中和滴定と同じ形の式になる。</p><p class="snote">H<sup>+</sup>、H<sub>2</sub>O、K<sup>+</sup>、SO<sub>4</sub><sup>2−</sup> は省略しています。</p></figcaption></figure><div class="body"><figure class="dg"><svg class="d" viewBox="0 0 400 200" role="img" aria-label="受け取る電子と渡す電子の数が等しい図">
+<text x="16" y="28" class="r big">酸化剤が受け取る e⁻</text>
+<rect x="16" y="40" width="368" height="34" class="fr"/><text x="200" y="63" text-anchor="middle" class="r">5 × <tspan font-style="italic">c</tspan> × <tspan font-style="italic">V</tspan>（KMnO₄）</text>
+<path class="aux" d="M16 84V116M384 84V116"/><text x="200" y="105" text-anchor="middle" class="m">等しい</text>
+<rect x="16" y="122" width="368" height="34" class="fb"/><text x="200" y="145" text-anchor="middle" class="b">2 × <tspan font-style="italic">c′</tspan> × <tspan font-style="italic">V′</tspan>（(COOH)₂）</text>
+<text x="16" y="184" class="b big">還元剤が渡す e⁻</text></svg>
+<figcaption>中和の「価数」が、ここでは 1 個がやりとりする e⁻ の数に変わるだけ。</figcaption></figure><div class="txt"><h4>解き方の型</h4><ol class="pt"><li>酸化剤と還元剤の半反応式から、1 個あたりの <b>e⁻ の数</b>を出す</li><li>酸化剤が受け取る e⁻ ＝ e⁻ の数 × 濃度 × 体積</li><li>還元剤が渡す e⁻ も同じように</li><li>2 つを<b>等しい</b>とおく</li></ol><h4 class="eqh">立てる式</h4><div class="eq">（受け取る e⁻ 数）× <i class="v">c</i> × <i class="v">V</i> ＝（渡す e⁻ 数）× <i class="v">c′</i> × <i class="v">V′</i><small>KMnO₄ は 5、K₂Cr₂O₇ は 6、(COOH)₂ と H₂O₂（還元剤）は 2、Fe²⁺ は 1</small></div><p class="trap">KMnO<sub>4</sub> 滴定で酸性にするのは硫酸だけ。塩酸は Cl<sup>−</sup> が酸化されて Cl<sub>2</sub> になり、硝酸はそれ自身が酸化剤なので、どちらも e⁻ の数が狂う。</p></div></div><div class="ex"><h4>例題</h4><details class="pr"><summary><span class="k">例1</span><span>硫酸酸性で、0.050 mol/L のシュウ酸水溶液 10.0 mL を 0.020 mol/L の KMnO<sub>4</sub> 水溶液で滴定した。終点までに何 mL 必要か。</span></summary><div class="ans"><p>5 × 0.020 × <i class="v">V</i> ＝ 2 × 0.050 × 10.0　→　<i class="v">V</i> ＝ <span class="res">10.0 mL</span></p></div></details><details class="pr"><summary><span class="k">例2</span><span>濃度のわからない過酸化水素水 10.0 mL を、硫酸酸性で 0.020 mol/L の KMnO<sub>4</sub> 水溶液で滴定すると 16.0 mL で終点になった。H<sub>2</sub>O<sub>2</sub> の濃度は。</span></summary><div class="ans"><p>5 × 0.020 × 16.0 ＝ 2 × <i class="v">c</i> × 10.0　→　<i class="v">c</i> ＝ <span class="res">0.080 mol/L</span></p><p>ここでの H<sub>2</sub>O<sub>2</sub> は還元剤（O<sub>2</sub> を出す）なので 2。</p></div></details><h4>確認問題</h4><details class="pr"><summary><span class="k">問</span><span>硫酸鉄(II) 水溶液 20.0 mL を 0.010 mol/L の KMnO<sub>4</sub> 水溶液で滴定すると 12.0 mL で終点になった。Fe<sup>2+</sup> の濃度は。</span></summary><div class="ans"><p>5 × 0.010 × 12.0 ＝ 1 × <i class="v">c</i> × 20.0　→　<i class="v">c</i> ＝ <span class="res">0.030 mol/L</span></p></div></details></div></section><section class="sit" id="p04" data-k="ヨウ素滴定 ヨウ化カリウム チオ硫酸ナトリウム デンプン 過剰 間接"><div class="sh"><span class="n">PATTERN 04</span><div><h3>ヨウ素滴定</h3><p class="cue">合図：「KI を過剰に加え、生じた I₂ をチオ硫酸ナトリウムで滴定」「デンプンを指示薬に」</p><p class="gist"><b>I₂ は e⁻ を預かるだけ。最初と最後の e⁻ で数える</b></p><p class="uses">使う原理<a href="#rA">A e⁻ の受け渡し</a></p></div><label class="got"><input type="checkbox" data-id="p04">覚えた</label></div><figure class="dg scene"><p class="kick">ビーカーの中で起きていること</p><div class="stages"><div class="st"><div class="stl"><b>① H₂O₂ に KI を多めに</b><small>硫酸酸性</small></div><svg class="d" viewBox="0 0 200 190" role="img" aria-label="① H₂O₂ に KI を多めに 硫酸酸性"><path class="lq" d="M14 58.7H186V172Q186 184 174 184H26Q14 184 14 172Z"/><path class="bk" d="M7 6Q14 10 14 18V172Q14 184 26 184H174Q186 184 186 172V18Q186 10 193 6"/><rect x="24.5" y="128.0" width="38.0" height="22" rx="11" class="fr"/><text x="43.5" y="143.5" text-anchor="middle" class="tk r">H₂O₂</text><rect x="67.5" y="128.0" width="38.0" height="22" rx="11" class="fr"/><text x="86.5" y="143.5" text-anchor="middle" class="tk r">H₂O₂</text><rect x="110.5" y="128.0" width="30.0" height="22" rx="11" class="fb"/><text x="125.5" y="143.5" text-anchor="middle" class="tk b">I⁻</text><rect x="145.5" y="128.0" width="30.0" height="22" rx="11" class="fb"/><text x="160.5" y="143.5" text-anchor="middle" class="tk b">I⁻</text><rect x="32.5" y="154.0" width="30.0" height="22" rx="11" class="fb"/><text x="47.5" y="169.5" text-anchor="middle" class="tk b">I⁻</text><rect x="67.5" y="154.0" width="30.0" height="22" rx="11" class="fb"/><text x="82.5" y="169.5" text-anchor="middle" class="tk b">I⁻</text><rect x="102.5" y="154.0" width="30.0" height="22" rx="11" class="fb"/><text x="117.5" y="169.5" text-anchor="middle" class="tk b">I⁻</text><rect x="137.5" y="154.0" width="30.0" height="22" rx="11" class="fb"/><text x="152.5" y="169.5" text-anchor="middle" class="tk b">I⁻</text></svg><div class="stc"></div></div><div class="st"><div class="stl"><b>② I⁻ が e⁻ を渡す</b><small>I₂ ができて褐色に</small></div><svg class="d" viewBox="0 0 200 190" role="img" aria-label="② I⁻ が e⁻ を渡す I₂ ができて褐色に"><path class="lq" d="M14 58.7H186V172Q186 184 174 184H26Q14 184 14 172Z"/><path class="bk" d="M7 6Q14 10 14 18V172Q14 184 26 184H174Q186 184 186 172V18Q186 10 193 6"/><rect x="32.5" y="154.0" width="30.0" height="22" rx="11" class="fx"/><text x="47.5" y="169.5" text-anchor="middle" class="tk gd">I₂</text><rect x="67.5" y="154.0" width="30.0" height="22" rx="11" class="fx"/><text x="82.5" y="169.5" text-anchor="middle" class="tk gd">I₂</text><rect x="102.5" y="154.0" width="30.0" height="22" rx="11" class="fb"/><text x="117.5" y="169.5" text-anchor="middle" class="tk b">I⁻</text><rect x="137.5" y="154.0" width="30.0" height="22" rx="11" class="fb"/><text x="152.5" y="169.5" text-anchor="middle" class="tk b">I⁻</text></svg><div class="stc">H₂O₂ が受け取った e⁻ 4</div></div><div class="st"><div class="stl"><b>③ Na₂S₂O₃ で滴定</b><small>I₂ が I⁻ に戻る</small></div><svg class="d" viewBox="0 0 200 190" role="img" aria-label="③ Na₂S₂O₃ で滴定 I₂ が I⁻ に戻る"><path class="lq" d="M14 58.7H186V172Q186 184 174 184H26Q14 184 14 172Z"/><path class="bk" d="M7 6Q14 10 14 18V172Q14 184 26 184H174Q186 184 186 172V18Q186 10 193 6"/><rect x="32.5" y="102.0" width="30.0" height="22" rx="11" class="fb"/><text x="47.5" y="117.5" text-anchor="middle" class="tk b">I⁻</text><rect x="67.5" y="102.0" width="30.0" height="22" rx="11" class="fb"/><text x="82.5" y="117.5" text-anchor="middle" class="tk b">I⁻</text><rect x="102.5" y="102.0" width="30.0" height="22" rx="11" class="fb"/><text x="117.5" y="117.5" text-anchor="middle" class="tk b">I⁻</text><rect x="137.5" y="102.0" width="30.0" height="22" rx="11" class="fb"/><text x="152.5" y="117.5" text-anchor="middle" class="tk b">I⁻</text><rect x="41.0" y="128.0" width="30.0" height="22" rx="11" class="fb"/><text x="56.0" y="143.5" text-anchor="middle" class="tk b">I⁻</text><rect x="76.0" y="128.0" width="30.0" height="22" rx="11" class="fb"/><text x="91.0" y="143.5" text-anchor="middle" class="tk b">I⁻</text><rect x="111.0" y="128.0" width="48.0" height="22" rx="11" class="fk"/><text x="135.0" y="143.5" text-anchor="middle" class="tk">S₄O₆²⁻</text><rect x="76.0" y="154.0" width="48.0" height="22" rx="11" class="fk"/><text x="100.0" y="169.5" text-anchor="middle" class="tk">S₄O₆²⁻</text></svg><div class="stc">S₂O₃²⁻ が渡した e⁻ 4</div></div></div><figcaption><p class="why">KI を多めに加えると、H<sub>2</sub>O<sub>2</sub> は I<sup>−</sup> から e⁻ を受け取り、I<sup>−</sup> は I<sub>2</sub> になる。I<sub>2</sub> は e⁻ を一時的に預かった形で、チオ硫酸ナトリウムを加えると S<sub>2</sub>O<sub>3</sub><sup>2−</sup> から e⁻ を受け取って I<sup>−</sup> に戻る（原理 A）。I<sup>−</sup> は行って戻るだけなので、結局「H<sub>2</sub>O<sub>2</sub> が受け取った e⁻ ＝ S<sub>2</sub>O<sub>3</sub><sup>2−</sup> が渡した e⁻」。I<sub>2</sub> がなくなる瞬間は、デンプンの青紫色が消えることでわかる。</p><p class="snote">H<sup>+</sup>、H<sub>2</sub>O、K<sup>+</sup>、Na<sup>+</sup> は省略しています。</p></figcaption></figure><div class="body one"><div class="txt"><h4>解き方の型</h4><ol class="pt"><li>チオ硫酸ナトリウムの物質量を出す（S<sub>2</sub>O<sub>3</sub><sup>2−</sup> 1 個で e⁻ 1 個）</li><li>それが<b>はじめの酸化剤が受け取った e⁻</b> と等しい</li><li>酸化剤 1 個が受け取る e⁻ の数で割る</li><li>途中の I<sup>−</sup> と I<sub>2</sub> の量は<b>計算に入れない</b></li></ol><h4 class="eqh">立てる式</h4><div class="eq">（酸化剤の e⁻ 数）× <i class="v">n</i>（酸化剤）＝ 1 × <i class="v">n</i>（S₂O₃²⁻）<small>I₂ 1 mol ＝ S₂O₃²⁻ 2 mol を経由して考えてもよい</small></div><p class="trap">デンプンは I<sub>2</sub> が少なくなってから加える。終点は「青紫色が消えたとき」で、色が付いたときではない。</p></div></div><div class="ex"><h4>例題</h4><details class="pr"><summary><span class="k">例1</span><span>過酸化水素水 10.0 mL に硫酸と KI を過剰に加え、生じた I<sub>2</sub> を 0.10 mol/L の Na<sub>2</sub>S<sub>2</sub>O<sub>3</sub> 水溶液で滴定すると 12.0 mL を要した。H<sub>2</sub>O<sub>2</sub> の濃度は。</span></summary><div class="ans"><p>S<sub>2</sub>O<sub>3</sub><sup>2−</sup>：0.10 × 12.0/1000 ＝ 1.2 × 10<sup>−3</sup> mol　→　e⁻ も 1.2 × 10<sup>−3</sup> mol</p><p>H<sub>2</sub>O<sub>2</sub> は 1 個で e⁻ 2 個を受け取るので 6.0 × 10<sup>−4</sup> mol。÷ 0.0100 L ＝ <span class="res">0.060 mol/L</span></p></div></details><h4>確認問題</h4><details class="pr"><summary><span class="k">問</span><span>I<sub>2</sub> を含む水溶液 10.0 mL を 0.050 mol/L の Na<sub>2</sub>S<sub>2</sub>O<sub>3</sub> 水溶液で滴定すると 8.0 mL を要した。I<sub>2</sub> の濃度は。</span></summary><div class="ans"><p>S<sub>2</sub>O<sub>3</sub><sup>2−</sup>：4.0 × 10<sup>−4</sup> mol。I<sub>2</sub> は 1 個で e⁻ 2 個なので 2.0 × 10<sup>−4</sup> mol。÷ 0.0100 L ＝ <span class="res">0.020 mol/L</span></p></div></details></div></section><section class="sit" id="p05" data-k="イオン化傾向 イオン化列 析出 金属樹 希塩酸 水素 不動態 王水 濃硝酸"><div class="sh"><span class="n">PATTERN 05</span><div><h3>金属と水溶液・酸の反応</h3><p class="cue">合図：「金属板を水溶液に浸すと析出するか」「希塩酸に溶けて水素を発生する金属」</p><p class="gist"><b>イオン化傾向の大きい金属が、小さい金属のイオンに e⁻ を渡す</b></p><p class="uses">使う原理<a href="#rC">C e⁻ の手放しやすさ</a><a href="#rA">A e⁻ の受け渡し</a></p></div><label class="got"><input type="checkbox" data-id="p05">覚えた</label></div><figure class="dg scene"><p class="kick">ビーカーの中で起きていること</p><div class="stages"><div class="st"><div class="stl"><b>① CuSO₄ 水溶液に Zn 板</b><small>溶液は青色</small></div><svg class="d" viewBox="0 0 200 190" role="img" aria-label="① CuSO₄ 水溶液に Zn 板 溶液は青色"><path class="lq" d="M14 58.7H186V172Q186 184 174 184H26Q14 184 14 172Z"/><path class="bk" d="M7 6Q14 10 14 18V172Q14 184 26 184H174Q186 184 186 172V18Q186 10 193 6"/><rect x="26" y="4" width="20" height="166" rx="2" class="pl"/><text x="36" y="52.7" text-anchor="middle" class="tk">Zn</text><rect x="79.0" y="102.0" width="38.0" height="22" rx="11" class="fr"/><text x="98.0" y="117.5" text-anchor="middle" class="tk r">Cu²⁺</text><rect x="122.0" y="102.0" width="38.0" height="22" rx="11" class="fr"/><text x="141.0" y="117.5" text-anchor="middle" class="tk r">Cu²⁺</text><rect x="76.5" y="128.0" width="38.0" height="22" rx="11" class="fr"/><text x="95.5" y="143.5" text-anchor="middle" class="tk r">Cu²⁺</text><rect x="119.5" y="128.0" width="43.0" height="22" rx="11" class="fs"/><text x="141.0" y="143.5" text-anchor="middle" class="tk m">SO₄²⁻</text><rect x="74.0" y="154.0" width="43.0" height="22" rx="11" class="fs"/><text x="95.5" y="169.5" text-anchor="middle" class="tk m">SO₄²⁻</text><rect x="122.0" y="154.0" width="43.0" height="22" rx="11" class="fs"/><text x="143.5" y="169.5" text-anchor="middle" class="tk m">SO₄²⁻</text></svg><div class="stc"></div></div><div class="st"><div class="stl"><b>② しばらくすると</b><small>Zn が e⁻ を渡す</small></div><svg class="d" viewBox="0 0 200 190" role="img" aria-label="② しばらくすると Zn が e⁻ を渡す"><path class="lq" d="M14 58.7H186V172Q186 184 174 184H26Q14 184 14 172Z"/><path class="bk" d="M7 6Q14 10 14 18V172Q14 184 26 184H174Q186 184 186 172V18Q186 10 193 6"/><rect x="26" y="4" width="20" height="166" rx="2" class="pl"/><text x="36" y="52.7" text-anchor="middle" class="tk">Zn</text><rect x="44" y="72.7" width="9" height="12" rx="3" class="dep"/><rect x="44" y="94.7" width="9" height="12" rx="3" class="dep"/><rect x="44" y="116.7" width="9" height="12" rx="3" class="dep"/><rect x="44" y="138.7" width="9" height="12" rx="3" class="dep"/><text x="36" y="166" text-anchor="middle" class="a" style="font-size:11px">Cu</text><rect x="79.0" y="102.0" width="38.0" height="22" rx="11" class="fk"/><text x="98.0" y="117.5" text-anchor="middle" class="tk">Zn²⁺</text><rect x="122.0" y="102.0" width="38.0" height="22" rx="11" class="fk"/><text x="141.0" y="117.5" text-anchor="middle" class="tk">Zn²⁺</text><rect x="76.5" y="128.0" width="38.0" height="22" rx="11" class="fr"/><text x="95.5" y="143.5" text-anchor="middle" class="tk r">Cu²⁺</text><rect x="119.5" y="128.0" width="43.0" height="22" rx="11" class="fs"/><text x="141.0" y="143.5" text-anchor="middle" class="tk m">SO₄²⁻</text><rect x="74.0" y="154.0" width="43.0" height="22" rx="11" class="fs"/><text x="95.5" y="169.5" text-anchor="middle" class="tk m">SO₄²⁻</text><rect x="122.0" y="154.0" width="43.0" height="22" rx="11" class="fs"/><text x="143.5" y="169.5" text-anchor="middle" class="tk m">SO₄²⁻</text></svg><div class="stc">Cu が析出し、青色が薄くなる</div></div><div class="st"><div class="stl"><b>③ 逆に ZnSO₄ に Cu 板</b><small></small></div><svg class="d" viewBox="0 0 200 190" role="img" aria-label="③ 逆に ZnSO₄ に Cu 板 "><path class="lq" d="M14 58.7H186V172Q186 184 174 184H26Q14 184 14 172Z"/><path class="bk" d="M7 6Q14 10 14 18V172Q14 184 26 184H174Q186 184 186 172V18Q186 10 193 6"/><rect x="26" y="4" width="20" height="166" rx="2" class="pl"/><text x="36" y="52.7" text-anchor="middle" class="tk">Cu</text><rect x="79.0" y="102.0" width="38.0" height="22" rx="11" class="fk"/><text x="98.0" y="117.5" text-anchor="middle" class="tk">Zn²⁺</text><rect x="122.0" y="102.0" width="38.0" height="22" rx="11" class="fk"/><text x="141.0" y="117.5" text-anchor="middle" class="tk">Zn²⁺</text><rect x="76.5" y="128.0" width="38.0" height="22" rx="11" class="fk"/><text x="95.5" y="143.5" text-anchor="middle" class="tk">Zn²⁺</text><rect x="119.5" y="128.0" width="43.0" height="22" rx="11" class="fs"/><text x="141.0" y="143.5" text-anchor="middle" class="tk m">SO₄²⁻</text><rect x="74.0" y="154.0" width="43.0" height="22" rx="11" class="fs"/><text x="95.5" y="169.5" text-anchor="middle" class="tk m">SO₄²⁻</text><rect x="122.0" y="154.0" width="43.0" height="22" rx="11" class="fs"/><text x="143.5" y="169.5" text-anchor="middle" class="tk m">SO₄²⁻</text></svg><div class="stc">何も起きない</div></div></div><figcaption><p class="why">Zn は Cu より e⁻ を手放しやすい（原理 C）。だから Zn 板の表面の原子は、近くの Cu<sup>2+</sup> に e⁻ を 2 個ずつ渡して Zn<sup>2+</sup> として溶け出し、e⁻ を受け取った Cu<sup>2+</sup> は Cu になって板に付く。溶液の青色（Cu<sup>2+</sup> の色）は薄くなる。逆に Cu 板を Zn<sup>2+</sup> の液に入れても、Cu は Zn<sup>2+</sup> に e⁻ を渡せないので何も起きない。</p></figcaption></figure><div class="body"><figure class="dg"><table><tr><th>金属</th><th>反応する相手</th></tr>
+<tr><td>Li K Ca Na</td><td>常温の水</td></tr>
+<tr><td>Mg</td><td>熱水</td></tr>
+<tr><td>Al Zn Fe</td><td>高温の水蒸気</td></tr>
+<tr><td>Ni Sn Pb</td><td>希塩酸・希硫酸（Pb は表面が覆われてほぼ溶けない）</td></tr>
+<tr><td>Cu Hg Ag</td><td>硝酸、熱濃硫酸</td></tr>
+<tr><td>Pt Au</td><td>王水</td></tr></table><figcaption>イオン化列の左ほど、弱い相手（水）にも e⁻ を渡せる。H<sub>2</sub> より左の金属は、希酸の H<sup>+</sup> に e⁻ を渡して H<sub>2</sub> を出す。</figcaption></figure><div class="txt"><h4>解き方の型</h4><ol class="pt"><li>金属と、溶液中の陽イオン（H<sup>+</sup> を含む）を<b>イオン化列</b>に並べる</li><li><b>金属の方が左</b>なら、金属が溶けて相手が析出する（H<sup>+</sup> なら H<sub>2</sub> が出る）</li><li>右なら何も起きない</li><li>水・酸との反応は左の表で、相手の強さを合わせる</li></ol><h4 class="eqh">立てる式</h4><div class="eq">（左の金属）＋（右の金属のイオン）→（左の金属のイオン）＋（右の金属）<small>覚え方：リッチに貸そうかな、まあ当てにすんな、ひどすぎる借金（Li K Ca Na Mg Al Zn Fe Ni Sn Pb H₂ Cu Hg Ag Pt Au）</small></div><p class="trap">Al、Fe、Ni は濃硝酸に入れると表面に酸化物の膜ができて溶けない（不動態）。Pb は H<sub>2</sub> より左でも、希塩酸・希硫酸では表面に溶けにくい塩ができてほとんど溶けない。</p></div></div><div class="ex"><h4>例題</h4><details class="pr"><summary><span class="k">例1</span><span>亜鉛板を硫酸銅(II) 水溶液に浸したときの変化は。</span></summary><div class="ans"><p>Zn は Cu より左なので e⁻ を渡す。Zn ＋ Cu<sup>2+</sup> → Zn<sup>2+</sup> ＋ Cu</p><p><span class="res">亜鉛板の表面に銅が析出し、水溶液の青色が薄くなる</span></p></div></details><details class="pr"><summary><span class="k">例2</span><span>次のうち反応が起こるものは。(a) Fe と CuSO<sub>4</sub> 水溶液　(b) Ag と CuSO<sub>4</sub> 水溶液　(c) Cu と AgNO<sub>3</sub> 水溶液　(d) Cu と希塩酸</span></summary><div class="ans"><p>(a) Fe ＞ Cu で起こる。(b) Ag ＜ Cu で起こらない。(c) Cu ＞ Ag で Ag が析出する。(d) Cu は H<sub>2</sub> より右なので H<sup>+</sup> に e⁻ を渡せない。</p><p><span class="res">(a) と (c)</span></p></div></details><h4>確認問題</h4><details class="pr"><summary><span class="k">問</span><span>Zn、Fe、Cu、Ag のうち、希塩酸に溶けて水素を発生するものは。</span></summary><div class="ans"><p>H<sub>2</sub> より左にある <span class="res">Zn と Fe</span>。</p></div></details></div></section><section class="sit" id="p06" data-k="過酸化水素 二酸化硫黄 硫化水素 酸化剤 還元剤 働き 判定 ヨウ素"><div class="sh"><span class="n">PATTERN 06</span><div><h3>酸化剤にも還元剤にもなる物質</h3><p class="cue">合図：「H₂O₂ がこの反応では酸化剤・還元剤のどちらとして働くか」「SO₂ と H₂S の反応」</p><p class="gist"><b>相手より e⁻ を欲しがる方が酸化剤になる</b></p><p class="uses">使う原理<a href="#rC">C e⁻ の手放しやすさ</a><a href="#rA">A e⁻ の受け渡し</a></p></div><label class="got"><input type="checkbox" data-id="p06">覚えた</label></div><figure class="dg scene"><p class="kick">相手によって役が変わる</p><div class="stages"><div class="st"><div class="stl"><b>H₂O₂ と KMnO₄</b><small>H₂O₂ が e⁻ を渡す</small></div><svg class="d" viewBox="0 0 200 112" role="img" aria-label="H₂O₂ と KMnO₄ H₂O₂ が e⁻ を渡す"><rect x="23.0" y="23.0" width="38.0" height="22" rx="11" class="fb"/><text x="42.0" y="38.5" text-anchor="middle" class="tk b">H₂O₂</text><path class="arA" d="M70 34H124"/><text x="97" y="26" text-anchor="middle" class="a tk">e⁻</text><rect x="135.0" y="23.0" width="46.0" height="22" rx="11" class="fr"/><text x="158.0" y="38.5" text-anchor="middle" class="tk r">MnO₄⁻</text><text x="100" y="80" text-anchor="middle" style="font-size:12.5px">H₂O₂ は O₂ になる（還元剤）</text></svg><div class="stc"></div></div><div class="st"><div class="stl"><b>H₂O₂ と KI</b><small>H₂O₂ が e⁻ を受け取る</small></div><svg class="d" viewBox="0 0 200 112" role="img" aria-label="H₂O₂ と KI H₂O₂ が e⁻ を受け取る"><rect x="27.0" y="23.0" width="30.0" height="22" rx="11" class="fb"/><text x="42.0" y="38.5" text-anchor="middle" class="tk b">I⁻</text><path class="arA" d="M70 34H124"/><text x="97" y="26" text-anchor="middle" class="a tk">e⁻</text><rect x="139.0" y="23.0" width="38.0" height="22" rx="11" class="fr"/><text x="158.0" y="38.5" text-anchor="middle" class="tk r">H₂O₂</text><text x="100" y="80" text-anchor="middle" style="font-size:12.5px">H₂O₂ は H₂O になる（酸化剤）</text></svg><div class="stc"></div></div><div class="st"><div class="stl"><b>SO₂ と H₂S</b><small>SO₂ が e⁻ を受け取る</small></div><svg class="d" viewBox="0 0 200 112" role="img" aria-label="SO₂ と H₂S SO₂ が e⁻ を受け取る"><rect x="25.5" y="23.0" width="33.0" height="22" rx="11" class="fb"/><text x="42.0" y="38.5" text-anchor="middle" class="tk b">H₂S</text><path class="arA" d="M70 34H124"/><text x="97" y="26" text-anchor="middle" class="a tk">e⁻</text><rect x="141.5" y="23.0" width="33.0" height="22" rx="11" class="fr"/><text x="158.0" y="38.5" text-anchor="middle" class="tk r">SO₂</text><text x="100" y="80" text-anchor="middle" style="font-size:12.5px">SO₂ は S になる（酸化剤）</text></svg><div class="stc"></div></div></div><figcaption><p class="why">酸化剤か還元剤かは物質ごとに固定ではなく、相手との比べ合いで決まる（原理 C）。H<sub>2</sub>O<sub>2</sub> の O は酸化数 −1 で、−2 にも 0 にもなれる。MnO<sub>4</sub><sup>−</sup> のように e⁻ をもっと欲しがる相手には e⁻ を渡して O<sub>2</sub> になり、I<sup>−</sup> のように e⁻ を手放しやすい相手からは受け取って H<sub>2</sub>O になる。SO<sub>2</sub> の S（＋4）も同じで、H<sub>2</sub>S のような強い還元剤が相手なら e⁻ を受け取って S（0）になる。</p></figcaption></figure><div class="body one"><div class="txt"><h4>解き方の型</h4><ol class="pt"><li>相手の物質が、強い酸化剤（KMnO<sub>4</sub>、K<sub>2</sub>Cr<sub>2</sub>O<sub>7</sub>）か、強い還元剤（KI、H<sub>2</sub>S）かを見る</li><li>強い酸化剤が相手なら、こちらは<b>還元剤</b></li><li>強い還元剤が相手なら、こちらは<b>酸化剤</b></li><li>生成物の酸化数で確かめる（上がれば還元剤、下がれば酸化剤）</li></ol><h4 class="eqh">立てる式</h4><div class="eq">H₂O₂：還元剤なら O₂（O は −1 → 0）、酸化剤なら H₂O（−1 → −2）<small>SO₂：還元剤なら SO₄²⁻（S は ＋4 → ＋6）、酸化剤なら S（＋4 → 0）</small></div><p class="trap">「H<sub>2</sub>O<sub>2</sub> は酸化剤」と覚えていると、KMnO<sub>4</sub> との反応で間違える。泡（O<sub>2</sub>）が出ていれば還元剤として働いている。</p></div></div><div class="ex"><h4>例題</h4><details class="pr"><summary><span class="k">例1</span><span>硫酸酸性の KMnO<sub>4</sub> 水溶液に H<sub>2</sub>O<sub>2</sub> 水を加えると気体が発生した。H<sub>2</sub>O<sub>2</sub> の働きと気体は。</span></summary><div class="ans"><p>相手は強い酸化剤なので、H<sub>2</sub>O<sub>2</sub> は e⁻ を渡す側。O が −1 → 0 になり O<sub>2</sub> が出る。</p><p><span class="res">還元剤、O₂</span></p></div></details><details class="pr"><summary><span class="k">例2</span><span>SO<sub>2</sub> と H<sub>2</sub>S を反応させると何が生じるか。SO<sub>2</sub> の働きは。</span></summary><div class="ans"><p>H<sub>2</sub>S（S は −2）は強い還元剤なので、SO<sub>2</sub> は e⁻ を受け取る側。</p><p>SO<sub>2</sub> ＋ 2H<sub>2</sub>S → 3S ＋ 2H<sub>2</sub>O。<span class="res">硫黄が生じ、SO₂ は酸化剤</span></p></div></details><h4>確認問題</h4><details class="pr"><summary><span class="k">問</span><span>ヨウ素水（褐色）に SO<sub>2</sub> を通じると色が消えた。SO<sub>2</sub> の働きは。</span></summary><div class="ans"><p>I<sub>2</sub> が e⁻ を受け取って I<sup>−</sup>（無色）になったので、SO<sub>2</sub> は e⁻ を渡した。<span class="res">還元剤</span>（S は ＋4 → ＋6）</p></div></details></div></section>
+<div class="footer"><p>半反応式とイオン化列は、高校の教科書で一般に使われる形にそろえています。ビーカーの図の粒の数は、しくみを見せるための模式です。</p><p>「覚えた」の印と表示の明暗は、このブラウザにだけ保存されます。</p></div>
+</main></div>
+<script>
+{
+const P=[
+ ["p01","酸化数を求める","合計 0 から逆算"],
+ ["p02","半反応式をつくる","O→H₂O、H→H⁺、電荷→e⁻"],
+ ["p03","酸化還元滴定の量","渡す e⁻＝受け取る e⁻"],
+ ["p04","ヨウ素滴定","I₂ は預かるだけ"],
+ ["p05","金属と水溶液・酸の反応","手放しやすい方が渡す"],
+ ["p06","酸化剤にも還元剤にもなる物質","相手しだいで役が変わる"]];
+const MINI={
+p01:'<text x="22" y="58" style="font-size:20px">K₂Cr₂O₇</text><text x="26" y="28" class="m" style="font-size:12px">+1</text><text x="68" y="28" class="a" style="font-size:13px;font-weight:700">?</text><text x="108" y="28" class="m" style="font-size:12px">−2</text><text x="146" y="58" class="m" style="font-size:12px">合計 0</text>',
+p02:'<text x="14" y="34" style="font-size:14px">MnO₄⁻ → Mn²⁺</text><text x="14" y="64" class="m" style="font-size:11px">O→H₂O　H→H⁺　電荷→e⁻</text>',
+p03:'<rect x="20" y="16" width="160" height="16" class="fr"/><rect x="20" y="44" width="160" height="16" class="fb"/><text x="22" y="78" class="m" style="font-size:11px">受け取る e⁻ ＝ 渡す e⁻</text>',
+p04:'<text x="14" y="32" style="font-size:13px">H₂O₂ ← I₂ ← S₂O₃²⁻</text><path d="M170 46H30" class="arA"/><text x="14" y="72" class="m" style="font-size:11px">I₂ は e⁻ を預かるだけ</text>',
+p05:'<rect x="30" y="10" width="16" height="64" class="pl"/><rect x="46" y="24" width="7" height="9" class="dep"/><rect x="46" y="46" width="7" height="9" class="dep"/><text x="70" y="36" style="font-size:13px">Zn ＋ Cu²⁺</text><text x="70" y="62" class="m" style="font-size:12px">→ Zn²⁺ ＋ Cu</text>',
+p06:'<rect x="14" y="14" width="56" height="22" rx="11" class="fb"/><text x="42" y="30" text-anchor="middle" class="b" style="font-size:12px">H₂O₂</text><path d="M74 25H120" class="arA"/><rect x="124" y="14" width="62" height="22" rx="11" class="fr"/><text x="155" y="30" text-anchor="middle" class="r" style="font-size:12px">MnO₄⁻</text><text x="14" y="66" class="m" style="font-size:11px">相手しだいで役が変わる</text>'};
+const map=document.getElementById('map');
+map.innerHTML=P.map(([id,t,g])=>`<a class="tile" href="#${id}" data-id="${id}"><span class="card-top"><span>${id.slice(1)} / PATTERN</span><span></span></span><svg viewBox="0 0 200 84" aria-hidden="true">${MINI[id]}</svg><b>${t}</b><small>${g}</small></a>`).join('');
+document.getElementById('sidelist').innerHTML=P.map(([id,t])=>`<a href="#${id}" data-id="${id}"><span class="num">${id.slice(1)}</span><span>${t}</span></a>`).join('');
+/* menu */
+const mb=document.getElementById('menu'),ov=document.getElementById('ov');
+const setMenu=o=>{document.body.classList.toggle('menu-open',o);mb.setAttribute('aria-expanded',o)};
+mb.addEventListener('click',()=>setMenu(!document.body.classList.contains('menu-open')));
+ov.addEventListener('click',()=>setMenu(false));
+document.getElementById('side').addEventListener('click',e=>{if(e.target.closest('a'))setMenu(false)});
+/* theme */
+const tb=document.getElementById('theme'),root=document.documentElement;
+const label=()=>{tb.textContent=root.dataset.theme==='light'?'暗く':'明るく'};
+tb.addEventListener('click',()=>{root.dataset.theme=root.dataset.theme==='light'?'dark':'light';try{localStorage.setItem('pattern-theme',root.dataset.theme)}catch(e){}label()});
+label();
+/* current in side */
+const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){document.querySelectorAll('#sidelist a').forEach(a=>a.classList.toggle('cur',a.dataset.id===en.target.id))}})},{rootMargin:'-40% 0px -55% 0px'});
+document.querySelectorAll('.sit').forEach(c=>io.observe(c));
+/* 覚えた */
+let got={};try{got=JSON.parse(localStorage.getItem('chem-pat-redox')||'{}')}catch(e){}
+const sync=()=>{document.querySelectorAll('.tile').forEach(a=>{a.classList.toggle('done',!!got[a.dataset.id]);a.querySelector('.card-top span:last-child').textContent=got[a.dataset.id]?'覚えた':''});document.querySelectorAll('#sidelist a').forEach(a=>a.classList.toggle('done',!!got[a.dataset.id]))};
+document.querySelectorAll('.got input').forEach(c=>{c.checked=!!got[c.dataset.id];c.addEventListener('change',()=>{got[c.dataset.id]=c.checked;try{localStorage.setItem('chem-pat-redox',JSON.stringify(got))}catch(e){}sync()})});
+sync();
+/* 合言葉だけ */
+const qb=document.getElementById('quick');
+qb.addEventListener('click',()=>{const on=qb.getAttribute('aria-pressed')!=='true';qb.setAttribute('aria-pressed',on);document.body.classList.toggle('quick',on)});
+/* 検索 */
+const q=document.getElementById('q'),cnt=document.getElementById('cnt'),cards=[...document.querySelectorAll('.sit')];
+q.addEventListener('input',()=>{const w=q.value.trim().toLowerCase();let n=0;
+ cards.forEach(c=>{const hit=!w||(c.dataset.k+' '+c.textContent).toLowerCase().includes(w);c.classList.toggle('hide',!hit);
+  const tile=map.querySelector(`[data-id="${c.id}"]`);if(tile)tile.classList.toggle('hide',!hit);if(hit)n++});
+ cnt.textContent=w?`「${q.value.trim()}」に当てはまるパターン：${n}`:''});
+}
+
+</script>
+</body>
+</html>
