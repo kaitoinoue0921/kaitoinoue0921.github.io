@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#09090b">
+<title>高校英文法 パターン図鑑 不定詞・動名詞</title>
+<meta name="claude:search" content="高校英文法「不定詞・動名詞」を、to はこれから向かう・-ing は実際にしている、置かれた位置で名詞・形容詞・副詞になる、主語と時がずれるなら形で示すという根本原理と図から7つのパターンに分けた図鑑。形式主語、形容詞用法、副詞用法、to と -ing を取る動詞、remember to と remember -ing、too to、完了不定詞。">
+<style>
+:root{--serif-ja:"Hiragino Mincho ProN","Hiragino Mincho Pro","Yu Mincho","YuMincho","Noto Serif CJK JP","Noto Serif JP",serif;--serif-en:"Baskerville","Times New Roman","Georgia",serif;--sans:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic UI","Yu Gothic","Noto Sans CJK JP",Meiryo,sans-serif;--mono:ui-monospace,SFMono-Regular,Consolas,monospace;--top:64px;--rail:258px;
+color-scheme:dark;--bg:#09090a;--surface:#121213;--raised:#19191c;--line:#303032;--ink:#f4f2ed;--sub:#c8c6c2;--mute:#a6a4a0;--gold:#c2aa86;--figbg:#0e0e12;
+--red:#ec8a80;--blue:#8fbbe3;--grn:#7fd1a4;--amb:#e6b06a;--rs:#2a1b1b;--bs:#16212d;--hl:#4a4224;--soft:#161618;--card:#121213}
+:root[data-theme=light]{color-scheme:light;--bg:#f6f4ef;--surface:#ffffff;--raised:#efece5;--line:#d9d5cc;--ink:#17161a;--sub:#45434a;--mute:#6c6a70;--gold:#8a6d3b;--figbg:#fbfaf7;
+--red:#b4261e;--blue:#1d5a94;--grn:#1e7a4f;--amb:#9a5a00;--rs:#fbecea;--bs:#e8f0f8;--hl:#fff0a6;--soft:#f6f4ef;--card:#ffffff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.85 var(--sans);letter-spacing:.015em;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3,h4{margin:0;line-height:1.4}
+sub,sup{font-size:.7em;line-height:0}
+i.v{font-family:var(--serif-en);font-size:1.08em}
+button,input{font:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+/* top */
+header.top{height:var(--top);position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:14px;padding:0 22px;background:color-mix(in srgb,var(--bg) 94%,transparent);border-bottom:1px solid var(--line);backdrop-filter:blur(16px)}
+.brand{display:flex;align-items:center;gap:11px;font:600 16px var(--serif-en);letter-spacing:.08em;white-space:nowrap;text-decoration:none}
+.logo{width:29px;height:29px;border:1px solid var(--ink);display:grid;place-items:center;font:400 19px var(--serif-en);border-radius:2px}
+.brand small{font:500 10px var(--sans);letter-spacing:.14em;color:var(--mute)}
+.tbtn{min-height:40px;background:var(--surface);border:1px solid var(--line);border-radius:8px;color:var(--sub);padding:6px 12px;font-size:13px;cursor:pointer;white-space:nowrap}
+.tbtn:hover{border-color:var(--mute);color:var(--ink)}
+.tbtn[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#menu{display:none}
+.tools{margin-left:auto;display:flex;gap:8px;align-items:center}
+#q{min-height:40px;width:min(36vw,240px);background:var(--surface);border:1px solid var(--line);border-radius:8px;color:var(--ink);padding:6px 12px;font-size:16px}
+/* layout */
+.layout{max-width:1510px;margin:auto;display:grid;grid-template-columns:var(--rail) minmax(0,1fr)}
+.side{position:sticky;top:var(--top);height:calc(100dvh - var(--top));overflow-y:auto;border-right:1px solid var(--line);padding:22px 14px 40px}
+.side .grp{font:700 10px var(--sans);color:var(--mute);letter-spacing:.15em;margin:20px 10px 6px}
+.side a{display:flex;gap:12px;align-items:baseline;font-size:13px;line-height:1.5;padding:10px;color:var(--sub);border-radius:6px;text-decoration:none}
+.side a:hover,.side a.cur{background:var(--raised);color:var(--ink)}
+.side a.cur{box-shadow:inset 2px 0 var(--ink)}
+.side a.done .num::after{content:" ✓";color:var(--grn)}
+.side a small{display:block;color:var(--mute);font-size:11px}
+.num{font:11px var(--mono);color:var(--mute);flex:none}
+.overlay{display:none}
+.main{min-width:0;max-width:1160px;padding:48px clamp(20px,4.5vw,64px) 90px}
+/* hero */
+.crumbs{display:flex;gap:9px;font-size:12px;color:var(--mute);margin-bottom:22px}
+.eyebrow{font:600 11px var(--mono);letter-spacing:.18em;color:var(--mute);margin-bottom:14px}
+.hero{border-bottom:1px solid var(--line);padding:6px 0 30px}
+.hero h1{font:400 clamp(52px,7vw,90px)/.98 var(--serif-en);letter-spacing:-.05em}
+.hero .jp{font:600 22px/1.5 var(--serif-ja);letter-spacing:.08em;margin:20px 0 10px}
+.hero p{font-size:14px;color:var(--sub);max-width:640px;margin:0}
+.stats{display:flex;gap:24px;margin:20px 0 0;color:var(--mute);font-size:12px}
+.stats b{color:var(--ink);font:600 20px var(--mono);margin-right:7px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 20px;margin:14px 0 0;font-size:13px;color:var(--mute)}
+.legend span::before{content:"";display:inline-block;width:22px;height:3px;vertical-align:middle;margin-right:6px;background:currentColor}
+.legend .lr{color:var(--red)}.legend .lb{color:var(--blue)}
+.group-head{display:flex;justify-content:space-between;align-items:baseline;margin:38px 0 12px}
+.group-head h2{font:600 22px/1.5 var(--serif-ja);letter-spacing:.045em}
+.group-head span{font:11px var(--mono);color:var(--mute)}
+.map{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.tile{display:flex;flex-direction:column;text-decoration:none;background:var(--surface);border:1px solid var(--line);border-radius:5px;padding:14px 16px;transition:border-color .15s,background .15s}
+.tile:hover{border-color:var(--mute);background:var(--raised)}
+.tile svg{display:block;width:100%;height:auto;margin:8px 0 10px}
+.tile .card-top{display:flex;justify-content:space-between;font:11px var(--mono);color:var(--mute);letter-spacing:.04em}
+.tile.done .card-top span:last-child{color:var(--grn)}
+.tile b{font:600 17px/1.5 var(--serif-ja);letter-spacing:.04em}
+.tile small{font-size:12px;color:var(--sub);margin-top:4px}
+.finder{margin-top:12px;border:1px solid var(--line);border-radius:5px;background:var(--surface);padding:6px 18px}
+.cuelist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 22px;margin:0;padding:0;list-style:none}
+.cuelist li{display:flex;gap:10px;align-items:baseline;border-bottom:1px solid var(--line);padding:10px 2px;font-size:14px}
+.cuelist li:nth-last-child(-n+1){border-bottom:0}
+.cuelist q{flex:1;color:var(--sub)}
+.cuelist q::before,.cuelist q::after{content:""}
+.cuelist a{flex:none;font:12px var(--mono);color:var(--gold);text-decoration:none;min-height:32px;display:inline-flex;align-items:center}
+.cuelist a:hover{text-decoration:underline}
+.cnt{margin:10px 0 0;font-size:13px;color:var(--mute)}.cnt:empty{margin:0}
+/* sections */
+.sechead{margin:44px 0 6px;padding-top:12px;border-top:1px solid var(--line)}
+.sechead h2{font:600 clamp(26px,4vw,40px)/1.45 var(--serif-ja);letter-spacing:.045em}
+.sechead p{margin:8px 0 0;color:var(--sub);font-size:15px}
+.sit{background:var(--surface);border:1px solid var(--line);border-radius:5px;margin:14px 0;padding:26px 28px;scroll-margin-top:80px}
+.sh{display:flex;gap:14px;align-items:flex-start;padding-bottom:16px;border-bottom:1px solid var(--line);margin-bottom:20px}
+.sh .n{flex:none;font:12px var(--mono);color:var(--mute);padding-top:9px}
+.sh>div{flex:1}
+.sh h3{font:600 24px/1.55 var(--serif-ja);letter-spacing:.025em}
+.cue{margin:6px 0 0;color:var(--sub);font-size:14px}
+.gist{margin:10px 0 0;border-left:2px solid var(--ink);padding:2px 0 2px 13px;font:600 17px/1.8 var(--serif-ja)}
+.gist b{font-weight:600}
+.gist::before{content:"合言葉";display:block;font:700 10px var(--sans);letter-spacing:.1em;color:var(--gold)}
+.got{flex:none;display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mute);min-height:40px;cursor:pointer;border:1px solid var(--line);border-radius:6px;padding:0 11px}
+.got input{width:18px;height:18px;accent-color:var(--grn)}
+.got:has(input:checked){color:var(--grn);border-color:var(--grn)}
+.body{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(18px,3vw,34px);align-items:start}
+.dg{margin:0;padding:14px 14px 10px;border:1px solid var(--line);border-radius:8px;background:var(--figbg)}
+.dg figcaption{font-size:12px;line-height:1.75;color:var(--sub);margin-top:8px}
+svg.d{display:block;width:100%;height:auto}
+svg text{font-family:var(--sans);font-size:13px;fill:var(--ink)}
+svg .r{fill:var(--red)}svg .b{fill:var(--blue)}svg .m{fill:var(--mute)}svg .g{fill:var(--grn)}svg .a{fill:var(--amb)}
+svg .big{font-size:16px;font-weight:700}
+svg .ln{stroke:var(--ink);stroke-width:1.6;fill:none}
+svg .ax{stroke:var(--mute);stroke-width:1.2;fill:none}
+svg .aux{stroke:var(--mute);stroke-width:1.3;stroke-dasharray:5 4;fill:none}
+svg .cr{stroke:var(--red);stroke-width:2.6;fill:none}
+svg .cb{stroke:var(--blue);stroke-width:2.6;fill:none}
+svg .ck{stroke:var(--ink);stroke-width:2.6;fill:none}
+svg .arR{stroke:var(--red);stroke-width:2.2;fill:none;marker-end:url(#mR)}
+svg .arB{stroke:var(--blue);stroke-width:2.2;fill:none;marker-end:url(#mB)}
+svg .arK{stroke:var(--ink);stroke-width:1.6;fill:none;marker-end:url(#mK)}
+svg .fr{fill:var(--rs);stroke:var(--red);stroke-width:1.5}
+svg .fb{fill:var(--bs);stroke:var(--blue);stroke-width:1.5}
+svg .fh{fill:var(--hl);stroke:none}
+svg .fk{fill:var(--raised);stroke:var(--line);stroke-width:1.4}
+svg .band-p{fill:color-mix(in srgb,#d6338a 20%,transparent)}
+svg .band-o{fill:color-mix(in srgb,var(--amb) 24%,transparent)}
+.txt h4{display:flex;align-items:baseline;gap:9px;margin:0 0 8px;font:700 12px var(--sans);letter-spacing:.06em;color:var(--ink)}
+.txt h4::before{content:"";width:14px;height:1px;background:var(--gold);align-self:center}
+.txt h4:not(:first-child){margin-top:20px}
+.pt{padding-left:1.4em;margin:0;font:15px/1.95 var(--serif-ja);letter-spacing:.02em}
+.pt li{margin:3px 0}
+.pt b{font-weight:700;text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:4px}
+.eq{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:10px 14px;font:600 16px/1.8 var(--serif-ja)}
+.eq small{display:block;color:var(--mute);font:400 12px/1.7 var(--sans);margin-top:4px}
+.why{margin:0;font:15px/2 var(--serif-ja);letter-spacing:.03em;color:var(--ink)}
+.trap{margin:18px 0 0;padding:12px 0 0;border-top:1px solid var(--mute);font-size:13px;line-height:1.85;color:var(--sub)}
+.trap::before{content:"ひっかけ注意";display:block;font:700 12px var(--sans);letter-spacing:.06em;color:var(--red);margin-bottom:4px}
+table{border-collapse:collapse;width:100%;font-size:13px;margin:10px 0 0;border:1px solid var(--line)}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line);border-right:1px solid var(--line)}
+th{background:var(--raised);font-weight:700}
+td:last-child,th:last-child{border-right:0}
+.ex{margin-top:22px;border-top:1px solid var(--line);padding-top:16px}
+.ex h4{display:flex;align-items:baseline;gap:9px;margin:14px 0 6px;font:700 12px var(--sans);letter-spacing:.06em}
+.ex h4:first-child{margin-top:0}
+.ex h4::before{content:"";width:14px;height:1px;background:var(--gold);align-self:center}
+.pr{background:var(--raised);border:1px solid var(--line);border-radius:7px;margin:8px 0}
+.pr>summary{display:flex;gap:12px;align-items:baseline;padding:11px 14px;min-height:44px;cursor:pointer;font-size:14px;line-height:1.75;list-style:none}
+.pr>summary::-webkit-details-marker{display:none}
+.pr>summary::after{content:"答え";margin-left:auto;flex:none;font:11px var(--mono);color:var(--gold);border:1px solid var(--line);border-radius:4px;padding:1px 7px}
+.pr[open]>summary::after{content:"閉じる"}
+.pr .k{flex:none;font:11px var(--mono);color:var(--mute)}
+.ans{padding:4px 16px 12px;border-top:1px solid var(--line);font:14px/1.95 var(--serif-ja)}
+.ans p{margin:.5em 0}
+.res{background:var(--hl);color:var(--ink);padding:0 6px;border-radius:3px;font-weight:700;white-space:nowrap}
+.hide{display:none!important}
+.lead{font-size:14px;color:var(--sub);max-width:680px;margin:10px 0 0}
+.chipkey{display:flex;flex-wrap:wrap;gap:6px 16px;margin:12px 0 0;font-size:12px;color:var(--mute)}
+.chipkey span{display:inline-flex;align-items:center;gap:6px}
+.roots{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:14px}
+.root{background:var(--surface);border:1px solid var(--line);border-radius:5px;padding:18px 18px 14px;scroll-margin-top:80px;display:flex;flex-direction:column}
+.root .rh{display:flex;align-items:baseline;gap:12px}
+.root .L{font:400 40px/1 var(--serif-en);color:var(--gold)}
+.root h3{font:600 18px/1.5 var(--serif-ja);letter-spacing:.03em}
+.root .rg{margin:10px 0;border-left:2px solid var(--ink);padding:2px 0 2px 12px;font:600 15px/1.8 var(--serif-ja)}
+.root svg{margin:4px 0 8px;background:var(--figbg);border:1px solid var(--line);border-radius:6px;padding:8px}
+.root p{margin:0;font:14px/1.95 var(--serif-ja);color:var(--ink)}
+.root .ru{margin-top:auto;padding-top:10px;font:12px var(--sans);color:var(--mute)}
+.ru a,.uses a{font:12px var(--mono);color:var(--gold);text-decoration:none;border:1px solid var(--line);border-radius:4px;padding:1px 7px;margin-left:4px;display:inline-block;min-height:24px}
+.uses{margin:10px 0 0;font-size:12px;color:var(--mute)}
+.scene{margin:0 0 22px;padding:14px 16px 12px}
+.scene .kick{margin:0 0 10px;font:700 11px var(--sans);letter-spacing:.1em;color:var(--gold)}
+.stages{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px 22px}
+.st{position:relative;text-align:center}
+.st svg{max-width:230px;margin:0 auto}
+.stl{line-height:1.45;margin-bottom:4px}
+.stl b{display:block;font:600 14px var(--serif-ja)}
+.stl small{display:block;font-size:12px;color:var(--mute);min-height:1.45em}
+.stc{font-size:12px;color:var(--sub);margin-top:2px}
+@media(min-width:760px){.st:not(:last-child)::after{content:"→";position:absolute;right:-17px;top:52%;color:var(--mute);font-size:14px}}
+.scene figcaption{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.scene .snote{margin:8px 0 0;font-size:12px;color:var(--mute)}
+svg .fs{fill:none;stroke:var(--mute);stroke-width:1.2;stroke-dasharray:3 3}
+svg .fx{fill:var(--figbg);stroke:var(--gold);stroke-width:1.4}
+svg .gd{fill:var(--gold)}
+svg .bk{fill:none;stroke:var(--sub);stroke-width:2;stroke-linejoin:round}
+svg .lq{fill:color-mix(in srgb,var(--blue) 9%,transparent)}
+svg .tk{font-size:12.5px;font-weight:600}
+body.quick .scene,body.quick .roots .root>p:not(.rg),body.quick .root svg{display:none}
+
+body.quick .body .dg,body.quick .why,body.quick .trap,body.quick .ex,body.quick .eqh,body.quick .eq,body.quick .whyh,body.quick table{display:none}
+body.quick .body{grid-template-columns:minmax(0,1fr)}
+.footer{border-top:1px solid var(--line);margin-top:45px;padding-top:20px;font-size:12px;color:var(--mute)}
+.footer p{max-width:60em}
+.nav-bottom{display:flex;justify-content:space-between;gap:12px;margin-top:30px}
+.nav-bottom a{padding:10px 14px;border:1px solid var(--line);border-radius:7px;font-size:13px;text-decoration:none}
+@media(max-width:1000px){.body{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:850px){:root{--top:58px}.layout{display:block}.main{padding:26px 16px 60px}
+.side{position:fixed;z-index:15;top:var(--top);left:0;width:min(320px,86vw);height:calc(100dvh - var(--top));background:var(--bg);transform:translateX(-105%);transition:transform .2s}
+.menu-open .side{transform:none}.menu-open .overlay{display:block;position:fixed;inset:var(--top) 0 0;background:#0009;z-index:14}
+#menu{display:inline-block}header.top{padding:0 12px;gap:8px}.brand small{display:none}
+.sit{padding:18px 15px}.sh{flex-wrap:wrap}.sh h3{font-size:20px}.got{margin-left:auto}
+.cuelist{grid-template-columns:minmax(0,1fr)}.cuelist li:nth-last-child(-n+1){border-bottom:0}
+.hero h1{font-size:clamp(46px,12vw,64px)}.hero .jp{font-size:18px}}
+@media(max-width:560px){.brand{font-size:13px}.brand .tx{display:none}#q{width:min(40vw,150px)}.map{grid-template-columns:repeat(2,minmax(0,1fr))}.tile{padding:10px}.tile small{display:none}.tile b{font-size:14px}}
+@media print{:root{--bg:#fff;--surface:#fff;--ink:#111}header.top,.side,.map,.finder,.got,.overlay{display:none!important}.layout{display:block}.sit{break-inside:avoid}}
+
+svg .fe{fill:color-mix(in srgb,var(--amb) 16%,var(--figbg));stroke:var(--amb);stroke-width:1.5}
+svg .pl{fill:var(--raised);stroke:var(--sub);stroke-width:1.4}
+svg .dep{fill:#b87333;stroke:none}
+svg .arA{stroke:var(--amb);stroke-width:2.2;fill:none;marker-end:url(#mA)}
+.sbox{border:1px solid var(--line);border-radius:6px;background:var(--bg);padding:12px 10px;font:600 15px/1.9 var(--serif-ja);min-height:96px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:2px}
+.sbox small{font:400 12px/1.6 var(--sans);color:var(--mute)}
+.sbox .hl{background:var(--hl);border-radius:3px;padding:0 3px}
+.body.one{grid-template-columns:minmax(0,1fr)}
+.halfs td{font-family:var(--serif-ja)}
+.st.wide svg{max-width:560px}
+svg .wire{stroke:var(--sub);stroke-width:1.8;fill:none}
+svg .bat{stroke:var(--ink);stroke-width:2.4}
+</style>
+<script>try{var t=localStorage.getItem("pattern-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<marker id="mR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--red)"/></marker>
+<marker id="mB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--blue)"/></marker>
+<marker id="mK" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--ink)"/></marker>
+<marker id="mA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--amb)"/></marker>
+</defs></svg>
+<header class="top"><button class="tbtn" id="menu" type="button" aria-controls="side" aria-expanded="false" aria-label="パターンの目次">☰</button><a class="brand" href="#top"><span class="logo">E</span><span class="tx">ENGLISH</span> <small>PATTERNS / 不定詞・動名詞</small></a>
+<div class="tools"><input id="q" type="search" placeholder="言葉で探す" aria-label="パターンを言葉で探す"><button id="quick" class="tbtn" type="button" aria-pressed="false">合言葉だけ</button><button id="theme" class="tbtn" type="button" aria-label="明るい表示と暗い表示を切り替える">明るく</button></div></header>
+<div class="overlay" id="ov"></div>
+<div class="layout">
+<nav class="side" id="side" aria-label="パターンの目次"><a href="#top">INDEX / パターン一覧</a><div class="grp">根本原理</div><a href="#rA"><span class="num">A</span><span>to は「これから向かう」、-ing は「実際にしている」</span></a><a href="#rB"><span class="num">B</span><span>置かれた位置で、名詞・形容詞・副詞になる</span></a><a href="#rC"><span class="num">C</span><span>主語と時がずれるなら、形で示す</span></a><div class="grp">パターン</div><div id="sidelist"></div><div class="grp">ほかの資料</div><a href="./jodoshi.html"><span class="num">←</span><span>助動詞・仮定法<small>前の単元</small></span></a><a href="./bunshi.html"><span class="num">→</span><span>分詞・分詞構文<small>次の単元</small></span></a><a href="./index.html"><span class="num">≡</span><span>英文法パターン図鑑の目次<small>単元の一覧</small></span></a><a href="../eng-grammar-notes/"><span class="num">REF</span><span>英文法ノート<small>用法の表と例文の辞書</small></span></a></nav>
+<main class="main" id="top">
+<div class="crumbs"><span>英文法</span><span>/</span><span>準動詞</span><span>/</span><span>不定詞・動名詞</span></div>
+<section class="hero"><div class="eyebrow">PATTERN BOOK / INFINITIVES & GERUNDS</div><h1>Patterns.</h1><div class="jp">to と -ing を、矢印と線で読む。</div>
+<p>不定詞と動名詞の問題は、ほぼ 7 つのパターンでできています。どれも「to はこれから向かう、-ing は実際にしている」「置かれた位置で名詞・形容詞・副詞になる」「主語と時がずれるなら形で示す」の 3 つで説明がつきます。</p>
+<div class="stats"><span><b>03</b>原理</span><span><b>07</b>パターン</span><span><b>14</b>問</span></div>
+<p class="legend"><span class="b">青の矢印</span><span class="m">to（これから）</span><span class="r">赤の線</span><span class="m">-ing（実際の動作）</span><span class="m">点線の枠</span><span class="m">飾り（M）</span></p></section>
+<div class="group-head" id="roots"><h2>根本原理</h2><span>3 PRINCIPLES</span></div><p class="lead">7 つのパターンは、どれもこの 3 つから出てきます。まず「これからか、実際の動作か」、次に「文のどの位置にあるか」、最後に「主語と時がずれていないか」を見ます。</p><div class="roots"><section class="root" id="rA"><div class="rh"><span class="L">A</span><h3>to は「これから向かう」、-ing は「実際にしている」</h3></div>
+<p class="rg">to 不定詞の to は前置詞の to（～へ）と同じで、まだ起きていない動作に向かう感じ。動名詞（-ing）は、実際にしている・したことのある動作そのもの。</p>
+<svg class="d" viewBox="0 0 300 172" role="img" aria-label="to と -ing"><text x="20.0" y="22.0" text-anchor="start" class="b" style="font-size:12px">I want to swim.</text><path class="ax" d="M20 48H284"/><path class="arK" d="M264 48H284"/><path class="cr" d="M150 38V58" style="stroke-width:2"/><text x="150.0" y="72.0" text-anchor="middle" class="r" style="font-size:11px">今</text><path class="arB" d="M156 48H250" style="fill:none"/><text x="204.0" y="40.0" text-anchor="middle" class="b" style="font-size:10px">これから</text><text x="20.0" y="96.0" text-anchor="start" class="a" style="font-size:12px">I enjoy swimming.</text><path class="ax" d="M20 122H284"/><path class="arK" d="M264 122H284"/><path class="cr" d="M150 112V132" style="stroke-width:2"/><text x="150.0" y="146.0" text-anchor="middle" class="r" style="font-size:11px">今</text><path class="cr" d="M80.0 122.0H146.0" style="stroke-width:5;stroke-linecap:round"/><text x="113.0" y="112.0" text-anchor="middle" class="m" style="font-size:10px">実際にしている</text><text x="150.0" y="162.0" text-anchor="middle" class="tk" style="font-size:10px">to は先へ向かう矢印、-ing は中身のある動作</text></svg>
+<p>だから want, hope, decide, plan（これからのこと）は to を、enjoy, finish, mind, avoid, give up（している・していたこと）は -ing を目的語に取る。remember, forget, stop, try は両方取れて、この感覚のまま意味が分かれる。</p>
+<p class="ru">使うパターン <a href="#p04">04</a> <a href="#p05">05</a></p></section><section class="root" id="rB"><div class="rh"><span class="L">B</span><h3>置かれた位置で、名詞・形容詞・副詞になる</h3></div>
+<p class="rg">不定詞は、文の中の位置によって 3 つの働きをする。S・O・C の位置なら名詞（～すること）、名詞の後ろなら形容詞（～するための）、それ以外の飾りなら副詞（～するために・～して）。</p>
+<svg class="d" viewBox="0 0 300 150" role="img" aria-label="位置で決まる 3 用法"><rect x="16.0" y="23.0" width="102.6" height="26" rx="5" class="fb" style="opacity:.55"/><text x="67.3" y="40.7" text-anchor="middle" class="" style="font-size:13px">To read books</text><text x="67.3" y="17.0" text-anchor="middle" class="b" style="font-size:11px">S</text><rect x="124.6" y="23.0" width="27.2" height="26" rx="5" class="fr" style="opacity:.55"/><text x="138.2" y="40.7" text-anchor="middle" class="" style="font-size:13px">is</text><text x="138.2" y="17.0" text-anchor="middle" class="r" style="font-size:11px">V</text><rect x="157.8" y="23.0" width="37.1" height="26" rx="5" class="fx" style="opacity:.55"/><text x="176.3" y="40.7" text-anchor="middle" class="" style="font-size:13px">fun</text><text x="176.3" y="17.0" text-anchor="middle" class="" style="font-size:11px">C</text><text x="250.0" y="40.0" text-anchor="middle" class="b" style="font-size:11px">名詞</text><rect x="16.0" y="73.0" width="76.8" height="26" rx="5" class="fe" style="opacity:.55"/><text x="54.4" y="90.7" text-anchor="middle" class="" style="font-size:13px">something</text><rect x="98.8" y="73.0" width="77.4" height="26" rx="5" class="fs" style="opacity:1"/><text x="137.5" y="90.7" text-anchor="middle" class="" style="font-size:13px">(to drink)</text><text x="250.0" y="90.0" text-anchor="middle" class="a" style="font-size:11px">形容詞</text><path class="arA" d="M140.0 74.0Q103.0 60.0 66.0 74.0" style="fill:none"/><rect x="16.0" y="117.0" width="79.2" height="26" rx="5" class="fk" style="opacity:.55"/><text x="55.6" y="134.7" text-anchor="middle" class="" style="font-size:13px">I went out</text><rect x="101.2" y="117.0" width="95.8" height="26" rx="5" class="fs" style="opacity:1"/><text x="149.1" y="134.7" text-anchor="middle" class="" style="font-size:13px">(to buy milk)</text><text x="250.0" y="134.0" text-anchor="middle" class="m" style="font-size:11px">副詞</text></svg>
+<p>形容詞用法では、修飾する名詞が不定詞の O や前置詞の O になる（a friend to talk with ← talk with a friend）。だから前置詞が後ろに残る。主語が長い不定詞は It を仮に置いて後ろへ回す（形式主語）。</p>
+<p class="ru">使うパターン <a href="#p01">01</a> <a href="#p02">02</a> <a href="#p03">03</a> <a href="#p06">06</a></p></section><section class="root" id="rC"><div class="rh"><span class="L">C</span><h3>主語と時がずれるなら、形で示す</h3></div>
+<p class="rg">不定詞・動名詞の動作の主語が文の主語とちがえば、for ～（不定詞）や所有格・目的格（動名詞）で示す。時が述語動詞より前なら、to have p.p. ／ having p.p.。</p>
+<svg class="d" viewBox="0 0 300 126" role="img" aria-label="時のずれと意味上の主語"><text x="20.0" y="22.0" text-anchor="start" class="b" style="font-size:12px">He seems to have been sick.</text><path class="ax" d="M20 50H284"/><path class="arK" d="M264 50H284"/><path class="cr" d="M200 40V60" style="stroke-width:2"/><text x="200.0" y="74.0" text-anchor="middle" class="r" style="font-size:11px">今</text><circle cx="200" cy="50" r="5" class="fr"/><text x="200.0" y="38.0" text-anchor="middle" class="m" style="font-size:10px">seems（今）</text><path class="cb" d="M70.0 50.0H130.0" style="stroke-width:5;stroke-linecap:round"/><text x="100.0" y="68.0" text-anchor="middle" class="b" style="font-size:10px">sick（前）</text><text x="150.0" y="92.0" text-anchor="middle" class="tk" style="font-size:10px">述語動詞より前 → to have p.p. ／ having p.p.</text><text x="150.0" y="116.0" text-anchor="middle" class="tk" style="font-size:10px">It is easy for me to swim.　意味上の主語は for ～</text></svg>
+<p>It is kind of you to help me. のように、形容詞が人の性質（kind, nice, careless）なら for ではなく of。「彼が勝つことを確信している」は I'm sure of his winning.（意味上の主語は his）。</p>
+<p class="ru">使うパターン <a href="#p01">01</a> <a href="#p07">07</a></p></section></div>
+<div class="group-head"><h2>パターン一覧</h2><span>07 PATTERNS</span></div>
+<nav class="map" id="map" aria-label="パターンの一覧"></nav>
+<div class="group-head"><h2>問題文の言葉から引く</h2><span>CUE → PATTERN</span></div>
+<section class="finder" aria-label="問題文の言葉から引く"><ul class="cuelist"><li><q>It is ～ to do</q><a href="#p01">→ 01</a></li><li><q>名詞 ＋ to do</q><a href="#p02">→ 02</a></li><li><q>～ために／～して</q><a href="#p03">→ 03</a></li><li><q>enjoy / decide ＋ ?</q><a href="#p04">→ 04</a></li><li><q>remember / stop ＋ ?</q><a href="#p05">→ 05</a></li><li><q>too ～ to</q><a href="#p06">→ 06</a></li><li><q>seems ＋ 過去のこと</q><a href="#p07">→ 07</a></li></ul></section>
+<p class="cnt" id="cnt" role="status"></p>
+<div class="sechead"><h2>不定詞・動名詞</h2><p>これからか実際か、位置はどこか、主語と時はずれていないか。</p></div>
+<section class="sit" id="p01" data-k="名詞用法 形式主語 It for of 意味上の主語"><div class="sh"><span class="n">PATTERN 01</span><div><h3>名詞用法と形式主語</h3><p class="cue">合図：It is ～ to do、It is kind of you to do、文頭の To ～</p><p class="gist"><b>長い不定詞の主語は It を仮に置いて後ろへ。意味上の主語は for、人の性質なら of</b></p><p class="uses">使う原理<a href="#rB">B 置かれた位置で、名詞・形容詞・副詞になる</a><a href="#rC">C 主語と時がずれるなら、形で示す</a></p></div><label class="got"><input type="checkbox" data-id="p01">覚えた</label></div><figure class="dg scene"><p class="kick">動詞の形と時間のあいだで起きていること</p><div class="stages"><div class="st wide"><div class="stl"><b>主語を後ろへ</b><small></small></div><svg class="d" viewBox="0 0 340 104" role="img" aria-label="主語を後ろへ "><rect x="10.0" y="27.0" width="28.7" height="26" rx="5" class="fb" style="opacity:.55"/><text x="24.4" y="44.7" text-anchor="middle" class="" style="font-size:13px">It</text><text x="24.4" y="21.0" text-anchor="middle" class="b" style="font-size:11px">S</text><rect x="44.7" y="27.0" width="27.2" height="26" rx="5" class="fr" style="opacity:.55"/><text x="58.3" y="44.7" text-anchor="middle" class="" style="font-size:13px">is</text><text x="58.3" y="21.0" text-anchor="middle" class="r" style="font-size:11px">V</text><rect x="77.9" y="27.0" width="74.0" height="26" rx="5" class="fx" style="opacity:.55"/><text x="114.9" y="44.7" text-anchor="middle" class="" style="font-size:13px">important</text><text x="114.9" y="21.0" text-anchor="middle" class="" style="font-size:11px">C</text><rect x="157.9" y="27.0" width="69.0" height="26" rx="5" class="fs" style="opacity:1"/><text x="192.4" y="44.7" text-anchor="middle" class="" style="font-size:13px">(for us)</text><text x="192.4" y="21.0" text-anchor="middle" class="m" style="font-size:11px">M</text><rect x="232.9" y="27.0" width="93.0" height="26" rx="5" class="fb" style="opacity:.55"/><text x="279.4" y="44.7" text-anchor="middle" class="" style="font-size:13px">to sleep well</text><text x="279.4" y="21.0" text-anchor="middle" class="b" style="font-size:11px">S</text><path class="aux" d="M22 56Q140 92 254 56"/><text x="140.0" y="92.0" text-anchor="middle" class="a" style="font-size:11px">It ＝ to sleep well</text></svg><div class="stc">形式主語 It</div></div><div class="st"><div class="stl"><b>for か of か</b><small></small></div><div class="sbox">It is easy <span class="hl">for</span> me to ～（事がらの性質）<br>It is kind <span class="hl">of</span> you to ～（人の性質）</div><div class="stc"></div></div></div><figcaption><p class="why">長い主語 To sleep well を後ろに回し、仮の主語 It を置く（原理 B）。不定詞の意味上の主語は for ～ で示すが、kind, nice, careless, wise のように「その人がどういう人か」を言う形容詞なら of ～（原理 C）。</p></figcaption></figure><div class="body one"><div class="txt"><h4>解き方の型</h4><ol class="pt"><li>It の内容が後ろの to ～ か確かめる</li><li>意味上の主語は for 人</li><li>形容詞が人の性質（kind, careless など）なら of 人</li></ol><h4 class="eqh">立てる式</h4><div class="eq">It is ～ (for 人) to do<small></small></div><p class="trap">It is kind for you to ～ は誤り。of。</p></div></div><div class="ex"><h4>例題</h4><details class="pr"><summary><span class="k">例1</span><span>(It / That) is important to sleep well.</span></summary><div class="ans"><p>形式主語　→　<span class="res">It</span></p></div></details><h4>確認問題</h4><details class="pr"><summary><span class="k">問</span><span>It is kind (of / for) you to help me.</span></summary><div class="ans"><p>人の性質　→　<span class="res">of</span></p></div></details></div></section><section class="sit" id="p02" data-k="形容詞用法 不定詞 前置詞 something to drink with in"><div class="sh"><span class="n">PATTERN 02</span><div><h3>形容詞用法</h3><p class="cue">合図：名詞 ＋ to do、something to ～、a friend to talk with</p><p class="gist"><b>名詞の後ろの不定詞は「～するための」。名詞をもとの位置に戻して前置詞を確かめる</b></p><p class="uses">使う原理<a href="#rB">B 置かれた位置で、名詞・形容詞・副詞になる</a></p></div><label class="got"><input type="checkbox" data-id="p02">覚えた</label></div><figure class="dg scene"><p class="kick">動詞の形と時間のあいだで起きていること</p><div class="stages"><div class="st wide"><div class="stl"><b>前置詞が残る</b><small></small></div><svg class="d" viewBox="0 0 300 112" role="img" aria-label="前置詞が残る "><rect x="30.0" y="23.0" width="48.0" height="26" rx="5" class="fe" style="opacity:.55"/><text x="54.0" y="40.7" text-anchor="middle" class="" style="font-size:13px">a pen</text><rect x="84.0" y="23.0" width="107.5" height="26" rx="5" class="fs" style="opacity:1"/><text x="137.7" y="40.7" text-anchor="middle" class="" style="font-size:13px">(to write with)</text><text x="150.0" y="82.0" text-anchor="middle" class="a" style="font-size:12px">← write with a pen</text><text x="150.0" y="104.0" text-anchor="middle" class="tk" style="font-size:10px">名詞が前置詞の目的語</text></svg><div class="stc">形容詞用法</div></div><div class="st"><div class="stl"><b>例</b><small></small></div><div class="sbox">something cold <span class="hl">to drink</span><br>a friend <span class="hl">to talk with</span><br>a house <span class="hl">to live in</span></div><div class="stc"></div></div></div><figcaption><p class="why">名詞の後ろに置いた不定詞は「～するための」と名詞を飾る（原理 B）。飾られる名詞をもとの位置に戻すと write with a pen なので、with を落とさない。something に形容詞をつけるときは something cold to drink の順。</p></figcaption></figure><div class="body one"><div class="txt"><h4>解き方の型</h4><ol class="pt"><li>不定詞が名詞のすぐ後ろにあるか</li><li>名詞を不定詞の後ろに戻してみる（write with a pen）</li><li>戻した形に前置詞が要るなら残す</li></ol><h4 class="eqh">立てる式</h4><div class="eq">名詞 ＋ to do（＋ 前置詞）<small></small></div><p class="trap">a house to live in の in を落とさない。</p></div></div><div class="ex"><h4>例題</h4><details class="pr"><summary><span class="k">例1</span><span>Give me something cold (to drink / drinking).</span></summary><div class="ans"><p><span class="res">to drink</span></p></div></details><h4>確認問題</h4><details class="pr"><summary><span class="k">問</span><span>I need a pen to write (with / ×).</span></summary><div class="ans"><p>write with a pen　→　<span class="res">with</span></p></div></details></div></section><section class="sit" id="p03" data-k="副詞用法 目的 原因 結果 only to grew up to be"><div class="sh"><span class="n">PATTERN 03</span><div><h3>副詞用法</h3><p class="cue">合図：文の骨組みの外の to ～、glad / surprised to ～、only to ～、grew up to be</p><p class="gist"><b>目的「～するために」、感情の後ろは原因「～して」、only to は結果</b></p><p class="uses">使う原理<a href="#rB">B 置かれた位置で、名詞・形容詞・副詞になる</a></p></div><label class="got"><input type="checkbox" data-id="p03">覚えた</label></div><figure class="dg scene"><p class="kick">動詞の形と時間のあいだで起きていること</p><div class="stages"><div class="st wide"><div class="stl"><b>目的・原因・結果</b><small></small></div><svg class="d" viewBox="0 0 300 124" role="img" aria-label="目的・原因・結果 "><rect x="10.0" y="21.0" width="148.6" height="26" rx="5" class="fk" style="opacity:.55"/><text x="84.3" y="38.7" text-anchor="middle" class="" style="font-size:13px">He went to the library</text><rect x="164.6" y="21.0" width="77.4" height="26" rx="5" class="fs" style="opacity:1"/><text x="203.3" y="38.7" text-anchor="middle" class="" style="font-size:13px">(to study)</text><text x="250.0" y="64.0" text-anchor="middle" class="m" style="font-size:11px">目的</text><rect x="10.0" y="71.0" width="82.0" height="26" rx="5" class="fk" style="opacity:.55"/><text x="51.0" y="88.7" text-anchor="middle" class="" style="font-size:13px">I was glad</text><rect x="98.0" y="71.0" width="99.5" height="26" rx="5" class="fs" style="opacity:1"/><text x="147.8" y="88.7" text-anchor="middle" class="" style="font-size:13px">(to hear that)</text><text x="250.0" y="114.0" text-anchor="middle" class="m" style="font-size:11px">感情の原因</text></svg><div class="stc">副詞用法</div></div><div class="st"><div class="stl"><b>結果</b><small></small></div><div class="sbox">..., <span class="hl">only to find</span> ～（結局 ～しただけだった）<br>grew up <span class="hl">to be</span> ～（成長して ～になった）</div><div class="stc"></div></div></div><figcaption><p class="why">文の骨組みの外で動詞や文全体を飾るのが副詞用法（原理 B）。「～するために」（目的）、glad / sad / surprised の後ろなら「～して」（原因）、only to ～ や grew up to be は「その結果～」と前から順に訳す。</p></figcaption></figure><div class="body one"><div class="txt"><h4>解き方の型</h4><ol class="pt"><li>骨組み（S V O C）の外にある to ～ か</li><li>感情の形容詞の後ろなら原因、only to / grew up to なら結果</li><li>それ以外はまず目的で訳す</li></ol><h4 class="eqh">立てる式</h4><div class="eq">S V … (to do)<small></small></div><p class="trap">only to ～ は「～するために」ではなく「結局～しただけ」。</p></div></div><div class="ex"><h4>例題</h4><details class="pr"><summary><span class="k">例1</span><span>He went to the library (to study / studying).</span></summary><div class="ans"><p>目的　→　<span class="res">to study</span></p></div></details><h4>確認問題</h4><details class="pr"><summary><span class="k">問</span><span>She hurried to the station, only (to find / finding) that the train had left.</span></summary><div class="ans"><p>結果　→　<span class="res">to find</span></p></div></details></div></section><section class="sit" id="p04" data-k="動名詞 不定詞 目的語 enjoy finish mind avoid want decide"><div class="sh"><span class="n">PATTERN 04</span><div><h3>to を取る動詞と -ing を取る動詞</h3><p class="cue">合図：want, hope, decide, plan ／ enjoy, finish, mind, avoid, give up ＋ 空所</p><p class="gist"><b>これからに向かう動詞は to、実際の動作を相手にする動詞は -ing</b></p><p class="uses">使う原理<a href="#rA">A to は「これから向かう」、-ing は「実際にしている」</a></p></div><label class="got"><input type="checkbox" data-id="p04">覚えた</label></div><figure class="dg scene"><p class="kick">動詞の形と時間のあいだで起きていること</p><div class="stages"><div class="st wide"><div class="stl"><b>これから vs している</b><small></small></div><svg class="d" viewBox="0 0 300 136" role="img" aria-label="これから vs している "><text x="20.0" y="22.0" text-anchor="start" class="b" style="font-size:12px">We decided to move.</text><path class="ax" d="M20 46H284"/><path class="arK" d="M264 46H284"/><path class="cr" d="M150 36V56" style="stroke-width:2"/><text x="150.0" y="70.0" text-anchor="middle" class="r" style="font-size:11px">今</text><path class="arB" d="M156 46H250" style="fill:none"/><text x="20.0" y="84.0" text-anchor="start" class="a" style="font-size:12px">I enjoyed talking with you.</text><path class="ax" d="M20 108H284"/><path class="arK" d="M264 108H284"/><path class="cr" d="M150 98V118" style="stroke-width:2"/><text x="150.0" y="132.0" text-anchor="middle" class="r" style="font-size:11px">今</text><path class="cr" d="M70.0 108.0H140.0" style="stroke-width:5;stroke-linecap:round"/></svg><div class="stc">目的語に取る形</div></div><div class="st"><div class="stl"><b>覚え方</b><small></small></div><div class="sbox">to：want, hope, decide, plan, promise, expect<br>-ing：enjoy, finish, mind, avoid, give up, practice<small>-ing は「実際の動作」を相手にする動詞</small></div><div class="stc"></div></div></div><figcaption><p class="why">decide は「これから」に向かう動詞なので to、enjoy は実際にしている動作を楽しむので -ing（原理 A）。この感覚で多くは決まる。mind（気にする）、avoid（避ける）、give up（やめる）も、すでにある動作が相手。</p></figcaption></figure><div class="body one"><div class="txt"><h4>解き方の型</h4><ol class="pt"><li>動詞が「これから」に向かうか</li><li>向かう → to do</li><li>実際の動作を楽しむ・終える・避ける → -ing</li></ol><h4 class="eqh">立てる式</h4><div class="eq">want to ／ enjoy -ing<small></small></div><p class="trap">mind to ～ や finish to ～ は誤り。</p></div></div><div class="ex"><h4>例題</h4><details class="pr"><summary><span class="k">例1</span><span>I enjoyed (to talk / talking) with you.</span></summary><div class="ans"><p><span class="res">talking</span></p></div></details><h4>確認問題</h4><details class="pr"><summary><span class="k">問</span><span>We decided (to move / moving) to Sapporo.</span></summary><div class="ans"><p><span class="res">to move</span></p></div></details></div></section><section class="sit" id="p05" data-k="remember to remember ing forget stop try regret 意味の違い"><div class="sh"><span class="n">PATTERN 05</span><div><h3>remember・forget・stop・try</h3><p class="cue">合図：remember / forget / regret / stop / try ＋ to か -ing</p><p class="gist"><b>to ＝ これからすること、-ing ＝ 実際にしたこと</b></p><p class="uses">使う原理<a href="#rA">A to は「これから向かう」、-ing は「実際にしている」</a></p></div><label class="got"><input type="checkbox" data-id="p05">覚えた</label></div><figure class="dg scene"><p class="kick">動詞の形と時間のあいだで起きていること</p><div class="stages"><div class="st wide"><div class="stl"><b>remember の 2 つ</b><small></small></div><svg class="d" viewBox="0 0 300 112" role="img" aria-label="remember の 2 つ "><path class="ax" d="M20 50H284"/><path class="arK" d="M264 50H284"/><path class="cr" d="M150 40V60" style="stroke-width:2"/><text x="150.0" y="74.0" text-anchor="middle" class="r" style="font-size:11px">今</text><path class="arB" d="M156 50H250" style="fill:none"/><text x="204.0" y="40.0" text-anchor="middle" class="b" style="font-size:10px">to lock（これから）</text><path class="cr" d="M50.0 50.0H110.0" style="stroke-width:5;stroke-linecap:round"/><text x="80.0" y="76.0" text-anchor="middle" class="r" style="font-size:10px">meeting（した）</text><text x="150.0" y="104.0" text-anchor="middle" class="tk" style="font-size:10px">remember の位置は今</text></svg><div class="stc">to ＝ 先、-ing ＝ 前</div></div><div class="st"><div class="stl"><b>意味</b><small></small></div><div class="sbox">remember / forget to ～：～するのを覚えている／忘れる<br>remember / forget -ing：～したのを覚えている／忘れる<br>stop to ～：～するために立ち止まる ／ stop -ing：～をやめる</div><div class="stc"></div></div></div><figcaption><p class="why">同じ remember でも、to なら「これからすること」、-ing なら「実際にしたこと」（原理 A）。try to ～ は「～しようと努める」、try -ing は「試しに～してみる」。stop to ～ の to は目的の副詞用法。</p></figcaption></figure><div class="body one"><div class="txt"><h4>解き方の型</h4><ol class="pt"><li>空所の動作が「これから」か「すでに」か</li><li>これから → to、すでに → -ing</li><li>stop to ～ は「～するために止まる」</li></ol><h4 class="eqh">立てる式</h4><div class="eq">remember to（これから）／ -ing（した）<small></small></div><p class="trap">stop to smoke は「たばこを吸うために立ち止まる」。</p></div></div><div class="ex"><h4>例題</h4><details class="pr"><summary><span class="k">例1</span><span>Remember (to lock / locking) the door when you go out.</span></summary><div class="ans"><p>これから　→　<span class="res">to lock</span></p></div></details><h4>確認問題</h4><details class="pr"><summary><span class="k">問</span><span>I remember (to meet / meeting) him once in Kobe.</span></summary><div class="ans"><p>実際にした　→　<span class="res">meeting</span></p></div></details></div></section><section class="sit" id="p06" data-k="too to enough to so as to in order to so that 書きかえ"><div class="sh"><span class="n">PATTERN 06</span><div><h3>too ～ to・enough to</h3><p class="cue">合図：too ～ to ...、～ enough to ...、so as to、in order to</p><p class="gist"><b>too ～ to ... ＝ …するには～すぎる。主語が to の O なら後ろに it を置かない</b></p><p class="uses">使う原理<a href="#rB">B 置かれた位置で、名詞・形容詞・副詞になる</a></p></div><label class="got"><input type="checkbox" data-id="p06">覚えた</label></div><figure class="dg scene"><p class="kick">動詞の形と時間のあいだで起きていること</p><div class="stages"><div class="st wide"><div class="stl"><b>too ～ to</b><small></small></div><svg class="d" viewBox="0 0 370 100" role="img" aria-label="too ～ to "><rect x="10.0" y="27.0" width="67.7" height="26" rx="5" class="fb" style="opacity:.55"/><text x="43.9" y="44.7" text-anchor="middle" class="" style="font-size:13px">This box</text><text x="43.9" y="21.0" text-anchor="middle" class="b" style="font-size:11px">S</text><rect x="83.7" y="27.0" width="27.2" height="26" rx="5" class="fr" style="opacity:.55"/><text x="97.3" y="44.7" text-anchor="middle" class="" style="font-size:13px">is</text><text x="97.3" y="21.0" text-anchor="middle" class="r" style="font-size:11px">V</text><rect x="116.9" y="27.0" width="73.2" height="26" rx="5" class="fx" style="opacity:.55"/><text x="153.5" y="44.7" text-anchor="middle" class="" style="font-size:13px">too heavy</text><text x="153.5" y="21.0" text-anchor="middle" class="" style="font-size:11px">C</text><rect x="196.1" y="27.0" width="72.4" height="26" rx="5" class="fs" style="opacity:1"/><text x="232.3" y="44.7" text-anchor="middle" class="" style="font-size:13px">(for me)</text><text x="232.3" y="21.0" text-anchor="middle" class="m" style="font-size:11px">M</text><rect x="274.5" y="27.0" width="80.2" height="26" rx="5" class="fs" style="opacity:1"/><text x="314.7" y="44.7" text-anchor="middle" class="" style="font-size:13px">(to carry)</text><text x="314.7" y="21.0" text-anchor="middle" class="m" style="font-size:11px">M</text><text x="185.0" y="88.0" text-anchor="middle" class="a" style="font-size:11px">carry の O は This box → it を置かない</text></svg><div class="stc">重すぎて運べない</div></div><div class="st"><div class="stl"><b>仲間</b><small></small></div><div class="sbox">～ enough to ...（…するのに十分 ～）<br>so as to ／ in order to（～するために）<small>so ～ that S can't ... に書きかえ（that 節には it が要る）</small></div><div class="stc"></div></div></div><figcaption><p class="why">too ～ to ... は「…するには ～すぎる」（原理 B）。文の主語が carry の O にあたるので、to carry の後ろに it を置かない。so ～ that に書きかえると節の中に主語と O が要る（so heavy that I can't carry it）。</p></figcaption></figure><div class="body one"><div class="txt"><h4>解き方の型</h4><ol class="pt"><li>too / enough と to の組を見つける</li><li>文の主語が to ～ の O にあたるか</li><li>あたれば to の後ろに O を置かない（so ～ that 節なら置く）</li></ol><h4 class="eqh">立てる式</h4><div class="eq">too ～ (for 人) to do<small></small></div><p class="trap">enough は形容詞の後ろ（old enough）、名詞の前（enough money）。</p></div></div><div class="ex"><h4>例題</h4><details class="pr"><summary><span class="k">例1</span><span>This box is too heavy for me (to carry / to carry it).</span></summary><div class="ans"><p><span class="res">to carry</span></p></div></details><h4>確認問題</h4><details class="pr"><summary><span class="k">問</span><span>She is (enough old / old enough) to drive.</span></summary><div class="ans"><p><span class="res">old enough</span></p></div></details></div></section><section class="sit" id="p07" data-k="完了不定詞 完了動名詞 to have been having been seems 時のずれ"><div class="sh"><span class="n">PATTERN 07</span><div><h3>完了不定詞・完了動名詞</h3><p class="cue">合図：seem / appear ＋ to、be proud of -ing ＋ 過去の語（last week, when young）</p><p class="gist"><b>述語動詞より前の動作は to have p.p. ／ having p.p.</b></p><p class="uses">使う原理<a href="#rC">C 主語と時がずれるなら、形で示す</a></p></div><label class="got"><input type="checkbox" data-id="p07">覚えた</label></div><figure class="dg scene"><p class="kick">動詞の形と時間のあいだで起きていること</p><div class="stages"><div class="st wide"><div class="stl"><b>時のずれ</b><small></small></div><svg class="d" viewBox="0 0 300 108" role="img" aria-label="時のずれ "><text x="20.0" y="22.0" text-anchor="start" class="b" style="font-size:12px">He seems to have been sick.</text><path class="ax" d="M20 50H284"/><path class="arK" d="M264 50H284"/><path class="cr" d="M200 40V60" style="stroke-width:2"/><text x="200.0" y="74.0" text-anchor="middle" class="r" style="font-size:11px">今</text><circle cx="200" cy="50" r="5" class="fr"/><text x="200.0" y="38.0" text-anchor="middle" class="m" style="font-size:10px">今</text><path class="cb" d="M70.0 50.0H130.0" style="stroke-width:5;stroke-linecap:round"/><text x="100.0" y="68.0" text-anchor="middle" class="b" style="font-size:10px">sick</text><text x="150.0" y="98.0" text-anchor="middle" class="a" style="font-size:11px">＝ It seems that he was sick.</text></svg><div class="stc">to have p.p.</div></div><div class="st"><div class="stl"><b>動名詞も同じ</b><small></small></div><div class="sbox">She is proud of <span class="hl">having been</span> a nurse.<small>＝ She is proud that she was a nurse.</small></div><div class="stc"></div></div></div><figcaption><p class="why">病気だったのは seems（今）より前なので to have been（原理 C）。動名詞でも、述語動詞より前の動作は having p.p.。that 節に書きかえると、時のずれが過去形として見える。</p></figcaption></figure><div class="body one"><div class="txt"><h4>解き方の型</h4><ol class="pt"><li>述語動詞（seems, is proud）の時を決める</li><li>不定詞・動名詞の動作がそれより前か</li><li>前なら to have p.p. ／ having p.p.</li></ol><h4 class="eqh">立てる式</h4><div class="eq">to have p.p. ／ having p.p.<small></small></div><p class="trap">that 節に書きかえると時のずれが過去形で見える。</p></div></div><div class="ex"><h4>例題</h4><details class="pr"><summary><span class="k">例1</span><span>He seems (to be / to have been) sick last week.</span></summary><div class="ans"><p>今より前　→　<span class="res">to have been</span></p></div></details><h4>確認問題</h4><details class="pr"><summary><span class="k">問</span><span>She is proud of (being / having been) a nurse when she was young.</span></summary><div class="ans"><p><span class="res">having been</span></p></div></details></div></section>
+<div class="footer"><p>例文はこの図鑑のために作ったものです。</p><p>「覚えた」の印と表示の明暗は、このブラウザにだけ保存されます。</p></div>
+</main></div>
+<script>
+{
+const P=[
+ ["p01","名詞用法と形式主語","It is ～ (for / of 人) to do"],
+ ["p02","形容詞用法","名詞の後ろ、前置詞が残る"],
+ ["p03","副詞用法","目的・感情の原因・結果"],
+ ["p04","to を取る動詞と -ing を取る動詞","これからか、実際の動作か"],
+ ["p05","remember・forget・stop・try","to と -ing で意味が変わる"],
+ ["p06","too ～ to・enough to","主語が O なら it を置かない"],
+ ["p07","完了不定詞・完了動名詞","述語より前なら have p.p."]];
+const MINI={
+p01:'<rect x="14" y="30" width="24" height="24" rx="5" class="fb" style="opacity:.55"/><rect x="44" y="30" width="20" height="24" rx="5" class="fr" style="opacity:.55"/><rect x="70" y="30" width="40" height="24" rx="5" class="fx" style="opacity:.55"/><rect x="116" y="30" width="70" height="24" rx="5" class="fb" style="opacity:.55"/><path class="aux" d="M26 58Q100 82 150 58"/>',
+p02:'<rect x="20" y="30" width="50" height="24" rx="5" class="fe" style="opacity:.55"/><rect x="76" y="30" width="100" height="24" rx="5" class="fs"/><path class="arA" d="M120 26Q90 10 50 26" style="fill:none"/>',
+p03:'<rect x="14" y="30" width="96" height="24" rx="5" class="fk"/><rect x="116" y="30" width="70" height="24" rx="5" class="fs"/>',
+p04:'<path class="ax" d="M14 52H186"/><path class="cr" d="M100 40V64" style="stroke-width:2"/><path class="arB" d="M106 52H176" style="fill:none"/><path class="cr" d="M30 52H90" style="stroke-width:5"/>',
+p05:'<path class="ax" d="M14 52H186"/><path class="cr" d="M100 40V64" style="stroke-width:2"/><path class="arB" d="M106 52H176" style="fill:none"/><path class="cr" d="M30 52H90" style="stroke-width:5"/>',
+p06:'<rect x="14" y="30" width="24" height="24" rx="5" class="fb" style="opacity:.55"/><rect x="44" y="30" width="20" height="24" rx="5" class="fr" style="opacity:.55"/><rect x="70" y="30" width="40" height="24" rx="5" class="fx" style="opacity:.55"/><rect x="116" y="30" width="70" height="24" rx="5" class="fb" style="opacity:.55"/><path class="aux" d="M26 58Q100 82 150 58"/>',
+p07:'<path class="ax" d="M14 52H186"/><path class="cr" d="M150 40V64" style="stroke-width:2"/><path class="cb" d="M40 52H100" style="stroke-width:5"/>'};
+const map=document.getElementById('map');
+map.innerHTML=P.map(([id,t,g])=>`<a class="tile" href="#${id}" data-id="${id}"><span class="card-top"><span>${id.slice(1)} / PATTERN</span><span></span></span><svg viewBox="0 0 200 84" aria-hidden="true">${MINI[id]}</svg><b>${t}</b><small>${g}</small></a>`).join('');
+document.getElementById('sidelist').innerHTML=P.map(([id,t])=>`<a href="#${id}" data-id="${id}"><span class="num">${id.slice(1)}</span><span>${t}</span></a>`).join('');
+/* menu */
+const mb=document.getElementById('menu'),ov=document.getElementById('ov');
+const setMenu=o=>{document.body.classList.toggle('menu-open',o);mb.setAttribute('aria-expanded',o)};
+mb.addEventListener('click',()=>setMenu(!document.body.classList.contains('menu-open')));
+ov.addEventListener('click',()=>setMenu(false));
+document.getElementById('side').addEventListener('click',e=>{if(e.target.closest('a'))setMenu(false)});
+/* theme */
+const tb=document.getElementById('theme'),root=document.documentElement;
+const label=()=>{tb.textContent=root.dataset.theme==='light'?'暗く':'明るく'};
+tb.addEventListener('click',()=>{root.dataset.theme=root.dataset.theme==='light'?'dark':'light';try{localStorage.setItem('pattern-theme',root.dataset.theme)}catch(e){}label()});
+label();
+/* current in side */
+const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){document.querySelectorAll('#sidelist a').forEach(a=>a.classList.toggle('cur',a.dataset.id===en.target.id))}})},{rootMargin:'-40% 0px -55% 0px'});
+document.querySelectorAll('.sit').forEach(c=>io.observe(c));
+/* 覚えた */
+let got={};try{got=JSON.parse(localStorage.getItem('eng-pat-futei')||'{}')}catch(e){}
+const sync=()=>{document.querySelectorAll('.tile').forEach(a=>{a.classList.toggle('done',!!got[a.dataset.id]);a.querySelector('.card-top span:last-child').textContent=got[a.dataset.id]?'覚えた':''});document.querySelectorAll('#sidelist a').forEach(a=>a.classList.toggle('done',!!got[a.dataset.id]))};
+document.querySelectorAll('.got input').forEach(c=>{c.checked=!!got[c.dataset.id];c.addEventListener('change',()=>{got[c.dataset.id]=c.checked;try{localStorage.setItem('eng-pat-futei',JSON.stringify(got))}catch(e){}sync()})});
+sync();
+/* 合言葉だけ */
+const qb=document.getElementById('quick');
+qb.addEventListener('click',()=>{const on=qb.getAttribute('aria-pressed')!=='true';qb.setAttribute('aria-pressed',on);document.body.classList.toggle('quick',on)});
+/* 検索 */
+const q=document.getElementById('q'),cnt=document.getElementById('cnt'),cards=[...document.querySelectorAll('.sit')];
+q.addEventListener('input',()=>{const w=q.value.trim().toLowerCase();let n=0;
+ cards.forEach(c=>{const hit=!w||(c.dataset.k+' '+c.textContent).toLowerCase().includes(w);c.classList.toggle('hide',!hit);
+  const tile=map.querySelector(`[data-id="${c.id}"]`);if(tile)tile.classList.toggle('hide',!hit);if(hit)n++});
+ cnt.textContent=w?`「${q.value.trim()}」に当てはまるパターン：${n}`:''});
+}
+
+</script>
+</body>
+</html>
