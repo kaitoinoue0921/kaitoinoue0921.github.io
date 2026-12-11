@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#09090b">
+<title>高校物理 パターン図鑑 気体と熱</title>
+<meta name="claude:search" content="高校物理「気体と熱」を、状態方程式・熱力学第一法則・p-Vグラフの面積という根本原理と問題文の合図から7つのパターンに分けた図鑑。熱量と熱平衡、ボイル・シャルル、ピストン、定積、定圧、等温と断熱、サイクルと熱効率。">
+<style>
+:root{--serif-ja:"Hiragino Mincho ProN","Hiragino Mincho Pro","Yu Mincho","YuMincho","Noto Serif CJK JP","Noto Serif JP",serif;--serif-en:"Baskerville","Times New Roman","Georgia",serif;--sans:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic UI","Yu Gothic","Noto Sans CJK JP",Meiryo,sans-serif;--mono:ui-monospace,SFMono-Regular,Consolas,monospace;--top:64px;--rail:258px;
+color-scheme:dark;--bg:#09090a;--surface:#121213;--raised:#19191c;--line:#303032;--ink:#f4f2ed;--sub:#c8c6c2;--mute:#a6a4a0;--gold:#c2aa86;--figbg:#0e0e12;
+--red:#ec8a80;--blue:#8fbbe3;--grn:#7fd1a4;--amb:#e6b06a;--rs:#2a1b1b;--bs:#16212d;--hl:#4a4224;--soft:#161618;--card:#121213}
+:root[data-theme=light]{color-scheme:light;--bg:#f6f4ef;--surface:#ffffff;--raised:#efece5;--line:#d9d5cc;--ink:#17161a;--sub:#45434a;--mute:#6c6a70;--gold:#8a6d3b;--figbg:#fbfaf7;
+--red:#b4261e;--blue:#1d5a94;--grn:#1e7a4f;--amb:#9a5a00;--rs:#fbecea;--bs:#e8f0f8;--hl:#fff0a6;--soft:#f6f4ef;--card:#ffffff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.85 var(--sans);letter-spacing:.015em;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3,h4{margin:0;line-height:1.4}
+sub,sup{font-size:.7em;line-height:0}
+i.v{font-family:var(--serif-en);font-size:1.08em}
+button,input{font:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+/* top */
+header.top{height:var(--top);position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:14px;padding:0 22px;background:color-mix(in srgb,var(--bg) 94%,transparent);border-bottom:1px solid var(--line);backdrop-filter:blur(16px)}
+.brand{display:flex;align-items:center;gap:11px;font:600 16px var(--serif-en);letter-spacing:.08em;white-space:nowrap;text-decoration:none}
+.logo{width:29px;height:29px;border:1px solid var(--ink);display:grid;place-items:center;font:400 19px var(--serif-en);border-radius:2px}
+.brand small{font:500 10px var(--sans);letter-spacing:.14em;color:var(--mute)}
+.tbtn{min-height:40px;background:var(--surface);border:1px solid var(--line);border-radius:8px;color:var(--sub);padding:6px 12px;font-size:13px;cursor:pointer;white-space:nowrap}
+.tbtn:hover{border-color:var(--mute);color:var(--ink)}
+.tbtn[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#menu{display:none}
+.tools{margin-left:auto;display:flex;gap:8px;align-items:center}
+#q{min-height:40px;width:min(36vw,240px);background:var(--surface);border:1px solid var(--line);border-radius:8px;color:var(--ink);padding:6px 12px;font-size:16px}
+/* layout */
+.layout{max-width:1510px;margin:auto;display:grid;grid-template-columns:var(--rail) minmax(0,1fr)}
+.side{position:sticky;top:var(--top);height:calc(100dvh - var(--top));overflow-y:auto;border-right:1px solid var(--line);padding:22px 14px 40px}
+.side .grp{font:700 10px var(--sans);color:var(--mute);letter-spacing:.15em;margin:20px 10px 6px}
+.side a{display:flex;gap:12px;align-items:baseline;font-size:13px;line-height:1.5;padding:10px;color:var(--sub);border-radius:6px;text-decoration:none}
+.side a:hover,.side a.cur{background:var(--raised);color:var(--ink)}
+.side a.cur{box-shadow:inset 2px 0 var(--ink)}
+.side a.done .num::after{content:" ✓";color:var(--grn)}
+.side a small{display:block;color:var(--mute);font-size:11px}
+.num{font:11px var(--mono);color:var(--mute);flex:none}
+.overlay{display:none}
+.main{min-width:0;max-width:1160px;padding:48px clamp(20px,4.5vw,64px) 90px}
+/* hero */
+.crumbs{display:flex;gap:9px;font-size:12px;color:var(--mute);margin-bottom:22px}
+.eyebrow{font:600 11px var(--mono);letter-spacing:.18em;color:var(--mute);margin-bottom:14px}
+.hero{border-bottom:1px solid var(--line);padding:6px 0 30px}
+.hero h1{font:400 clamp(52px,7vw,90px)/.98 var(--serif-en);letter-spacing:-.05em}
+.hero .jp{font:600 22px/1.5 var(--serif-ja);letter-spacing:.08em;margin:20px 0 10px}
+.hero p{font-size:14px;color:var(--sub);max-width:640px;margin:0}
+.stats{display:flex;gap:24px;margin:20px 0 0;color:var(--mute);font-size:12px}
+.stats b{color:var(--ink);font:600 20px var(--mono);margin-right:7px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 20px;margin:14px 0 0;font-size:13px;color:var(--mute)}
+.legend span::before{content:"";display:inline-block;width:22px;height:3px;vertical-align:middle;margin-right:6px;background:currentColor}
+.legend .lr{color:var(--red)}.legend .lb{color:var(--blue)}
+.group-head{display:flex;justify-content:space-between;align-items:baseline;margin:38px 0 12px}
+.group-head h2{font:600 22px/1.5 var(--serif-ja);letter-spacing:.045em}
+.group-head span{font:11px var(--mono);color:var(--mute)}
+.map{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.tile{display:flex;flex-direction:column;text-decoration:none;background:var(--surface);border:1px solid var(--line);border-radius:5px;padding:14px 16px;transition:border-color .15s,background .15s}
+.tile:hover{border-color:var(--mute);background:var(--raised)}
+.tile svg{display:block;width:100%;height:auto;margin:8px 0 10px}
+.tile .card-top{display:flex;justify-content:space-between;font:11px var(--mono);color:var(--mute);letter-spacing:.04em}
+.tile.done .card-top span:last-child{color:var(--grn)}
+.tile b{font:600 17px/1.5 var(--serif-ja);letter-spacing:.04em}
+.tile small{font-size:12px;color:var(--sub);margin-top:4px}
+.finder{margin-top:12px;border:1px solid var(--line);border-radius:5px;background:var(--surface);padding:6px 18px}
+.cuelist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 22px;margin:0;padding:0;list-style:none}
+.cuelist li{display:flex;gap:10px;align-items:baseline;border-bottom:1px solid var(--line);padding:10px 2px;font-size:14px}
+.cuelist li:nth-last-child(-n+1){border-bottom:0}
+.cuelist q{flex:1;color:var(--sub)}
+.cuelist q::before,.cuelist q::after{content:""}
+.cuelist a{flex:none;font:12px var(--mono);color:var(--gold);text-decoration:none;min-height:32px;display:inline-flex;align-items:center}
+.cuelist a:hover{text-decoration:underline}
+.cnt{margin:10px 0 0;font-size:13px;color:var(--mute)}.cnt:empty{margin:0}
+/* sections */
+.sechead{margin:44px 0 6px;padding-top:12px;border-top:1px solid var(--line)}
+.sechead h2{font:600 clamp(26px,4vw,40px)/1.45 var(--serif-ja);letter-spacing:.045em}
+.sechead p{margin:8px 0 0;color:var(--sub);font-size:15px}
+.sit{background:var(--surface);border:1px solid var(--line);border-radius:5px;margin:14px 0;padding:26px 28px;scroll-margin-top:80px}
+.sh{display:flex;gap:14px;align-items:flex-start;padding-bottom:16px;border-bottom:1px solid var(--line);margin-bottom:20px}
+.sh .n{flex:none;font:12px var(--mono);color:var(--mute);padding-top:9px}
+.sh>div{flex:1}
+.sh h3{font:600 24px/1.55 var(--serif-ja);letter-spacing:.025em}
+.cue{margin:6px 0 0;color:var(--sub);font-size:14px}
+.gist{margin:10px 0 0;border-left:2px solid var(--ink);padding:2px 0 2px 13px;font:600 17px/1.8 var(--serif-ja)}
+.gist b{font-weight:600}
+.gist::before{content:"合言葉";display:block;font:700 10px var(--sans);letter-spacing:.1em;color:var(--gold)}
+.got{flex:none;display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mute);min-height:40px;cursor:pointer;border:1px solid var(--line);border-radius:6px;padding:0 11px}
+.got input{width:18px;height:18px;accent-color:var(--grn)}
+.got:has(input:checked){color:var(--grn);border-color:var(--grn)}
+.body{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(18px,3vw,34px);align-items:start}
+.dg{margin:0;padding:14px 14px 10px;border:1px solid var(--line);border-radius:8px;background:var(--figbg)}
+.dg figcaption{font-size:12px;line-height:1.75;color:var(--sub);margin-top:8px}
+svg.d{display:block;width:100%;height:auto}
+svg text{font-family:var(--sans);font-size:13px;fill:var(--ink)}
+svg .r{fill:var(--red)}svg .b{fill:var(--blue)}svg .m{fill:var(--mute)}svg .g{fill:var(--grn)}svg .a{fill:var(--amb)}
+svg .big{font-size:16px;font-weight:700}
+svg .ln{stroke:var(--ink);stroke-width:1.6;fill:none}
+svg .ax{stroke:var(--mute);stroke-width:1.2;fill:none}
+svg .aux{stroke:var(--mute);stroke-width:1.3;stroke-dasharray:5 4;fill:none}
+svg .cr{stroke:var(--red);stroke-width:2.6;fill:none}
+svg .cb{stroke:var(--blue);stroke-width:2.6;fill:none}
+svg .ck{stroke:var(--ink);stroke-width:2.6;fill:none}
+svg .arR{stroke:var(--red);stroke-width:2.2;fill:none;marker-end:url(#mR)}
+svg .arB{stroke:var(--blue);stroke-width:2.2;fill:none;marker-end:url(#mB)}
+svg .arK{stroke:var(--ink);stroke-width:1.6;fill:none;marker-end:url(#mK)}
+svg .fr{fill:var(--rs);stroke:var(--red);stroke-width:1.5}
+svg .fb{fill:var(--bs);stroke:var(--blue);stroke-width:1.5}
+svg .fh{fill:var(--hl);stroke:none}
+svg .fk{fill:var(--raised);stroke:var(--line);stroke-width:1.4}
+svg .band-p{fill:color-mix(in srgb,#d6338a 20%,transparent)}
+svg .band-o{fill:color-mix(in srgb,var(--amb) 24%,transparent)}
+.txt h4{display:flex;align-items:baseline;gap:9px;margin:0 0 8px;font:700 12px var(--sans);letter-spacing:.06em;color:var(--ink)}
+.txt h4::before{content:"";width:14px;height:1px;background:var(--gold);align-self:center}
+.txt h4:not(:first-child){margin-top:20px}
+.pt{padding-left:1.4em;margin:0;font:15px/1.95 var(--serif-ja);letter-spacing:.02em}
+.pt li{margin:3px 0}
+.pt b{font-weight:700;text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:4px}
+.eq{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:10px 14px;font:600 16px/1.8 var(--serif-ja)}
+.eq small{display:block;color:var(--mute);font:400 12px/1.7 var(--sans);margin-top:4px}
+.why{margin:0;font:15px/2 var(--serif-ja);letter-spacing:.03em;color:var(--ink)}
+.trap{margin:18px 0 0;padding:12px 0 0;border-top:1px solid var(--mute);font-size:13px;line-height:1.85;color:var(--sub)}
+.trap::before{content:"ひっかけ注意";display:block;font:700 12px var(--sans);letter-spacing:.06em;color:var(--red);margin-bottom:4px}
+table{border-collapse:collapse;width:100%;font-size:13px;margin:10px 0 0;border:1px solid var(--line)}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line);border-right:1px solid var(--line)}
+th{background:var(--raised);font-weight:700}
+td:last-child,th:last-child{border-right:0}
+.ex{margin-top:22px;border-top:1px solid var(--line);padding-top:16px}
+.ex h4{display:flex;align-items:baseline;gap:9px;margin:14px 0 6px;font:700 12px var(--sans);letter-spacing:.06em}
+.ex h4:first-child{margin-top:0}
+.ex h4::before{content:"";width:14px;height:1px;background:var(--gold);align-self:center}
+.pr{background:var(--raised);border:1px solid var(--line);border-radius:7px;margin:8px 0}
+.pr>summary{display:flex;gap:12px;align-items:baseline;padding:11px 14px;min-height:44px;cursor:pointer;font-size:14px;line-height:1.75;list-style:none}
+.pr>summary::-webkit-details-marker{display:none}
+.pr>summary::after{content:"答え";margin-left:auto;flex:none;font:11px var(--mono);color:var(--gold);border:1px solid var(--line);border-radius:4px;padding:1px 7px}
+.pr[open]>summary::after{content:"閉じる"}
+.pr .k{flex:none;font:11px var(--mono);color:var(--mute)}
+.ans{padding:4px 16px 12px;border-top:1px solid var(--line);font:14px/1.95 var(--serif-ja)}
+.ans p{margin:.5em 0}
+.res{background:var(--hl);color:var(--ink);padding:0 6px;border-radius:3px;font-weight:700;white-space:nowrap}
+.hide{display:none!important}
+.lead{font-size:14px;color:var(--sub);max-width:680px;margin:10px 0 0}
+.chipkey{display:flex;flex-wrap:wrap;gap:6px 16px;margin:12px 0 0;font-size:12px;color:var(--mute)}
+.chipkey span{display:inline-flex;align-items:center;gap:6px}
+.roots{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:14px}
+.root{background:var(--surface);border:1px solid var(--line);border-radius:5px;padding:18px 18px 14px;scroll-margin-top:80px;display:flex;flex-direction:column}
+.root .rh{display:flex;align-items:baseline;gap:12px}
+.root .L{font:400 40px/1 var(--serif-en);color:var(--gold)}
+.root h3{font:600 18px/1.5 var(--serif-ja);letter-spacing:.03em}
+.root .rg{margin:10px 0;border-left:2px solid var(--ink);padding:2px 0 2px 12px;font:600 15px/1.8 var(--serif-ja)}
+.root svg{margin:4px 0 8px;background:var(--figbg);border:1px solid var(--line);border-radius:6px;padding:8px}
+.root p{margin:0;font:14px/1.95 var(--serif-ja);color:var(--ink)}
+.root .ru{margin-top:auto;padding-top:10px;font:12px var(--sans);color:var(--mute)}
+.ru a,.uses a{font:12px var(--mono);color:var(--gold);text-decoration:none;border:1px solid var(--line);border-radius:4px;padding:1px 7px;margin-left:4px;display:inline-block;min-height:24px}
+.uses{margin:10px 0 0;font-size:12px;color:var(--mute)}
+.scene{margin:0 0 22px;padding:14px 16px 12px}
+.scene .kick{margin:0 0 10px;font:700 11px var(--sans);letter-spacing:.1em;color:var(--gold)}
+.stages{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px 22px}
+.st{position:relative;text-align:center}
+.st svg{max-width:230px;margin:0 auto}
+.stl{line-height:1.45;margin-bottom:4px}
+.stl b{display:block;font:600 14px var(--serif-ja)}
+.stl small{display:block;font-size:12px;color:var(--mute);min-height:1.45em}
+.stc{font-size:12px;color:var(--sub);margin-top:2px}
+@media(min-width:760px){.st:not(:last-child)::after{content:"→";position:absolute;right:-17px;top:52%;color:var(--mute);font-size:14px}}
+.scene figcaption{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.scene .snote{margin:8px 0 0;font-size:12px;color:var(--mute)}
+svg .fs{fill:none;stroke:var(--mute);stroke-width:1.2;stroke-dasharray:3 3}
+svg .fx{fill:var(--figbg);stroke:var(--gold);stroke-width:1.4}
+svg .gd{fill:var(--gold)}
+svg .bk{fill:none;stroke:var(--sub);stroke-width:2;stroke-linejoin:round}
+svg .lq{fill:color-mix(in srgb,var(--blue) 9%,transparent)}
+svg .tk{font-size:12.5px;font-weight:600}
+body.quick .scene,body.quick .roots .root>p:not(.rg),body.quick .root svg{display:none}
+
+body.quick .body .dg,body.quick .why,body.quick .trap,body.quick .ex,body.quick .eqh,body.quick .eq,body.quick .whyh,body.quick table{display:none}
+body.quick .body{grid-template-columns:minmax(0,1fr)}
+.footer{border-top:1px solid var(--line);margin-top:45px;padding-top:20px;font-size:12px;color:var(--mute)}
+.footer p{max-width:60em}
+.nav-bottom{display:flex;justify-content:space-between;gap:12px;margin-top:30px}
+.nav-bottom a{padding:10px 14px;border:1px solid var(--line);border-radius:7px;font-size:13px;text-decoration:none}
+@media(max-width:1000px){.body{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:850px){:root{--top:58px}.layout{display:block}.main{padding:26px 16px 60px}
+.side{position:fixed;z-index:15;top:var(--top);left:0;width:min(320px,86vw);height:calc(100dvh - var(--top));background:var(--bg);transform:translateX(-105%);transition:transform .2s}
+.menu-open .side{transform:none}.menu-open .overlay{display:block;position:fixed;inset:var(--top) 0 0;background:#0009;z-index:14}
+#menu{display:inline-block}header.top{padding:0 12px;gap:8px}.brand small{display:none}
+.sit{padding:18px 15px}.sh{flex-wrap:wrap}.sh h3{font-size:20px}.got{margin-left:auto}
+.cuelist{grid-template-columns:minmax(0,1fr)}.cuelist li:nth-last-child(-n+1){border-bottom:0}
+.hero h1{font-size:clamp(46px,12vw,64px)}.hero .jp{font-size:18px}}
+@media(max-width:560px){.brand{font-size:13px}.brand .tx{display:none}#q{width:min(40vw,150px)}.map{grid-template-columns:repeat(2,minmax(0,1fr))}.tile{padding:10px}.tile small{display:none}.tile b{font-size:14px}}
+@media print{:root{--bg:#fff;--surface:#fff;--ink:#111}header.top,.side,.map,.finder,.got,.overlay{display:none!important}.layout{display:block}.sit{break-inside:avoid}}
+
+svg .fe{fill:color-mix(in srgb,var(--amb) 16%,var(--figbg));stroke:var(--amb);stroke-width:1.5}
+svg .pl{fill:var(--raised);stroke:var(--sub);stroke-width:1.4}
+svg .dep{fill:#b87333;stroke:none}
+svg .arA{stroke:var(--amb);stroke-width:2.2;fill:none;marker-end:url(#mA)}
+.sbox{border:1px solid var(--line);border-radius:6px;background:var(--bg);padding:12px 10px;font:600 15px/1.9 var(--serif-ja);min-height:96px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:2px}
+.sbox small{font:400 12px/1.6 var(--sans);color:var(--mute)}
+.sbox .hl{background:var(--hl);border-radius:3px;padding:0 3px}
+.body.one{grid-template-columns:minmax(0,1fr)}
+.halfs td{font-family:var(--serif-ja)}
+.st.wide svg{max-width:560px}
+svg .wire{stroke:var(--sub);stroke-width:1.8;fill:none}
+svg .bat{stroke:var(--ink);stroke-width:2.4}
+</style>
+<script>try{var t=localStorage.getItem("pattern-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<marker id="mR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--red)"/></marker>
+<marker id="mB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--blue)"/></marker>
+<marker id="mK" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--ink)"/></marker>
+<marker id="mA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--amb)"/></marker>
+</defs></svg>
+<header class="top"><button class="tbtn" id="menu" type="button" aria-controls="side" aria-expanded="false" aria-label="パターンの目次">☰</button><a class="brand" href="#top"><span class="logo">P</span><span class="tx">PHYSICS</span> <small>PATTERNS / 気体と熱</small></a>
+<div class="tools"><input id="q" type="search" placeholder="言葉で探す" aria-label="パターンを言葉で探す"><button id="quick" class="tbtn" type="button" aria-pressed="false">合言葉だけ</button><button id="theme" class="tbtn" type="button" aria-label="明るい表示と暗い表示を切り替える">明るく</button></div></header>
+<div class="overlay" id="ov"></div>
+<div class="layout">
+<nav class="side" id="side" aria-label="パターンの目次"><a href="#top">INDEX / パターン一覧</a><div class="grp">根本原理</div><a href="#rA"><span class="num">A</span><span>気体の状態は pV ＝ nRT</span></a><a href="#rB"><span class="num">B</span><span>入った熱 ＝ 内部エネルギーの増加 ＋ した仕事</span></a><a href="#rC"><span class="num">C</span><span>仕事は p-V グラフの面積</span></a><div class="grp">パターン</div><div id="sidelist"></div><div class="grp">ほかの資料</div><a href="./index.html"><span class="num">≡</span><span>物理パターン図鑑の目次<small>単元の一覧</small></span></a><a href="../physics-notes/"><span class="num">REF</span><span>高校物理ノート<small>要点と項目の辞書</small></span></a><a href="./circ.html"><span class="num">←</span><span>パターン図鑑 円運動・単振動<small>前の単元</small></span></a></nav>
+<main class="main" id="top">
+<div class="crumbs"><span>物理</span><span>/</span><span>熱</span><span>/</span><span>気体と熱</span></div>
+<section class="hero"><div class="eyebrow">PATTERN BOOK / GAS &amp; HEAT</div><h1>Patterns.</h1><div class="jp">気体と熱を、パターンで解く。</div>
+<p>気体と熱の問題は、ほぼ 7 つのパターンでできています。どれも「pV ＝ nRT」「Q ＝ ΔU ＋ W」「仕事は p-V グラフの面積」の 3 つで説明がつきます。W が「気体がした仕事」か「された仕事」かで符号が変わるので、そこだけ最初に確かめてください。</p>
+<div class="stats"><span><b>03</b>原理</span><span><b>07</b>パターン</span><span><b>14</b>問</span></div>
+<p class="legend"><span class="r">赤</span><span class="m">熱・分子・断熱</span><span class="b">青</span><span class="m">気体・等温・変化の向き</span><span class="a">黄</span><span class="m">仕事（面積）</span></p></section>
+<div class="group-head" id="roots"><h2>根本原理</h2><span>3 PRINCIPLES</span></div><p class="lead">7 つのパターンは、どれもこの 3 つから出てきます。気体の問題は、各過程の Q・ΔU・W を表にして、どれが 0 になるかを先に書き込むのが近道です。</p><div class="roots"><section class="root" id="rA"><div class="rh"><span class="L">A</span><h3>気体の状態は pV ＝ nRT</h3></div>
+<p class="rg">圧力 <i class="v">p</i>・体積 <i class="v">V</i>・絶対温度 <i class="v">T</i>・物質量 <i class="v">n</i> は、いつも <i class="v">p</i><i class="v">V</i> ＝ <i class="v">n</i><i class="v">R</i><i class="v">T</i> でつながる。</p>
+<svg class="d" viewBox="0 0 300 146" role="img" aria-label="気体の状態方程式"><rect x="60" y="30" width="120" height="100" rx="4" class="fs"/><circle cx="92.7" cy="83.7" r="3" class="fr" style="opacity:.7"/><path class="aux" d="M92.7 83.7l-6.8 7.3"/><circle cx="130.8" cy="90.6" r="3" class="fr" style="opacity:.7"/><path class="aux" d="M130.8 90.6l9.2 4.0"/><circle cx="69.4" cy="108.3" r="3" class="fr" style="opacity:.7"/><path class="aux" d="M69.4 108.3l-0.6 10.0"/><circle cx="92.4" cy="121.6" r="3" class="fr" style="opacity:.7"/><path class="aux" d="M92.4 121.6l-9.8 1.9"/><circle cx="155.0" cy="78.0" r="3" class="fr" style="opacity:.7"/><path class="aux" d="M155.0 78.0l-6.4 -7.7"/><circle cx="83.7" cy="91.3" r="3" class="fr" style="opacity:.7"/><path class="aux" d="M83.7 91.3l6.7 -7.4"/><circle cx="122.4" cy="100.3" r="3" class="fr" style="opacity:.7"/><path class="aux" d="M122.4 100.3l-4.8 -8.8"/><circle cx="74.7" cy="101.7" r="3" class="fr" style="opacity:.7"/><path class="aux" d="M74.7 101.7l-8.4 -5.4"/><circle cx="99.3" cy="40.6" r="3" class="fr" style="opacity:.7"/><path class="aux" d="M99.3 40.6l6.6 -7.5"/><circle cx="117.2" cy="98.4" r="3" class="fr" style="opacity:.7"/><path class="aux" d="M117.2 98.4l7.2 -6.9"/><circle cx="142.3" cy="115.4" r="3" class="fr" style="opacity:.7"/><path class="aux" d="M142.3 115.4l-7.9 6.1"/><circle cx="151.3" cy="75.3" r="3" class="fr" style="opacity:.7"/><path class="aux" d="M151.3 75.3l9.2 -4.0"/><text x="230" y="56" text-anchor="middle" class="r" style="font-size:11px">p 圧力</text><text x="230" y="80" text-anchor="middle" class="b" style="font-size:11px">V 体積</text><text x="230" y="104" text-anchor="middle" class="a" style="font-size:11px">T 温度</text><text x="150" y="18" text-anchor="middle" class="tk" style="font-size:12px">pV ＝ nRT（n はモル数、R ＝ 8.3）</text></svg>
+<p>圧力は、分子が壁にぶつかる勢いと回数から生まれ、温度は分子の運動エネルギーの平均を表す。気体が閉じこめられて <i class="v">n</i> が変わらなければ <i class="v">p</i><i class="v">V</i>/<i class="v">T</i> は一定（ボイル・シャルルの法則）。温度は必ず K（セ氏 ＋ 273）で入れる。ピストンで閉じた気体の圧力は、ピストンの力のつりあいから決まる。</p>
+<p class="ru">使うパターン <a href="#p02">02</a> <a href="#p03">03</a> <a href="#p04">04</a></p></section><section class="root" id="rB"><div class="rh"><span class="L">B</span><h3>入った熱 ＝ 内部エネルギーの増加 ＋ した仕事</h3></div>
+<p class="rg">気体に入った熱 <i class="v">Q</i> は、内部エネルギーを Δ<i class="v">U</i> 増やし、残りは外へ仕事 <i class="v">W</i> として出る。<i class="v">Q</i> ＝ Δ<i class="v">U</i> ＋ <i class="v">W</i>。</p>
+<svg class="d" viewBox="0 0 300 160" role="img" aria-label="熱力学第一法則"><path class="ax" d="M110 20V130H190V20"/><rect x="111" y="50" width="78" height="10" class="fk"/><rect x="112" y="60" width="76" height="68" class="fb" style="opacity:.25"/><text x="150.0" y="98.0" text-anchor="middle" class="m" style="font-size:11px">ΔU</text><path class="arR" d="M60.0 110.0L108.0 110.0"/><text x="106.0" y="126.0" text-anchor="middle" class="r" style="font-size:11px">Q（入る熱）</text><path class="arA" d="M150.0 48.0L150.0 14.0"/><text x="158.0" y="22.0" text-anchor="start" class="a" style="font-size:11px">W（した仕事）</text><text x="150" y="150" text-anchor="middle" class="tk" style="font-size:13px">Q ＝ ΔU ＋ W</text></svg>
+<p>単原子分子の理想気体では Δ<i class="v">U</i> ＝ (3/2)<i class="v">n</i><i class="v">R</i>Δ<i class="v">T</i>。内部エネルギーは温度だけで決まる。定積なら <i class="v">W</i> ＝ 0、等温なら Δ<i class="v">U</i> ＝ 0、断熱なら <i class="v">Q</i> ＝ 0 と、どれか 1 つが消えるのが各変化の特徴。熱量の計算そのもの（比熱、熱平衡）もエネルギー保存。</p>
+<p class="ru">使うパターン <a href="#p01">01</a> <a href="#p04">04</a> <a href="#p05">05</a> <a href="#p06">06</a> <a href="#p07">07</a></p></section><section class="root" id="rC"><div class="rh"><span class="L">C</span><h3>仕事は p-V グラフの面積</h3></div>
+<p class="rg">気体が外にする仕事は、p-V グラフで変化の線と V 軸の間の面積。定圧なら <i class="v">W</i> ＝ <i class="v">p</i>Δ<i class="v">V</i>。</p>
+<svg class="d" viewBox="0 0 300 156" role="img" aria-label="仕事は p-V グラフの面積"><path class="ax" d="M40 134V14M36 130H276"/><text x="272" y="146" text-anchor="middle" class="m" style="font-size:11px">V</text><text x="30" y="20" text-anchor="middle" class="m" style="font-size:11px">p</text><path class="fe" d="M97.0 130.0L97.0 60.0L211.0 60.0L211.0 130.0Z" style="opacity:.8"/><path class="arB" d="M97.0 60.0L211.0 60.0" style="fill:none"/><text x="154" y="99" text-anchor="middle" class="a" style="font-size:12px">面積 ＝ W</text><text x="154" y="52" text-anchor="middle" class="b" style="font-size:10px">体積が増える向き</text><text x="160" y="14" text-anchor="middle" class="tk" style="font-size:11px">膨張なら ＋、圧縮なら −</text></svg>
+<p>ピストンを押す力 <i class="v">p</i><i class="v">S</i> × 動いた距離 Δ<i class="v">x</i> ＝ <i class="v">p</i> × Δ<i class="v">V</i> なので、仕事の定義（力 × 距離）そのもの。圧力が変わるときは面積で数える。1 周してもとにもどるサイクルでは、囲まれた面積が 1 周の正味の仕事になる。</p>
+<p class="ru">使うパターン <a href="#p05">05</a> <a href="#p06">06</a> <a href="#p07">07</a></p></section></div>
+<div class="group-head"><h2>パターン一覧</h2><span>07 PATTERNS</span></div>
+<nav class="map" id="map" aria-label="パターンの一覧"></nav>
+<div class="group-head"><h2>問題文の言葉から引く</h2><span>CUE → PATTERN</span></div>
+<section class="finder" aria-label="問題文の言葉から引く"><ul class="cuelist"><li><q>混ぜる・比熱</q><a href="#p01">→ 01</a></li><li><q>圧力・体積・温度</q><a href="#p02">→ 02</a></li><li><q>ピストン・大気圧</q><a href="#p03">→ 03</a></li><li><q>体積一定で加熱</q><a href="#p04">→ 04</a></li><li><q>圧力一定で膨張</q><a href="#p05">→ 05</a></li><li><q>温度一定・熱の出入りなし</q><a href="#p06">→ 06</a></li><li><q>サイクル・効率</q><a href="#p07">→ 07</a></li></ul></section>
+<p class="cnt" id="cnt" role="status"></p>
+<div class="sechead"><h2>気体と熱</h2><p>Q・ΔU・W のうち、0 になるものを先に決める。</p></div>
+<section class="sit" id="p01" data-k="熱量 比熱 熱容量 熱平衡 Q=mcΔT 混ぜる"><div class="sh"><span class="n">PATTERN 01</span><div><h3>熱量と熱平衡</h3><p class="cue">合図：「○ ℃ の水と ○ ℃ の水を混ぜる」「比熱」「熱容量」「何 J の熱が必要か」</p><p class="gist"><b>Q ＝ mcΔT。高温側が出した熱 ＝ 低温側が得た熱</b></p><p class="uses">使う原理<a href="#rB">B 入った熱 ＝ 内部エネルギーの増加 ＋ した仕事</a></p></div><label class="got"><input type="checkbox" data-id="p01">覚えた</label></div><figure class="dg scene"><p class="kick">気体の図で起きていること</p><div class="stages"><div class="st wide"><div class="stl"><b>混ぜる前</b><small>80 ℃ の水 100 g と 20 ℃ の水 200 g</small></div><svg class="d" viewBox="0 0 280 136" role="img" aria-label="混ぜる前 80 ℃ の水 100 g と 20 ℃ の水 200 g"><path class="ax" d="M40 30V110H100V30"/><rect x="42" y="58.0" width="56" height="50.0" class="fr" style="opacity:.5"/><text x="70.0" y="126" text-anchor="middle" class="m" style="font-size:10px">100 g 80 ℃</text><path class="ax" d="M170 30V110H250V30"/><rect x="172" y="58.0" width="76" height="50.0" class="fb" style="opacity:.5"/><text x="210.0" y="126" text-anchor="middle" class="m" style="font-size:10px">200 g 20 ℃</text><path class="arR" d="M104.0 70.0L164.0 70.0"/><text x="164.0" y="62.0" text-anchor="middle" class="r" style="font-size:11px">熱</text></svg><div class="stc">外への熱の出入りはないとする</div></div><div class="st"><div class="stl"><b>出た熱 ＝ 入った熱</b><small></small></div><div class="sbox">100 × c × (80 − t) ＝ 200 × c × (t − 20)<small>t ＝ <span class="hl">40 ℃</span></small></div><div class="stc"></div></div></div><figcaption><p class="why">熱は高温から低温へ移り、同じ温度になったところで止まる（熱平衡）。外へ逃げなければ、高温側が失った熱と低温側が得た熱は等しい（原理 B のエネルギー保存）。比熱 c は両辺で消える。</p></figcaption></figure><div class="body one"><div class="txt"><h4>解き方の型</h4><ol class="pt"><li>最終の温度を t とおく</li><li>高温側：出した熱 ＝ mc(高温 − t)</li><li>低温側：得た熱 ＝ mc(t − 低温)</li><li>等しいとおく</li></ol><h4 class="eqh">立てる式</h4><div class="eq">Q ＝ m c ΔT<small></small></div><p class="trap">ΔT は温度の差なので ℃ でも K でも同じ数。</p></div></div><div class="ex"><h4>例題</h4><details class="pr"><summary><span class="k">例1</span><span>80 ℃ の水 100 g と 20 ℃ の水 200 g を混ぜた。温度は。</span></summary><div class="ans"><p><span class="res">40 ℃</span></p></div></details><h4>確認問題</h4><details class="pr"><summary><span class="k">問</span><span>比熱 4.2 J/(g·K) の水 500 g を 10 K 上げる熱量は。</span></summary><div class="ans"><p><span class="res">2.1 × 10⁴ J</span></p></div></details></div></section><section class="sit" id="p02" data-k="ボイル シャルル 状態方程式 pV=nRT 絶対温度 物質量"><div class="sh"><span class="n">PATTERN 02</span><div><h3>ボイル・シャルルと状態方程式</h3><p class="cue">合図：「圧力 ○、体積 ○、温度 ○ の気体を …」「物質量を求めよ」</p><p class="gist"><b>閉じた気体なら pV/T 一定。物質量なら pV ＝ nRT</b></p><p class="uses">使う原理<a href="#rA">A 気体の状態は pV ＝ nRT</a></p></div><label class="got"><input type="checkbox" data-id="p02">覚えた</label></div><figure class="dg scene"><p class="kick">気体の図で起きていること</p><div class="stages"><div class="st"><div class="stl"><b>前と後</b><small>1.0 × 10⁵ Pa、2.0 L、27 ℃ → 1.0 L、177 ℃</small></div><div class="sbox">p₁V₁/T₁ ＝ p₂V₂/T₂<br>1.0 × 10⁵ × 2.0 / 300 ＝ p × 1.0 / 450</div><div class="stc"></div></div><div class="st"><div class="stl"><b>答え</b><small></small></div><div class="sbox">p ＝ <span class="hl">3.0 × 10⁵ Pa</span><small>温度は 273 を足して K に</small></div><div class="stc"></div></div></div><figcaption><p class="why">閉じこめた気体なら n が一定なので pV/T が変わらない（原理 A）。体積が半分で圧力 2 倍、温度が 1.5 倍でさらに 1.5 倍。体積の単位は両辺そろっていれば L のままでよいが、温度は K でないと比が合わない。</p></figcaption></figure><div class="body one"><div class="txt"><h4>解き方の型</h4><ol class="pt"><li>温度を K に直す</li><li>閉じた気体なら p₁V₁/T₁ ＝ p₂V₂/T₂</li><li>n や R が要るなら pV ＝ nRT（単位は Pa、m³）</li></ol><h4 class="eqh">立てる式</h4><div class="eq">pV ＝ nRT<small></small></div><p class="trap">℃ のまま入れない。27 ℃ は 300 K。</p></div></div><div class="ex"><h4>例題</h4><details class="pr"><summary><span class="k">例1</span><span>1.0 × 10⁵ Pa、2.0 L、27 ℃ の気体を 1.0 L、177 ℃ にした。圧力は。</span></summary><div class="ans"><p><span class="res">3.0 × 10⁵ Pa</span></p></div></details><h4>確認問題</h4><details class="pr"><summary><span class="k">問</span><span>1.0 × 10⁵ Pa、2.49 × 10⁻² m³、300 K の気体の物質量は（R ＝ 8.3）。</span></summary><div class="ans"><p><span class="res">1.0 mol</span></p></div></details></div></section><section class="sit" id="p03" data-k="ピストン 大気圧 つりあい 定圧 断面積 おもり"><div class="sh"><span class="n">PATTERN 03</span><div><h3>ピストンで閉じた気体</h3><p class="cue">合図：「なめらかに動くピストン」「大気圧 p₀」「おもりをのせる」</p><p class="gist"><b>ピストンの力のつりあいで圧力が決まる。自由に動けば定圧</b></p><p class="uses">使う原理<a href="#rA">A 気体の状態は pV ＝ nRT</a></p></div><label class="got"><input type="checkbox" data-id="p03">覚えた</label></div><figure class="dg scene"><p class="kick">気体の図で起きていること</p><div class="stages"><div class="st wide"><div class="stl"><b>ピストンの力</b><small>鉛直な容器、ピストン 2.0 kg、断面積 1.0 × 10⁻³ m²</small></div><svg class="d" viewBox="0 0 280 146" role="img" aria-label="ピストンの力 鉛直な容器、ピストン 2.0 kg、断面積 1.0 × 10⁻³ m²"><path class="ax" d="M110 20V130H180V20"/><rect x="111" y="50" width="68" height="10" class="fk"/><rect x="112" y="60" width="66" height="68" class="fb" style="opacity:.25"/><path class="arR" d="M145.0 20.0L145.0 46.0"/><text x="153.0" y="36.0" text-anchor="start" class="r" style="font-size:11px">p₀S</text><path class="arR" d="M128.0 54.0L128.0 84.0"/><text x="122.0" y="84.0" text-anchor="end" class="r" style="font-size:11px">mg</text><path class="arB" d="M162.0 84.0L162.0 62.0"/><text x="170.0" y="70.0" text-anchor="start" class="b" style="font-size:11px">pS</text><text x="240" y="60" text-anchor="middle" class="m" style="font-size:11px">大気</text><text x="145" y="110" text-anchor="middle" class="m" style="font-size:11px">気体</text></svg><div class="stc">ピストンが静止</div></div><div class="st"><div class="stl"><b>つりあい</b><small></small></div><div class="sbox">pS ＝ p₀S ＋ mg<br>p ＝ 1.0 × 10⁵ ＋ 19.6 / 10⁻³<small>＝ 1.196 × 10⁵ ≒ <span class="hl">1.2 × 10⁵ Pa</span></small></div><div class="stc"></div></div></div><figcaption><p class="why">気体の圧力は、ピストンのつりあいで決まる。ピストンには大気が上から p₀S、重力 mg、気体が下から pS（原理 A の圧力を、力学の力に直す）。ピストンが自由に動けて質量が変わらなければ、加熱しても圧力は一定（定圧変化）。</p></figcaption></figure><div class="body one"><div class="txt"><h4>解き方の型</h4><ol class="pt"><li>ピストンに働く力を描く（大気、重力、気体）</li><li>つりあいから気体の圧力 p</li><li>ピストンが自由なら、温めても p は一定</li><li>状態方程式で体積や温度を出す</li></ol><h4 class="eqh">立てる式</h4><div class="eq">pS ＝ p₀S ＋ mg<small></small></div><p class="trap">大気圧を忘れない。圧力 × 面積で力に直す。</p></div></div><div class="ex"><h4>例題</h4><details class="pr"><summary><span class="k">例1</span><span>大気圧 1.0 × 10⁵ Pa、ピストン 2.0 kg、断面積 1.0 × 10⁻³ m²。気体の圧力は。</span></summary><div class="ans"><p><span class="res">約 1.2 × 10⁵ Pa</span></p></div></details><h4>確認問題</h4><details class="pr"><summary><span class="k">問</span><span>このまま 300 K から 360 K に温めると体積は何倍か。</span></summary><div class="ans"><p>定圧なので　→　<span class="res">1.2 倍</span></p></div></details></div></section><section class="sit" id="p04" data-k="熱力学第一法則 内部エネルギー 定積 モル比熱 単原子分子 3/2 nRΔT"><div class="sh"><span class="n">PATTERN 04</span><div><h3>第一法則と定積変化</h3><p class="cue">合図：「体積一定で加熱」「内部エネルギーの変化」「定積モル比熱」</p><p class="gist"><b>ΔU ＝ (3/2)nRΔT（単原子）。定積なら Q ＝ ΔU</b></p><p class="uses">使う原理<a href="#rA">A 気体の状態は pV ＝ nRT</a><a href="#rB">B 入った熱 ＝ 内部エネルギーの増加 ＋ した仕事</a></p></div><label class="got"><input type="checkbox" data-id="p04">覚えた</label></div><figure class="dg scene"><p class="kick">気体の図で起きていること</p><div class="stages"><div class="st"><div class="stl"><b>定積で温める</b><small>単原子分子 1 mol、体積一定で 10 K 上昇</small></div><div class="sbox">W ＝ 0（体積が変わらない）<br>Q ＝ ΔU ＝ (3/2) × 8.3 × 10</div><div class="stc"></div></div><div class="st"><div class="stl"><b>答え</b><small></small></div><div class="sbox">Q ≒ <span class="hl">1.2 × 10² J</span><small>定圧なら W ＝ RΔT ＝ 83 J が加わる</small></div><div class="stc"></div></div></div><figcaption><p class="why">体積が変わらなければ気体は仕事をしないので、入った熱はすべて内部エネルギーになる（原理 B）。定圧で同じだけ温度を上げると、膨張して仕事もするので、その分多くの熱がいる。これがモル比熱 (3/2)R と (5/2)R の差 R。</p></figcaption></figure><div class="body one"><div class="txt"><h4>解き方の型</h4><ol class="pt"><li>ΔU ＝ (3/2)nRΔT（単原子分子）</li><li>定積なら W ＝ 0</li><li>Q ＝ ΔU ＋ W</li></ol><h4 class="eqh">立てる式</h4><div class="eq">Q ＝ ΔU ＋ W、ΔU ＝ (3/2)nRΔT<small></small></div><p class="trap">W は「気体がした仕事」。された仕事と符号が逆。</p></div></div><div class="ex"><h4>例題</h4><details class="pr"><summary><span class="k">例1</span><span>単原子分子 1 mol を体積一定で 10 K 上げる熱量は。</span></summary><div class="ans"><p><span class="res">約 1.2 × 10² J</span></p></div></details><h4>確認問題</h4><details class="pr"><summary><span class="k">問</span><span>同じ気体を圧力一定で 10 K 上げる熱量は。</span></summary><div class="ans"><p>(5/2) × 8.3 × 10　→　<span class="res">約 2.1 × 10² J</span></p></div></details></div></section><section class="sit" id="p05" data-k="定圧 仕事 pΔV 膨張 定圧モル比熱 5/2"><div class="sh"><span class="n">PATTERN 05</span><div><h3>定圧変化と仕事</h3><p class="cue">合図：「圧力一定で膨張」「気体がした仕事」「なめらかなピストンでゆっくり加熱」</p><p class="gist"><b>仕事は長方形の面積 pΔV。熱は ΔU ＋ W</b></p><p class="uses">使う原理<a href="#rB">B 入った熱 ＝ 内部エネルギーの増加 ＋ した仕事</a><a href="#rC">C 仕事は p-V グラフの面積</a></p></div><label class="got"><input type="checkbox" data-id="p05">覚えた</label></div><figure class="dg scene"><p class="kick">気体の図で起きていること</p><div class="stages"><div class="st wide"><div class="stl"><b>p-V グラフ</b><small>1.0 × 10⁵ Pa 一定で 2.0 → 5.0 × 10⁻³ m³</small></div><svg class="d" viewBox="0 0 300 156" role="img" aria-label="p-V グラフ 1.0 × 10⁵ Pa 一定で 2.0 → 5.0 × 10⁻³ m³"><path class="ax" d="M40 134V14M36 130H276"/><text x="272" y="146" text-anchor="middle" class="m" style="font-size:11px">V</text><text x="30" y="20" text-anchor="middle" class="m" style="font-size:11px">p</text><path class="fe" d="M116.0 130.0L116.0 95.0L230.0 95.0L230.0 130.0Z" style="opacity:.8"/><path class="arB" d="M116.0 95.0L230.0 95.0" style="fill:none"/><text x="116" y="146" text-anchor="middle" class="m" style="font-size:10px">2.0</text><text x="230" y="146" text-anchor="middle" class="m" style="font-size:10px">5.0</text><text x="32" y="99" text-anchor="end" class="m" style="font-size:10px">1.0</text><text x="173.0" y="116.5" text-anchor="middle" class="a" style="font-size:12px">W</text></svg><div class="stc">横に伸びる線の下の長方形</div></div><div class="st"><div class="stl"><b>仕事と熱</b><small>単原子分子</small></div><div class="sbox">W ＝ pΔV ＝ <span class="hl">300 J</span><br>ΔU ＝ (3/2)pΔV ＝ 450 J<small>Q ＝ 450 ＋ 300 ＝ 750 J</small></div><div class="stc"></div></div></div><figcaption><p class="why">定圧なら仕事は長方形の面積 pΔV（原理 C）。単原子分子では ΔU ＝ (3/2)nRΔT ＝ (3/2)pΔV と書けるので、熱は Q ＝ (5/2)pΔV（原理 B）。</p></figcaption></figure><div class="body one"><div class="txt"><h4>解き方の型</h4><ol class="pt"><li>W ＝ pΔV（＝ nRΔT）</li><li>ΔU ＝ (3/2)nRΔT ＝ (3/2)pΔV（単原子）</li><li>Q ＝ ΔU ＋ W ＝ (5/2)pΔV</li></ol><h4 class="eqh">立てる式</h4><div class="eq">W ＝ pΔV<small></small></div><p class="trap">体積の単位は m³。L なら 10⁻³ を掛ける。</p></div></div><div class="ex"><h4>例題</h4><details class="pr"><summary><span class="k">例1</span><span>1.0 × 10⁵ Pa 一定で 2.0 × 10⁻³ から 5.0 × 10⁻³ m³ に膨張。仕事は。</span></summary><div class="ans"><p><span class="res">300 J</span></p></div></details><h4>確認問題</h4><details class="pr"><summary><span class="k">問</span><span>単原子分子なら、吸収した熱は。</span></summary><div class="ans"><p>450 ＋ 300　→　<span class="res">750 J</span></p></div></details></div></section><section class="sit" id="p06" data-k="等温変化 断熱変化 断熱圧縮 断熱膨張 内部エネルギー 温度上昇"><div class="sh"><span class="n">PATTERN 06</span><div><h3>等温変化・断熱変化</h3><p class="cue">合図：「温度を一定に保ちながら」「熱の出入りがないように」「急に圧縮」</p><p class="gist"><b>等温は Q ＝ W、断熱は ΔU ＝ −W</b></p><p class="uses">使う原理<a href="#rB">B 入った熱 ＝ 内部エネルギーの増加 ＋ した仕事</a><a href="#rC">C 仕事は p-V グラフの面積</a></p></div><label class="got"><input type="checkbox" data-id="p06">覚えた</label></div><figure class="dg scene"><p class="kick">気体の図で起きていること</p><div class="stages"><div class="st wide"><div class="stl"><b>2 つの曲線</b><small>同じ点から膨張</small></div><svg class="d" viewBox="0 0 300 156" role="img" aria-label="2 つの曲線 同じ点から膨張"><path class="ax" d="M40 134V14M36 130H276"/><text x="272" y="146" text-anchor="middle" class="m" style="font-size:11px">V</text><text x="30" y="20" text-anchor="middle" class="m" style="font-size:11px">p</text><path class="cb" d="M78.0 46.0L81.8 53.6L85.6 60.0L89.4 65.4L93.2 70.0L97.0 74.0L100.8 77.5L104.6 80.6L108.4 83.3L112.2 85.8L116.0 88.0L119.8 90.0L123.6 91.8L127.4 93.5L131.2 95.0L135.0 96.4L138.8 97.7L142.6 98.9L146.4 100.0L150.2 101.0L154.0 102.0L157.8 102.9L161.6 103.8L165.4 104.5L169.2 105.3L173.0 106.0L176.8 106.7L180.6 107.3L184.4 107.9L188.2 108.5L192.0 109.0L195.8 109.5L199.6 110.0L203.4 110.5L207.2 110.9L211.0 111.3L214.8 111.7L218.6 112.1L222.4 112.5L226.2 112.9L230.0 113.2" style="fill:none"/><path class="cr" d="M78.0 46.0L80.8 55.5L83.7 63.5L86.6 70.1L89.4 75.8L92.2 80.6L95.1 84.8L97.9 88.4L100.8 91.6L103.7 94.4L106.5 96.9L109.3 99.2L112.2 101.2L115.0 103.0L117.9 104.6L120.8 106.1L123.6 107.4L126.5 108.7L129.3 109.8L132.1 110.8L135.0 111.8L137.9 112.6L140.7 113.4L143.6 114.2L146.4 114.9L149.2 115.5L152.1 116.2L154.9 116.7L157.8 117.3L160.6 117.8L163.5 118.2L166.4 118.7L169.2 119.1L172.1 119.5L174.9 119.8L177.8 120.2L180.6 120.5L183.4 120.8L186.3 121.1L189.2 121.4L192.0 121.7" style="fill:none"/><text x="214.79999999999998" y="103.73913043478261" text-anchor="middle" class="b" style="font-size:11px">等温</text><text x="123.60000000000001" y="125.42775174886023" text-anchor="middle" class="r" style="font-size:11px">断熱</text></svg><div class="stc">断熱のほうが急に下がる</div></div><div class="st"><div class="stl"><b>等温</b><small></small></div><div class="sbox">ΔU ＝ 0 → Q ＝ W<small>150 J の仕事をした → <span class="hl">150 J</span> 吸収</small></div><div class="stc"></div></div><div class="st"><div class="stl"><b>断熱</b><small></small></div><div class="sbox">Q ＝ 0 → ΔU ＝ −W<small>外から 200 J の仕事をされた → ΔU ＝ ＋200 J、温度が上がる</small></div><div class="stc"></div></div></div><figcaption><p class="why">等温では内部エネルギーが変わらないので、吸った熱がそのまま仕事になる。断熱では熱の出入りがないので、仕事の分だけ内部エネルギー（温度）が変わる（原理 B）。断熱膨張では外に仕事をして冷えるので、等温より圧力が大きく下がる。</p></figcaption></figure><div class="body one"><div class="txt"><h4>解き方の型</h4><ol class="pt"><li>等温：ΔU ＝ 0 なので Q ＝ W</li><li>断熱：Q ＝ 0 なので ΔU ＝ −W</li><li>温度変化は ΔU ＝ (3/2)nRΔT から</li><li>断熱圧縮で温まり、断熱膨張で冷える</li></ol><h4 class="eqh">立てる式</h4><div class="eq">等温 Q ＝ W、断熱 ΔU ＝ −W<small></small></div><p class="trap">「された仕事」なら W は負。ΔU ＝ ＋（された仕事）。</p></div></div><div class="ex"><h4>例題</h4><details class="pr"><summary><span class="k">例1</span><span>等温膨張で気体が 150 J の仕事をした。吸収した熱は。</span></summary><div class="ans"><p><span class="res">150 J</span></p></div></details><h4>確認問題</h4><details class="pr"><summary><span class="k">問</span><span>単原子分子 1 mol に、断熱で外から 200 J の仕事をした。温度変化は。</span></summary><div class="ans"><p>200 / (1.5 × 8.3)　→　<span class="res">約 16 K 上昇</span></p></div></details></div></section><section class="sit" id="p07" data-k="サイクル 熱機関 熱効率 正味の仕事 p-Vグラフ 吸収した熱"><div class="sh"><span class="n">PATTERN 07</span><div><h3>サイクルと熱効率</h3><p class="cue">合図：「A → B → C → D → A のサイクル」「熱機関」「熱効率」</p><p class="gist"><b>1 周で ΔU ＝ 0、囲む面積が正味の仕事。効率 ＝ 仕事 ÷ 吸収した熱</b></p><p class="uses">使う原理<a href="#rB">B 入った熱 ＝ 内部エネルギーの増加 ＋ した仕事</a><a href="#rC">C 仕事は p-V グラフの面積</a></p></div><label class="got"><input type="checkbox" data-id="p07">覚えた</label></div><figure class="dg scene"><p class="kick">気体の図で起きていること</p><div class="stages"><div class="st wide"><div class="stl"><b>1 周の面積</b><small>p 1.0 ↔ 2.0 × 10⁵ Pa、V 1.0 ↔ 3.0 × 10⁻³ m³</small></div><svg class="d" viewBox="0 0 300 156" role="img" aria-label="1 周の面積 p 1.0 ↔ 2.0 × 10⁵ Pa、V 1.0 ↔ 3.0 × 10⁻³ m³"><path class="ax" d="M40 134V14M36 130H276"/><text x="272" y="146" text-anchor="middle" class="m" style="font-size:11px">V</text><text x="30" y="20" text-anchor="middle" class="m" style="font-size:11px">p</text><path class="fe" d="M78.0 95.0L154.0 95.0L154.0 60.0L78.0 60.0Z" style="opacity:.8"/><path class="arB" d="M78.0 95.0L78.0 60.0" style="fill:none"/><path class="arB" d="M78.0 60.0L154.0 60.0" style="fill:none"/><path class="arB" d="M154.0 60.0L154.0 95.0" style="fill:none"/><path class="arB" d="M154.0 95.0L78.0 95.0" style="fill:none"/><text x="78" y="146" text-anchor="middle" class="m" style="font-size:10px">1.0</text><text x="154" y="146" text-anchor="middle" class="m" style="font-size:10px">3.0</text><text x="32" y="99" text-anchor="end" class="m" style="font-size:10px">1.0</text><text x="32" y="64" text-anchor="end" class="m" style="font-size:10px">2.0</text><text x="116" y="81.5" text-anchor="middle" class="a" style="font-size:11px">正味の W</text></svg><div class="stc">時計回りなら気体が正味に仕事をする</div></div><div class="st"><div class="stl"><b>仕事と効率</b><small></small></div><div class="sbox">W ＝ 1.0 × 10⁵ × 2.0 × 10⁻³ ＝ <span class="hl">200 J</span><small>吸収した熱が 1000 J なら e ＝ 200/1000 ＝ 20 %</small></div><div class="stc"></div></div></div><figcaption><p class="why">1 周するともとの温度にもどるので ΔU ＝ 0。囲まれた面積が正味の仕事で、それは吸った熱と捨てた熱の差に等しい（原理 B、C）。熱効率は「正味の仕事 ÷ 吸収した熱」で、捨てた熱で割らない。</p></figcaption></figure><div class="body one"><div class="txt"><h4>解き方の型</h4><ol class="pt"><li>各過程で Q、ΔU、W を表にする</li><li>正味の仕事 ＝ 囲む面積</li><li>吸収した熱 ＝ Q が正の過程の合計</li><li>e ＝ 正味の仕事 / 吸収した熱</li></ol><h4 class="eqh">立てる式</h4><div class="eq">e ＝ W / Q吸収<small></small></div><p class="trap">正の Q だけを足して分母にする。差し引きの熱で割らない。</p></div></div><div class="ex"><h4>例題</h4><details class="pr"><summary><span class="k">例1</span><span>p 1.0 ↔ 2.0 × 10⁵ Pa、V 1.0 ↔ 3.0 × 10⁻³ m³ の長方形サイクル。正味の仕事は。</span></summary><div class="ans"><p><span class="res">200 J</span></p></div></details><h4>確認問題</h4><details class="pr"><summary><span class="k">問</span><span>1 周で吸収した熱が 1000 J なら熱効率は。</span></summary><div class="ans"><p><span class="res">20 %</span></p></div></details></div></section>
+<div class="footer"><p>気体定数は R ＝ 8.3 J/(mol·K)、理想気体の単原子分子として扱います。図の目盛りは目安です。</p><p>「覚えた」の印と表示の明暗は、このブラウザにだけ保存されます。</p></div>
+</main></div>
+<script>
+{
+const P=[
+ ["p01","熱量と熱平衡","出た熱 ＝ 入った熱"],
+ ["p02","ボイル・シャルルと状態方程式","pV/T 一定"],
+ ["p03","ピストンで閉じた気体","ピストンのつりあい"],
+ ["p04","第一法則と定積変化","W ＝ 0 なら Q ＝ ΔU"],
+ ["p05","定圧変化と仕事","W ＝ pΔV"],
+ ["p06","等温変化・断熱変化","ΔU ＝ 0 と Q ＝ 0"],
+ ["p07","サイクルと熱効率","囲む面積 ＝ 正味の仕事"]];
+const MINI={
+p01:'<path class="ax" d="M30 20V70H80V20M120 20V70H180V20"/><rect x="32" y="38" width="46" height="30" class="fr" style="opacity:.5"/><rect x="122" y="38" width="56" height="30" class="fb" style="opacity:.5"/>',
+p02:'<rect x="50" y="14" width="80" height="60" rx="3" class="fs"/><circle cx="70" cy="30" r="3" class="fr"/><circle cx="100" cy="50" r="3" class="fr"/><circle cx="116" cy="28" r="3" class="fr"/><circle cx="80" cy="62" r="3" class="fr"/>',
+p03:'<path class="ax" d="M70 10V76H130V10"/><rect x="71" y="30" width="58" height="8" class="fk"/><rect x="72" y="38" width="56" height="36" class="fb" style="opacity:.25"/><path class="arR" d="M100 8V28"/>',
+p04:'<rect x="60" y="14" width="80" height="56" rx="3" class="fb" style="opacity:.3"/><path class="arR" d="M20 50H56"/><path class="ax" d="M60 14H140"/>',
+p05:'<path class="ax" d="M20 74H186M20 74V8"/><rect x="50" y="34" width="90" height="40" class="fe" style="opacity:.8"/><path class="arB" d="M50 34H140"/>',
+p06:'<path class="ax" d="M20 74H186M20 74V8"/><path class="cb" d="M40 14Q60 60 180 66" style="fill:none"/><path class="cr" d="M40 14Q52 66 160 72" style="fill:none"/>',
+p07:'<path class="ax" d="M20 74H186M20 74V8"/><rect x="50" y="22" width="90" height="34" class="fe" style="opacity:.8"/><path class="arB" d="M50 56V22H140V56Z" style="fill:none"/>'};
+const map=document.getElementById('map');
+map.innerHTML=P.map(([id,t,g])=>`<a class="tile" href="#${id}" data-id="${id}"><span class="card-top"><span>${id.slice(1)} / PATTERN</span><span></span></span><svg viewBox="0 0 200 84" aria-hidden="true">${MINI[id]}</svg><b>${t}</b><small>${g}</small></a>`).join('');
+document.getElementById('sidelist').innerHTML=P.map(([id,t])=>`<a href="#${id}" data-id="${id}"><span class="num">${id.slice(1)}</span><span>${t}</span></a>`).join('');
+/* menu */
+const mb=document.getElementById('menu'),ov=document.getElementById('ov');
+const setMenu=o=>{document.body.classList.toggle('menu-open',o);mb.setAttribute('aria-expanded',o)};
+mb.addEventListener('click',()=>setMenu(!document.body.classList.contains('menu-open')));
+ov.addEventListener('click',()=>setMenu(false));
+document.getElementById('side').addEventListener('click',e=>{if(e.target.closest('a'))setMenu(false)});
+/* theme */
+const tb=document.getElementById('theme'),root=document.documentElement;
+const label=()=>{tb.textContent=root.dataset.theme==='light'?'暗く':'明るく'};
+tb.addEventListener('click',()=>{root.dataset.theme=root.dataset.theme==='light'?'dark':'light';try{localStorage.setItem('pattern-theme',root.dataset.theme)}catch(e){}label()});
+label();
+/* current in side */
+const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){document.querySelectorAll('#sidelist a').forEach(a=>a.classList.toggle('cur',a.dataset.id===en.target.id))}})},{rootMargin:'-40% 0px -55% 0px'});
+document.querySelectorAll('.sit').forEach(c=>io.observe(c));
+/* 覚えた */
+let got={};try{got=JSON.parse(localStorage.getItem('phys-pat-gas')||'{}')}catch(e){}
+const sync=()=>{document.querySelectorAll('.tile').forEach(a=>{a.classList.toggle('done',!!got[a.dataset.id]);a.querySelector('.card-top span:last-child').textContent=got[a.dataset.id]?'覚えた':''});document.querySelectorAll('#sidelist a').forEach(a=>a.classList.toggle('done',!!got[a.dataset.id]))};
+document.querySelectorAll('.got input').forEach(c=>{c.checked=!!got[c.dataset.id];c.addEventListener('change',()=>{got[c.dataset.id]=c.checked;try{localStorage.setItem('phys-pat-gas',JSON.stringify(got))}catch(e){}sync()})});
+sync();
+/* 合言葉だけ */
+const qb=document.getElementById('quick');
+qb.addEventListener('click',()=>{const on=qb.getAttribute('aria-pressed')!=='true';qb.setAttribute('aria-pressed',on);document.body.classList.toggle('quick',on)});
+/* 検索 */
+const q=document.getElementById('q'),cnt=document.getElementById('cnt'),cards=[...document.querySelectorAll('.sit')];
+q.addEventListener('input',()=>{const w=q.value.trim().toLowerCase();let n=0;
+ cards.forEach(c=>{const hit=!w||(c.dataset.k+' '+c.textContent).toLowerCase().includes(w);c.classList.toggle('hide',!hit);
+  const tile=map.querySelector(`[data-id="${c.id}"]`);if(tile)tile.classList.toggle('hide',!hit);if(hit)n++});
+ cnt.textContent=w?`「${q.value.trim()}」に当てはまるパターン：${n}`:''});
+}
+
+</script>
+</body>
+</html>
