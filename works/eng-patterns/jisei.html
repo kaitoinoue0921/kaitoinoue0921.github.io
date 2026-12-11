@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#09090b">
+<title>高校英文法 パターン図鑑 時制・完了形</title>
+<meta name="claude:search" content="高校英文法「時制・完了形」を、現在形はいつも・進行形は途中、完了形は基準の時までのつながり、基準がずれると形もずれるという根本原理と時間の線の図から7つのパターンに分けた図鑑。現在形と進行形、過去形と現在完了、for と since、現在完了進行形、過去完了、時・条件の副詞節、未来完了。">
+<style>
+:root{--serif-ja:"Hiragino Mincho ProN","Hiragino Mincho Pro","Yu Mincho","YuMincho","Noto Serif CJK JP","Noto Serif JP",serif;--serif-en:"Baskerville","Times New Roman","Georgia",serif;--sans:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic UI","Yu Gothic","Noto Sans CJK JP",Meiryo,sans-serif;--mono:ui-monospace,SFMono-Regular,Consolas,monospace;--top:64px;--rail:258px;
+color-scheme:dark;--bg:#09090a;--surface:#121213;--raised:#19191c;--line:#303032;--ink:#f4f2ed;--sub:#c8c6c2;--mute:#a6a4a0;--gold:#c2aa86;--figbg:#0e0e12;
+--red:#ec8a80;--blue:#8fbbe3;--grn:#7fd1a4;--amb:#e6b06a;--rs:#2a1b1b;--bs:#16212d;--hl:#4a4224;--soft:#161618;--card:#121213}
+:root[data-theme=light]{color-scheme:light;--bg:#f6f4ef;--surface:#ffffff;--raised:#efece5;--line:#d9d5cc;--ink:#17161a;--sub:#45434a;--mute:#6c6a70;--gold:#8a6d3b;--figbg:#fbfaf7;
+--red:#b4261e;--blue:#1d5a94;--grn:#1e7a4f;--amb:#9a5a00;--rs:#fbecea;--bs:#e8f0f8;--hl:#fff0a6;--soft:#f6f4ef;--card:#ffffff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.85 var(--sans);letter-spacing:.015em;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3,h4{margin:0;line-height:1.4}
+sub,sup{font-size:.7em;line-height:0}
+i.v{font-family:var(--serif-en);font-size:1.08em}
+button,input{font:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+/* top */
+header.top{height:var(--top);position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:14px;padding:0 22px;background:color-mix(in srgb,var(--bg) 94%,transparent);border-bottom:1px solid var(--line);backdrop-filter:blur(16px)}
+.brand{display:flex;align-items:center;gap:11px;font:600 16px var(--serif-en);letter-spacing:.08em;white-space:nowrap;text-decoration:none}
+.logo{width:29px;height:29px;border:1px solid var(--ink);display:grid;place-items:center;font:400 19px var(--serif-en);border-radius:2px}
+.brand small{font:500 10px var(--sans);letter-spacing:.14em;color:var(--mute)}
+.tbtn{min-height:40px;background:var(--surface);border:1px solid var(--line);border-radius:8px;color:var(--sub);padding:6px 12px;font-size:13px;cursor:pointer;white-space:nowrap}
+.tbtn:hover{border-color:var(--mute);color:var(--ink)}
+.tbtn[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#menu{display:none}
+.tools{margin-left:auto;display:flex;gap:8px;align-items:center}
+#q{min-height:40px;width:min(36vw,240px);background:var(--surface);border:1px solid var(--line);border-radius:8px;color:var(--ink);padding:6px 12px;font-size:16px}
+/* layout */
+.layout{max-width:1510px;margin:auto;display:grid;grid-template-columns:var(--rail) minmax(0,1fr)}
+.side{position:sticky;top:var(--top);height:calc(100dvh - var(--top));overflow-y:auto;border-right:1px solid var(--line);padding:22px 14px 40px}
+.side .grp{font:700 10px var(--sans);color:var(--mute);letter-spacing:.15em;margin:20px 10px 6px}
+.side a{display:flex;gap:12px;align-items:baseline;font-size:13px;line-height:1.5;padding:10px;color:var(--sub);border-radius:6px;text-decoration:none}
+.side a:hover,.side a.cur{background:var(--raised);color:var(--ink)}
+.side a.cur{box-shadow:inset 2px 0 var(--ink)}
+.side a.done .num::after{content:" ✓";color:var(--grn)}
+.side a small{display:block;color:var(--mute);font-size:11px}
+.num{font:11px var(--mono);color:var(--mute);flex:none}
+.overlay{display:none}
+.main{min-width:0;max-width:1160px;padding:48px clamp(20px,4.5vw,64px) 90px}
+/* hero */
+.crumbs{display:flex;gap:9px;font-size:12px;color:var(--mute);margin-bottom:22px}
+.eyebrow{font:600 11px var(--mono);letter-spacing:.18em;color:var(--mute);margin-bottom:14px}
+.hero{border-bottom:1px solid var(--line);padding:6px 0 30px}
+.hero h1{font:400 clamp(52px,7vw,90px)/.98 var(--serif-en);letter-spacing:-.05em}
+.hero .jp{font:600 22px/1.5 var(--serif-ja);letter-spacing:.08em;margin:20px 0 10px}
+.hero p{font-size:14px;color:var(--sub);max-width:640px;margin:0}
+.stats{display:flex;gap:24px;margin:20px 0 0;color:var(--mute);font-size:12px}
+.stats b{color:var(--ink);font:600 20px var(--mono);margin-right:7px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 20px;margin:14px 0 0;font-size:13px;color:var(--mute)}
+.legend span::before{content:"";display:inline-block;width:22px;height:3px;vertical-align:middle;margin-right:6px;background:currentColor}
+.legend .lr{color:var(--red)}.legend .lb{color:var(--blue)}
+.group-head{display:flex;justify-content:space-between;align-items:baseline;margin:38px 0 12px}
+.group-head h2{font:600 22px/1.5 var(--serif-ja);letter-spacing:.045em}
+.group-head span{font:11px var(--mono);color:var(--mute)}
+.map{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.tile{display:flex;flex-direction:column;text-decoration:none;background:var(--surface);border:1px solid var(--line);border-radius:5px;padding:14px 16px;transition:border-color .15s,background .15s}
+.tile:hover{border-color:var(--mute);background:var(--raised)}
+.tile svg{display:block;width:100%;height:auto;margin:8px 0 10px}
+.tile .card-top{display:flex;justify-content:space-between;font:11px var(--mono);color:var(--mute);letter-spacing:.04em}
+.tile.done .card-top span:last-child{color:var(--grn)}
+.tile b{font:600 17px/1.5 var(--serif-ja);letter-spacing:.04em}
+.tile small{font-size:12px;color:var(--sub);margin-top:4px}
+.finder{margin-top:12px;border:1px solid var(--line);border-radius:5px;background:var(--surface);padding:6px 18px}
+.cuelist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 22px;margin:0;padding:0;list-style:none}
+.cuelist li{display:flex;gap:10px;align-items:baseline;border-bottom:1px solid var(--line);padding:10px 2px;font-size:14px}
+.cuelist li:nth-last-child(-n+1){border-bottom:0}
+.cuelist q{flex:1;color:var(--sub)}
+.cuelist q::before,.cuelist q::after{content:""}
+.cuelist a{flex:none;font:12px var(--mono);color:var(--gold);text-decoration:none;min-height:32px;display:inline-flex;align-items:center}
+.cuelist a:hover{text-decoration:underline}
+.cnt{margin:10px 0 0;font-size:13px;color:var(--mute)}.cnt:empty{margin:0}
+/* sections */
+.sechead{margin:44px 0 6px;padding-top:12px;border-top:1px solid var(--line)}
+.sechead h2{font:600 clamp(26px,4vw,40px)/1.45 var(--serif-ja);letter-spacing:.045em}
+.sechead p{margin:8px 0 0;color:var(--sub);font-size:15px}
+.sit{background:var(--surface);border:1px solid var(--line);border-radius:5px;margin:14px 0;padding:26px 28px;scroll-margin-top:80px}
+.sh{display:flex;gap:14px;align-items:flex-start;padding-bottom:16px;border-bottom:1px solid var(--line);margin-bottom:20px}
+.sh .n{flex:none;font:12px var(--mono);color:var(--mute);padding-top:9px}
+.sh>div{flex:1}
+.sh h3{font:600 24px/1.55 var(--serif-ja);letter-spacing:.025em}
+.cue{margin:6px 0 0;color:var(--sub);font-size:14px}
+.gist{margin:10px 0 0;border-left:2px solid var(--ink);padding:2px 0 2px 13px;font:600 17px/1.8 var(--serif-ja)}
+.gist b{font-weight:600}
+.gist::before{content:"合言葉";display:block;font:700 10px var(--sans);letter-spacing:.1em;color:var(--gold)}
+.got{flex:none;display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mute);min-height:40px;cursor:pointer;border:1px solid var(--line);border-radius:6px;padding:0 11px}
+.got input{width:18px;height:18px;accent-color:var(--grn)}
+.got:has(input:checked){color:var(--grn);border-color:var(--grn)}
+.body{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(18px,3vw,34px);align-items:start}
+.dg{margin:0;padding:14px 14px 10px;border:1px solid var(--line);border-radius:8px;background:var(--figbg)}
+.dg figcaption{font-size:12px;line-height:1.75;color:var(--sub);margin-top:8px}
+svg.d{display:block;width:100%;height:auto}
+svg text{font-family:var(--sans);font-size:13px;fill:var(--ink)}
+svg .r{fill:var(--red)}svg .b{fill:var(--blue)}svg .m{fill:var(--mute)}svg .g{fill:var(--grn)}svg .a{fill:var(--amb)}
+svg .big{font-size:16px;font-weight:700}
+svg .ln{stroke:var(--ink);stroke-width:1.6;fill:none}
+svg .ax{stroke:var(--mute);stroke-width:1.2;fill:none}
+svg .aux{stroke:var(--mute);stroke-width:1.3;stroke-dasharray:5 4;fill:none}
+svg .cr{stroke:var(--red);stroke-width:2.6;fill:none}
+svg .cb{stroke:var(--blue);stroke-width:2.6;fill:none}
+svg .ck{stroke:var(--ink);stroke-width:2.6;fill:none}
+svg .arR{stroke:var(--red);stroke-width:2.2;fill:none;marker-end:url(#mR)}
+svg .arB{stroke:var(--blue);stroke-width:2.2;fill:none;marker-end:url(#mB)}
+svg .arK{stroke:var(--ink);stroke-width:1.6;fill:none;marker-end:url(#mK)}
+svg .fr{fill:var(--rs);stroke:var(--red);stroke-width:1.5}
+svg .fb{fill:var(--bs);stroke:var(--blue);stroke-width:1.5}
+svg .fh{fill:var(--hl);stroke:none}
+svg .fk{fill:var(--raised);stroke:var(--line);stroke-width:1.4}
+svg .band-p{fill:color-mix(in srgb,#d6338a 20%,transparent)}
+svg .band-o{fill:color-mix(in srgb,var(--amb) 24%,transparent)}
+.txt h4{display:flex;align-items:baseline;gap:9px;margin:0 0 8px;font:700 12px var(--sans);letter-spacing:.06em;color:var(--ink)}
+.txt h4::before{content:"";width:14px;height:1px;background:var(--gold);align-self:center}
+.txt h4:not(:first-child){margin-top:20px}
+.pt{padding-left:1.4em;margin:0;font:15px/1.95 var(--serif-ja);letter-spacing:.02em}
+.pt li{margin:3px 0}
+.pt b{font-weight:700;text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:4px}
+.eq{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:10px 14px;font:600 16px/1.8 var(--serif-ja)}
+.eq small{display:block;color:var(--mute);font:400 12px/1.7 var(--sans);margin-top:4px}
+.why{margin:0;font:15px/2 var(--serif-ja);letter-spacing:.03em;color:var(--ink)}
+.trap{margin:18px 0 0;padding:12px 0 0;border-top:1px solid var(--mute);font-size:13px;line-height:1.85;color:var(--sub)}
+.trap::before{content:"ひっかけ注意";display:block;font:700 12px var(--sans);letter-spacing:.06em;color:var(--red);margin-bottom:4px}
+table{border-collapse:collapse;width:100%;font-size:13px;margin:10px 0 0;border:1px solid var(--line)}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line);border-right:1px solid var(--line)}
+th{background:var(--raised);font-weight:700}
+td:last-child,th:last-child{border-right:0}
+.ex{margin-top:22px;border-top:1px solid var(--line);padding-top:16px}
+.ex h4{display:flex;align-items:baseline;gap:9px;margin:14px 0 6px;font:700 12px var(--sans);letter-spacing:.06em}
+.ex h4:first-child{margin-top:0}
+.ex h4::before{content:"";width:14px;height:1px;background:var(--gold);align-self:center}
+.pr{background:var(--raised);border:1px solid var(--line);border-radius:7px;margin:8px 0}
+.pr>summary{display:flex;gap:12px;align-items:baseline;padding:11px 14px;min-height:44px;cursor:pointer;font-size:14px;line-height:1.75;list-style:none}
+.pr>summary::-webkit-details-marker{display:none}
+.pr>summary::after{content:"答え";margin-left:auto;flex:none;font:11px var(--mono);color:var(--gold);border:1px solid var(--line);border-radius:4px;padding:1px 7px}
+.pr[open]>summary::after{content:"閉じる"}
+.pr .k{flex:none;font:11px var(--mono);color:var(--mute)}
+.ans{padding:4px 16px 12px;border-top:1px solid var(--line);font:14px/1.95 var(--serif-ja)}
+.ans p{margin:.5em 0}
+.res{background:var(--hl);color:var(--ink);padding:0 6px;border-radius:3px;font-weight:700;white-space:nowrap}
+.hide{display:none!important}
+.lead{font-size:14px;color:var(--sub);max-width:680px;margin:10px 0 0}
+.chipkey{display:flex;flex-wrap:wrap;gap:6px 16px;margin:12px 0 0;font-size:12px;color:var(--mute)}
+.chipkey span{display:inline-flex;align-items:center;gap:6px}
+.roots{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:14px}
+.root{background:var(--surface);border:1px solid var(--line);border-radius:5px;padding:18px 18px 14px;scroll-margin-top:80px;display:flex;flex-direction:column}
+.root .rh{display:flex;align-items:baseline;gap:12px}
+.root .L{font:400 40px/1 var(--serif-en);color:var(--gold)}
+.root h3{font:600 18px/1.5 var(--serif-ja);letter-spacing:.03em}
+.root .rg{margin:10px 0;border-left:2px solid var(--ink);padding:2px 0 2px 12px;font:600 15px/1.8 var(--serif-ja)}
+.root svg{margin:4px 0 8px;background:var(--figbg);border:1px solid var(--line);border-radius:6px;padding:8px}
+.root p{margin:0;font:14px/1.95 var(--serif-ja);color:var(--ink)}
+.root .ru{margin-top:auto;padding-top:10px;font:12px var(--sans);color:var(--mute)}
+.ru a,.uses a{font:12px var(--mono);color:var(--gold);text-decoration:none;border:1px solid var(--line);border-radius:4px;padding:1px 7px;margin-left:4px;display:inline-block;min-height:24px}
+.uses{margin:10px 0 0;font-size:12px;color:var(--mute)}
+.scene{margin:0 0 22px;padding:14px 16px 12px}
+.scene .kick{margin:0 0 10px;font:700 11px var(--sans);letter-spacing:.1em;color:var(--gold)}
+.stages{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px 22px}
+.st{position:relative;text-align:center}
+.st svg{max-width:230px;margin:0 auto}
+.stl{line-height:1.45;margin-bottom:4px}
+.stl b{display:block;font:600 14px var(--serif-ja)}
+.stl small{display:block;font-size:12px;color:var(--mute);min-height:1.45em}
+.stc{font-size:12px;color:var(--sub);margin-top:2px}
+@media(min-width:760px){.st:not(:last-child)::after{content:"→";position:absolute;right:-17px;top:52%;color:var(--mute);font-size:14px}}
+.scene figcaption{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.scene .snote{margin:8px 0 0;font-size:12px;color:var(--mute)}
+svg .fs{fill:none;stroke:var(--mute);stroke-width:1.2;stroke-dasharray:3 3}
+svg .fx{fill:var(--figbg);stroke:var(--gold);stroke-width:1.4}
+svg .gd{fill:var(--gold)}
+svg .bk{fill:none;stroke:var(--sub);stroke-width:2;stroke-linejoin:round}
+svg .lq{fill:color-mix(in srgb,var(--blue) 9%,transparent)}
+svg .tk{font-size:12.5px;font-weight:600}
+body.quick .scene,body.quick .roots .root>p:not(.rg),body.quick .root svg{display:none}
+
+body.quick .body .dg,body.quick .why,body.quick .trap,body.quick .ex,body.quick .eqh,body.quick .eq,body.quick .whyh,body.quick table{display:none}
+body.quick .body{grid-template-columns:minmax(0,1fr)}
+.footer{border-top:1px solid var(--line);margin-top:45px;padding-top:20px;font-size:12px;color:var(--mute)}
+.footer p{max-width:60em}
+.nav-bottom{display:flex;justify-content:space-between;gap:12px;margin-top:30px}
+.nav-bottom a{padding:10px 14px;border:1px solid var(--line);border-radius:7px;font-size:13px;text-decoration:none}
+@media(max-width:1000px){.body{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:850px){:root{--top:58px}.layout{display:block}.main{padding:26px 16px 60px}
+.side{position:fixed;z-index:15;top:var(--top);left:0;width:min(320px,86vw);height:calc(100dvh - var(--top));background:var(--bg);transform:translateX(-105%);transition:transform .2s}
+.menu-open .side{transform:none}.menu-open .overlay{display:block;position:fixed;inset:var(--top) 0 0;background:#0009;z-index:14}
+#menu{display:inline-block}header.top{padding:0 12px;gap:8px}.brand small{display:none}
+.sit{padding:18px 15px}.sh{flex-wrap:wrap}.sh h3{font-size:20px}.got{margin-left:auto}
+.cuelist{grid-template-columns:minmax(0,1fr)}.cuelist li:nth-last-child(-n+1){border-bottom:0}
+.hero h1{font-size:clamp(46px,12vw,64px)}.hero .jp{font-size:18px}}
+@media(max-width:560px){.brand{font-size:13px}.brand .tx{display:none}#q{width:min(40vw,150px)}.map{grid-template-columns:repeat(2,minmax(0,1fr))}.tile{padding:10px}.tile small{display:none}.tile b{font-size:14px}}
+@media print{:root{--bg:#fff;--surface:#fff;--ink:#111}header.top,.side,.map,.finder,.got,.overlay{display:none!important}.layout{display:block}.sit{break-inside:avoid}}
+
+svg .fe{fill:color-mix(in srgb,var(--amb) 16%,var(--figbg));stroke:var(--amb);stroke-width:1.5}
+svg .pl{fill:var(--raised);stroke:var(--sub);stroke-width:1.4}
+svg .dep{fill:#b87333;stroke:none}
+svg .arA{stroke:var(--amb);stroke-width:2.2;fill:none;marker-end:url(#mA)}
+.sbox{border:1px solid var(--line);border-radius:6px;background:var(--bg);padding:12px 10px;font:600 15px/1.9 var(--serif-ja);min-height:96px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:2px}
+.sbox small{font:400 12px/1.6 var(--sans);color:var(--mute)}
+.sbox .hl{background:var(--hl);border-radius:3px;padding:0 3px}
+.body.one{grid-template-columns:minmax(0,1fr)}
+.halfs td{font-family:var(--serif-ja)}
+.st.wide svg{max-width:560px}
+svg .wire{stroke:var(--sub);stroke-width:1.8;fill:none}
+svg .bat{stroke:var(--ink);stroke-width:2.4}
+</style>
+<script>try{var t=localStorage.getItem("pattern-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<marker id="mR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--red)"/></marker>
+<marker id="mB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--blue)"/></marker>
+<marker id="mK" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--ink)"/></marker>
+<marker id="mA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--amb)"/></marker>
+</defs></svg>
+<header class="top"><button class="tbtn" id="menu" type="button" aria-controls="side" aria-expanded="false" aria-label="パターンの目次">☰</button><a class="brand" href="#top"><span class="logo">E</span><span class="tx">ENGLISH</span> <small>PATTERNS / 時制・完了形</small></a>
+<div class="tools"><input id="q" type="search" placeholder="言葉で探す" aria-label="パターンを言葉で探す"><button id="quick" class="tbtn" type="button" aria-pressed="false">合言葉だけ</button><button id="theme" class="tbtn" type="button" aria-label="明るい表示と暗い表示を切り替える">明るく</button></div></header>
+<div class="overlay" id="ov"></div>
+<div class="layout">
+<nav class="side" id="side" aria-label="パターンの目次"><a href="#top">INDEX / パターン一覧</a><div class="grp">根本原理</div><a href="#rA"><span class="num">A</span><span>現在形は「いつも」、進行形は「その時の途中」</span></a><a href="#rB"><span class="num">B</span><span>完了形は「基準の時まで」のつながり</span></a><a href="#rC"><span class="num">C</span><span>基準の時がずれると、形もずれる</span></a><div class="grp">パターン</div><div id="sidelist"></div><div class="grp">ほかの資料</div><a href="./bunkei.html"><span class="num">←</span><span>文型<small>前の単元</small></span></a><a href="./jodoshi.html"><span class="num">→</span><span>助動詞・仮定法<small>次の単元</small></span></a><a href="./index.html"><span class="num">≡</span><span>英文法パターン図鑑の目次<small>単元の一覧</small></span></a><a href="../eng-grammar-notes/"><span class="num">REF</span><span>英文法ノート<small>用法の表と例文の辞書</small></span></a></nav>
+<main class="main" id="top">
+<div class="crumbs"><span>英文法</span><span>/</span><span>動詞の形</span><span>/</span><span>時制・完了形</span></div>
+<section class="hero"><div class="eyebrow">PATTERN BOOK / TENSE & PERFECT</div><h1>Patterns.</h1><div class="jp">時制を、時間の線で読む。</div>
+<p>時制の問題は、ほぼ 7 つのパターンでできています。どれも「現在形はいつも、進行形はその時の途中」「完了形は基準の時までのつながり」「基準がずれると形もずれる」の 3 つで説明がつきます。</p>
+<div class="stats"><span><b>03</b>原理</span><span><b>07</b>パターン</span><span><b>14</b>問</span></div>
+<p class="legend"><span class="r">赤い縦線</span><span class="m">今・基準の時</span><span class="a">黄の点</span><span class="m">出来事</span><span class="b">青の線</span><span class="m">続いている間</span></p></section>
+<div class="group-head" id="roots"><h2>根本原理</h2><span>3 PRINCIPLES</span></div><p class="lead">7 つのパターンは、どれもこの 3 つから出てきます。迷ったら時間の線を 1 本引き、「今」と「基準の時」に印をつけてから形を選びます。</p><div class="roots"><section class="root" id="rA"><div class="rh"><span class="L">A</span><h3>現在形は「いつも」、進行形は「その時の途中」</h3></div>
+<p class="rg">現在形は「今だけ」ではなく、過去も今も先もそうであること（習慣・性質・真理）。進行形（be ＋ -ing）は、ある時点で動作が「途中」であること。</p>
+<svg class="d" viewBox="0 0 300 196" role="img" aria-label="現在形と進行形"><text x="20.0" y="26.0" text-anchor="start" class="b" style="font-size:12px">She plays tennis.</text><path class="ax" d="M20 52H284"/><path class="arK" d="M264 52H284"/><path class="cr" d="M200 42V62" style="stroke-width:2"/><text x="200.0" y="76.0" text-anchor="middle" class="r" style="font-size:11px">今</text><circle cx="40" cy="52" r="5" class="fb"/><circle cx="80" cy="52" r="5" class="fb"/><circle cx="120" cy="52" r="5" class="fb"/><circle cx="160" cy="52" r="5" class="fb"/><circle cx="200" cy="52" r="5" class="fb"/><circle cx="240" cy="52" r="5" class="fb"/><text x="150.0" y="92.0" text-anchor="middle" class="tk" style="font-size:10px">過去も今も先も、くり返す</text><text x="20.0" y="120.0" text-anchor="start" class="r" style="font-size:12px">She is playing tennis.</text><path class="ax" d="M20 146H284"/><path class="arK" d="M264 146H284"/><path class="cr" d="M200 136V156" style="stroke-width:2"/><text x="200.0" y="170.0" text-anchor="middle" class="r" style="font-size:11px">今</text><path class="cr" d="M178.0 146.0H222.0" style="stroke-width:5;stroke-linecap:round"/><text x="200.0" y="136.0" text-anchor="middle" class="m" style="font-size:10px">今まさに途中</text><text x="150.0" y="186.0" text-anchor="middle" class="tk" style="font-size:10px">一時的に動いている最中</text></svg>
+<p>「今」を表したいときに現在形を使うと、「いつもそうする人だ」という意味になる。だから「（今）テニスをしている」は進行形。know, like, belong, resemble のような状態動詞は、もともと「途中」という区切りがないので進行形にしない。</p>
+<p class="ru">使うパターン <a href="#p01">01</a> <a href="#p04">04</a></p></section><section class="root" id="rB"><div class="rh"><span class="L">B</span><h3>完了形は「基準の時まで」のつながり</h3></div>
+<p class="rg">have ＋ 過去分詞は、過去に起きたことが「基準の時（現在完了なら今）」まで続いている・効いていることを表す。過去形は過去の 1 点だけを指し、今とは切れている。</p>
+<svg class="d" viewBox="0 0 300 200" role="img" aria-label="現在完了と過去形"><text x="20.0" y="24.0" text-anchor="start" class="b" style="font-size:12px">I have lost my key.</text><path class="ax" d="M20 52H284"/><path class="arK" d="M264 52H284"/><path class="cr" d="M220 42V62" style="stroke-width:2"/><text x="220.0" y="76.0" text-anchor="middle" class="r" style="font-size:11px">今</text><circle cx="90" cy="52" r="5" class="fe"/><text x="90.0" y="40.0" text-anchor="middle" class="m" style="font-size:10px">なくした</text><path class="arB" d="M96 44Q156 18 214 44" style="fill:none"/><text x="156.0" y="92.0" text-anchor="middle" class="tk" style="font-size:10px">過去の出来事が今に効いている（今もない）</text><text x="20.0" y="122.0" text-anchor="start" class="r" style="font-size:12px">I lost my key yesterday.</text><path class="ax" d="M20 150H284"/><path class="arK" d="M264 150H284"/><path class="cr" d="M220 140V160" style="stroke-width:2"/><text x="220.0" y="174.0" text-anchor="middle" class="r" style="font-size:11px">今</text><circle cx="90" cy="150" r="5" class="fe"/><text x="90.0" y="138.0" text-anchor="middle" class="m" style="font-size:10px">yesterday</text><text x="156.0" y="190.0" text-anchor="middle" class="tk" style="font-size:10px">過去の 1 点だけ。今どうかは言っていない</text></svg>
+<p>だから yesterday, ~ ago, last week, When ～? のように「過去の 1 点」をはっきり指す語は現在完了と一緒に使えない。完了・経験・継続という 3 つの用法は、どれも「過去 → 今」の線が今まで届いているという同じ絵の見え方のちがい。</p>
+<p class="ru">使うパターン <a href="#p02">02</a> <a href="#p03">03</a> <a href="#p04">04</a></p></section><section class="root" id="rC"><div class="rh"><span class="L">C</span><h3>基準の時がずれると、形もずれる</h3></div>
+<p class="rg">完了形の「基準の時」は今とはかぎらない。基準が過去なら過去完了（had ＋ p.p.）、未来なら未来完了（will have ＋ p.p.）。時・条件を表す副詞節では、未来のことも現在形で言う。</p>
+<svg class="d" viewBox="0 0 300 140" role="img" aria-label="過去完了"><path class="ax" d="M20 70H284"/><path class="arK" d="M264 70H284"/><path class="cr" d="M240 60V80" style="stroke-width:2"/><text x="240.0" y="94.0" text-anchor="middle" class="r" style="font-size:11px">今</text><circle cx="170" cy="70" r="5" class="fr"/><text x="170.0" y="56.0" text-anchor="middle" class="m" style="font-size:10px">過去の基準</text><circle cx="90" cy="70" r="5" class="fe"/><text x="90.0" y="56.0" text-anchor="middle" class="m" style="font-size:10px">それより前</text><path class="arB" d="M96 80Q130 100 164 80" style="fill:none"/><text x="130.0" y="106.0" text-anchor="middle" class="b" style="font-size:11px">had ＋ p.p.</text><text x="150.0" y="130.0" text-anchor="middle" class="tk" style="font-size:10px">基準が過去にずれると、完了形も過去完了にずれる</text></svg>
+<p>過去完了は「過去の基準点より前」を表す道具で、単に「古い過去」ではない。when や if で始まる「～したら」の節は、主節の will が時を決めているので、節の中では will を使わず現在形でよい。</p>
+<p class="ru">使うパターン <a href="#p05">05</a> <a href="#p06">06</a> <a href="#p07">07</a></p></section></div>
+<div class="group-head"><h2>パターン一覧</h2><span>07 PATTERNS</span></div>
+<nav class="map" id="map" aria-label="パターンの一覧"></nav>
+<div class="group-head"><h2>問題文の言葉から引く</h2><span>CUE → PATTERN</span></div>
+<section class="finder" aria-label="問題文の言葉から引く"><ul class="cuelist"><li><q>always / now / know</q><a href="#p01">→ 01</a></li><li><q>yesterday / ago / When?</q><a href="#p02">→ 02</a></li><li><q>for / since / ever</q><a href="#p03">→ 03</a></li><li><q>since ＋ 動作</q><a href="#p04">→ 04</a></li><li><q>過去より前</q><a href="#p05">→ 05</a></li><li><q>when / if ＋ 未来</q><a href="#p06">→ 06</a></li><li><q>by ～ ／ by the time</q><a href="#p07">→ 07</a></li></ul></section>
+<p class="cnt" id="cnt" role="status"></p>
+<div class="sechead"><h2>時制・完了形</h2><p>時間の線に「今」と「基準」を書いてから、形を選ぶ。</p></div>
+<section class="sit" id="p01" data-k="現在形 現在進行形 習慣 真理 状態動詞 know like belong"><div class="sh"><span class="n">PATTERN 01</span><div><h3>現在形と現在進行形</h3><p class="cue">合図：always, usually, every ～ ／ now, right now, Look!、状態動詞（know, like, belong）</p><p class="gist"><b>習慣・性質・真理は現在形、その時の途中は進行形。状態動詞は進行形にしない</b></p><p class="uses">使う原理<a href="#rA">A 現在形は「いつも」、進行形は「その時の途中」</a></p></div><label class="got"><input type="checkbox" data-id="p01">覚えた</label></div><figure class="dg scene"><p class="kick">時間の線の上で起きていること</p><div class="stages"><div class="st wide"><div class="stl"><b>いつもか、今か</b><small></small></div><svg class="d" viewBox="0 0 300 104" role="img" aria-label="いつもか、今か "><text x="10.0" y="20.0" text-anchor="start" class="b" style="font-size:12px">Water boils at 100 ℃.</text><path class="ax" d="M20 50H284"/><path class="arK" d="M264 50H284"/><path class="cr" d="M200 40V60" style="stroke-width:2"/><text x="200.0" y="74.0" text-anchor="middle" class="r" style="font-size:11px">今</text><circle cx="40" cy="50" r="5" class="fb"/><circle cx="90" cy="50" r="5" class="fb"/><circle cx="140" cy="50" r="5" class="fb"/><circle cx="190" cy="50" r="5" class="fb"/><circle cx="240" cy="50" r="5" class="fb"/><text x="150.0" y="94.0" text-anchor="middle" class="tk" style="font-size:10px">いつでも成り立つ性質 → 現在形</text></svg><div class="stc">真理・習慣・性質</div></div><div class="st"><div class="stl"><b>状態動詞</b><small></small></div><div class="sbox">know・like・want・belong・resemble<small>「途中」がないので進行形にしない（× am knowing）</small></div><div class="stc"></div></div></div><figcaption><p class="why">水が 100 ℃で沸騰するのは「いつも」の性質なので現在形（原理 A）。now, Look! など「今その場」を指す合図があれば進行形。知っている・好きだといった状態は始まりと終わりの区切りがないので、進行形にはしない。</p></figcaption></figure><div class="body one"><div class="txt"><h4>解き方の型</h4><ol class="pt"><li>今だけのことか、いつもそうか</li><li>いつも → 現在形、今その途中 → be ＋ -ing</li><li>状態動詞なら今のことでも現在形</li></ol><h4 class="eqh">立てる式</h4><div class="eq">いつも → 現在形 ／ 途中 → be ＋ -ing<small></small></div><p class="trap">「今知っている」も I know.（× I am knowing.）</p></div></div><div class="ex"><h4>例題</h4><details class="pr"><summary><span class="k">例1</span><span>Water (boils / is boiling) at 100 ℃.</span></summary><div class="ans"><p>いつも成り立つ　→　<span class="res">boils</span></p></div></details><h4>確認問題</h4><details class="pr"><summary><span class="k">問</span><span>This bag (belongs / is belonging) to my sister.</span></summary><div class="ans"><p>状態動詞　→　<span class="res">belongs</span></p></div></details></div></section><section class="sit" id="p02" data-k="過去形 現在完了 yesterday ago When 使い分け"><div class="sh"><span class="n">PATTERN 02</span><div><h3>過去形と現在完了</h3><p class="cue">合図：yesterday, ～ ago, last ～, in 2020, When ～?, just now</p><p class="gist"><b>時点がはっきり → 過去形。今までのつながり → 現在完了</b></p><p class="uses">使う原理<a href="#rB">B 完了形は「基準の時まで」のつながり</a></p></div><label class="got"><input type="checkbox" data-id="p02">覚えた</label></div><figure class="dg scene"><p class="kick">時間の線の上で起きていること</p><div class="stages"><div class="st wide"><div class="stl"><b>過去の 1 点</b><small></small></div><svg class="d" viewBox="0 0 300 104" role="img" aria-label="過去の 1 点 "><text x="10.0" y="20.0" text-anchor="start" class="r" style="font-size:12px">I lost my key yesterday.</text><path class="ax" d="M20 52H284"/><path class="arK" d="M264 52H284"/><path class="cr" d="M220 42V62" style="stroke-width:2"/><text x="220.0" y="76.0" text-anchor="middle" class="r" style="font-size:11px">今</text><circle cx="90" cy="52" r="5" class="fe"/><text x="90.0" y="40.0" text-anchor="middle" class="m" style="font-size:10px">yesterday</text><text x="150.0" y="94.0" text-anchor="middle" class="tk" style="font-size:10px">時点がはっきり → 過去形</text></svg><div class="stc">今とは切れている</div></div><div class="st"><div class="stl"><b>使えない組み合わせ</b><small></small></div><div class="sbox">× have lost ～ yesterday<br>× When have you ～?<small>ago・last ～・in 2020・just now も同じ</small></div><div class="stc"></div></div></div><figcaption><p class="why">yesterday は過去の 1 点だけを指すので、「今までのつながり」を表す現在完了とは合わない（原理 B）。When ～? も「いつ」という 1 点を聞く疑問なので過去形。</p></figcaption></figure><div class="body one"><div class="txt"><h4>解き方の型</h4><ol class="pt"><li>文の中に過去の 1 点を指す語があるか</li><li>あれば過去形</li><li>なく、今への影響・経験・継続なら現在完了</li></ol><h4 class="eqh">立てる式</h4><div class="eq">過去の 1 点 → 過去形<small></small></div><p class="trap">When have you ～? は不可。When did you ～?</p></div></div><div class="ex"><h4>例題</h4><details class="pr"><summary><span class="k">例1</span><span>I (have lost / lost) my key yesterday.</span></summary><div class="ans"><p>yesterday　→　<span class="res">lost</span></p></div></details><h4>確認問題</h4><details class="pr"><summary><span class="k">問</span><span>When (have you arrived / did you arrive) in Tokyo?</span></summary><div class="ans"><p><span class="res">did you arrive</span></p></div></details></div></section><section class="sit" id="p03" data-k="現在完了 完了 経験 継続 for since have been to have gone to"><div class="sh"><span class="n">PATTERN 03</span><div><h3>現在完了の 3 用法</h3><p class="cue">合図：just, already, yet ／ ever, never, ～ times, before ／ for, since, How long</p><p class="gist"><b>どれも過去から今まで届く線。合図の語で用法を見分ける</b></p><p class="uses">使う原理<a href="#rB">B 完了形は「基準の時まで」のつながり</a></p></div><label class="got"><input type="checkbox" data-id="p03">覚えた</label></div><figure class="dg scene"><p class="kick">時間の線の上で起きていること</p><div class="stages"><div class="st wide"><div class="stl"><b>今まで届く線</b><small></small></div><svg class="d" viewBox="0 0 300 104" role="img" aria-label="今まで届く線 "><text x="10.0" y="20.0" text-anchor="start" class="b" style="font-size:12px">She has lived in Osaka since 2019.</text><path class="ax" d="M20 52H284"/><path class="arK" d="M264 52H284"/><path class="cr" d="M230 42V62" style="stroke-width:2"/><text x="230.0" y="76.0" text-anchor="middle" class="r" style="font-size:11px">今</text><circle cx="70" cy="52" r="5" class="fe"/><text x="70.0" y="40.0" text-anchor="middle" class="m" style="font-size:10px">2019</text><path class="cb" d="M70.0 52.0H226.0" style="stroke-width:5;stroke-linecap:round"/><text x="148.0" y="42.0" text-anchor="middle" class="b" style="font-size:10px">住み続けている</text><text x="150.0" y="94.0" text-anchor="middle" class="tk" style="font-size:10px">since ＝ 起点、for ＝ 期間の長さ</text></svg><div class="stc">継続</div></div><div class="st"><div class="stl"><b>3 つの見え方</b><small></small></div><div class="sbox">完了：just, already, yet<br>経験：ever, never, ～ times<br>継続：for, since, How long<small>have been to ＝ 行ったことがある、have gone to ＝ 行ってしまった（今いない）</small></div><div class="stc"></div></div></div><figcaption><p class="why">2019 年から今まで線が届いているので現在完了の継続（原理 B）。起点（2019）には since、長さ（five years）には for。どの用法も「過去の出来事が今まで届いている」同じ絵で、合図の語で見分ける。</p></figcaption></figure><div class="body one"><div class="txt"><h4>解き方の型</h4><ol class="pt"><li>合図の語を探す</li><li>just/already/yet → 完了、ever/never/回数 → 経験、for/since → 継続</li><li>起点 → since、期間 → for</li></ol><h4 class="eqh">立てる式</h4><div class="eq">have ＋ p.p.（過去 → 今）<small></small></div><p class="trap">have gone to ～ は「行ってしまって今いない」。経験は have been to。</p></div></div><div class="ex"><h4>例題</h4><details class="pr"><summary><span class="k">例1</span><span>She has lived in Osaka (for / since) 2019.</span></summary><div class="ans"><p>起点　→　<span class="res">since</span></p></div></details><h4>確認問題</h4><details class="pr"><summary><span class="k">問</span><span>I have been to Kyoto three times. の用法は。</span></summary><div class="ans"><p><span class="res">経験</span></p></div></details></div></section><section class="sit" id="p04" data-k="現在完了進行形 have been ing 継続 動作動詞 状態動詞"><div class="sh"><span class="n">PATTERN 04</span><div><h3>現在完了進行形</h3><p class="cue">合図：since ～ / for ～ ＋ rain, wait, study, run などの動作動詞</p><p class="gist"><b>動作が今まで続いている → have been -ing。状態動詞は have ＋ p.p.</b></p><p class="uses">使う原理<a href="#rA">A 現在形は「いつも」、進行形は「その時の途中」</a><a href="#rB">B 完了形は「基準の時まで」のつながり</a></p></div><label class="got"><input type="checkbox" data-id="p04">覚えた</label></div><figure class="dg scene"><p class="kick">時間の線の上で起きていること</p><div class="stages"><div class="st wide"><div class="stl"><b>動作がずっと続く</b><small></small></div><svg class="d" viewBox="0 0 300 104" role="img" aria-label="動作がずっと続く "><text x="10.0" y="20.0" text-anchor="start" class="b" style="font-size:12px">It has been raining since this morning.</text><path class="ax" d="M20 52H284"/><path class="arK" d="M264 52H284"/><path class="cr" d="M230 42V62" style="stroke-width:2"/><text x="230.0" y="76.0" text-anchor="middle" class="r" style="font-size:11px">今</text><circle cx="70" cy="52" r="5" class="fe"/><text x="70.0" y="40.0" text-anchor="middle" class="m" style="font-size:10px">朝</text><path class="cb" d="M80 40l-4 8"/><path class="cb" d="M92 40l-4 8"/><path class="cb" d="M104 40l-4 8"/><path class="cb" d="M116 40l-4 8"/><path class="cb" d="M128 40l-4 8"/><path class="cb" d="M140 40l-4 8"/><path class="cb" d="M152 40l-4 8"/><path class="cb" d="M164 40l-4 8"/><path class="cb" d="M176 40l-4 8"/><path class="cb" d="M188 40l-4 8"/><path class="cb" d="M200 40l-4 8"/><path class="cb" d="M212 40l-4 8"/><path class="cb" d="M224 40l-4 8"/><path class="cb" d="M70.0 58.0H226.0" style="stroke-width:5;stroke-linecap:round"/><text x="150.0" y="94.0" text-anchor="middle" class="tk" style="font-size:10px">降り続いて、今も降っている</text></svg><div class="stc">have been ＋ -ing</div></div><div class="st"><div class="stl"><b>動詞で使い分け</b><small></small></div><div class="sbox">動作動詞 → have been -ing<br>状態動詞 → have ＋ p.p.<small>I have known her for ten years.（× have been knowing）</small></div><div class="stc"></div></div></div><figcaption><p class="why">雨が降るという動作が朝から今まで続いているので、現在完了（原理 B）と進行形（原理 A）を重ねた have been raining。know のような状態動詞はもともと続く意味なので、現在完了だけで継続を表す。</p></figcaption></figure><div class="body one"><div class="txt"><h4>解き方の型</h4><ol class="pt"><li>今まで続いていることか</li><li>動作動詞 → have been -ing</li><li>状態動詞 → have ＋ p.p.</li></ol><h4 class="eqh">立てる式</h4><div class="eq">have been ＋ -ing<small></small></div><p class="trap">I have been knowing ～ は誤り。</p></div></div><div class="ex"><h4>例題</h4><details class="pr"><summary><span class="k">例1</span><span>It (has rained / has been raining) since this morning. 今も降っている。</span></summary><div class="ans"><p><span class="res">has been raining</span></p></div></details><h4>確認問題</h4><details class="pr"><summary><span class="k">問</span><span>I (have been knowing / have known) her for ten years.</span></summary><div class="ans"><p>状態動詞　→　<span class="res">have known</span></p></div></details></div></section><section class="sit" id="p05" data-k="過去完了 大過去 had 過去分詞 時制の一致 基準"><div class="sh"><span class="n">PATTERN 05</span><div><h3>過去完了</h3><p class="cue">合図：過去形の文の中に「それより前」の出来事、when ～ / before ～ / said that ～</p><p class="gist"><b>過去の基準より前、または基準まで続いたことは had ＋ p.p.</b></p><p class="uses">使う原理<a href="#rC">C 基準の時がずれると、形もずれる</a></p></div><label class="got"><input type="checkbox" data-id="p05">覚えた</label></div><figure class="dg scene"><p class="kick">時間の線の上で起きていること</p><div class="stages"><div class="st wide"><div class="stl"><b>過去の基準より前</b><small></small></div><svg class="d" viewBox="0 0 300 112" role="img" aria-label="過去の基準より前 "><text x="10.0" y="20.0" text-anchor="start" class="r" style="font-size:12px">When I got to the station,</text><text x="10.0" y="36.0" text-anchor="start" class="b" style="font-size:12px">the train had left.</text><path class="ax" d="M20 64H284"/><path class="arK" d="M264 64H284"/><path class="cr" d="M250 54V74" style="stroke-width:2"/><text x="250.0" y="88.0" text-anchor="middle" class="r" style="font-size:11px">今</text><circle cx="190" cy="64" r="5" class="fr"/><text x="190.0" y="52.0" text-anchor="middle" class="m" style="font-size:10px">駅に着いた</text><circle cx="120" cy="64" r="5" class="fe"/><text x="120.0" y="80.0" text-anchor="middle" class="m" style="font-size:10px">発車</text><text x="150.0" y="104.0" text-anchor="middle" class="tk" style="font-size:10px">着いた時点で、もう出たあと</text></svg><div class="stc">had ＋ p.p.</div></div><div class="st"><div class="stl"><b>過去形にすると</b><small></small></div><div class="sbox">the train left<small>→ 着いてから発車した（順に起きた）と読める</small></div><div class="stc"></div></div></div><figcaption><p class="why">「駅に着いた」が過去の基準で、発車はそれより前（原理 C）。過去完了にすると「着いたときにはもう出ていた」。過去形を並べると、書いた順に起きたことになる。時制の一致で said の後ろの「それより前」も過去完了になる。</p></figcaption></figure><div class="body one"><div class="txt"><h4>解き方の型</h4><ol class="pt"><li>過去の基準点を見つける</li><li>それより前の出来事か、基準まで続いたことか</li><li>そうなら had ＋ p.p.</li></ol><h4 class="eqh">立てる式</h4><div class="eq">had ＋ p.p.<small></small></div><p class="trap">「古い過去」ではなく「基準より前」。基準がなければ過去形でよい。</p></div></div><div class="ex"><h4>例題</h4><details class="pr"><summary><span class="k">例1</span><span>When I got to the station, the train (left / had left).</span></summary><div class="ans"><p>着く前に出た　→　<span class="res">had left</span></p></div></details><h4>確認問題</h4><details class="pr"><summary><span class="k">問</span><span>She said that she (has finished / had finished) the report.</span></summary><div class="ans"><p>said より前　→　<span class="res">had finished</span></p></div></details></div></section><section class="sit" id="p06" data-k="時 条件 副詞節 現在形 未来 名詞節 if when will"><div class="sh"><span class="n">PATTERN 06</span><div><h3>時・条件の副詞節</h3><p class="cue">合図：when, if, before, after, until, as soon as, by the time ＋ 未来のこと</p><p class="gist"><b>「～したら」の副詞節は現在形。「～かどうか・いつ～か」の名詞節は will</b></p><p class="uses">使う原理<a href="#rC">C 基準の時がずれると、形もずれる</a></p></div><label class="got"><input type="checkbox" data-id="p06">覚えた</label></div><figure class="dg scene"><p class="kick">時間の線の上で起きていること</p><div class="stages"><div class="st wide"><div class="stl"><b>副詞節は現在形</b><small></small></div><svg class="d" viewBox="0 0 300 104" role="img" aria-label="副詞節は現在形 "><text x="10.0" y="20.0" text-anchor="start" class="b" style="font-size:12px">I'll call you when he comes.</text><path class="ax" d="M20 52H284"/><path class="arK" d="M264 52H284"/><path class="cr" d="M120 42V62" style="stroke-width:2"/><text x="120.0" y="76.0" text-anchor="middle" class="r" style="font-size:11px">今</text><circle cx="220" cy="52" r="5" class="fe"/><text x="220.0" y="40.0" text-anchor="middle" class="m" style="font-size:10px">彼が来る</text><text x="150.0" y="94.0" text-anchor="middle" class="tk" style="font-size:10px">未来でも、when 節の中は現在形</text></svg><div class="stc">時・条件の副詞節</div></div><div class="st"><div class="stl"><b>名詞節は will</b><small></small></div><div class="sbox">I don't know if it <span class="hl">will rain</span>.<small>if ＝「～かどうか」（know の O）なら未来は will</small></div><div class="stc"></div></div></div><figcaption><p class="why">when, if, before, after, until, as soon as で始まる「～したら・～するまで」の副詞節では、未来のことも現在形（原理 C）。いっぽう「～かどうか」「いつ～か」と O になる名詞節は、ふつうに will を使う。</p></figcaption></figure><div class="body one"><div class="txt"><h4>解き方の型</h4><ol class="pt"><li>when / if の節が文の中で何をしているか</li><li>「～したら・～するとき」（副詞節）→ 現在形</li><li>「～かどうか・いつ～か」（O になる名詞節）→ will</li></ol><h4 class="eqh">立てる式</h4><div class="eq">副詞節 → 現在形 ／ 名詞節 → will<small></small></div><p class="trap">I don't know when he will come. の will は正しい（名詞節）。</p></div></div><div class="ex"><h4>例題</h4><details class="pr"><summary><span class="k">例1</span><span>I'll call you when he (comes / will come).</span></summary><div class="ans"><p>副詞節　→　<span class="res">comes</span></p></div></details><h4>確認問題</h4><details class="pr"><summary><span class="k">問</span><span>I don't know if it (rains / will rain) tomorrow.</span></summary><div class="ans"><p>「～かどうか」名詞節　→　<span class="res">will rain</span></p></div></details></div></section><section class="sit" id="p07" data-k="未来完了 will have 過去分詞 by the time 基準"><div class="sh"><span class="n">PATTERN 07</span><div><h3>未来完了</h3><p class="cue">合図：by ～（までに）、by the time ～、next ～ ＋ for ～</p><p class="gist"><b>未来のある時点で完了・継続している → will have ＋ p.p.</b></p><p class="uses">使う原理<a href="#rC">C 基準の時がずれると、形もずれる</a></p></div><label class="got"><input type="checkbox" data-id="p07">覚えた</label></div><figure class="dg scene"><p class="kick">時間の線の上で起きていること</p><div class="stages"><div class="st wide"><div class="stl"><b>未来の基準まで</b><small></small></div><svg class="d" viewBox="0 0 300 114" role="img" aria-label="未来の基準まで "><text x="10.0" y="20.0" text-anchor="start" class="b" style="font-size:12px">By next March, I will have finished</text><text x="10.0" y="36.0" text-anchor="start" class="b" style="font-size:12px">this book.</text><path class="ax" d="M20 64H284"/><path class="arK" d="M264 64H284"/><path class="cr" d="M110 54V74" style="stroke-width:2"/><text x="110.0" y="88.0" text-anchor="middle" class="r" style="font-size:11px">今</text><circle cx="250" cy="64" r="5" class="fr"/><text x="250.0" y="52.0" text-anchor="middle" class="m" style="font-size:10px">来年3月</text><path class="cb" d="M110.0 64.0H230.0" style="stroke-width:5;stroke-linecap:round"/><text x="170.0" y="104.0" text-anchor="middle" class="tk" style="font-size:10px">3月の時点で読み終えている</text></svg><div class="stc">will have ＋ p.p.</div></div><div class="st"><div class="stl"><b>合図</b><small></small></div><div class="sbox">by ～（までに）・by the time ～<br>next year ～ for ten years<small>基準が未来なので完了形も未来へずれる</small></div><div class="stc"></div></div></div><figcaption><p class="why">「来年 3 月」という未来の基準の時点で、読み終えるという完了がすんでいる（原理 C）。by the time 節の中は副詞節なので現在形（by the time you arrive）。</p></figcaption></figure><div class="body one"><div class="txt"><h4>解き方の型</h4><ol class="pt"><li>未来の基準点を見つける</li><li>その時点で終わっている・続いていることか</li><li>そうなら will have ＋ p.p.</li></ol><h4 class="eqh">立てる式</h4><div class="eq">will have ＋ p.p.<small></small></div><p class="trap">by the time 節の中は現在形（by the time you arrive）。</p></div></div><div class="ex"><h4>例題</h4><details class="pr"><summary><span class="k">例1</span><span>By next March, I (will finish / will have finished) this book.</span></summary><div class="ans"><p><span class="res">will have finished</span></p></div></details><h4>確認問題</h4><details class="pr"><summary><span class="k">問</span><span>Next year, we (will be / will have been) married for ten years.</span></summary><div class="ans"><p>来年の時点で継続　→　<span class="res">will have been</span></p></div></details></div></section>
+<div class="footer"><p>例文はこの図鑑のために作ったものです。</p><p>「覚えた」の印と表示の明暗は、このブラウザにだけ保存されます。</p></div>
+</main></div>
+<script>
+{
+const P=[
+ ["p01","現在形と現在進行形","いつもか、今その途中か"],
+ ["p02","過去形と現在完了","過去の 1 点を指す語があれば過去形"],
+ ["p03","現在完了の 3 用法","完了・経験・継続、for と since"],
+ ["p04","現在完了進行形","動作の継続は have been -ing"],
+ ["p05","過去完了","過去の基準点より前"],
+ ["p06","時・条件の副詞節","未来でも現在形"],
+ ["p07","未来完了","未来の基準までに"]];
+const MINI={
+p01:'<path class="ax" d="M14 52H186"/><circle cx="30" cy="52" r="5" class="fb"/><circle cx="70" cy="52" r="5" class="fb"/><circle cx="110" cy="52" r="5" class="fb"/><circle cx="150" cy="52" r="5" class="fb"/><path class="cr" d="M150 40H178" style="stroke-width:5"/>',
+p02:'<path class="ax" d="M14 52H186"/><circle cx="60" cy="52" r="6" class="fe"/><path class="cr" d="M150 40V64" style="stroke-width:2"/>',
+p03:'<path class="ax" d="M14 52H186"/><circle cx="50" cy="52" r="6" class="fe"/><path class="cb" d="M50 52H150" style="stroke-width:5"/><path class="cr" d="M150 40V64" style="stroke-width:2"/>',
+p04:'<path class="ax" d="M14 52H186"/><circle cx="50" cy="52" r="6" class="fe"/><path class="cb" d="M50 52H150" style="stroke-width:5"/><path class="cr" d="M150 40V64" style="stroke-width:2"/>',
+p05:'<path class="ax" d="M14 52H186"/><circle cx="60" cy="52" r="6" class="fe"/><circle cx="120" cy="52" r="6" class="fr"/><path class="cr" d="M170 40V64" style="stroke-width:2"/>',
+p06:'<path class="ax" d="M14 52H186"/><path class="cr" d="M60 40V64" style="stroke-width:2"/><circle cx="140" cy="52" r="6" class="fe"/>',
+p07:'<path class="ax" d="M14 52H186"/><path class="cr" d="M40 40V64" style="stroke-width:2"/><path class="cb" d="M60 52H150" style="stroke-width:5"/><circle cx="160" cy="52" r="6" class="fr"/>'};
+const map=document.getElementById('map');
+map.innerHTML=P.map(([id,t,g])=>`<a class="tile" href="#${id}" data-id="${id}"><span class="card-top"><span>${id.slice(1)} / PATTERN</span><span></span></span><svg viewBox="0 0 200 84" aria-hidden="true">${MINI[id]}</svg><b>${t}</b><small>${g}</small></a>`).join('');
+document.getElementById('sidelist').innerHTML=P.map(([id,t])=>`<a href="#${id}" data-id="${id}"><span class="num">${id.slice(1)}</span><span>${t}</span></a>`).join('');
+/* menu */
+const mb=document.getElementById('menu'),ov=document.getElementById('ov');
+const setMenu=o=>{document.body.classList.toggle('menu-open',o);mb.setAttribute('aria-expanded',o)};
+mb.addEventListener('click',()=>setMenu(!document.body.classList.contains('menu-open')));
+ov.addEventListener('click',()=>setMenu(false));
+document.getElementById('side').addEventListener('click',e=>{if(e.target.closest('a'))setMenu(false)});
+/* theme */
+const tb=document.getElementById('theme'),root=document.documentElement;
+const label=()=>{tb.textContent=root.dataset.theme==='light'?'暗く':'明るく'};
+tb.addEventListener('click',()=>{root.dataset.theme=root.dataset.theme==='light'?'dark':'light';try{localStorage.setItem('pattern-theme',root.dataset.theme)}catch(e){}label()});
+label();
+/* current in side */
+const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){document.querySelectorAll('#sidelist a').forEach(a=>a.classList.toggle('cur',a.dataset.id===en.target.id))}})},{rootMargin:'-40% 0px -55% 0px'});
+document.querySelectorAll('.sit').forEach(c=>io.observe(c));
+/* 覚えた */
+let got={};try{got=JSON.parse(localStorage.getItem('eng-pat-jisei')||'{}')}catch(e){}
+const sync=()=>{document.querySelectorAll('.tile').forEach(a=>{a.classList.toggle('done',!!got[a.dataset.id]);a.querySelector('.card-top span:last-child').textContent=got[a.dataset.id]?'覚えた':''});document.querySelectorAll('#sidelist a').forEach(a=>a.classList.toggle('done',!!got[a.dataset.id]))};
+document.querySelectorAll('.got input').forEach(c=>{c.checked=!!got[c.dataset.id];c.addEventListener('change',()=>{got[c.dataset.id]=c.checked;try{localStorage.setItem('eng-pat-jisei',JSON.stringify(got))}catch(e){}sync()})});
+sync();
+/* 合言葉だけ */
+const qb=document.getElementById('quick');
+qb.addEventListener('click',()=>{const on=qb.getAttribute('aria-pressed')!=='true';qb.setAttribute('aria-pressed',on);document.body.classList.toggle('quick',on)});
+/* 検索 */
+const q=document.getElementById('q'),cnt=document.getElementById('cnt'),cards=[...document.querySelectorAll('.sit')];
+q.addEventListener('input',()=>{const w=q.value.trim().toLowerCase();let n=0;
+ cards.forEach(c=>{const hit=!w||(c.dataset.k+' '+c.textContent).toLowerCase().includes(w);c.classList.toggle('hide',!hit);
+  const tile=map.querySelector(`[data-id="${c.id}"]`);if(tile)tile.classList.toggle('hide',!hit);if(hit)n++});
+ cnt.textContent=w?`「${q.value.trim()}」に当てはまるパターン：${n}`:''});
+}
+
+</script>
+</body>
+</html>

@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#09090b">
+<title>高校英文法 パターン図鑑 助動詞・仮定法</title>
+<meta name="claude:search" content="高校英文法「助動詞・仮定法」を、助動詞は話し手の判断を足す、過去への判断は助動詞＋have p.p.、仮定法は時制を1つ過去へずらすという根本原理と図から7つのパターンに分けた図鑑。must と have to、推量の強さ、should have p.p.、仮定法過去・過去完了・混合型、I wish、倒置。">
+<style>
+:root{--serif-ja:"Hiragino Mincho ProN","Hiragino Mincho Pro","Yu Mincho","YuMincho","Noto Serif CJK JP","Noto Serif JP",serif;--serif-en:"Baskerville","Times New Roman","Georgia",serif;--sans:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic UI","Yu Gothic","Noto Sans CJK JP",Meiryo,sans-serif;--mono:ui-monospace,SFMono-Regular,Consolas,monospace;--top:64px;--rail:258px;
+color-scheme:dark;--bg:#09090a;--surface:#121213;--raised:#19191c;--line:#303032;--ink:#f4f2ed;--sub:#c8c6c2;--mute:#a6a4a0;--gold:#c2aa86;--figbg:#0e0e12;
+--red:#ec8a80;--blue:#8fbbe3;--grn:#7fd1a4;--amb:#e6b06a;--rs:#2a1b1b;--bs:#16212d;--hl:#4a4224;--soft:#161618;--card:#121213}
+:root[data-theme=light]{color-scheme:light;--bg:#f6f4ef;--surface:#ffffff;--raised:#efece5;--line:#d9d5cc;--ink:#17161a;--sub:#45434a;--mute:#6c6a70;--gold:#8a6d3b;--figbg:#fbfaf7;
+--red:#b4261e;--blue:#1d5a94;--grn:#1e7a4f;--amb:#9a5a00;--rs:#fbecea;--bs:#e8f0f8;--hl:#fff0a6;--soft:#f6f4ef;--card:#ffffff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.85 var(--sans);letter-spacing:.015em;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3,h4{margin:0;line-height:1.4}
+sub,sup{font-size:.7em;line-height:0}
+i.v{font-family:var(--serif-en);font-size:1.08em}
+button,input{font:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+/* top */
+header.top{height:var(--top);position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:14px;padding:0 22px;background:color-mix(in srgb,var(--bg) 94%,transparent);border-bottom:1px solid var(--line);backdrop-filter:blur(16px)}
+.brand{display:flex;align-items:center;gap:11px;font:600 16px var(--serif-en);letter-spacing:.08em;white-space:nowrap;text-decoration:none}
+.logo{width:29px;height:29px;border:1px solid var(--ink);display:grid;place-items:center;font:400 19px var(--serif-en);border-radius:2px}
+.brand small{font:500 10px var(--sans);letter-spacing:.14em;color:var(--mute)}
+.tbtn{min-height:40px;background:var(--surface);border:1px solid var(--line);border-radius:8px;color:var(--sub);padding:6px 12px;font-size:13px;cursor:pointer;white-space:nowrap}
+.tbtn:hover{border-color:var(--mute);color:var(--ink)}
+.tbtn[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#menu{display:none}
+.tools{margin-left:auto;display:flex;gap:8px;align-items:center}
+#q{min-height:40px;width:min(36vw,240px);background:var(--surface);border:1px solid var(--line);border-radius:8px;color:var(--ink);padding:6px 12px;font-size:16px}
+/* layout */
+.layout{max-width:1510px;margin:auto;display:grid;grid-template-columns:var(--rail) minmax(0,1fr)}
+.side{position:sticky;top:var(--top);height:calc(100dvh - var(--top));overflow-y:auto;border-right:1px solid var(--line);padding:22px 14px 40px}
+.side .grp{font:700 10px var(--sans);color:var(--mute);letter-spacing:.15em;margin:20px 10px 6px}
+.side a{display:flex;gap:12px;align-items:baseline;font-size:13px;line-height:1.5;padding:10px;color:var(--sub);border-radius:6px;text-decoration:none}
+.side a:hover,.side a.cur{background:var(--raised);color:var(--ink)}
+.side a.cur{box-shadow:inset 2px 0 var(--ink)}
+.side a.done .num::after{content:" ✓";color:var(--grn)}
+.side a small{display:block;color:var(--mute);font-size:11px}
+.num{font:11px var(--mono);color:var(--mute);flex:none}
+.overlay{display:none}
+.main{min-width:0;max-width:1160px;padding:48px clamp(20px,4.5vw,64px) 90px}
+/* hero */
+.crumbs{display:flex;gap:9px;font-size:12px;color:var(--mute);margin-bottom:22px}
+.eyebrow{font:600 11px var(--mono);letter-spacing:.18em;color:var(--mute);margin-bottom:14px}
+.hero{border-bottom:1px solid var(--line);padding:6px 0 30px}
+.hero h1{font:400 clamp(52px,7vw,90px)/.98 var(--serif-en);letter-spacing:-.05em}
+.hero .jp{font:600 22px/1.5 var(--serif-ja);letter-spacing:.08em;margin:20px 0 10px}
+.hero p{font-size:14px;color:var(--sub);max-width:640px;margin:0}
+.stats{display:flex;gap:24px;margin:20px 0 0;color:var(--mute);font-size:12px}
+.stats b{color:var(--ink);font:600 20px var(--mono);margin-right:7px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 20px;margin:14px 0 0;font-size:13px;color:var(--mute)}
+.legend span::before{content:"";display:inline-block;width:22px;height:3px;vertical-align:middle;margin-right:6px;background:currentColor}
+.legend .lr{color:var(--red)}.legend .lb{color:var(--blue)}
+.group-head{display:flex;justify-content:space-between;align-items:baseline;margin:38px 0 12px}
+.group-head h2{font:600 22px/1.5 var(--serif-ja);letter-spacing:.045em}
+.group-head span{font:11px var(--mono);color:var(--mute)}
+.map{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.tile{display:flex;flex-direction:column;text-decoration:none;background:var(--surface);border:1px solid var(--line);border-radius:5px;padding:14px 16px;transition:border-color .15s,background .15s}
+.tile:hover{border-color:var(--mute);background:var(--raised)}
+.tile svg{display:block;width:100%;height:auto;margin:8px 0 10px}
+.tile .card-top{display:flex;justify-content:space-between;font:11px var(--mono);color:var(--mute);letter-spacing:.04em}
+.tile.done .card-top span:last-child{color:var(--grn)}
+.tile b{font:600 17px/1.5 var(--serif-ja);letter-spacing:.04em}
+.tile small{font-size:12px;color:var(--sub);margin-top:4px}
+.finder{margin-top:12px;border:1px solid var(--line);border-radius:5px;background:var(--surface);padding:6px 18px}
+.cuelist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 22px;margin:0;padding:0;list-style:none}
+.cuelist li{display:flex;gap:10px;align-items:baseline;border-bottom:1px solid var(--line);padding:10px 2px;font-size:14px}
+.cuelist li:nth-last-child(-n+1){border-bottom:0}
+.cuelist q{flex:1;color:var(--sub)}
+.cuelist q::before,.cuelist q::after{content:""}
+.cuelist a{flex:none;font:12px var(--mono);color:var(--gold);text-decoration:none;min-height:32px;display:inline-flex;align-items:center}
+.cuelist a:hover{text-decoration:underline}
+.cnt{margin:10px 0 0;font-size:13px;color:var(--mute)}.cnt:empty{margin:0}
+/* sections */
+.sechead{margin:44px 0 6px;padding-top:12px;border-top:1px solid var(--line)}
+.sechead h2{font:600 clamp(26px,4vw,40px)/1.45 var(--serif-ja);letter-spacing:.045em}
+.sechead p{margin:8px 0 0;color:var(--sub);font-size:15px}
+.sit{background:var(--surface);border:1px solid var(--line);border-radius:5px;margin:14px 0;padding:26px 28px;scroll-margin-top:80px}
+.sh{display:flex;gap:14px;align-items:flex-start;padding-bottom:16px;border-bottom:1px solid var(--line);margin-bottom:20px}
+.sh .n{flex:none;font:12px var(--mono);color:var(--mute);padding-top:9px}
+.sh>div{flex:1}
+.sh h3{font:600 24px/1.55 var(--serif-ja);letter-spacing:.025em}
+.cue{margin:6px 0 0;color:var(--sub);font-size:14px}
+.gist{margin:10px 0 0;border-left:2px solid var(--ink);padding:2px 0 2px 13px;font:600 17px/1.8 var(--serif-ja)}
+.gist b{font-weight:600}
+.gist::before{content:"合言葉";display:block;font:700 10px var(--sans);letter-spacing:.1em;color:var(--gold)}
+.got{flex:none;display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mute);min-height:40px;cursor:pointer;border:1px solid var(--line);border-radius:6px;padding:0 11px}
+.got input{width:18px;height:18px;accent-color:var(--grn)}
+.got:has(input:checked){color:var(--grn);border-color:var(--grn)}
+.body{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(18px,3vw,34px);align-items:start}
+.dg{margin:0;padding:14px 14px 10px;border:1px solid var(--line);border-radius:8px;background:var(--figbg)}
+.dg figcaption{font-size:12px;line-height:1.75;color:var(--sub);margin-top:8px}
+svg.d{display:block;width:100%;height:auto}
+svg text{font-family:var(--sans);font-size:13px;fill:var(--ink)}
+svg .r{fill:var(--red)}svg .b{fill:var(--blue)}svg .m{fill:var(--mute)}svg .g{fill:var(--grn)}svg .a{fill:var(--amb)}
+svg .big{font-size:16px;font-weight:700}
+svg .ln{stroke:var(--ink);stroke-width:1.6;fill:none}
+svg .ax{stroke:var(--mute);stroke-width:1.2;fill:none}
+svg .aux{stroke:var(--mute);stroke-width:1.3;stroke-dasharray:5 4;fill:none}
+svg .cr{stroke:var(--red);stroke-width:2.6;fill:none}
+svg .cb{stroke:var(--blue);stroke-width:2.6;fill:none}
+svg .ck{stroke:var(--ink);stroke-width:2.6;fill:none}
+svg .arR{stroke:var(--red);stroke-width:2.2;fill:none;marker-end:url(#mR)}
+svg .arB{stroke:var(--blue);stroke-width:2.2;fill:none;marker-end:url(#mB)}
+svg .arK{stroke:var(--ink);stroke-width:1.6;fill:none;marker-end:url(#mK)}
+svg .fr{fill:var(--rs);stroke:var(--red);stroke-width:1.5}
+svg .fb{fill:var(--bs);stroke:var(--blue);stroke-width:1.5}
+svg .fh{fill:var(--hl);stroke:none}
+svg .fk{fill:var(--raised);stroke:var(--line);stroke-width:1.4}
+svg .band-p{fill:color-mix(in srgb,#d6338a 20%,transparent)}
+svg .band-o{fill:color-mix(in srgb,var(--amb) 24%,transparent)}
+.txt h4{display:flex;align-items:baseline;gap:9px;margin:0 0 8px;font:700 12px var(--sans);letter-spacing:.06em;color:var(--ink)}
+.txt h4::before{content:"";width:14px;height:1px;background:var(--gold);align-self:center}
+.txt h4:not(:first-child){margin-top:20px}
+.pt{padding-left:1.4em;margin:0;font:15px/1.95 var(--serif-ja);letter-spacing:.02em}
+.pt li{margin:3px 0}
+.pt b{font-weight:700;text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:4px}
+.eq{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:10px 14px;font:600 16px/1.8 var(--serif-ja)}
+.eq small{display:block;color:var(--mute);font:400 12px/1.7 var(--sans);margin-top:4px}
+.why{margin:0;font:15px/2 var(--serif-ja);letter-spacing:.03em;color:var(--ink)}
+.trap{margin:18px 0 0;padding:12px 0 0;border-top:1px solid var(--mute);font-size:13px;line-height:1.85;color:var(--sub)}
+.trap::before{content:"ひっかけ注意";display:block;font:700 12px var(--sans);letter-spacing:.06em;color:var(--red);margin-bottom:4px}
+table{border-collapse:collapse;width:100%;font-size:13px;margin:10px 0 0;border:1px solid var(--line)}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line);border-right:1px solid var(--line)}
+th{background:var(--raised);font-weight:700}
+td:last-child,th:last-child{border-right:0}
+.ex{margin-top:22px;border-top:1px solid var(--line);padding-top:16px}
+.ex h4{display:flex;align-items:baseline;gap:9px;margin:14px 0 6px;font:700 12px var(--sans);letter-spacing:.06em}
+.ex h4:first-child{margin-top:0}
+.ex h4::before{content:"";width:14px;height:1px;background:var(--gold);align-self:center}
+.pr{background:var(--raised);border:1px solid var(--line);border-radius:7px;margin:8px 0}
+.pr>summary{display:flex;gap:12px;align-items:baseline;padding:11px 14px;min-height:44px;cursor:pointer;font-size:14px;line-height:1.75;list-style:none}
+.pr>summary::-webkit-details-marker{display:none}
+.pr>summary::after{content:"答え";margin-left:auto;flex:none;font:11px var(--mono);color:var(--gold);border:1px solid var(--line);border-radius:4px;padding:1px 7px}
+.pr[open]>summary::after{content:"閉じる"}
+.pr .k{flex:none;font:11px var(--mono);color:var(--mute)}
+.ans{padding:4px 16px 12px;border-top:1px solid var(--line);font:14px/1.95 var(--serif-ja)}
+.ans p{margin:.5em 0}
+.res{background:var(--hl);color:var(--ink);padding:0 6px;border-radius:3px;font-weight:700;white-space:nowrap}
+.hide{display:none!important}
+.lead{font-size:14px;color:var(--sub);max-width:680px;margin:10px 0 0}
+.chipkey{display:flex;flex-wrap:wrap;gap:6px 16px;margin:12px 0 0;font-size:12px;color:var(--mute)}
+.chipkey span{display:inline-flex;align-items:center;gap:6px}
+.roots{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:14px}
+.root{background:var(--surface);border:1px solid var(--line);border-radius:5px;padding:18px 18px 14px;scroll-margin-top:80px;display:flex;flex-direction:column}
+.root .rh{display:flex;align-items:baseline;gap:12px}
+.root .L{font:400 40px/1 var(--serif-en);color:var(--gold)}
+.root h3{font:600 18px/1.5 var(--serif-ja);letter-spacing:.03em}
+.root .rg{margin:10px 0;border-left:2px solid var(--ink);padding:2px 0 2px 12px;font:600 15px/1.8 var(--serif-ja)}
+.root svg{margin:4px 0 8px;background:var(--figbg);border:1px solid var(--line);border-radius:6px;padding:8px}
+.root p{margin:0;font:14px/1.95 var(--serif-ja);color:var(--ink)}
+.root .ru{margin-top:auto;padding-top:10px;font:12px var(--sans);color:var(--mute)}
+.ru a,.uses a{font:12px var(--mono);color:var(--gold);text-decoration:none;border:1px solid var(--line);border-radius:4px;padding:1px 7px;margin-left:4px;display:inline-block;min-height:24px}
+.uses{margin:10px 0 0;font-size:12px;color:var(--mute)}
+.scene{margin:0 0 22px;padding:14px 16px 12px}
+.scene .kick{margin:0 0 10px;font:700 11px var(--sans);letter-spacing:.1em;color:var(--gold)}
+.stages{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px 22px}
+.st{position:relative;text-align:center}
+.st svg{max-width:230px;margin:0 auto}
+.stl{line-height:1.45;margin-bottom:4px}
+.stl b{display:block;font:600 14px var(--serif-ja)}
+.stl small{display:block;font-size:12px;color:var(--mute);min-height:1.45em}
+.stc{font-size:12px;color:var(--sub);margin-top:2px}
+@media(min-width:760px){.st:not(:last-child)::after{content:"→";position:absolute;right:-17px;top:52%;color:var(--mute);font-size:14px}}
+.scene figcaption{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.scene .snote{margin:8px 0 0;font-size:12px;color:var(--mute)}
+svg .fs{fill:none;stroke:var(--mute);stroke-width:1.2;stroke-dasharray:3 3}
+svg .fx{fill:var(--figbg);stroke:var(--gold);stroke-width:1.4}
+svg .gd{fill:var(--gold)}
+svg .bk{fill:none;stroke:var(--sub);stroke-width:2;stroke-linejoin:round}
+svg .lq{fill:color-mix(in srgb,var(--blue) 9%,transparent)}
+svg .tk{font-size:12.5px;font-weight:600}
+body.quick .scene,body.quick .roots .root>p:not(.rg),body.quick .root svg{display:none}
+
+body.quick .body .dg,body.quick .why,body.quick .trap,body.quick .ex,body.quick .eqh,body.quick .eq,body.quick .whyh,body.quick table{display:none}
+body.quick .body{grid-template-columns:minmax(0,1fr)}
+.footer{border-top:1px solid var(--line);margin-top:45px;padding-top:20px;font-size:12px;color:var(--mute)}
+.footer p{max-width:60em}
+.nav-bottom{display:flex;justify-content:space-between;gap:12px;margin-top:30px}
+.nav-bottom a{padding:10px 14px;border:1px solid var(--line);border-radius:7px;font-size:13px;text-decoration:none}
+@media(max-width:1000px){.body{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:850px){:root{--top:58px}.layout{display:block}.main{padding:26px 16px 60px}
+.side{position:fixed;z-index:15;top:var(--top);left:0;width:min(320px,86vw);height:calc(100dvh - var(--top));background:var(--bg);transform:translateX(-105%);transition:transform .2s}
+.menu-open .side{transform:none}.menu-open .overlay{display:block;position:fixed;inset:var(--top) 0 0;background:#0009;z-index:14}
+#menu{display:inline-block}header.top{padding:0 12px;gap:8px}.brand small{display:none}
+.sit{padding:18px 15px}.sh{flex-wrap:wrap}.sh h3{font-size:20px}.got{margin-left:auto}
+.cuelist{grid-template-columns:minmax(0,1fr)}.cuelist li:nth-last-child(-n+1){border-bottom:0}
+.hero h1{font-size:clamp(46px,12vw,64px)}.hero .jp{font-size:18px}}
+@media(max-width:560px){.brand{font-size:13px}.brand .tx{display:none}#q{width:min(40vw,150px)}.map{grid-template-columns:repeat(2,minmax(0,1fr))}.tile{padding:10px}.tile small{display:none}.tile b{font-size:14px}}
+@media print{:root{--bg:#fff;--surface:#fff;--ink:#111}header.top,.side,.map,.finder,.got,.overlay{display:none!important}.layout{display:block}.sit{break-inside:avoid}}
+
+svg .fe{fill:color-mix(in srgb,var(--amb) 16%,var(--figbg));stroke:var(--amb);stroke-width:1.5}
+svg .pl{fill:var(--raised);stroke:var(--sub);stroke-width:1.4}
+svg .dep{fill:#b87333;stroke:none}
+svg .arA{stroke:var(--amb);stroke-width:2.2;fill:none;marker-end:url(#mA)}
+.sbox{border:1px solid var(--line);border-radius:6px;background:var(--bg);padding:12px 10px;font:600 15px/1.9 var(--serif-ja);min-height:96px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:2px}
+.sbox small{font:400 12px/1.6 var(--sans);color:var(--mute)}
+.sbox .hl{background:var(--hl);border-radius:3px;padding:0 3px}
+.body.one{grid-template-columns:minmax(0,1fr)}
+.halfs td{font-family:var(--serif-ja)}
+.st.wide svg{max-width:560px}
+svg .wire{stroke:var(--sub);stroke-width:1.8;fill:none}
+svg .bat{stroke:var(--ink);stroke-width:2.4}
+</style>
+<script>try{var t=localStorage.getItem("pattern-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<marker id="mR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--red)"/></marker>
+<marker id="mB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--blue)"/></marker>
+<marker id="mK" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--ink)"/></marker>
+<marker id="mA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--amb)"/></marker>
+</defs></svg>
+<header class="top"><button class="tbtn" id="menu" type="button" aria-controls="side" aria-expanded="false" aria-label="パターンの目次">☰</button><a class="brand" href="#top"><span class="logo">E</span><span class="tx">ENGLISH</span> <small>PATTERNS / 助動詞・仮定法</small></a>
+<div class="tools"><input id="q" type="search" placeholder="言葉で探す" aria-label="パターンを言葉で探す"><button id="quick" class="tbtn" type="button" aria-pressed="false">合言葉だけ</button><button id="theme" class="tbtn" type="button" aria-label="明るい表示と暗い表示を切り替える">明るく</button></div></header>
+<div class="overlay" id="ov"></div>
+<div class="layout">
+<nav class="side" id="side" aria-label="パターンの目次"><a href="#top">INDEX / パターン一覧</a><div class="grp">根本原理</div><a href="#rA"><span class="num">A</span><span>助動詞は、話し手の判断を動詞に足す</span></a><a href="#rB"><span class="num">B</span><span>過去への判断は 助動詞 ＋ have p.p.</span></a><a href="#rC"><span class="num">C</span><span>仮定法は、時制を 1 つ過去へずらす</span></a><div class="grp">パターン</div><div id="sidelist"></div><div class="grp">ほかの資料</div><a href="./jisei.html"><span class="num">←</span><span>時制・完了形<small>前の単元</small></span></a><a href="./index.html"><span class="num">≡</span><span>英文法パターン図鑑の目次<small>単元の一覧</small></span></a><a href="../eng-grammar-notes/"><span class="num">REF</span><span>英文法ノート<small>用法の表と例文の辞書</small></span></a></nav>
+<main class="main" id="top">
+<div class="crumbs"><span>英文法</span><span>/</span><span>動詞の形</span><span>/</span><span>助動詞・仮定法</span></div>
+<section class="hero"><div class="eyebrow">PATTERN BOOK / MODALS & SUBJUNCTIVE</div><h1>Patterns.</h1><div class="jp">判断と想像を、目盛りと 2 本の帯で読む。</div>
+<p>助動詞と仮定法の問題は、ほぼ 7 つのパターンでできています。どれも「助動詞は話し手の判断を足す」「過去への判断は 助動詞 ＋ have p.p.」「仮定法は時制を 1 つ過去へずらす」の 3 つで説明がつきます。</p>
+<div class="stats"><span><b>03</b>原理</span><span><b>07</b>パターン</span><span><b>14</b>問</span></div>
+<p class="legend"><span class="r">赤い線</span><span class="m">今・判断の位置</span><span class="b">上の帯</span><span class="m">現実</span><span class="a">下の帯</span><span class="m">想像（形を 1 つ過去へ）</span></p></section>
+<div class="group-head" id="roots"><h2>根本原理</h2><span>3 PRINCIPLES</span></div><p class="lead">7 つのパターンは、どれもこの 3 つから出てきます。「話し手はどう判断しているか」「判断の中身はいつのことか」「現実か想像か」の順に決めます。</p><div class="roots"><section class="root" id="rA"><div class="rh"><span class="L">A</span><h3>助動詞は、話し手の判断を動詞に足す</h3></div>
+<p class="rg">can, may, must, should は、事実そのものではなく「話し手がどう判断しているか」（できる・してよい・しなければ・にちがいない）を動詞に足す。後ろは必ず動詞の原形。</p>
+<svg class="d" viewBox="0 0 300 114" role="img" aria-label="確からしさの目盛り"><rect x="30" y="43" width="240" height="14" rx="7" class="fk"/><rect x="30" y="43" width="240" height="14" rx="7" class="fs"/><text x="30.0" y="76.0" text-anchor="middle" class="m" style="font-size:10px">0 %</text><text x="270.0" y="76.0" text-anchor="middle" class="m" style="font-size:10px">100 %</text><path class="cr" d="M263 38V62" style="stroke-width:2"/><text x="262.8" y="32.0" text-anchor="middle" class="r" style="font-size:12px">must</text><path class="cr" d="M150 38V62" style="stroke-width:2"/><text x="150.0" y="32.0" text-anchor="middle" class="b" style="font-size:12px">may</text><path class="cr" d="M37 38V62" style="stroke-width:2"/><text x="37.2" y="32.0" text-anchor="middle" class="a" style="font-size:12px">can't</text><text x="150.0" y="104.0" text-anchor="middle" class="tk" style="font-size:10px">同じ「彼は疲れている」に、確からしさを足す</text></svg>
+<p>助動詞の意味は大きく 2 つの系統に分かれる。「義務・許可」（～しなければならない、～してよい）と、「確からしさ」（～にちがいない、～かもしれない、～のはずがない）。must not は「してはいけない」（禁止）、don't have to は「しなくてよい」（不要）で、否定の向きがちがう。</p>
+<p class="ru">使うパターン <a href="#p01">01</a> <a href="#p02">02</a></p></section><section class="root" id="rB"><div class="rh"><span class="L">B</span><h3>過去への判断は 助動詞 ＋ have p.p.</h3></div>
+<p class="rg">助動詞には過去の形がそろっていないので、「過去のことを今判断する」ときは 助動詞 ＋ have ＋ 過去分詞 にする。判断しているのは今、内容が過去。</p>
+<svg class="d" viewBox="0 0 300 148" role="img" aria-label="過去への推量"><path class="ax" d="M20 60H284"/><path class="arK" d="M264 60H284"/><path class="cr" d="M220 50V70" style="stroke-width:2"/><text x="220.0" y="84.0" text-anchor="middle" class="r" style="font-size:11px">今</text><circle cx="100" cy="60" r="5" class="fe"/><text x="100.0" y="48.0" text-anchor="middle" class="m" style="font-size:10px">雨が降った？</text><circle cx="220" cy="60" r="5" class="fr"/><text x="220.0" y="44.0" text-anchor="middle" class="r" style="font-size:10px">地面がぬれている</text><path class="arB" d="M212 74Q160 104 108 74" style="fill:none"/><text x="150.0" y="112.0" text-anchor="middle" class="b" style="font-size:10px">今の証拠から過去を判断</text><text x="150.0" y="138.0" text-anchor="middle" class="tk" style="font-size:11px">must have rained（降ったにちがいない）</text></svg>
+<p>must have p.p.（～したにちがいない）、can't have p.p.（～したはずがない）、may have p.p.（～したかもしれない）は推量。should have p.p.（～すべきだったのに）は、していないことへの後悔・非難。</p>
+<p class="ru">使うパターン <a href="#p03">03</a></p></section><section class="root" id="rC"><div class="rh"><span class="L">C</span><h3>仮定法は、時制を 1 つ過去へずらす</h3></div>
+<p class="rg">事実とちがうことを想像するとき、英語は動詞の形を 1 つ過去へずらして「これは現実ではない」と示す。今の想像は過去形、過去の想像は過去完了。</p>
+<svg class="d" viewBox="0 0 300 154" role="img" aria-label="仮定法のしくみ"><rect x="10" y="20" width="280" height="40" rx="6" class="fk"/><text x="18.0" y="31.0" text-anchor="start" class="b" style="font-size:9px">現実</text><rect x="10" y="84" width="280" height="40" rx="6" class="fs"/><text x="18.0" y="95.0" text-anchor="start" class="a" style="font-size:9px">想像</text><text x="150.0" y="44.0" text-anchor="middle" class="b" style="font-size:12px">I am not a bird.（今）</text><text x="150.0" y="108.0" text-anchor="middle" class="a" style="font-size:12px">If I were a bird, ...</text><path class="arB" d="M160 54V86" style="fill:none"/><text x="220.0" y="74.0" text-anchor="middle" class="b" style="font-size:10px">形を 1 つ過去へ</text><text x="150.0" y="144.0" text-anchor="middle" class="tk" style="font-size:10px">過去形にすることで、現実から距離をとる</text></svg>
+<p>主節には would, could, might を使う。if 節の be 動詞は主語にかかわらず were が基本。I wish, as if, It's time のあとも同じずらし方をする。if を省くと、were・had・should が前に出る（倒置）。</p>
+<p class="ru">使うパターン <a href="#p04">04</a> <a href="#p05">05</a> <a href="#p06">06</a> <a href="#p07">07</a></p></section></div>
+<div class="group-head"><h2>パターン一覧</h2><span>07 PATTERNS</span></div>
+<nav class="map" id="map" aria-label="パターンの一覧"></nav>
+<div class="group-head"><h2>問題文の言葉から引く</h2><span>CUE → PATTERN</span></div>
+<section class="finder" aria-label="問題文の言葉から引く"><ul class="cuelist"><li><q>must not / don't have to</q><a href="#p01">→ 01</a></li><li><q>must / may / can't</q><a href="#p02">→ 02</a></li><li><q>助動詞 ＋ have p.p.</q><a href="#p03">→ 03</a></li><li><q>If ＋ 過去形</q><a href="#p04">→ 04</a></li><li><q>If ＋ had p.p.</q><a href="#p05">→ 05</a></li><li><q>I wish / as if</q><a href="#p06">→ 06</a></li><li><q>Had I ～ / Without</q><a href="#p07">→ 07</a></li></ul></section>
+<p class="cnt" id="cnt" role="status"></p>
+<div class="sechead"><h2>助動詞・仮定法</h2><p>判断の強さと、現実か想像かを決めてから形を選ぶ。</p></div>
+<section class="sit" id="p01" data-k="must have to 禁止 不要 must not dont have to need not"><div class="sh"><span class="n">PATTERN 01</span><div><h3>must と have to の否定</h3><p class="cue">合図：must not ／ don't have to、had to、will have to</p><p class="gist"><b>must not ＝ してはいけない、don't have to ＝ しなくてよい</b></p><p class="uses">使う原理<a href="#rA">A 助動詞は、話し手の判断を動詞に足す</a></p></div><label class="got"><input type="checkbox" data-id="p01">覚えた</label></div><figure class="dg scene"><p class="kick">話し手の頭の中で起きていること</p><div class="stages"><div class="st"><div class="stl"><b>禁止</b><small></small></div><div class="sbox">You <span class="hl">must not</span> swim here.<small>泳いではいけない（泳がないことが必要）</small></div><div class="stc"></div></div><div class="st"><div class="stl"><b>不要</b><small></small></div><div class="sbox">You <span class="hl">don't have to</span> bring lunch.<small>持ってこなくてよい（持ってきても構わない）</small></div><div class="stc"></div></div></div><figcaption><p class="why">must not は「～しないこと」が必要（禁止）、don't have to は「～すること」が必要ない（不要）（原理 A）。have to には過去形 had to と未来 will have to があり、must の時制の代わりに使う。</p></figcaption></figure><div class="body one"><div class="txt"><h4>解き方の型</h4><ol class="pt"><li>「してはいけない」か「しなくてよい」か</li><li>禁止 → must not、不要 → don't have to（need not）</li><li>過去・未来は had to / will have to</li></ol><h4 class="eqh">立てる式</h4><div class="eq">must not ＝ 禁止 ／ don't have to ＝ 不要<small></small></div><p class="trap">must の過去形はない。「しなければならなかった」は had to。</p></div></div><div class="ex"><h4>例題</h4><details class="pr"><summary><span class="k">例1</span><span>Lunch is provided. You (must not / don't have to) bring it.</span></summary><div class="ans"><p>用意されている　→　<span class="res">don't have to</span></p></div></details><h4>確認問題</h4><details class="pr"><summary><span class="k">問</span><span>The river is dangerous. You (must not / don't have to) swim here.</span></summary><div class="ans"><p><span class="res">must not</span></p></div></details></div></section><section class="sit" id="p02" data-k="推量 must may might can't should にちがいない はずがない"><div class="sh"><span class="n">PATTERN 02</span><div><h3>推量の強さ</h3><p class="cue">合図：証拠のある文脈で「～にちがいない・かもしれない・はずがない」</p><p class="gist"><b>強い確信 must、半々 may / might、ありえない can't</b></p><p class="uses">使う原理<a href="#rA">A 助動詞は、話し手の判断を動詞に足す</a></p></div><label class="got"><input type="checkbox" data-id="p02">覚えた</label></div><figure class="dg scene"><p class="kick">話し手の頭の中で起きていること</p><div class="stages"><div class="st wide"><div class="stl"><b>確からしさ</b><small></small></div><svg class="d" viewBox="0 0 300 86" role="img" aria-label="確からしさ "><rect x="30" y="41" width="240" height="14" rx="7" class="fk"/><rect x="30" y="41" width="240" height="14" rx="7" class="fs"/><text x="30.0" y="74.0" text-anchor="middle" class="m" style="font-size:10px">0 %</text><text x="270.0" y="74.0" text-anchor="middle" class="m" style="font-size:10px">100 %</text><path class="cr" d="M263 36V60" style="stroke-width:2"/><text x="262.8" y="30.0" text-anchor="middle" class="r" style="font-size:12px">must</text><path class="cr" d="M174 36V60" style="stroke-width:2"/><text x="174.0" y="30.0" text-anchor="middle" class="b" style="font-size:12px">should</text><path class="cr" d="M114 36V60" style="stroke-width:2"/><text x="114.0" y="30.0" text-anchor="middle" class="b" style="font-size:12px">may / might</text><path class="cr" d="M37 36V60" style="stroke-width:2"/><text x="37.2" y="30.0" text-anchor="middle" class="a" style="font-size:12px">can't</text></svg><div class="stc">どれも「今」の推量</div></div><div class="st"><div class="stl"><b>例</b><small></small></div><div class="sbox">He has worked all day. He <span class="hl">must</span> be tired.<br>She is in London. That <span class="hl">can't</span> be her.</div><div class="stc"></div></div></div><figcaption><p class="why">証拠から強く言えるなら must（～にちがいない）、ありえないなら can't（～のはずがない）、半々なら may / might（原理 A）。must の否定の推量は must not ではなく can't を使う。</p></figcaption></figure><div class="body one"><div class="txt"><h4>解き方の型</h4><ol class="pt"><li>文脈の証拠がどれだけ強いか</li><li>強い → must、半々 → may / might、ありえない → can't</li><li>否定の推量は must not ではなく can't</li></ol><h4 class="eqh">立てる式</h4><div class="eq">must ＞ should ＞ may ＞ can't<small></small></div><p class="trap">「～のはずがない」は must not ではなく can't。</p></div></div><div class="ex"><h4>例題</h4><details class="pr"><summary><span class="k">例1</span><span>He has worked all day. He (must / can't) be tired.</span></summary><div class="ans"><p><span class="res">must</span></p></div></details><h4>確認問題</h4><details class="pr"><summary><span class="k">問</span><span>She is in London now. That (must / can't) be her.</span></summary><div class="ans"><p>ロンドンにいる人がここにいるはずがない　→　<span class="res">can't</span></p></div></details></div></section><section class="sit" id="p03" data-k="must have may have can't have should have 過去分詞 後悔"><div class="sh"><span class="n">PATTERN 03</span><div><h3>助動詞 ＋ have p.p.</h3><p class="cue">合図：yesterday, last night などの過去 ＋ must / may / can't / should</p><p class="gist"><b>判断は今、内容は過去 → 助動詞 ＋ have p.p.</b></p><p class="uses">使う原理<a href="#rB">B 過去への判断は 助動詞 ＋ have p.p.</a></p></div><label class="got"><input type="checkbox" data-id="p03">覚えた</label></div><figure class="dg scene"><p class="kick">話し手の頭の中で起きていること</p><div class="stages"><div class="st wide"><div class="stl"><b>今の証拠 → 過去</b><small></small></div><svg class="d" viewBox="0 0 300 112" role="img" aria-label="今の証拠 → 過去 "><path class="ax" d="M20 56H284"/><path class="arK" d="M264 56H284"/><path class="cr" d="M220 46V66" style="stroke-width:2"/><text x="220.0" y="80.0" text-anchor="middle" class="r" style="font-size:11px">今</text><circle cx="100" cy="56" r="5" class="fe"/><text x="100.0" y="44.0" text-anchor="middle" class="m" style="font-size:10px">降った</text><text x="220.0" y="40.0" text-anchor="middle" class="r" style="font-size:10px">ぬれた地面</text><path class="arB" d="M212 70Q160 96 108 70" style="fill:none"/><text x="150.0" y="104.0" text-anchor="middle" class="b" style="font-size:11px">must have rained</text></svg><div class="stc">推量の内容が過去</div></div><div class="st"><div class="stl"><b>後悔</b><small></small></div><div class="sbox">I <span class="hl">should have studied</span> harder.<small>勉強すべきだったのに（実際はしなかった）</small></div><div class="stc"></div></div></div><figcaption><p class="why">判断しているのは今、内容は昨夜（原理 B）。must have p.p.（したにちがいない）・can't have p.p.（したはずがない）・may have p.p.（したかもしれない）。should have p.p. は、実際にはしなかったことを悔やむ。</p></figcaption></figure><div class="body one"><div class="txt"><h4>解き方の型</h4><ol class="pt"><li>判断している内容が過去か</li><li>推量なら must / may / can't ＋ have p.p.</li><li>「すべきだったのに」なら should have p.p.</li></ol><h4 class="eqh">立てる式</h4><div class="eq">助動詞 ＋ have ＋ p.p.<small></small></div><p class="trap">should have p.p. は「実際にはしなかった」の意味を含む。</p></div></div><div class="ex"><h4>例題</h4><details class="pr"><summary><span class="k">例1</span><span>The ground is wet. It (must have rained / should have rained) last night.</span></summary><div class="ans"><p><span class="res">must have rained</span></p></div></details><h4>確認問題</h4><details class="pr"><summary><span class="k">問</span><span>I failed the test. I (must have studied / should have studied) harder.</span></summary><div class="ans"><p>後悔　→　<span class="res">should have studied</span></p></div></details></div></section><section class="sit" id="p04" data-k="仮定法過去 If were would 現在の事実に反する"><div class="sh"><span class="n">PATTERN 04</span><div><h3>仮定法過去</h3><p class="cue">合図：If ＋ 過去形 ／ were、主節に would / could ＋ 原形</p><p class="gist"><b>今の事実とちがう想像 → if 節は過去形、主節は would ＋ 原形</b></p><p class="uses">使う原理<a href="#rC">C 仮定法は、時制を 1 つ過去へずらす</a></p></div><label class="got"><input type="checkbox" data-id="p04">覚えた</label></div><figure class="dg scene"><p class="kick">話し手の頭の中で起きていること</p><div class="stages"><div class="st wide"><div class="stl"><b>今の想像</b><small></small></div><svg class="d" viewBox="0 0 300 118" role="img" aria-label="今の想像 "><rect x="10" y="16" width="280" height="40" rx="6" class="fk"/><text x="18.0" y="27.0" text-anchor="start" class="b" style="font-size:9px">現実</text><rect x="10" y="72" width="280" height="40" rx="6" class="fs"/><text x="18.0" y="83.0" text-anchor="start" class="a" style="font-size:9px">想像</text><text x="150.0" y="40.0" text-anchor="middle" class="b" style="font-size:12px">I am not a bird.</text><text x="150.0" y="96.0" text-anchor="middle" class="a" style="font-size:11px">If I were a bird, I would fly to you.</text><path class="arB" d="M120 50V76" style="fill:none"/></svg><div class="stc">現在 → 過去形</div></div><div class="st"><div class="stl"><b>形</b><small></small></div><div class="sbox">If ＋ S ＋ <span class="hl">過去形</span>, S ＋ would ＋ 原形<small>be 動詞は were（I でも he でも）</small></div><div class="stc"></div></div></div><figcaption><p class="why">今の事実（鳥ではない）とちがうことを想像するので、動詞を過去形にずらす（原理 C）。過去形でも意味は「今」。主節は would / could / might ＋ 原形。</p></figcaption></figure><div class="body one"><div class="txt"><h4>解き方の型</h4><ol class="pt"><li>想像しているのは「今」か</li><li>if 節を過去形（be は were）</li><li>主節を would / could / might ＋ 原形</li></ol><h4 class="eqh">立てる式</h4><div class="eq">If S 過去形, S would 原形<small></small></div><p class="trap">主節に will を使わない。</p></div></div><div class="ex"><h4>例題</h4><details class="pr"><summary><span class="k">例1</span><span>If I (am / were) a bird, I (will / would) fly to you.</span></summary><div class="ans"><p><span class="res">were, would</span></p></div></details><h4>確認問題</h4><details class="pr"><summary><span class="k">問</span><span>If I had more time, I (will join / would join) the club.</span></summary><div class="ans"><p><span class="res">would join</span></p></div></details></div></section><section class="sit" id="p05" data-k="仮定法過去完了 If had would have 混合 now"><div class="sh"><span class="n">PATTERN 05</span><div><h3>仮定法過去完了と混合型</h3><p class="cue">合図：If ＋ had p.p.、主節に would have p.p.、if 節に過去・主節に now</p><p class="gist"><b>過去の事実とちがう想像 → had p.p. ／ would have p.p.。時がちがえばそれぞれに合わせる</b></p><p class="uses">使う原理<a href="#rC">C 仮定法は、時制を 1 つ過去へずらす</a></p></div><label class="got"><input type="checkbox" data-id="p05">覚えた</label></div><figure class="dg scene"><p class="kick">話し手の頭の中で起きていること</p><div class="stages"><div class="st wide"><div class="stl"><b>過去の想像</b><small></small></div><svg class="d" viewBox="0 0 300 118" role="img" aria-label="過去の想像 "><rect x="10" y="16" width="280" height="40" rx="6" class="fk"/><text x="18.0" y="27.0" text-anchor="start" class="b" style="font-size:9px">現実</text><rect x="10" y="72" width="280" height="40" rx="6" class="fs"/><text x="18.0" y="83.0" text-anchor="start" class="a" style="font-size:9px">想像</text><text x="150.0" y="40.0" text-anchor="middle" class="b" style="font-size:11px">I left home late. I missed the bus.</text><text x="150.0" y="96.0" text-anchor="middle" class="a" style="font-size:10.5px">If I had left earlier, I would have caught it.</text><path class="arB" d="M120 50V76" style="fill:none"/></svg><div class="stc">過去 → 過去完了</div></div><div class="st"><div class="stl"><b>混合型</b><small></small></div><div class="sbox">If I <span class="hl">had taken</span> the medicine last night,<br>I <span class="hl">would feel</span> better now.<small>if 節は過去、主節は今</small></div><div class="stc"></div></div></div><figcaption><p class="why">過去の事実（遅く出た）とちがうことを想像するので、過去形をさらにずらして過去完了（原理 C）。主節は would have p.p.。if 節と主節で時がちがうとき（昨夜 → 今）は、それぞれの時に合わせる。</p></figcaption></figure><div class="body one"><div class="txt"><h4>解き方の型</h4><ol class="pt"><li>if 節と主節の時をそれぞれ決める</li><li>過去の想像 → had p.p.、今の想像 → 過去形</li><li>主節：過去 → would have p.p.、今 → would ＋ 原形</li></ol><h4 class="eqh">立てる式</h4><div class="eq">If S had p.p., S would have p.p.<small></small></div><p class="trap">主節に now があれば would ＋ 原形（混合型）。</p></div></div><div class="ex"><h4>例題</h4><details class="pr"><summary><span class="k">例1</span><span>If I (left / had left) home earlier, I would have caught the bus.</span></summary><div class="ans"><p><span class="res">had left</span></p></div></details><h4>確認問題</h4><details class="pr"><summary><span class="k">問</span><span>If I had taken the medicine last night, I (would feel / would have felt) better now.</span></summary><div class="ans"><p>主節は今　→　<span class="res">would feel</span></p></div></details></div></section><section class="sit" id="p06" data-k="I wish as if It's time 仮定法 願望"><div class="sh"><span class="n">PATTERN 06</span><div><h3>I wish・as if・It's time</h3><p class="cue">合図：I wish ～、as if ～、It's time ～</p><p class="gist"><b>今の願い → 過去形、過去への願い → 過去完了</b></p><p class="uses">使う原理<a href="#rC">C 仮定法は、時制を 1 つ過去へずらす</a></p></div><label class="got"><input type="checkbox" data-id="p06">覚えた</label></div><figure class="dg scene"><p class="kick">話し手の頭の中で起きていること</p><div class="stages"><div class="st wide"><div class="stl"><b>願望</b><small></small></div><svg class="d" viewBox="0 0 300 118" role="img" aria-label="願望 "><rect x="10" y="16" width="280" height="40" rx="6" class="fk"/><text x="18.0" y="27.0" text-anchor="start" class="b" style="font-size:9px">現実</text><rect x="10" y="72" width="280" height="40" rx="6" class="fs"/><text x="18.0" y="83.0" text-anchor="start" class="a" style="font-size:9px">想像</text><text x="150.0" y="40.0" text-anchor="middle" class="b" style="font-size:12px">I can't speak French.</text><text x="150.0" y="96.0" text-anchor="middle" class="a" style="font-size:12px">I wish I could speak French.</text><path class="arB" d="M120 50V76" style="fill:none"/></svg><div class="stc">wish の後ろも 1 つずらす</div></div><div class="st"><div class="stl"><b>同じずらし方</b><small></small></div><div class="sbox">I wish ＋ 過去形（今）／ 過去完了（過去）<br>as if ＋ 過去形 ／ 過去完了<br>It's time ＋ 過去形</div><div class="stc"></div></div></div><figcaption><p class="why">I wish の後ろは「かなわない願い」なので、if 節と同じく形を 1 つずらす（原理 C）。今の願いは過去形、過去への願いは過去完了（I wish I had studied harder.）。It's time you went to bed. も「まだ寝ていない」ことを過去形で表す。</p></figcaption></figure><div class="body one"><div class="txt"><h4>解き方の型</h4><ol class="pt"><li>願い・たとえの内容が今か過去か</li><li>今 → 過去形（could ＋ 原形）、過去 → had p.p.</li><li>It's time の後ろは過去形</li></ol><h4 class="eqh">立てる式</h4><div class="eq">I wish ＋ 過去形 ／ had p.p.<small></small></div><p class="trap">I wish I can ～ は誤り。could。</p></div></div><div class="ex"><h4>例題</h4><details class="pr"><summary><span class="k">例1</span><span>I wish I (can / could) speak French.</span></summary><div class="ans"><p><span class="res">could</span></p></div></details><h4>確認問題</h4><details class="pr"><summary><span class="k">問</span><span>I wish I (studied / had studied) harder last year.</span></summary><div class="ans"><p>過去への願い　→　<span class="res">had studied</span></p></div></details></div></section><section class="sit" id="p07" data-k="倒置 Had I known Were I Without But for otherwise 仮定法"><div class="sh"><span class="n">PATTERN 07</span><div><h3>if を使わない仮定法</h3><p class="cue">合図：文頭の Were / Had / Should ＋ S、Without ～、But for ～、otherwise</p><p class="gist"><b>if を省くと were・had・should が前に出る。without などでも主節の would が合図</b></p><p class="uses">使う原理<a href="#rC">C 仮定法は、時制を 1 つ過去へずらす</a></p></div><label class="got"><input type="checkbox" data-id="p07">覚えた</label></div><figure class="dg scene"><p class="kick">話し手の頭の中で起きていること</p><div class="stages"><div class="st wide"><div class="stl"><b>if を省く</b><small></small></div><svg class="d" viewBox="0 0 300 110" role="img" aria-label="if を省く "><rect x="20.0" y="21.0" width="31.6" height="26" rx="5" class="fk" style="opacity:.55"/><text x="35.8" y="38.7" text-anchor="middle" class="" style="font-size:13px">If</text><rect x="57.6" y="21.0" width="24.6" height="26" rx="5" class="fb" style="opacity:.55"/><text x="69.9" y="38.7" text-anchor="middle" class="" style="font-size:13px">I</text><rect x="88.2" y="21.0" width="79.4" height="26" rx="5" class="fr" style="opacity:.55"/><text x="127.9" y="38.7" text-anchor="middle" class="" style="font-size:13px">had known</text><rect x="20.0" y="73.0" width="38.6" height="26" rx="5" class="fr" style="opacity:.55"/><text x="39.3" y="90.7" text-anchor="middle" class="" style="font-size:13px">Had</text><rect x="64.6" y="73.0" width="24.6" height="26" rx="5" class="fb" style="opacity:.55"/><text x="76.9" y="90.7" text-anchor="middle" class="" style="font-size:13px">I</text><rect x="95.2" y="73.0" width="54.5" height="26" rx="5" class="fr" style="opacity:.55"/><text x="122.4" y="90.7" text-anchor="middle" class="" style="font-size:13px">known</text><path class="arB" d="M70 48Q60 64 40 74" style="fill:none"/><text x="220.0" y="64.0" text-anchor="middle" class="b" style="font-size:11px">had が前に出る</text></svg><div class="stc">倒置（Were / Had / Should）</div></div><div class="st"><div class="stl"><b>if 以外の合図</b><small></small></div><div class="sbox">Without ～ ／ But for ～（～がなければ）<br>otherwise（そうでなければ）<small>If it had not been for ～ と書きかえられる</small></div><div class="stc"></div></div></div><figcaption><p class="why">if を省くと、were・had・should が主語の前に出る（原理 C）。Without your help, I could not have finished. のように、if がなくても主節の would / could have p.p. が仮定法の合図になる。</p></figcaption></figure><div class="body one"><div class="txt"><h4>解き方の型</h4><ol class="pt"><li>文頭が Were / Had / Should ＋ 主語なら if の省略</li><li>Without / But for ～ は「～がなければ」</li><li>書きかえ：If it had not been for ～ ／ If it were not for ～</li></ol><h4 class="eqh">立てる式</h4><div class="eq">Had S p.p. ＝ If S had p.p.<small></small></div><p class="trap">But for ～ の書きかえで、時（今か過去か）を主節に合わせる。</p></div></div><div class="ex"><h4>例題</h4><details class="pr"><summary><span class="k">例1</span><span>(Had I known / If I knew) the truth, I would have told you.</span></summary><div class="ans"><p>過去の想像　→　<span class="res">Had I known</span></p></div></details><h4>確認問題</h4><details class="pr"><summary><span class="k">問</span><span>But for your help, I could not have finished it. を if で書くと。</span></summary><div class="ans"><p><span class="res">If it had not been for your help, ...</span></p></div></details></div></section>
+<div class="footer"><p>例文はこの図鑑のために作ったものです。</p><p>「覚えた」の印と表示の明暗は、このブラウザにだけ保存されます。</p></div>
+</main></div>
+<script>
+{
+const P=[
+ ["p01","must と have to の否定","禁止と不要"],
+ ["p02","推量の強さ","must ＞ may ＞ can't"],
+ ["p03","助動詞 ＋ have p.p.","過去への推量と後悔"],
+ ["p04","仮定法過去","今の想像は過去形"],
+ ["p05","仮定法過去完了と混合型","過去の想像は過去完了"],
+ ["p06","I wish・as if・It's time","かなわない願いも 1 つずらす"],
+ ["p07","if を使わない仮定法","倒置・without・otherwise"]];
+const MINI={
+p01:'<rect x="20" y="24" width="70" height="40" rx="6" class="fr" style="opacity:.4"/><rect x="110" y="24" width="70" height="40" rx="6" class="fb" style="opacity:.4"/>',
+p02:'<rect x="20" y="36" width="160" height="12" rx="6" class="fk"/><path class="cr" d="M170 28V56" style="stroke-width:2"/><path class="cr" d="M30 28V56" style="stroke-width:2"/>',
+p03:'<path class="ax" d="M14 52H186"/><circle cx="60" cy="52" r="6" class="fe"/><path class="cr" d="M150 40V64" style="stroke-width:2"/><path class="arB" d="M146 64Q104 82 66 62" style="fill:none"/>',
+p04:'<rect x="14" y="14" width="172" height="26" rx="5" class="fk"/><rect x="14" y="48" width="172" height="26" rx="5" class="fs"/><path class="arB" d="M100 36V50"/>',
+p05:'<rect x="14" y="14" width="172" height="26" rx="5" class="fk"/><rect x="14" y="48" width="172" height="26" rx="5" class="fs"/><path class="arB" d="M100 36V50"/>',
+p06:'<rect x="14" y="14" width="172" height="26" rx="5" class="fk"/><rect x="14" y="48" width="172" height="26" rx="5" class="fs"/><path class="arB" d="M100 36V50"/>',
+p07:'<rect x="20" y="30" width="40" height="24" rx="5" class="fr" style="opacity:.55"/><rect x="66" y="30" width="24" height="24" rx="5" class="fb" style="opacity:.55"/><rect x="96" y="30" width="60" height="24" rx="5" class="fr" style="opacity:.55"/>'};
+const map=document.getElementById('map');
+map.innerHTML=P.map(([id,t,g])=>`<a class="tile" href="#${id}" data-id="${id}"><span class="card-top"><span>${id.slice(1)} / PATTERN</span><span></span></span><svg viewBox="0 0 200 84" aria-hidden="true">${MINI[id]}</svg><b>${t}</b><small>${g}</small></a>`).join('');
+document.getElementById('sidelist').innerHTML=P.map(([id,t])=>`<a href="#${id}" data-id="${id}"><span class="num">${id.slice(1)}</span><span>${t}</span></a>`).join('');
+/* menu */
+const mb=document.getElementById('menu'),ov=document.getElementById('ov');
+const setMenu=o=>{document.body.classList.toggle('menu-open',o);mb.setAttribute('aria-expanded',o)};
+mb.addEventListener('click',()=>setMenu(!document.body.classList.contains('menu-open')));
+ov.addEventListener('click',()=>setMenu(false));
+document.getElementById('side').addEventListener('click',e=>{if(e.target.closest('a'))setMenu(false)});
+/* theme */
+const tb=document.getElementById('theme'),root=document.documentElement;
+const label=()=>{tb.textContent=root.dataset.theme==='light'?'暗く':'明るく'};
+tb.addEventListener('click',()=>{root.dataset.theme=root.dataset.theme==='light'?'dark':'light';try{localStorage.setItem('pattern-theme',root.dataset.theme)}catch(e){}label()});
+label();
+/* current in side */
+const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){document.querySelectorAll('#sidelist a').forEach(a=>a.classList.toggle('cur',a.dataset.id===en.target.id))}})},{rootMargin:'-40% 0px -55% 0px'});
+document.querySelectorAll('.sit').forEach(c=>io.observe(c));
+/* 覚えた */
+let got={};try{got=JSON.parse(localStorage.getItem('eng-pat-jodoshi')||'{}')}catch(e){}
+const sync=()=>{document.querySelectorAll('.tile').forEach(a=>{a.classList.toggle('done',!!got[a.dataset.id]);a.querySelector('.card-top span:last-child').textContent=got[a.dataset.id]?'覚えた':''});document.querySelectorAll('#sidelist a').forEach(a=>a.classList.toggle('done',!!got[a.dataset.id]))};
+document.querySelectorAll('.got input').forEach(c=>{c.checked=!!got[c.dataset.id];c.addEventListener('change',()=>{got[c.dataset.id]=c.checked;try{localStorage.setItem('eng-pat-jodoshi',JSON.stringify(got))}catch(e){}sync()})});
+sync();
+/* 合言葉だけ */
+const qb=document.getElementById('quick');
+qb.addEventListener('click',()=>{const on=qb.getAttribute('aria-pressed')!=='true';qb.setAttribute('aria-pressed',on);document.body.classList.toggle('quick',on)});
+/* 検索 */
+const q=document.getElementById('q'),cnt=document.getElementById('cnt'),cards=[...document.querySelectorAll('.sit')];
+q.addEventListener('input',()=>{const w=q.value.trim().toLowerCase();let n=0;
+ cards.forEach(c=>{const hit=!w||(c.dataset.k+' '+c.textContent).toLowerCase().includes(w);c.classList.toggle('hide',!hit);
+  const tile=map.querySelector(`[data-id="${c.id}"]`);if(tile)tile.classList.toggle('hide',!hit);if(hit)n++});
+ cnt.textContent=w?`「${q.value.trim()}」に当てはまるパターン：${n}`:''});
+}
+
+</script>
+</body>
+</html>
