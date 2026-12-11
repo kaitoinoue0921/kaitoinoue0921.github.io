@@ -126,27 +126,59 @@
 @media(max-width:650px){.r15-finding-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:450px){.r15-method-buttons{grid-template-columns:repeat(2,minmax(0,1fr))}.r15-finding-grid{grid-template-columns:1fr}}
 
-.r16-case-buttons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.r16-case-buttons button{border:1px solid var(--line);border-radius:8px;padding:10px;text-align:left;background:var(--paper);color:var(--ink)}
-.r16-case-buttons button b{display:block}
-.r16-case-buttons button small{display:block;margin-top:4px;color:var(--muted)}
-.r16-case-buttons button[aria-pressed="true"]{outline:2px solid var(--green);background:var(--pale)}
-.r16-case-detail{border:1px solid var(--line);border-radius:9px;padding:12px;margin-top:10px;background:var(--pale)}
-.r16-case-detail h3{margin:0 0 8px}
-.r16-case-detail h4{margin:12px 0 4px}
-.r16-case-detail p{margin:5px 0}
-.r16-case-detail ul,.r16-case-detail ol{padding-left:20px;margin:5px 0}
-.r16-case-detail li{margin:3px 0}
-.r16-caution{padding:10px 12px;border-left:4px solid var(--warn);background:var(--pale);border-radius:5px;margin:12px 0}
-@media(max-width:650px){.r16-case-buttons{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:450px){.r16-case-buttons{grid-template-columns:1fr}}
-</style></head><body><header><div><h1>Kampo Lab <span class="muted">R016</span></h1><div class="tagline">証・生薬・処方・副作用をつなげて学ぶ / 医学部向け漢方学習</div></div><small id="overall">演習 0/10</small></header><div class="site-back"><a href="https://kaitoinoue0921.github.io/works/">← 作ったものへ戻る</a></div><div class="layout"><aside aria-label="学習メニュー"><button class="nav active" data-view="basic">01 証の基本</button><button class="nav" data-view="patterns">02 証・五臓・処方分類</button><button class="nav" data-view="formula">03 処方図鑑</button><button class="nav" data-view="herb">04 生薬・副作用</button><button class="nav" data-view="compare">05 処方の比較・鑑別</button><button class="nav" data-view="quiz">06 症例演習</button><button class="nav" data-view="symptoms">07 症状から逆引き</button><button class="nav" data-view="exam">08 四診・診察</button><button class="nav" data-view="reasoning">09 診断の思考プロセス</button><button class="nav" data-view="sources">10 参考資料</button></aside><main>
+.r17-case-buttons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.r17-case-buttons button{border:1px solid var(--line);border-radius:8px;padding:10px;text-align:left;background:var(--paper);color:var(--ink)}
+.r17-case-buttons button b{display:block}
+.r17-case-buttons button small{display:block;margin-top:4px;color:var(--sub)}
+.r17-case-buttons button[aria-pressed="true"]{outline:2px solid var(--green);background:var(--pale)}
+.r17-case-buttons button:hover,.r17-case-buttons button:focus-visible,.r17-options button:hover,.r17-options button:focus-visible{outline:2px solid var(--green);outline-offset:1px}
+.r17-case-detail{border:1px solid var(--line);border-radius:9px;padding:12px;margin-top:10px;background:var(--pale)}
+.r17-case-detail h3{margin:0 0 8px}
+.r17-case-detail h4{margin:12px 0 4px}
+.r17-case-detail p{margin:5px 0}
+.r17-case-detail ul,.r17-case-detail ol{padding-left:20px;margin:5px 0}
+.r17-case-detail li{margin:3px 0}
+.r17-caution{padding:10px 12px;border-left:4px solid var(--warn);background:var(--pale);border-radius:5px;margin:12px 0}
+@media(max-width:650px){.r17-case-buttons{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:450px){.r17-case-buttons{grid-template-columns:1fr}}
+
+.r17-case-meta{font-size:12px;font-weight:700;color:var(--sub);letter-spacing:.02em}
+.r17-progress{padding:8px 10px;margin:8px 0;border-radius:7px;background:var(--paper);border:1px solid var(--line);font-size:13px}
+.r17-step{margin-top:12px;padding:12px;border:1px solid var(--line);border-radius:9px;background:var(--paper)}
+.r17-step h4{margin:0 0 9px}
+.r17-options{display:grid;gap:8px}
+.r17-options button{width:100%;padding:10px 12px;text-align:left;border:1px solid var(--line);border-radius:8px;background:#fff}
+.r17-options button:disabled{cursor:default;opacity:1}
+.r17-options button[data-correct="true"]{border-color:var(--green);background:var(--pale)}
+.r17-options button[data-wrong="true"]{border-color:var(--warn);background:#fff3ef}
+.r17-feedback{margin-top:10px;padding:10px 12px;border-left:4px solid var(--green);border-radius:5px;background:var(--pale)}
+.r17-feedback[data-correct="false"]{border-left-color:var(--warn);background:#fff3ef}
+.r17-feedback p{margin:4px 0 0}
+.r17-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.r17-summary{padding:12px;border:1px solid var(--line);border-radius:9px;background:var(--pale)}
+.r17-summary h3{margin:0 0 8px}
+.r17-summary h4{margin:12px 0 4px}
+.r17-summary p{margin:5px 0}
+.r17-observed{margin-top:8px}
+.r17-observed summary{cursor:pointer;font-weight:650}
+.r17-compare-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:12px 0}
+.r17-table-scroll{max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain;border:1px solid var(--line);border-radius:8px}.r17-table-scroll:focus-visible{outline:2px solid var(--green);outline-offset:2px}.r17-table-scroll .r9-table{min-width:560px}
+.r17-compare-card{min-width:0;padding:12px;border:1px solid var(--line);border-radius:9px;background:var(--paper)}
+.r17-compare-card h3{margin:0 0 8px;font-size:15px}
+.r17-compare-card p{margin:6px 0}
+.r17-duplicate-warning{margin:12px 0;padding:10px 12px;border-left:4px solid var(--warn);border-radius:5px;background:#fff3ef}
+.r17-duplicate-warning p{margin:5px 0}
+.r17-safety-reference{margin-top:14px;padding:12px;border:1px solid var(--line);border-radius:8px;background:var(--paper)}.r17-safety-reference h3{margin:0 0 6px}.r17-safety-reference ul{padding-left:20px;margin:8px 0}.r17-safety-reference li{margin:5px 0}
+.r17-source-details{margin:8px 0}.r17-source-details summary{cursor:pointer;font-weight:650}.r17-source-details ul{padding-left:20px}
+.r17-serious-warnings{padding:10px 12px;margin:8px 0 14px;border:1px solid var(--line);border-radius:8px;background:var(--paper)}.r17-serious-warnings ul{padding-left:20px;margin:5px 0 10px}.r17-serious-warnings li{margin:5px 0}.r17-serious-warnings a{display:inline-block;margin-top:4px}
+.herb-detail-grid a[href*="nikkankyo.org/medical/medical01/info_pi/"]{display:inline-block;margin:4px 0;font-weight:650}
+</style></head><body><header><div><h1>Kampo Lab <span class="muted">R017</span></h1><div class="tagline">証・生薬・処方・副作用をつなげて学ぶ / 医学部向け漢方学習</div></div><small id="overall">小テスト 0/10</small></header><div class="site-back"><a href="https://kaitoinoue0921.github.io/works/">← 作ったものへ戻る</a></div><div class="layout"><aside aria-label="学習メニュー"><button class="nav active" data-view="basic">01 証の基本</button><button class="nav" data-view="patterns">02 証・五臓・処方分類</button><button class="nav" data-view="formula">03 処方図鑑</button><button class="nav" data-view="herb">04 生薬・副作用</button><button class="nav" data-view="compare">05 処方比較・重複確認</button><button class="nav" data-view="quiz">06 症例演習</button><button class="nav" data-view="symptoms">07 症状から逆引き</button><button class="nav" data-view="exam">08 四診・診察</button><button class="nav" data-view="reasoning">09 診断の思考プロセス</button><button class="nav" data-view="sources">10 参考資料</button></aside><main>
 <section id="basic"><div class="panel"><h2>漢方医学的診断の思考プロセス</h2><p>四診で情報を集め、陰陽・六病位、虚実、気血水を整理して証を考える。処方後も経過を再評価する。</p><button type="button" class="primary" id="r11Open">診断フロー・六病位を学ぶ →</button></div><div class="panel"><h2>漢方の判断を4段階で理解する</h2><p class="muted">証は患者の状態を漢方医学の枠組みで捉えたもの。西洋医学的な疾患診断を置き換えるものではない。</p><div class="flow"><div><strong>1. 症状</strong>冷え・疲労・痛み</div><div><strong>2. 証</strong>虚実・寒熱・気血水</div><div><strong>3. 処方</strong>代表的な組み合わせ</div><div><strong>4. 安全性</strong>重複生薬・副作用</div></div><h3>証を捉える軸</h3><div class="axis"><button class="detail-link" data-detail-axis="虚">虚 ›</button><span>体力・反応の傾向</span><button class="detail-link" data-detail-axis="実">実 ›</button></div><div class="axis"><button class="detail-link" data-detail-axis="寒">寒 ›</button><span>冷え・熱の傾向</span><button class="detail-link" data-detail-axis="熱">熱 ›</button></div><div class="axis"><button class="detail-link" data-detail-axis="表">表 ›</button><span>病態の位置・深さ</span><button class="detail-link" data-detail-axis="裏">裏 ›</button></div><p class="muted">虚実・寒熱・表裏は独立した観察軸であり、単一の症状から機械的に決めない。</p></div><div class="panel"><h2>気・血・水</h2><p class="muted">各用語・処方名・生薬名の「›」を押すと詳細を表示します。上部の病態ボタンから分類一覧へ移動できます。</p><div id="quickPatterns" class="quick-pattern"></div><div class="grid"><div class="tile"><h3><button class="detail-link" data-detail-axis="気">気 ›</button></h3><p>生命活動や機能を表す伝統的概念。</p><button class="detail-link" data-detail-pattern="qixu">気虚 ›</button>：疲労・食欲低下<br><button class="detail-link" data-detail-pattern="qitai">気滞 ›</button>：張り・抑うつ傾向<br><button class="detail-link" data-detail-pattern="qigyaku">気逆 ›</button>：のぼせ・動悸など</div><div class="tile"><h3><button class="detail-link" data-detail-axis="血">血 ›</button></h3><p>身体を養う働きなどを表す概念。</p><button class="detail-link" data-detail-pattern="kekkyo">血虚 ›</button>：乾燥・顔色不良など<br><button class="detail-link" data-detail-pattern="oketsu">瘀血 ›</button>：月経痛・固定性の痛みなど</div><div class="tile"><h3><button class="detail-link" data-detail-axis="水">水 ›</button></h3><p>体液の分布・偏在に関する概念。</p><button class="detail-link" data-detail-pattern="suitai">水滞 ›</button>：浮腫・めまい・水様鼻汁など</div></div><p class="muted">気・血・水はATP・血球・体液量などの現代医学的指標と一対一で対応しない。</p></div></section>
 <section id="patterns" hidden><div class="panel"><h2>証・五臓から処方を逆引き</h2><p class="muted">病態を選ぶ → 代表生薬と処方を比較する。漢方医学上の学習分類で、承認された効能・効果や個別の処方指示ではありません。</p><p class="muted">気血水＝何が不足・停滞するか／五臓＝どの機能系か／陰陽・病態＝どんな性質か。五臓は現代医学の臓器と同義ではありません。</p><div id="patternGroups" class="quick-pattern"></div><div id="patternCards" class="pattern-grid"></div><div id="patternDetail"></div><div id="patternMap" class="r9-map"></div><div id="patternResults" class="grid"></div><p class="muted">一つの処方が複数の病態に対応することがあります。虚実・寒熱・表裏や診察所見、併用薬も確認します。掲載処方は代表例で、全処方を網羅しません。</p></div><div class="panel"><h3>補腎剤：6 → 8 → 10生薬の構成比較</h3><p class="muted">基本構成に生薬を加えた関係。用量・適応は製剤別に確認する。</p><div class="grid"><div class="tile"><h3><button type="button" class="detail-link" data-detail-formula="087" aria-haspopup="dialog">六味丸 ›</button></h3><div class="chips"><button class="chip herb-chip" data-herb="地黄">地黄 ›</button><button class="chip herb-chip" data-herb="山茱萸">山茱萸 ›</button><button class="chip herb-chip" data-herb="山薬">山薬 ›</button><button class="chip herb-chip" data-herb="沢瀉">沢瀉 ›</button><button class="chip herb-chip" data-herb="茯苓">茯苓 ›</button><button class="chip herb-chip" data-herb="牡丹皮">牡丹皮 ›</button></div><small>ほてり・口渇が手掛かり</small></div><div class="tile"><h3><button type="button" class="detail-link" data-detail-formula="007" aria-haspopup="dialog">八味地黄丸 ›</button></h3><p>六味丸の6生薬</p><div class="chips"><button class="chip herb-chip" data-herb="桂皮">＋ 桂皮 ›</button><button class="chip herb-chip" data-herb="附子">＋ 附子 ›</button></div><small>冷えを伴う場合の比較</small></div><div class="tile"><h3><button type="button" class="detail-link" data-detail-formula="107" aria-haspopup="dialog">牛車腎気丸 ›</button></h3><p>八味地黄丸の8生薬</p><div class="chips"><button class="chip herb-chip" data-herb="牛膝">＋ 牛膝 ›</button><button class="chip herb-chip" data-herb="車前子">＋ 車前子 ›</button></div><small>下肢のしびれ・むくみなど</small></div></div><p class="warn">附子は八味地黄丸・牛車腎気丸に含まれる。腎虚とCKDは別概念。</p><a href="https://www.med.osaka-u.ac.jp/pub/kanpou/aboutsensin/zinkyo.html" target="_blank" rel="noopener">大阪大学：腎虚とは</a> ／ <a href="https://www.jstage.jst.go.jp/article/fpj/147/3/147_144/_article/-char/ja/" target="_blank" rel="noopener">日本薬理学雑誌：補腎剤の構成</a></div><div class="panel"><h3>複合病態を理解する</h3><div class="grid"><div class="tile"><h3>気虚 ＋ 血虚</h3><p>気血両虚の代表：<button class="detail-link" data-detail-formula="048">十全大補湯 ›</button></p><small>全身の虚弱に、血虚の所見が重なる。</small></div><div class="tile"><h3>血虚 ＋ 水滞</h3><p><button type="button" class="detail-link" data-detail-formula="023" aria-haspopup="dialog">当帰芍薬散 ›</button></p><small>冷え・虚弱傾向と水分偏在を合わせて捉える。</small></div><div class="tile"><h3>気逆 ＋ 水滞</h3><p><button type="button" class="detail-link" data-detail-formula="039" aria-haspopup="dialog">苓桂朮甘湯 ›</button></p><small>めまい・動悸を伴う病態の学習例。</small></div></div></div></section>
 <section id="formula" hidden><div class="panel"><h2>処方図鑑</h2><p class="muted">処方名・証・生薬を押すと、その場で詳細が開きます。詳細内の項目も押して移動でき、戻るボタンで前の詳細に復帰します。</p><div class="search"><input id="search" aria-label="処方を検索" placeholder="処方名・症状・生薬・番号"><select id="category" aria-label="分類"><option>すべて</option><option>感冒・呼吸器</option><option>消化器</option><option>婦人科</option><option>その他</option></select><select id="patternFilter" aria-label="証・五臓で絞り込む"><option value="">すべての証</option></select></div><p class="muted" id="count"></p><div id="formulas" class="grid"></div></div></section>
 <section id="herb" hidden><div class="panel"><h2>生薬から副作用を逆引き</h2><p class="muted">処方名を超えて共通のリスクを把握する。基原植物・薬用部位・生薬標本を区別。標本写真は富山大学の個別ページへリンクし、転載はしていません。写真だけで生薬の鑑別や安全性を判断しないでください。</p><div id="herbs" class="grid"></div><h3 style="margin-top:20px">副作用を機序から理解する</h3><div id="r10Mechanisms"></div></div><div class="panel"><h3>甘草による偽アルドステロン症</h3><div class="flow"><div>甘草<br>グリチルリチン代謝物</div><div>11β-HSD2<br>阻害</div><div>コルチゾールによる<br>MR活性化</div><div>低K血症<br>高血圧・浮腫</div></div><p>複数の甘草含有処方や他のグリチルリチン製剤の併用に注意。レニン・アルドステロンは通常抑制される。</p></div></section>
-<section id="compare" hidden><div class="panel"><h2>構成生薬を比較する</h2><p class="muted">収録30処方から2〜3処方を選び、共通する生薬と異なる生薬を確認。各生薬・処方名を押すと詳細が開きます。</p><div class="chips" id="r9Presets"></div><div class="r9-selects"><label>処方1<select id="r9a"></select></label><label>処方2<select id="r9b"></select></label><label>処方3（任意）<select id="r9c"></select></label></div><div id="r9Comparison" aria-live="polite"></div><p class="muted">収録データの生薬名をそのまま比較しています。朮・白朮・蒼朮などの表記差は自動統合しません。配合量・加工法・実際の併用可否は判定できません。電子添文で確認してください。</p></div><div class="panel"><h2>似た処方の見分け方</h2><div class="compare"><table><thead><tr><th>共通症状</th><th>処方</th><th>区別の手掛かり</th></tr></thead><tbody><tr><td rowspan="3">感冒初期</td><td><button type="button" class="detail-link" data-detail-formula="001" aria-haspopup="dialog">葛根湯 ›</button></td><td>発汗なし、項背部のこわばり</td></tr><tr><td><button type="button" class="detail-link" data-detail-formula="027" aria-haspopup="dialog">麻黄湯 ›</button></td><td>悪寒・発熱、頭痛、関節痛、発汗なし</td></tr><tr><td><button type="button" class="detail-link" data-detail-formula="045" aria-haspopup="dialog">桂枝湯 ›</button></td><td>比較的虚弱、自然発汗</td></tr><tr><td rowspan="2">水分関連症状</td><td><button type="button" class="detail-link" data-detail-formula="019" aria-haspopup="dialog">小青竜湯 ›</button></td><td>水様鼻汁、くしゃみ、水様痰</td></tr><tr><td><button type="button" class="detail-link" data-detail-formula="017" aria-haspopup="dialog">五苓散 ›</button></td><td>口渇・尿量減少を伴う水分偏在の症状</td></tr><tr><td rowspan="2">食欲低下・虚弱</td><td><button type="button" class="detail-link" data-detail-formula="043" aria-haspopup="dialog">六君子湯 ›</button></td><td>胃もたれ、胃腸虚弱</td></tr><tr><td><button type="button" class="detail-link" data-detail-formula="041" aria-haspopup="dialog">補中益気湯 ›</button></td><td>全身倦怠感、病後の体力低下</td></tr><tr><td rowspan="2">月経関連症状</td><td><button type="button" class="detail-link" data-detail-formula="023" aria-haspopup="dialog">当帰芍薬散 ›</button></td><td>冷え、虚弱、貧血傾向</td></tr><tr><td><button type="button" class="detail-link" data-detail-formula="025" aria-haspopup="dialog">桂枝茯苓丸 ›</button></td><td>比較的体力あり、瘀血傾向</td></tr></tbody></table></div><p class="muted">教育用の典型例。症状が重なることもあり、処方選択には診察・適応・併用薬の確認が必要。</p></div></section>
-<section id="quiz" hidden><div class="panel"><div class="row"><h2>症例・安全性演習</h2><button class="secondary" id="reset">最初から</button></div><div class="bar"><span id="progress"></span></div><p class="muted" id="qnum"></p><h3 id="question"></h3><div class="choices" id="choices"></div><div id="feedback" class="feedback" aria-live="polite">選択肢を選ぶと解説を表示します。</div><div class="row" style="margin-top:12px"><span id="score" class="muted"></span><button class="primary" id="next" disabled>次の問題</button></div></div></section>
+<section id="compare" hidden><div class="panel"><h2>処方の構成・重複生薬を比較する</h2><p class="muted">収録30処方から2〜3処方を選択。共通生薬・比較内で固有の生薬・注意生薬を分けて表示する。生薬名を押すと詳細が開く。</p><div class="chips" id="r9Presets"></div><div class="r9-selects"><label>処方1<select id="r9a"></select></label><label>処方2<select id="r9b"></select></label><label>処方3（任意）<select id="r9c"></select></label></div><div id="r9Comparison" aria-live="polite"></div><div class="r17-safety-reference"><h3>注意生薬の読み方・根拠資料</h3><p>ここに表示するのは代表的な副作用関連情報であり、全副作用を網羅する一覧ではない。生薬が含まれるだけで副作用が必ず起こるわけではなく、配合量、服用期間、患者背景、併用薬、製剤ごとの電子添文を確認する。黄芩は副作用機序の学習項目として掲載しているが、現在の比較対象30処方の構成生薬には含まれていない。</p><ul><li><a href="https://www.jsom.or.jp/kampo/fukusayo.html" target="_blank" rel="noopener">日本東洋医学会：漢方の副作用</a></li><li><a href="https://www.mhlw.go.jp/web/t_doc?dataId=00tc5903&amp;dataType=1&amp;pageNo=12" target="_blank" rel="noopener">厚生労働省：一般用漢方製剤の使用上の注意</a></li><li><a href="https://www.j-endo.jp/modules/patient/index.php?content_id=36" target="_blank" rel="noopener">日本内分泌学会：偽アルドステロン症</a></li><li><a href="https://www.pmda.go.jp/PmdaSearch/iyakuSearch/" target="_blank" rel="noopener">PMDA：個別製品の電子添文検索</a></li></ul></div><p class="muted">比較は収録データ上の生薬名に基づく。代表的な医療用製剤の構成を学習用に整理しており、製造販売元ごとの構成・原生薬量の差は反映していない。朮・白朮・蒼朮などの表記差は自動統合せず、配合量・加工法も比較しない。注意生薬の重複は併用可否や副作用発現を判定するものではない。実際の製剤ごとの構成・用量・禁忌・相互作用は最新の電子添文で確認する。</p></div><div class="panel"><h2>似た処方の見分け方</h2><div class="compare"><table><thead><tr><th>共通症状</th><th>処方</th><th>区別の手掛かり</th></tr></thead><tbody><tr><td rowspan="3">感冒初期</td><td><button type="button" class="detail-link" data-detail-formula="001" aria-haspopup="dialog">葛根湯 ›</button></td><td>発汗なし、項背部のこわばり</td></tr><tr><td><button type="button" class="detail-link" data-detail-formula="027" aria-haspopup="dialog">麻黄湯 ›</button></td><td>悪寒・発熱、頭痛、関節痛、発汗なし</td></tr><tr><td><button type="button" class="detail-link" data-detail-formula="045" aria-haspopup="dialog">桂枝湯 ›</button></td><td>比較的虚弱、自然発汗</td></tr><tr><td rowspan="2">水分関連症状</td><td><button type="button" class="detail-link" data-detail-formula="019" aria-haspopup="dialog">小青竜湯 ›</button></td><td>水様鼻汁、くしゃみ、水様痰</td></tr><tr><td><button type="button" class="detail-link" data-detail-formula="017" aria-haspopup="dialog">五苓散 ›</button></td><td>口渇・尿量減少を伴う水分偏在の症状</td></tr><tr><td rowspan="2">食欲低下・虚弱</td><td><button type="button" class="detail-link" data-detail-formula="043" aria-haspopup="dialog">六君子湯 ›</button></td><td>胃もたれ、胃腸虚弱</td></tr><tr><td><button type="button" class="detail-link" data-detail-formula="041" aria-haspopup="dialog">補中益気湯 ›</button></td><td>全身倦怠感、病後の体力低下</td></tr><tr><td rowspan="2">月経関連症状</td><td><button type="button" class="detail-link" data-detail-formula="023" aria-haspopup="dialog">当帰芍薬散 ›</button></td><td>冷え、虚弱、貧血傾向</td></tr><tr><td><button type="button" class="detail-link" data-detail-formula="025" aria-haspopup="dialog">桂枝茯苓丸 ›</button></td><td>比較的体力あり、瘀血傾向</td></tr></tbody></table></div><p class="muted">教育用の典型例。症状が重なることもあり、処方選択には診察・適応・併用薬の確認が必要。</p></div></section>
+<section id="quiz" hidden><div class="panel"><div class="row"><h2>症例・安全性演習</h2><button class="secondary" id="reset">最初から</button></div><div class="bar"><span id="progress"></span></div><p class="muted" id="qnum"></p><h3 id="question"></h3><div class="choices" id="choices"></div><div id="feedback" class="feedback" aria-live="polite">選択肢を選ぶと解説を表示します。</div><div class="row" style="margin-top:12px"><span id="score" class="muted"></span><button class="primary" id="next" disabled>次の問題</button></div></div><div class="panel" id="r17Cases"><h2>症例から証を組み立てる</h2><p class="muted">5つの架空症例を3段階で解く。①次に集める情報 ②漢方医学的な仮説 ③現代医学的な安全確認。各段階で選択すると、正誤だけでなく判断根拠を表示する。</p><div id="r17Progress" class="r17-progress" aria-live="polite"></div><div id="r17CaseButtons" class="r17-case-buttons"></div><div id="r17CaseDetail" class="r17-case-detail" aria-live="polite"></div><p class="r17-caution">これは診断・処方を行う教材ではない。危険徴候や器質的疾患の評価を優先し、情報がない軸を無理に埋めない。漢方医学的な仮説と現代医学的な診断は分けて考える。</p></div></section>
 <section id="symptoms" hidden><div class="panel"><h2>症状から処方を逆引き</h2><p class="muted">既存の収録処方を症状群で整理した学習索引です。処方選択・自己診断を行う機能ではありません。</p><div id="r10SymptomButtons" class="quick-pattern"></div><div id="r10SymptomResults" aria-live="polite"></div></div></section>
 <section id="exam" hidden><div class="panel"><h2>四診と診察所見</h2><p>望診・聞診・問診・切診を組み合わせる。舌診は望診、脈診と腹診は切診に含まれる。</p><div class="r10-examgrid"><div class="tile"><h3>望診</h3><p>顔色・表情・舌の色や形</p></div><div class="tile"><h3>聞診</h3><p>声・呼吸音・においなど</p></div><div class="tile"><h3>問診</h3><p>自覚症状・食欲・睡眠・便通など</p></div><div class="tile"><h3>切診</h3><p>脈・腹部・皮膚などに触れる</p></div></div></div><div class="panel" id="r15ExamLearning"><h3>四診：どの情報を、どう集めるか</h3><p class="muted">四診は4つの独立したチェックリストではなく、同じ病態を異なる感覚器から照合する方法。ボタンを押すと観察項目と質問例が開く。</p><div class="r15-method-buttons" id="r15MethodButtons"><button type="button" data-r15-method="望診">望診</button><button type="button" data-r15-method="聞診">聞診</button><button type="button" data-r15-method="問診">問診</button><button type="button" data-r15-method="切診">切診</button></div><div id="r15MethodDetail" class="r15-detail" aria-live="polite"></div></div>
 <div class="panel"><h3>所見から考えられること</h3><p class="muted">各所見は複数の病態にまたがることがある。所見から証を即決せず、ほかの四診で確かめる。</p><div id="r15FindingGrid" class="r15-finding-grid"></div><div id="r15FindingDetail" class="r15-detail" aria-live="polite"></div><p class="r15-caution">舌・脈・腹部所見は観察者、食事、薬剤、脱水、口腔状態などの影響を受ける。漢方的所見だけで西洋医学的診断を省略しない。</p><div class="r15-sources"><b>出典</b><p><a href="https://www.jstage.jst.go.jp/article/kampomed/73/3/73_247/_pdf/-char/ja" target="_blank" rel="noopener">高山ほか：漢方共通模擬講義（日東医誌 2022;73:247–262）</a></p><p><a href="https://www.jsom.or.jp/kampo/about/note01.html" target="_blank" rel="noopener">日本東洋医学会：四診総論・舌診・血と水の解説</a></p></div></div><div class="panel"><h3>舌診：観察する部位</h3><div class="r10-exam"><svg viewBox="0 0 220 170" role="img" aria-label="舌の色、舌苔、舌縁の観察位置を示す模式図"><path d="M68 20 Q110 5 152 20 L148 99 Q145 151 110 154 Q75 151 72 99Z" fill="#d9898b" stroke="#91585c" stroke-width="2"/><path d="M91 33 Q110 23 129 33 L127 93 Q110 110 93 93Z" fill="#eee2d4"/><path d="M110 106 V143" stroke="#ad5b60" stroke-width="2"/><g fill="#21332c" font-size="10"><text x="2" y="39">舌苔</text><path d="M29 36H94" stroke="#53675e"/><text x="160" y="91">舌縁</text><path d="M148 88H158" stroke="#53675e"/><text x="5" y="126">舌質</text><path d="M30 123H86" stroke="#53675e"/></g></svg><div><p><b>舌質：</b>色、形、腫れ、歯痕など。</p><p><b>舌苔：</b>色、厚さ、湿潤・乾燥。</p><p><b>舌下：</b>舌下静脈の状態。</p><p class="muted">模式図であり、病的所見の実写真ではない。単一所見から証を決めない。</p></div></div></div><div class="panel"><h3>腹診：位置と所見</h3><div class="r10-exam"><svg viewBox="0 0 220 200" role="img" aria-label="腹部を正面から見た概略。上腹部、季肋部、臍周囲、下腹部"><path d="M63 12 Q110 36 157 12 L170 75 Q153 108 165 178 Q110 194 55 178 Q67 108 50 75Z" fill="#eee6db" stroke="#82776c" stroke-width="2"/><path d="M57 65Q80 35 103 64M117 64Q140 35 163 65" fill="none" stroke="#a49b8b" stroke-width="2"/><ellipse cx="110" cy="59" rx="17" ry="19" fill="#d6a47d" opacity=".65"/><ellipse cx="77" cy="66" rx="15" ry="13" fill="#93b7a5"/><ellipse cx="143" cy="66" rx="15" ry="13" fill="#93b7a5"/><ellipse cx="110" cy="112" rx="22" ry="19" fill="#c1b2d2"/><circle cx="110" cy="112" r="3" fill="#82776c"/><ellipse cx="110" cy="156" rx="30" ry="17" fill="#b1c9d5"/><g font-size="10" fill="#21332c"><text x="95" y="57">心下</text><text x="13" y="67">季肋</text><path d="M36 65H61" stroke="#53675e"/><text x="142" y="114">臍周囲</text><text x="94" y="159">下腹部</text></g></svg><div><p><b>胸脇苦満：</b>季肋部の抵抗・圧迫時の不快感など。</p><p><b>心下痞硬：</b>心窩部のつかえと抵抗を捉える所見。</p><p><b>胃内停水：</b>心窩部での振水音など。</p><p><b>腹力・腹直筋の緊張：</b>腹部全体の抵抗や筋緊張を評価。</p><p class="muted">部位の学習用模式図。急性腹症の評価とは区別する。</p></div></div></div><div class="panel"><h3>脈診：何を観察するか</h3><div class="r10-examgrid"><div class="tile"><b>速さ</b><p>遅・数など</p></div><div class="tile"><b>深さ</b><p>浮・沈など</p></div><div class="tile"><b>強さ</b><p>虚・実など</p></div><div class="tile"><b>緊張・性状</b><p>弦など</p></div></div><p class="muted">橈骨動脈の触診を通じて総合評価する。脈拍数や不整など通常の身体診察も重要。</p><a href="https://www.jsom.or.jp/kampo/consultation/sessin.html" target="_blank" rel="noopener">日本東洋医学会：切診・典型的腹診 ↗</a> ／ <a href="https://www.pharm.or.jp/words/post-61.html" target="_blank" rel="noopener">日本薬学会：四診 ↗</a></div></section>
@@ -161,7 +193,7 @@
 <div><button class="detail-link" data-detail-axis="寒">寒熱 ›</button>・<button class="detail-link" data-detail-axis="虚">虚実 ›</button>・<button class="detail-link" data-detail-axis="表">表裏 ›</button><small>体力・病態の性質・位置</small></div>
 <div><button class="detail-link" data-detail-axis="気">気 ›</button>・<button class="detail-link" data-detail-axis="血">血 ›</button>・<button class="detail-link" data-detail-axis="水">水 ›</button><small>不足・停滞・偏在</small></div></div>
 <div class="r11-arrow" aria-hidden="true">↓</div><div class="r11-node r11-result"><b>証の仮説</b><small>複数の所見を統合する</small></div><div class="r11-arrow" aria-label="証と方剤を相互に検討">↕</div><div class="r11-node"><button type="button" class="detail-link" id="r11Formula">方剤を検討 ›</button><small>適応・禁忌・併用薬・重複生薬を確認</small></div><div class="r11-arrow" aria-hidden="true">↕</div><div class="r11-node"><b>経過と安全性の再評価</b><small>症状の推移、副作用、証の変化を確認</small></div>
-</div><div class="r12-source-note"><b>講義スライドの表現</b><p>「症状が改善してはじめてその証が正しかったか否かがわかる」</p><small>講義資料 p.46 の趣旨を保持。</small></div><p class="muted">学習上の補足：治療反応は証を再検討する材料の一つ。自然経過、併用治療などもあり、症状改善だけで診断の正しさが証明されるわけではない。</p></div>
+</div><div class="r12-source-note"><b>講義スライドの表現</b><p>「症状が改善してはじめてその証が正しかったか否かがわかる」</p><small>講義資料 p.46 の趣旨を保持。</small></div><p class="muted">学習上の補足：治療反応は証を再検討する材料の一つ。自然経過、併用治療などもあり、症状改善だけで診断の正しさが証明されるわけではない。</p><button type="button" class="primary" id="r17OpenPractice">症例演習で判断を練習する →</button></div>
 <div class="panel"><h2>診察で考える4つの問い</h2><div class="r11-questions">
 <details open><summary>① 陰陽・六病位：病態はどのような性質か</summary><p>冷えはあるか、入浴で温まると楽になるか、全身倦怠感は強いかを確認する。</p></details>
 <details><summary>② 虚実：体力と反応はどうか</summary><p>元気・腹力・脈力を観察。急性期は発汗、慢性期は愁訴の内容や数にも着目する。単独の所見では決めない。</p></details>
@@ -176,43 +208,55 @@
 <p class="r14-caution">注意：気虚は慢性疲労症候群、血虚は血液検査上の貧血、瘀血は血栓症、水滞は心不全などの体液過剰と同義ではない。漢方医学上の病態概念であり、現代医学的な鑑別・検査を置き換えない。</p>
 <h3>理解チェック</h3><div class="r14-quiz"><b id="r14QCount">1 / 4</b><h4 id="r14Question">問題</h4><div id="r14Options" class="r14-options"></div><div id="r14Feedback" class="r14-feedback" aria-live="polite">選択すると根拠を表示します。</div><div class="r14-controls"><button type="button" class="primary" id="r14Next" disabled>次の問題</button><button type="button" class="secondary" id="r14Reset">最初から</button></div></div>
 <div class="r14-sources"><b>補足の参考資料</b><p><a href="https://www.jstage.jst.go.jp/article/kampomed/73/3/73_247/_pdf/-char/ja" target="_blank" rel="noopener">高山ほか：漢方共通模擬講義（日東医誌 2022;73:247–262）</a></p><p><a href="https://www.jsom.or.jp/kampo/consultation/inyou.html" target="_blank" rel="noopener">日本東洋医学会：基本概念・陰陽</a> ／ <a href="https://www.jsom.or.jp/kampo/about/note01.html" target="_blank" rel="noopener">日本東洋医学会：四診・血・水の解説</a></p><small>ここはR011〜R013の講義スライド由来の要点に、上記資料を用いた補足説明を加えた箇所。</small></div></div>
-<div class="panel" id="r16Cases"><h2>症例で診断の組み立てを練習</h2><p class="muted">以下は学習用の架空例。症状から処方を当てるのではなく、確かな所見・まだ不明な軸・次に集める情報を分けて考える。</p><div id="r16CaseButtons" class="r16-case-buttons"></div><div id="r16CaseDetail" class="r16-case-detail" aria-live="polite"></div><p class="r16-caution">症例の仮説は漢方医学的な学習整理であり、実際の患者の診断ではない。危険徴候や器質的疾患の評価を優先し、証が不明な軸を無理に埋めない。</p></div><div class="panel"><h3>講義スライドにある症状の手掛かり</h3><div class="r12-clue-grid"><div><b>肩こり・項背部のこわばり</b><p>葛根湯を考える手掛かり</p><button type="button" class="detail-link" data-detail-formula="001">葛根湯の構成・特徴を見る ›</button></div><div><b>空咳</b><p>麦門冬湯などを考える手掛かり</p><button type="button" class="detail-link" data-detail-formula="029">麦門冬湯の構成・特徴を見る ›</button></div></div><p class="muted">講義スライド p.47 の例。キーワードは処方を想起する入口であり、単独で証や処方を確定するものではない。</p></div>
+<div class="panel"><h3>講義スライドにある症状の手掛かり</h3><div class="r12-clue-grid"><div><b>肩こり・項背部のこわばり</b><p>葛根湯を考える手掛かり</p><button type="button" class="detail-link" data-detail-formula="001">葛根湯の構成・特徴を見る ›</button></div><div><b>空咳</b><p>麦門冬湯などを考える手掛かり</p><button type="button" class="detail-link" data-detail-formula="029">麦門冬湯の構成・特徴を見る ›</button></div></div><p class="muted">講義スライド p.47 の例。キーワードは処方を想起する入口であり、単独で証や処方を確定するものではない。</p></div>
 <div class="panel"><h3>思考プロセスの確認</h3><p>主訴が「肩こり」だけの場合、次に行う判断として最も適切なのは？</p><div id="r12CheckChoices" class="r12-check"><button type="button" data-r12-answer="a">A. 葛根湯をすぐに決める</button><button type="button" data-r12-answer="b">B. 四診で情報を集め、陰陽・六病位・虚実・気血水を評価する</button><button type="button" data-r12-answer="c">C. 肩こりという症状だけで診断を終える</button></div><div id="r12CheckFeedback" aria-live="polite" class="r12-feedback">選択すると判断根拠を表示します。</div></div>
 <div class="panel" id="r11Stages"><h2>六病位（傷寒論の病態分類）</h2><p class="muted">三陽病・三陰病の典型像を比較する。すべての患者がこの順序をたどるわけではなく、現代医学の重症度分類でもない。</p><div class="r11-stagegrid" id="r11StageGrid"></div><div id="r11StageDetail" class="r11-stage-detail" aria-live="polite"></div><div class="r11-tablewrap"><table class="r9-table r11-table"><thead><tr><th scope="col">病位</th><th scope="col">症候の手掛かり</th><th scope="col">代表所見</th><th scope="col">位置</th></tr></thead><tbody id="r11StageTable"></tbody></table></div></div>
 <div class="panel"><h3>六病位の確認問題</h3><p class="muted">講義スライドの症候・所見を使った6問。正解しても病位だけで処方を決めるものではありません。</p><div class="r13-progress"><b id="r13Count">1 / 6</b><div class="r13-track"><div id="r13Bar"></div></div></div><h4 id="r13Question">問題</h4><div id="r13Options" class="r13-options"></div><div id="r13Feedback" class="r13-feedback" aria-live="polite">選択肢を選ぶと解説が表示されます。</div><div class="r13-controls"><button type="button" class="primary" id="r13Next" disabled>次の問題</button><button type="button" class="secondary" id="r13Reset">最初から</button></div></div><div class="panel"><h3>出典・学習上の注意</h3><p>提供された講義「漢方医学入門」18・46・47頁の内容を参考に、診断手順を独自に再構成した学習図・比較表。講義画像は転載していない。治療反応の解釈には西洋医学的な鑑別・安全性評価も必要。</p></div>
 </section>
-<section id="sources" hidden><div class="panel source"><h2>参考資料・注意事項</h2><p>学習専用。診療判断・自己処方には使用しない。掲載番号はツムラの医療用製品番号の例であり、他社共通の番号ではない。製剤ごとに構成や適応が異なる場合があるため、実際の処方は最新の電子添文を確認する。</p><p><a href="https://www.jsom.or.jp/kampo/faq/" target="_blank" rel="noopener">日本東洋医学会：漢方Q&amp;A</a>（基本概念・安全性）</p><p><a href="https://www.jsom.or.jp/kampo/consultation/kyojitu.html" target="_blank" rel="noopener">日本東洋医学会：虚実</a></p><p><a href="https://www.tsumura.co.jp/kampo-view/know/prescription/" target="_blank" rel="noopener">ツムラ：処方解説一覧</a>（代表処方・生薬）</p><p><a href="https://www.tsumura.co.jp/products/50_medical/" target="_blank" rel="noopener">ツムラ：医療用漢方製剤</a></p><p><a href="https://www.pmda.go.jp/PmdaSearch/iyakuSearch/" target="_blank" rel="noopener">PMDA：医療用医薬品情報検索</a></p><p><a href="https://www.mhlw.go.jp/web/t_doc?dataId=00tc5903&amp;dataType=1&amp;pageNo=1" target="_blank" rel="noopener">厚生労働省：一般用漢方製剤の使用上の注意改正</a></p><p><a href="https://www.pharm.or.jp/words/post-82.html" target="_blank" rel="noopener">日本薬学会：気血水</a> ／ <a href="https://www.pharm.or.jp/words/post-77.html" target="_blank" rel="noopener">気剤</a> ／ <a href="https://www.pharm.or.jp/words/post-111.html" target="_blank" rel="noopener">駆瘀血剤</a></p><p><a href="https://www.nikkankyo.org/kampo/kampo04/kampo04_02/020/" target="_blank" rel="noopener">日本漢方生薬製剤協会：気血水と処方</a> ／ <a href="https://www.yokohama.kanagawa.med.or.jp/radio/2020/OA_0903-0910.html" target="_blank" rel="noopener">横浜市医師会：気・血・水の複合病態</a></p><p><a href="https://www.jsom.or.jp/kampo/consultation/gozou.html" target="_blank" rel="noopener">日本東洋医学会：五臓</a> ／ <a href="https://www.jsom.or.jp/kampo/consultation/inyou.html" target="_blank" rel="noopener">陰陽</a> ／ <a href="https://www.hhk.jp/gakujyutsu-kenkyu/ika/211023-100000.php" target="_blank" rel="noopener">兵庫県保険医協会：気血水・五臓の病態</a></p><p><a href="https://inmweb2.inm.u-toyama.ac.jp/mmmw/permission.html" target="_blank" rel="noopener">富山大学 民族薬物資料館：標本画像利用規約</a></p><p><a href="https://www.j-endo.jp/modules/patient/index.php?content_id=36" target="_blank" rel="noopener">日本内分泌学会：偽アルドステロン症</a> ／ <a href="https://www.tsumura.co.jp/kampo-view/know/syouyaku/" target="_blank" rel="noopener">ツムラ：生薬辞典</a> ／ <a href="https://dentomed.toyama-wakan.net/ja/" target="_blank" rel="noopener">富山大学：伝統医薬DB</a></p><p>R016：2026-12-11。気虚・気滞・血虚・水滞・気血両虚の架空症例を追加し、所見・仮説・未確定の軸・追加確認・現代医学的鑑別を分けて学べるようにした。R015：2026-12-11。四診ごとの観察項目・質問例、舌・声・咳など8所見の解釈と他の診察法での照合を追加。R014：2026-12-11。陰陽・虚実・寒熱・表裏と、気血水・六病位・五臓の関係図を追加。気血水6病態の比較、複合病態の例、4問の確認演習、2022年共通模擬講義に基づく六病位の補足を追加。R013：2026-12-11。六病位の6問確認演習と正誤フィードバックを追加。R012：2026-12-11。講義スライドの診断反応の原文趣旨を併記、証と方剤の相互検討を明示、六病位表記を資料に合わせて調整、表から詳細へ移動、思考確認問題を追加。R011：2026-12-11。提供された講義資料を参考に独自の診断フロー、4つの診察上の問い、六病位比較・詳細を追加。R010：2026-12-11。症状別索引、四診の自作位置模式図、注意生薬の薬理・副作用の学習図を追加。R009：2026-12-11。証から処方・重複生薬への関係図、全収録処方の構成比較、PC右側詳細表示を追加。構成比較は既存収録データに基づく。R008：2026-12-11。処方・証・生薬を相互にクリックして詳細表示。戻る操作で元の詳細へ復帰。R007：2026-12-11。全処方の構成生薬クリック詳細・配合処方の逆引き・既存写真と公式標本参照を追加。伝統的薬能と現代薬理を区別。試作版のため、全処方の電子添文との個別照合・医師／薬剤師による専門家レビューは未実施。処方・服薬の判断には使用せず、実際の診療では最新の電子添文と患者個別の情報を確認する。</p><p>演習の解答履歴はこのブラウザ内に保存され、解答内容を外部へ送信しない。ページ閲覧数の計測はサイト共通のアクセス解析を使用する。</p></div></section></main><dialog id="herbDialog" aria-labelledby="herbDialogTitle"><div class="herb-dialog-head"><h2 id="herbDialogTitle">生薬</h2><button type="button" id="detailBack" hidden>← 戻る</button><button type="button" id="herbDialogClose" aria-label="閉じる">閉じる ×</button></div><div id="herbDialogBody"></div></dialog></div>
+<section id="sources" hidden><div class="panel source"><h2>参考資料・注意事項</h2><p>学習専用。診療判断・自己処方には使用しない。掲載番号はツムラの医療用製品番号の例であり、他社共通の番号ではない。製剤ごとに構成や適応が異なる場合があるため、実際の処方は最新の電子添文を確認する。</p><p><a href="https://www.jsom.or.jp/kampo/faq/" target="_blank" rel="noopener">日本東洋医学会：漢方Q&amp;A</a>（基本概念・安全性）</p><p><a href="https://www.nikkankyo.org/medical/medical01/index.html" target="_blank" rel="noopener">日本漢方生薬製剤協会：医療用漢方製剤2026・148処方の添付文書情報</a>（2026年4月20日時点のPMDA掲載情報を整理。使用上の注意は個別電子添文で確認）</p><details class="r17-source-details"><summary>今回の照合に使った個別のPMDA電子添文</summary><ul>
+<li><a href="https://www.pmda.go.jp/PmdaSearch/rdDetail/iyaku/5200121D1045_1?user=1" target="_blank" rel="noopener">八味地黄丸（TJ-7）</a></li>
+<li><a href="https://www.pmda.go.jp/PmdaSearch/iyakuDetail/ResultDataSetPDF/460026_5200017D1083_1_13" target="_blank" rel="noopener">加味逍遙散（TJ-24）</a></li>
+<li><a href="https://www.pmda.go.jp/PmdaSearch/rdDetail/iyaku/5200119D1030_1?user=1" target="_blank" rel="noopener">麦門冬湯（TJ-29）</a></li>
+<li><a href="https://www.pmda.go.jp/PmdaSearch/iyakuDetail/ResultDataSetPDF/460026_5200083D1030_1_13" target="_blank" rel="noopener">真武湯（TJ-30）</a></li>
+<li><a href="https://www.pmda.go.jp/PmdaSearch/rdDetail/iyaku/5200022D1033_1?user=1" target="_blank" rel="noopener">帰脾湯（TJ-65）</a></li>
+<li><a href="https://www.pmda.go.jp/PmdaSearch/rdDetail/iyaku/5200114D1029_1?user=1" target="_blank" rel="noopener">二陳湯（TJ-81）</a></li>
+<li><a href="https://www.pmda.go.jp/PmdaSearch/rdDetail/iyaku/5200146D1029_1?user=1" target="_blank" rel="noopener">六味丸（TJ-87）</a></li>
+<li><a href="https://www.pmda.go.jp/PmdaSearch/iyakuDetail/ResultDataSetPDF/460026_5200025D1029_1_16" target="_blank" rel="noopener">牛車腎気丸（TJ-107：組成・妊婦への注意・重大な副作用）</a></li>
+<li><a href="https://www.pmda.go.jp/PmdaSearch/rdDetail/iyaku/5200003D1049_1?user=1" target="_blank" rel="noopener">茵蔯蒿湯（TJ-135）</a></li>
+<li><a href="https://www.pmda.go.jp/files/000143195.pdf" target="_blank" rel="noopener">PMDA：茵蔯蒿湯の腸間膜静脈硬化症に関する注意改訂</a></li>
+
+</ul></details><p><a href="https://www.jsom.or.jp/kampo/consultation/kyojitu.html" target="_blank" rel="noopener">日本東洋医学会：虚実</a></p><p><a href="https://www.tsumura.co.jp/kampo-view/know/prescription/" target="_blank" rel="noopener">ツムラ：処方解説一覧</a>（代表処方・生薬）</p><p><a href="https://www.tsumura.co.jp/products/50_medical/" target="_blank" rel="noopener">ツムラ：医療用漢方製剤</a></p><p><a href="https://www.pmda.go.jp/PmdaSearch/iyakuSearch/" target="_blank" rel="noopener">PMDA：医療用医薬品情報検索</a></p><p><a href="https://www.mhlw.go.jp/web/t_doc?dataId=00tc5903&amp;dataType=1&amp;pageNo=1" target="_blank" rel="noopener">厚生労働省：一般用漢方製剤の使用上の注意改正</a></p><p><a href="https://www.pharm.or.jp/words/post-82.html" target="_blank" rel="noopener">日本薬学会：気血水</a> ／ <a href="https://www.pharm.or.jp/words/post-77.html" target="_blank" rel="noopener">気剤</a> ／ <a href="https://www.pharm.or.jp/words/post-111.html" target="_blank" rel="noopener">駆瘀血剤</a></p><p><a href="https://www.nikkankyo.org/kampo/kampo04/kampo04_02/020/" target="_blank" rel="noopener">日本漢方生薬製剤協会：気血水と処方</a> ／ <a href="https://www.yokohama.kanagawa.med.or.jp/radio/2020/OA_0903-0910.html" target="_blank" rel="noopener">横浜市医師会：気・血・水の複合病態</a></p><p><a href="https://www.jsom.or.jp/kampo/consultation/gozou.html" target="_blank" rel="noopener">日本東洋医学会：五臓</a> ／ <a href="https://www.jsom.or.jp/kampo/consultation/inyou.html" target="_blank" rel="noopener">陰陽</a> ／ <a href="https://www.hhk.jp/gakujyutsu-kenkyu/ika/211023-100000.php" target="_blank" rel="noopener">兵庫県保険医協会：気血水・五臓の病態</a></p><p><a href="https://inmweb2.inm.u-toyama.ac.jp/mmmw/permission.html" target="_blank" rel="noopener">富山大学 民族薬物資料館：標本画像利用規約</a></p><p><a href="https://www.j-endo.jp/modules/patient/index.php?content_id=36" target="_blank" rel="noopener">日本内分泌学会：偽アルドステロン症</a> ／ <a href="https://www.tsumura.co.jp/kampo-view/know/syouyaku/" target="_blank" rel="noopener">ツムラ：生薬辞典</a> ／ <a href="https://dentomed.toyama-wakan.net/ja/" target="_blank" rel="noopener">富山大学：伝統医薬DB</a></p><p>R017：2026-12-11。5症例を3段階の選択式演習に変更し、情報収集・証の仮説・現代医学的安全性評価を順に判断できるようにした。回答履歴をブラウザ内に保存し、途中再開・症例別進捗・誤答復習・正解根拠の表示に対応。症例演習を「06 症例演習」へ移し、思考プロセスからの導線も追加。処方比較に比較内で固有の生薬、処方ごとの注意生薬、注意生薬の重複表示を追加。配合量・併用可否を自動判定しない注意を明示。 注意生薬の症状・機序を公的資料に沿って明確化し、医療用漢方製剤2026の公式資料への導線を追加。 30処方すべてに日本漢方生薬製剤協会「医療用漢方製剤2026」の個別処方PDFリンクを対応付け、処方詳細から製品情報・組成・効能へ直接アクセスできるようにした。 症状の手掛かりを承認効能と誤認しないよう明示し、同一処方名でも製造販売元ごとに製剤量・効能表現が異なる点を注意書きに追加。 「朮」を蒼朮・白朮の両方へ誤って逆引きしないよう修正し、未確定の総称表記として区別する説明と2026生薬一覧へのリンクを追加。 さらにツムラ医療用製剤の公式製品情報・電子添文で確認できた10処方の「朮」を蒼朮へ具体化。 さらにツムラ2023年12月改訂版のTJコード別一覧から、30処方に該当する重大な副作用（間質性肺炎、偽アルドステロン症、ミオパチー、肝機能障害、腸間膜静脈硬化症、心不全・心室性不整脈）を処方詳細に表示。2023年版であることと最新PMDA電子添文優先を明記。 注意生薬の症状・機序を公的資料に沿って明確化し、30処方の製品情報の出典導線を追加。R016：2026-12-11。気虚・気滞・血虚・水滞・気血両虚の架空症例を追加し、所見・仮説・未確定の軸・追加確認・現代医学的鑑別を分けて学べるようにした。R015：2026-12-11。四診ごとの観察項目・質問例、舌・声・咳など8所見の解釈と他の診察法での照合を追加。R014：2026-12-11。陰陽・虚実・寒熱・表裏と、気血水・六病位・五臓の関係図を追加。気血水6病態の比較、複合病態の例、4問の確認演習、2022年共通模擬講義に基づく六病位の補足を追加。R013：2026-12-11。六病位の6問確認演習と正誤フィードバックを追加。R012：2026-12-11。講義スライドの診断反応の原文趣旨を併記、証と方剤の相互検討を明示、六病位表記を資料に合わせて調整、表から詳細へ移動、思考確認問題を追加。R011：2026-12-11。提供された講義資料を参考に独自の診断フロー、4つの診察上の問い、六病位比較・詳細を追加。R010：2026-12-11。症状別索引、四診の自作位置模式図、注意生薬の薬理・副作用の学習図を追加。R009：2026-12-11。証から処方・重複生薬への関係図、全収録処方の構成比較、PC右側詳細表示を追加。構成比較は既存収録データに基づく。R008：2026-12-11。処方・証・生薬を相互にクリックして詳細表示。戻る操作で元の詳細へ復帰。R007：2026-12-11。全処方の構成生薬クリック詳細・配合処方の逆引き・既存写真と公式標本参照を追加。伝統的薬能と現代薬理を区別。試作版のため、全処方の電子添文との個別照合・医師／薬剤師による専門家レビューは未実施。処方・服薬の判断には使用せず、実際の診療では最新の電子添文と患者個別の情報を確認する。</p><p>演習の解答履歴はこのブラウザ内に保存され、解答内容を外部へ送信しない。ページ閲覧数の計測はサイト共通のアクセス解析を使用する。</p></div></section></main><dialog id="herbDialog" aria-labelledby="herbDialogTitle"><div class="herb-dialog-head"><h2 id="herbDialogTitle">生薬</h2><button type="button" id="detailBack" hidden>← 戻る</button><button type="button" id="herbDialogClose" aria-label="閉じる">閉じる ×</button></div><div id="herbDialogBody"></div></dialog></div>
 <script>
 const F=[
 ['001','葛根湯','かっこんとう','感冒・呼吸器','悪寒・発汗なし・項背部のこわばり','葛根 麻黄 桂皮 芍薬 甘草 生姜 大棗','麻黄・甘草に注意'],
 ['027','麻黄湯','まおうとう','感冒・呼吸器','悪寒・発熱・頭痛・関節痛・発汗なし','麻黄 杏仁 桂皮 甘草','麻黄・甘草に注意'],
 ['045','桂枝湯','けいしとう','感冒・呼吸器','虚弱傾向の感冒初期・自然発汗','桂皮 芍薬 大棗 生姜 甘草','甘草に注意'],
 ['019','小青竜湯','しょうせいりゅうとう','感冒・呼吸器','水様鼻汁・くしゃみ・水様痰','麻黄 芍薬 乾姜 甘草 桂皮 細辛 五味子 半夏','麻黄・甘草に注意'],
-['017','五苓散','ごれいさん','その他','口渇・尿量減少を伴う浮腫など','沢瀉 猪苓 茯苓 朮 桂皮','脱水や基礎疾患の評価を優先'],
-['043','六君子湯','りっくんしとう','消化器','胃腸虚弱・食欲不振・胃もたれ','人参 朮 茯苓 半夏 陳皮 大棗 甘草 生姜','甘草に注意'],
-['041','補中益気湯','ほちゅうえっきとう','消化器','全身倦怠感・食欲低下・病後の虚弱','人参 朮 黄耆 当帰 陳皮 大棗 柴胡 甘草 生姜 升麻','甘草に注意'],
+['017','五苓散','ごれいさん','その他','口渇・尿量減少を伴う浮腫など','沢瀉 猪苓 茯苓 蒼朮 桂皮','脱水や基礎疾患の評価を優先'],
+['043','六君子湯','りっくんしとう','消化器','胃腸虚弱・食欲不振・胃もたれ','人参 蒼朮 茯苓 半夏 陳皮 大棗 甘草 生姜','甘草に注意'],
+['041','補中益気湯','ほちゅうえっきとう','消化器','全身倦怠感・食欲低下・病後の虚弱','人参 蒼朮 黄耆 当帰 陳皮 大棗 柴胡 甘草 生姜 升麻','甘草に注意'],
 ['100','大建中湯','だいけんちゅうとう','消化器','腹部の冷え・腹痛・腹部膨満','乾姜 人参 山椒 膠飴','急性腹症・器質的閉塞の除外を優先'],
-['023','当帰芍薬散','とうきしゃくやくさん','婦人科','虚弱・冷え・貧血傾向・月経関連症状','当帰 芍薬 川芎 茯苓 朮 沢瀉','妊娠中は医師が適応を判断'],
+['023','当帰芍薬散','とうきしゃくやくさん','婦人科','虚弱・冷え・貧血傾向・月経関連症状','当帰 芍薬 川芎 茯苓 蒼朮 沢瀉','妊娠中は医師が適応を判断'],
 ['025','桂枝茯苓丸','けいしぶくりょうがん','婦人科','比較的体力があり瘀血傾向・月経痛','桂皮 茯苓 牡丹皮 桃仁 芍薬','妊娠中の投与には注意'],
-['054','抑肝散','よくかんさん','その他','神経の高ぶり・いらだち・不眠','釣藤鈎 柴胡 当帰 川芎 朮 茯苓 甘草','甘草による低K血症に注意'],
+['054','抑肝散','よくかんさん','その他','神経の高ぶり・いらだち・不眠','釣藤鈎 柴胡 当帰 川芎 蒼朮 茯苓 甘草','甘草による低K血症に注意'],
 ['068','芍薬甘草湯','しゃくやくかんぞうとう','その他','急激な筋けいれんに伴う疼痛','芍薬 甘草','甘草による偽アルドステロン症・ミオパチーに注意'],
 ['075','四君子湯','しくんしとう','消化器','胃腸虚弱・食欲不振・疲れやすさ','人参 蒼朮 茯苓 甘草 生姜 大棗','甘草による低K血症に注意'],
-['032','人参湯','にんじんとう','消化器','胃腸虚弱・腹部の冷え・下痢傾向','人参 乾姜 朮 甘草','甘草に注意'],
-['048','十全大補湯','じゅうぜんだいほとう','その他','病後の体力低下・疲労・貧血傾向','人参 黄耆 朮 茯苓 甘草 当帰 芍薬 川芎 地黄 桂皮','甘草に注意'],
+['032','人参湯','にんじんとう','消化器','胃腸虚弱・腹部の冷え・下痢傾向','人参 乾姜 蒼朮 甘草','甘草に注意'],
+['048','十全大補湯','じゅうぜんだいほとう','その他','病後の体力低下・疲労・貧血傾向','人参 黄耆 蒼朮 茯苓 甘草 当帰 芍薬 川芎 地黄 桂皮','甘草に注意'],
 ['016','半夏厚朴湯','はんげこうぼくとう','その他','咽喉頭異常感・不安・胸部のつかえ','半夏 茯苓 厚朴 蘇葉 生姜','持続する嚥下障害などは器質的疾患の評価を優先'],
 ['070','香蘇散','こうそさん','感冒・呼吸器','胃腸虚弱・神経過敏傾向の感冒初期','香附子 蘇葉 陳皮 甘草 生姜','甘草に注意'],
 ['026','桂枝加竜骨牡蛎湯','けいしかりゅうこつぼれいとう','その他','虚弱傾向・神経過敏・不安など','桂皮 芍薬 大棗 生姜 甘草 竜骨 牡蛎','甘草に注意'],
 ['071','四物湯','しもつとう','婦人科','血虚の基本処方・皮膚乾燥・冷えなど','当帰 芍薬 川芎 地黄','胃腸症状や個別の適応を確認'],
 ['061','桃核承気湯','とうかくじょうきとう','婦人科','比較的体力があり、のぼせ・便秘を伴う瘀血傾向','桃仁 桂皮 大黄 芒硝 甘草','妊娠中は投与しないことが望ましいとされる。甘草・下痢にも注意'],
-['039','苓桂朮甘湯','りょうけいじゅつかんとう','その他','めまい・動悸などを伴う水滞・気逆','茯苓 桂皮 朮 甘草','甘草に注意'],
-["087","六味丸","ろくみがん","その他","腎虚・口渇・手足のほてりを伴う排尿症状など","地黄 山茱萸 山薬 沢瀉 茯苓 牡丹皮","地黄による胃腸症状に注意。排尿障害の原因評価が必要"],
-["007","八味地黄丸","はちみじおうがん","その他","腎虚・下半身の冷え・腰痛・夜間頻尿など","地黄 山茱萸 山薬 沢瀉 茯苓 牡丹皮 桂皮 附子","附子によるしびれ・動悸など、地黄による胃腸症状に注意"],
-["107","牛車腎気丸","ごしゃじんきがん","その他","腎虚・下肢のしびれ・冷え・むくみなど","地黄 山茱萸 山薬 沢瀉 茯苓 牡丹皮 桂皮 附子 牛膝 車前子","附子・地黄に注意。浮腫・しびれの原因評価を優先"],
-["024","加味逍遙散","かみしょうようさん","婦人科","のぼせ・いらだち・不安などを伴う不定愁訴","柴胡 芍薬 朮 当帰 茯苓 山梔子 牡丹皮 甘草 生姜 薄荷","甘草、山梔子長期使用による腸間膜静脈硬化症に注意"],
+['039','苓桂朮甘湯','りょうけいじゅつかんとう','その他','めまい・動悸などを伴う水滞・気逆','茯苓 桂皮 蒼朮 甘草','甘草に注意'],
+["087","六味丸","ろくみがん","泌尿器科","疲れやすさ・頻尿・口渇など（腎陰虚の学習例）","地黄 山茱萸 山薬 沢瀉 茯苓 牡丹皮","地黄による胃腸症状に注意。排尿障害の原因評価が必要"],
+["007","八味地黄丸","はちみじおうがん","泌尿器科","腎虚・下半身の冷え・腰痛・夜間頻尿など","地黄 山茱萸 山薬 沢瀉 茯苓 牡丹皮 桂皮 附子","附子によるしびれ・動悸などに注意。妊娠中は投与しないことが望ましい"],
+["107","牛車腎気丸","ごしゃじんきがん","泌尿器科","疲れやすく、四肢の冷え・下肢痛・腰痛・しびれ・排尿症状など","地黄 山茱萸 山薬 沢瀉 茯苓 牡丹皮 桂皮 附子 牛膝 車前子","附子を含み、他の附子含有製剤との重複に注意。妊婦には投与しないことが望ましい。発熱・咳嗽・呼吸困難が出たら間質性肺炎を疑い投与中止・速やかに評価。肝機能障害・黄疸にも注意"],
+["024","加味逍遙散","かみしょうようさん","婦人科","疲れやすく肩こり・精神不安・月経関連症状など","当帰 芍薬 蒼朮 茯苓 柴胡 牡丹皮 山梔子 甘草 生姜 薄荷","甘草による偽アルドステロン症、山梔子の長期服用による腸間膜静脈硬化症に注意"],
 ["065","帰脾湯","きひとう","その他","虚弱・疲労・不眠・貧血傾向","黄耆 酸棗仁 人参 白朮 茯苓 遠志 大棗 当帰 甘草 生姜 木香 竜眼肉","甘草に注意。貧血や動悸の原因評価が必要"],
-["029","麦門冬湯","ばくもんどうとう","感冒・呼吸器","乾性咳嗽・痰が切れにくい咳","麦門冬 半夏 粳米 大棗 人参 甘草","甘草、間質性肺炎などに注意。持続する咳は原因評価を優先"],
-["030","真武湯","しんぶとう","消化器","虚弱・冷え・めまい・下痢など","茯苓 芍薬 生姜 朮 附子","附子による中毒症状に注意"],
-["135","茵蔯蒿湯","いんちんこうとう","消化器","湿熱の学習例・黄疸や便秘など","茵蔯蒿 山梔子 大黄","黄疸は速やかな原因評価が必要。山梔子・大黄に注意"],
+["029","麦門冬湯","ばくもんどうとう","感冒・呼吸器","乾性咳嗽・痰が切れにくい咳","麦門冬 半夏 粳米 大棗 人参 甘草","甘草による偽アルドステロン症などに注意。発熱・乾性咳嗽・呼吸困難は薬剤性間質性肺炎の初期症状となり得るため、投与中止と速やかな評価が必要"],
+["030","真武湯","しんぶとう","その他","冷え・倦怠感・めまい・下痢など（陽虚・水滞の学習例）","茯苓 芍薬 生姜 蒼朮 附子","附子を含み、しびれ・動悸などの中毒症状と他の附子含有製剤との重複に注意。妊婦には投与しないことが望ましい"],
+["135","茵蔯蒿湯","いんちんこうとう","消化器","黄疸など（原因疾患の評価が優先）","茵蔯蒿 山梔子 大黄","山梔子の長期服用と腸間膜静脈硬化症、大黄による軟便・下痢に注意。黄疸は速やかな原因評価を優先"],
 ["081","二陳湯","にちんとう","消化器","胃部不快・悪心など痰湿の学習例","半夏 茯苓 陳皮 甘草 生姜","甘草に注意"]
 ];
 const PATTERNS=[
@@ -244,16 +288,19 @@ function formulaPhoto(id){const p=PHOTO_DATA[id];const link='<div class="photo-l
 const HERB_SPECIMENS={"甘草":["1310","根・ストロン","参考生薬写真"],"麻黄":["36844","地上茎","参考生薬写真"],"黄芩":["37962","周皮を除いた根","基原植物（生薬標本ではない）"],"山梔子":["19947","果実","基原植物の若い果実（乾燥標本ではない）"],"附子":["121","塊根の加工品","参考標本"],"大黄":["20266","根茎","参考写真（根。薬用部位の根茎とは区別）"],"芍薬":["20661","根","参考生薬写真（白芍）"],"人参":["10093","根","参考写真（加工状態は標本ページで確認）"]};
 function herbPhoto(name){const p=HERB_PHOTO_DATA[name],m=HERB_SPECIMENS[name];if(!m)return commonsPhoto(p,false);const url='https://ethmed.toyama-wakan.net/Search/View/'+m[0];return '<div class="herb-identity"><div class="herb-kind">'+m[2]+'</div>'+commonsPhoto(p,false)+'<div class="herb-specimen"><small>薬用部位</small><b>'+m[1]+'</b><a href="'+url+'" target="_blank" rel="noopener">実物の生薬標本を確認 ↗</a><small>富山大学 民族薬物資料館｜写真・基原植物・薬用部位</small></div></div>'}
 
-const HERB_DETAILS={"甘草":["根・ストロン","補気・緩急","グリチルリチンの代謝物が腎尿細管の11β-HSD2を阻害し、コルチゾールのMR作用を増強。","偽アルドステロン症・低K血症・筋力低下。重複配合に注意。"],"麻黄":["地上茎","発汗・宣肺","エフェドリン類の交感神経刺激作用。","動悸・頻脈・不眠・血圧上昇。"],"黄芩":["根（周皮を除く）","清熱","バイカリンなどのフラボノイド。","黄芩含有処方と間質性肺炎・薬物性肝障害の関連。"],"山梔子":["果実","清熱","ゲニポシドなど。","山梔子含有処方の長期使用と腸間膜静脈硬化症の関連。"],"附子":["トリカブト属の塊根の加工品","温陽","アコニチン系アルカロイドは電位依存性Naチャネルに作用。","しびれ・不整脈などの中毒。加工品でも注意。"],"大黄":["根茎","瀉下","センノシド類は腸内細菌による代謝を経て瀉下作用を示す。","下痢・腹痛。妊娠中の使用は製剤の電子添文を確認。"],"芍薬":["根","養血・緩急","ペオニフロリンなど。","配合処方全体の副作用・相互作用を確認。"],"人参":["オタネニンジンの根","補気","ジンセノシド類。","配合処方全体の副作用・相互作用を確認。"],"蒼朮":["ホソバオケラ等の根茎","燥湿・健脾","アトラクチロジン、β-オイデスモールなど。","配合処方の電子添文を確認。","sa029"],"白朮":["オケラ等の根茎","健脾・利水","成分・実験薬理は参照資料で確認。","蒼朮とは基原・成分が異なる。"],"朮":["白朮または蒼朮（製剤により異なる）","健脾・水分代謝に関わる伝統的役割","白朮・蒼朮は異なる生薬。","製剤別にどちらを含むか確認。"],"茯苓":["マツホドの菌核","利水・健脾","パキマ酸などのトリテルペノイド、多糖類。","植物の根ではなく菌類の菌核。","ha013"],"半夏":["カラスビシャクの塊茎（コルク層を除く）","化痰・降逆","シュウ酸カルシウム、糖脂質など。","未加工の植物を自己使用しない。","ha004"],"陳皮":["ウンシュウミカン等の成熟果皮","理気・化痰","ヘスペリジン、リモネンなど。","食品と医薬品の用量・品質は同一ではない。","ta011"],"大棗":["ナツメの果実","補脾・調和","成分と薬理の詳細は参照資料で確認。","配合処方の電子添文を確認。","ta001"],"生姜":["ショウガの根茎","温胃・散寒","ジンゲロール類など。","配合処方の電子添文を確認。","sa016"],"乾姜":["ショウガの根茎の加工品","温中・散寒","加工によって成分組成が変わる。","生姜とは区別する。"],"桂皮":["ケイ属植物の樹皮","温経・散寒"],"葛根":["クズの根","解肌"],"杏仁":["アンズ類の種子","止咳・平喘","アミグダリンなど。","過量摂取や未加工の種子の自己使用を避ける。"],"細辛":["ウスバサイシン等の根・根茎","散寒"],"五味子":["チョウセンゴミシの果実","収斂・止咳"],"沢瀉":["サジオモダカ等の塊茎","利水"],"猪苓":["チョレイマイタケの菌核","利水"],"黄耆":["キバナオウギ等の根","補気"],"当帰":["トウキ等の根","補血・活血"],"柴胡":["ミシマサイコの根","疏肝・解熱に関わる伝統的役割"],"升麻":["サラシナショウマ等の根茎","昇陽"],"山椒":["サンショウの成熟果皮","温中"],"膠飴":["デンプンを糖化した飴","補中・緩急"],"川芎":["センキュウの根茎","活血"],"牡丹皮":["ボタンの根皮","清熱・活血"],"桃仁":["モモ等の種子","活血","アミグダリンなど。","妊娠中の使用は処方の電子添文を確認。"],"釣藤鈎":["カギカズラ等のとげ","平肝"],"地黄":["アカヤジオウ等の根","養陰・補血"],"厚朴":["ホオノキ等の樹皮","理気・燥湿"],"蘇葉":["シソの葉・枝先","理気・散寒"],"香附子":["ハマスゲの根茎","理気"],"竜骨":["大型哺乳動物の骨の化石","安神"],"牡蛎":["カキの貝殻","安神"],"芒硝":["硫酸ナトリウムの結晶","瀉下"],"山茱萸":["サンシュユの果肉","補腎・収斂"],"山薬":["ヤマノイモ等の根茎","補脾・補腎"],"牛膝":["イノコズチ類の根","活血・補肝腎"],"車前子":["オオバコ等の種子","利水"],"薄荷":["ハッカの地上部","疏散風熱"],"酸棗仁":["サネブトナツメの種子","養心・安神"],"遠志":["イトヒメハギの根","安神"],"木香":["モッコウの根","理気"],"竜眼肉":["リュウガンの仮種皮","補血・安神"],"麦門冬":["ジャノヒゲの根の膨大部","養陰・潤肺"],"粳米":["イネの種子（うるち米）","補中"],"茵蔯蒿":["カワラヨモギの頭花","清熱・利湿"]};
+const HERB_DETAILS={"甘草":["根・ストロン","補気・緩急","グリチルリチンの代謝物が腎尿細管の11β-HSD2を阻害し、コルチゾールのMR作用を増強。","偽アルドステロン症・低K血症・筋力低下。重複配合に注意。"],"麻黄":["地上茎","発汗・宣肺","エフェドリン類の交感神経刺激作用。","動悸・頻脈・不眠・血圧上昇。"],"黄芩":["根（周皮を除く）","清熱","バイカリンなどのフラボノイド。","黄芩含有処方と間質性肺炎・薬物性肝障害の関連。"],"山梔子":["果実","清熱","ゲニポシドなど。","山梔子含有処方の長期使用と腸間膜静脈硬化症の関連。"],"附子":["トリカブト属の塊根の加工品","温陽","アコニチン系アルカロイドは電位依存性Naチャネルに作用。","しびれ・不整脈などの中毒。加工品でも注意。"],"大黄":["根茎","瀉下","センノシド類は腸内細菌による代謝を経て瀉下作用を示す。","下痢・腹痛。妊娠中の使用は製剤の電子添文を確認。"],"芍薬":["根","養血・緩急","ペオニフロリンなど。","配合処方全体の副作用・相互作用を確認。"],"人参":["オタネニンジンの根","補気","ジンセノシド類。","配合処方全体の副作用・相互作用を確認。"],"蒼朮":["ホソバオケラ等の根茎","燥湿・健脾","アトラクチロジン、β-オイデスモールなど。","配合処方の電子添文を確認。","sa029"],"白朮":["オケラ等の根茎","健脾・利水","成分・実験薬理は参照資料で確認。","蒼朮とは基原・成分が異なる。"],"朮":["白朮または蒼朮（製剤により異なる）","健脾・水分代謝に関わる伝統的役割","白朮・蒼朮は基原・成分が異なる別生薬。","このサイトの一部処方では製品別の違いを未確定のため「朮」と表記。蒼朮・白朮のどちらかに自動分類しない。"],"茯苓":["マツホドの菌核","利水・健脾","パキマ酸などのトリテルペノイド、多糖類。","植物の根ではなく菌類の菌核。","ha013"],"半夏":["カラスビシャクの塊茎（コルク層を除く）","化痰・降逆","シュウ酸カルシウム、糖脂質など。","未加工の植物を自己使用しない。","ha004"],"陳皮":["ウンシュウミカン等の成熟果皮","理気・化痰","ヘスペリジン、リモネンなど。","食品と医薬品の用量・品質は同一ではない。","ta011"],"大棗":["ナツメの果実","補脾・調和","成分と薬理の詳細は参照資料で確認。","配合処方の電子添文を確認。","ta001"],"生姜":["ショウガの根茎","温胃・散寒","ジンゲロール類など。","配合処方の電子添文を確認。","sa016"],"乾姜":["ショウガの根茎の加工品","温中・散寒","加工によって成分組成が変わる。","生姜とは区別する。"],"桂皮":["ケイ属植物の樹皮","温経・散寒"],"葛根":["クズの根","解肌"],"杏仁":["アンズ類の種子","止咳・平喘","アミグダリンなど。","過量摂取や未加工の種子の自己使用を避ける。"],"細辛":["ウスバサイシン等の根・根茎","散寒"],"五味子":["チョウセンゴミシの果実","収斂・止咳"],"沢瀉":["サジオモダカ等の塊茎","利水"],"猪苓":["チョレイマイタケの菌核","利水"],"黄耆":["キバナオウギ等の根","補気"],"当帰":["トウキ等の根","補血・活血"],"柴胡":["ミシマサイコの根","疏肝・解熱に関わる伝統的役割"],"升麻":["サラシナショウマ等の根茎","昇陽"],"山椒":["サンショウの成熟果皮","温中"],"膠飴":["デンプンを糖化した飴","補中・緩急"],"川芎":["センキュウの根茎","活血"],"牡丹皮":["ボタンの根皮","清熱・活血"],"桃仁":["モモ等の種子","活血","アミグダリンなど。","妊娠中の使用は処方の電子添文を確認。"],"釣藤鈎":["カギカズラ等のとげ","平肝"],"地黄":["アカヤジオウ等の根","養陰・補血"],"厚朴":["ホオノキ等の樹皮","理気・燥湿"],"蘇葉":["シソの葉・枝先","理気・散寒"],"香附子":["ハマスゲの根茎","理気"],"竜骨":["大型哺乳動物の骨の化石","安神"],"牡蛎":["カキの貝殻","安神"],"芒硝":["硫酸ナトリウムの結晶","瀉下"],"山茱萸":["サンシュユの果肉","補腎・収斂"],"山薬":["ヤマノイモ等の根茎","補脾・補腎"],"牛膝":["イノコズチ類の根","活血・補肝腎"],"車前子":["オオバコ等の種子","利水"],"薄荷":["ハッカの地上部","疏散風熱"],"酸棗仁":["サネブトナツメの種子","養心・安神"],"遠志":["イトヒメハギの根","安神"],"木香":["モッコウの根","理気"],"竜眼肉":["リュウガンの仮種皮","補血・安神"],"麦門冬":["ジャノヒゲの根の膨大部","養陰・潤肺"],"粳米":["イネの種子（うるち米）","補中"],"茵蔯蒿":["カワラヨモギの頭花","清熱・利湿"]};
 const HERB_SOURCE='https://www.tsumura.co.jp/kampo-view/know/syouyaku/';
 function herbButtons(str){return '<div class="chips herb-chips">'+str.trim().split(/\s+/).map(h=>'<button type="button" class="chip herb-chip" data-herb="'+h+'" aria-haspopup="dialog">'+h+' <span aria-hidden="true">›</span></button>').join('')+'</div>'}
-function herbDetail(name){const d=HERB_DETAILS[name];const matches=F.filter(f=>f[5].split(' ').includes(name)||(name==='蒼朮'||name==='白朮')&&f[5].split(' ').includes('朮'));const p=HERB_PHOTO_DATA[name];const ref=d&&d[4]?HERB_SOURCE+d[4]+'.html':HERB_SOURCE;return '<div class="herb-detail-grid"><div>'+ (p?herbPhoto(name):'<div class="photo-unavailable"><b>標本写真は公式資料へ</b><small>転載可能な写真は未収録。推測画像で代用しません。</small><a href="'+ref+'" target="_blank" rel="noopener">生薬辞典・写真 ↗</a></div>')+'</div><div><dl class="herb-facts"><dt>薬用部位</dt><dd>'+(d?d[0]:'個別資料で確認')+'</dd><dt>伝統的な薬能</dt><dd>'+(d?d[1]:'未整理')+'</dd><dt>成分・現代薬理</dt><dd>'+((d&&d[2])||'個別の成分・薬理作用は参照資料で確認。')+'</dd><dt>安全性</dt><dd>'+((d&&d[3])||'個別の副作用は配合処方・製剤の電子添文で確認。')+'</dd></dl><p class="muted">伝統的薬能・成分研究と、漢方製剤の臨床的有効性は別の概念です。</p><a href="'+ref+'" target="_blank" rel="noopener">メーカー生薬辞典 ↗</a> ／ <a href="https://dentomed.toyama-wakan.net/ja/" target="_blank" rel="noopener">富山大学 伝統医薬DB ↗</a></div></div><h3>この生薬を含む収録処方（'+matches.length+'）</h3><div class="chips">'+matches.map(f=>'<button type="button" class="chip herb-formula" data-herb-formula="'+f[0]+'">TJ-'+Number(f[0])+' '+f[1]+'</button>').join('')+'</div>'+((name==='白朮'||name==='蒼朮')?'<p class="muted">「朮」と記載された処方も候補表示。実際の配合は製剤別に確認。</p>':'')+(name==='朮'?'<p>種類を比較</p>'+herbButtons('白朮 蒼朮'):'')}
+function herbDetail(name){const d=HERB_DETAILS[name];const matches=F.filter(f=>f[5].split(/\s+/).includes(name));const p=HERB_PHOTO_DATA[name];const ref=d&&d[4]?HERB_SOURCE+d[4]+'.html':HERB_SOURCE;return '<div class="herb-detail-grid"><div>'+ (p?herbPhoto(name):'<div class="photo-unavailable"><b>標本写真は公式資料へ</b><small>転載可能な写真は未収録。推測画像で代用しません。</small><a href="'+ref+'" target="_blank" rel="noopener">生薬辞典・写真 ↗</a></div>')+'</div><div><dl class="herb-facts"><dt>薬用部位</dt><dd>'+(d?d[0]:'個別資料で確認')+'</dd><dt>伝統的な薬能</dt><dd>'+(d?d[1]:'未整理')+'</dd><dt>成分・現代薬理</dt><dd>'+((d&&d[2])||'個別の成分・薬理作用は参照資料で確認。')+'</dd><dt>安全性</dt><dd>'+((d&&d[3])||'個別の副作用は配合処方・製剤の電子添文で確認。')+'</dd></dl>'+(name==='朮'?'<p class="warn">「朮」はこのサイトでの総称表記です。蒼朮・白朮は別生薬であり、未確定の製剤を両方に数えません。<a href="https://www.nikkankyo.org/medical/medical01/info_pi/shouyakuichiran.pdf" target="_blank" rel="noopener">日本漢方生薬製剤協会：生薬一覧2026 ↗</a></p>':'')+'<p class="muted">伝統的薬能・成分研究と、漢方製剤の臨床的有効性は別の概念です。</p><a href="'+ref+'" target="_blank" rel="noopener">メーカー生薬辞典 ↗</a> ／ <a href="https://dentomed.toyama-wakan.net/ja/" target="_blank" rel="noopener">富山大学 伝統医薬DB ↗</a></div></div><h3>この生薬を含む収録処方（'+matches.length+'）</h3><div class="chips">'+matches.map(f=>'<button type="button" class="chip herb-formula" data-herb-formula="'+f[0]+'">TJ-'+Number(f[0])+' '+f[1]+'</button>').join('')+'</div>'+((name==='白朮'||name==='蒼朮')?'<p class="muted">「朮」と記載された処方は、蒼朮・白朮のどちらか未確定のためここには含めていません。</p>':'')+(name==='朮'?'<p>種類を比較</p>'+herbButtons('白朮 蒼朮'):'')}
 
 const detailStack=[];
 let lastHerbTrigger=null;
 function formulaLink(f){return '<button type="button" class="detail-link" data-detail-formula="'+f[0]+'" aria-haspopup="dialog">'+f[1]+' ›</button>'}
 function patternLink(p){return '<button type="button" class="pattern-tag" data-detail-pattern="'+p.key+'" aria-haspopup="dialog">'+p.name+' ›</button>'}
-function formulaDetail(id){const f=F.find(x=>x[0]===id);if(!f)return '';const ps=PATTERNS.filter(p=>p.ids.includes(id));const herbs=f[5].split(/\s+/);const other=F.filter(x=>x[0]!==id&&ps.some(p=>p.ids.includes(x[0])));return '<div class="herb-detail-grid"><div>'+formulaPhoto(id)+'</div><div><p class="muted">TJ-'+Number(id)+' ｜ '+f[2]+' ｜ '+f[3]+'</p><h3>どんな症状が手掛かり？</h3><p>'+f[4]+'</p><h3>関連する証（クリック）</h3><div class="chips">'+(ps.map(patternLink).join('')||'証の個別分類は未整理')+'</div><h3>安全性・注意点</h3><p class="warn">'+f[6]+'</p><a href="https://www.pmda.go.jp/PmdaSearch/iyakuSearch/" target="_blank" rel="noopener">PMDA：最新の電子添文を検索 ↗</a></div></div><h3>構成生薬（'+herbs.length+'種類）</h3><div class="detail-herbs">'+herbs.map(h=>'<button type="button" data-herb="'+h+'" aria-haspopup="dialog"><b>'+h+' ›</b><small>'+((HERB_DETAILS[h]||[])[1]||'詳細を確認')+'</small></button>').join('')+'</div><h3>関連する処方・鑑別の手掛かり</h3><div class="detail-list">'+(other.map(x=>'<div>'+formulaLink(x)+'<small>'+x[4]+'</small></div>').join('')||'共通する証の比較候補は未整理です。')+'</div><p class="muted">学習用の代表的な症候・構成。承認適応・用量・禁忌を網羅したものではありません。</p>'}
+const JKMA_2026_PDF={"100":"093","107":"045","135":"003","001":"014","027":"133","045":"035","019":"076","017":"048","043":"142","041":"132","023":"111","025":"037","054":"140","068":"068","075":"063","032":"117","048":"070","016":"122","070":"042","026":"033","071":"066","061":"107","039":"147","087":"148","007":"121","024":"017","065":"022","029":"120","030":"084","081":"115"};
+const R17_TJ_SERIOUS={"interstitial":[3,8,9,10,11,12,14,15,19,20,29,41,50,51,54,56,57,62,68,76,88,90,96,100,104,107,109,111,113,114,121],"pseudo":[1,2,3,5,6,9,10,11,14,18,19,20,22,24,26,27,28,29,32,34,35,38,39,41,43,45,47,48,50,51,52,53,54,55,56,58,59,60,61,62,63,64,65,66,67,68,70,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,88,89,90,91,92,93,95,96,97,98,99,101,102,103,105,106,108,109,110,111,114,115,118,119,120,122,123,124,128,134,136,137,138],"myopathy":[1,2,3,5,6,9,10,11,14,18,19,20,22,24,26,27,28,29,32,34,35,38,39,41,43,45,47,48,50,51,52,53,54,55,56,58,59,60,61,62,63,64,65,66,67,68,70,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,88,89,90,91,92,93,95,96,97,98,99,101,102,103,105,106,108,109,110,111,114,115,118,119,120,122,123,124,128,134,136,137,138],"rhabdo":[9,54,68],"hepatic":[1,3,8,9,10,11,12,14,15,16,19,20,24,25,27,29,41,43,48,50,51,54,57,58,62,67,68,76,88,90,96,100,104,107,108,109,111,113,121,127,135],"mesenteric":[15,24,50,56,57,58,62,76,80,90,104,135,137],"heartFailure":[54,68],"ventricularArrhythmia":[68]};
+function formulaSeriousWarnings(id){const n=Number(id),r=[];if(R17_TJ_SERIOUS.interstitial.includes(n))r.push(['間質性肺炎','咳嗽・呼吸困難・発熱など。出現時は投与中止と速やかな胸部評価が必要。']);if(R17_TJ_SERIOUS.pseudo.includes(n))r.push(['偽アルドステロン症','低K血症・血圧上昇・浮腫・体重増加。血清K・血圧・浮腫を確認。']);if(R17_TJ_SERIOUS.myopathy.includes(n))r.push(['ミオパチー','脱力感・四肢痙攣・麻痺など。低K血症を含めて評価。']);if(R17_TJ_SERIOUS.rhabdo.includes(n))r.push(['横紋筋融解症','筋力低下・筋肉痛・CK上昇などに注意。']);if(R17_TJ_SERIOUS.hepatic.includes(n))r.push(['肝機能障害・黄疸','AST/ALT等の上昇、黄疸などに注意。']);if(R17_TJ_SERIOUS.mesenteric.includes(n))r.push(['腸間膜静脈硬化症','長期投与で腹痛・下痢・便秘・腹部膨満などが反復する場合に注意。']);if(R17_TJ_SERIOUS.heartFailure.includes(n))r.push(['心不全','体液貯留・急な体重増加・息切れなどに注意。']);if(R17_TJ_SERIOUS.ventricularArrhythmia.includes(n))r.push(['心室性不整脈','心室細動・心室頻拍（Torsade de Pointesを含む）の記載あり。動悸・失神等に注意。']);return r;}
+function formulaDetail(id){const f=F.find(x=>x[0]===id);if(!f)return '';const ps=PATTERNS.filter(p=>p.ids.includes(id));const herbs=f[5].split(/\s+/);const other=F.filter(x=>x[0]!==id&&ps.some(p=>p.ids.includes(x[0])));const severe=formulaSeriousWarnings(id);return '<div class="herb-detail-grid"><div>'+formulaPhoto(id)+'</div><div><p class="muted">TJ-'+Number(id)+' ｜ '+f[2]+' ｜ '+f[3]+'</p><h3>どんな症状が手掛かり？</h3><p>'+f[4]+'</p><p class="muted">ここは証を考えるための学習用の手掛かりであり、承認された効能・効果の文言ではありません。</p><h3>関連する証（クリック）</h3><div class="chips">'+(ps.map(patternLink).join('')||'証の個別分類は未整理')+'</div><h3>安全性・注意点</h3><p class="warn">'+f[6]+'</p><h3>重大な副作用（ツムラ2023年12月改訂版の一覧）</h3><div class="r17-serious-warnings">'+(severe.length?'<ul>'+severe.map(x=>'<li><b>'+x[0]+'</b>：'+x[1]+'</li>').join('')+'</ul>':'<p>この一覧では該当する重大な副作用の記載を確認できませんでした。個別の最新電子添文で再確認してください。</p>')+'<p class="muted">製品コード別の参考整理です。2023年12月改訂版のため、現行のPMDA電子添文が優先されます。</p><a href="https://medical.tsumura.co.jp/sites/default/files/resources/pdf/products/index/2082.pdf" target="_blank" rel="noopener">ツムラ：医療用漢方製剤の電子添文・警告・禁忌・副作用一覧（2023年12月改訂版）↗</a></div><a href="https://www.nikkankyo.org/medical/medical01/info_pi/'+JKMA_2026_PDF[id]+'.pdf" target="_blank" rel="noopener">日本漢方生薬製剤協会：医療用漢方製剤2026（この処方の製品情報・組成・効能）↗</a><br><a href="https://www.pmda.go.jp/PmdaSearch/iyakuSearch/" target="_blank" rel="noopener">PMDA：最新の個別電子添文・使用上の注意を検索 ↗</a></div></div><h3>構成生薬（'+herbs.length+'種類）</h3><div class="detail-herbs">'+herbs.map(h=>'<button type="button" data-herb="'+h+'" aria-haspopup="dialog"><b>'+h+' ›</b><small>'+((HERB_DETAILS[h]||[])[1]||'詳細を確認')+'</small></button>').join('')+'</div><h3>関連する処方・鑑別の手掛かり</h3><div class="detail-list">'+(other.map(x=>'<div>'+formulaLink(x)+'<small>'+x[4]+'</small></div>').join('')||'共通する証の比較候補は未整理です。')+'</div><p class="muted">症候は証を考えるための学習用の手掛かり。構成生薬はツムラ医療用製剤のTJ番号を基準に整理しています。同じ処方名でも製造販売元により配合量・エキス量・効能表現が異なる場合があります。上の2026資料は2026年4月20日時点のPMDA掲載情報を整理したものですが、使用上の注意は掲載していません。PDF内の製造販売元・識別コードを確認し、承認適応・用量・禁忌・重大な副作用は該当製品の最新電子添文で確認してください。</p>'}
 function patternPopup(key){const p=PATTERNS.find(x=>x.key===key);if(!p)return '';const hs=p.herb.replace(/など/g,'').split('・').filter(h=>HERB_DETAILS[h]);return '<p class="muted">'+p.reading+' ｜ '+axisOf(p)+' ｜ '+p.group+'</p><h3>どのような状態？</h3><p>'+p.desc+'</p><h3>主な症候</h3><p>'+p.sym+'</p><h3>代表生薬（クリック）</h3>'+herbButtons(hs.join(' '))+'<h3>代表処方と使い分けの手掛かり</h3><div class="detail-list">'+p.ids.map((id,i)=>'<div>'+formulaLink(F.find(f=>f[0]===id))+'<small>'+p.reason[i]+'</small></div>').join('')+'</div><p class="muted">'+(p.note||'伝統医学上の概念であり、西洋医学の診断とは同一ではありません。')+'</p><button type="button" class="detail-action" data-open-classification="'+key+'">分類一覧で比較する</button>'}
 const AXIS_INFO={'虚':['虚証','体力・反応の傾向が弱い状態を表す観察軸。単独の症状だけでは決めない。'],'実':['実証','体力・反応の傾向が比較的強い状態を表す観察軸。'],'寒':['寒証','冷えの傾向を捉える観察軸。'],'熱':['熱証','熱の傾向を捉える観察軸。'],'表':['表証','病態の位置・深さを捉える軸のうち、体表に近い状態。'],'裏':['裏証','病態の位置・深さを捉える軸のうち、より内部の状態。'],'気':['気','生命活動や機能を表す伝統的概念。',['qixu','qitai','qigyaku']],'血':['血','身体を養う働きなどを表す伝統的概念。',['kekkyo','oketsu']],'水':['水','体液の分布・偏在に関する伝統的概念。',['suitai']]};
 function renderDetail(){const dlg=$('herbDialog'),item=detailStack[detailStack.length-1];if(!item)return;const [kind,key]=item;const f=kind==='formula'?F.find(x=>x[0]===key):null;const p=kind==='pattern'?PATTERNS.find(x=>x.key===key):null;const a=kind==='axis'?AXIS_INFO[key]:null;$('herbDialogTitle').textContent=kind==='herb'?key:f?f[1]:p?p.name:a?a[0]:key;$('herbDialogBody').innerHTML=kind==='herb'?herbDetail(key):f?formulaDetail(key):p?patternPopup(key):a?'<p>'+a[1]+'</p><div class="chips">'+(a[2]||[]).map(k=>patternLink(PATTERNS.find(p=>p.key===k))).join('')+'</div><p class="muted">各観察軸は独立しており、単一の症状だけで判断しません。</p>':'';$('detailBack').hidden=detailStack.length<2;dlg.scrollTop=0;$('herbDialogClose').focus()}
@@ -280,12 +327,34 @@ function r9Herbs(f){return f[5].trim().split(/\s+/)}
 function r9Herb(h){return '<button type="button" class="detail-link" data-herb="'+h+'" aria-haspopup="dialog">'+h+' ›</button>'}
 function r9Counts(fs){const counts=new Map();fs.forEach(f=>new Set(r9Herbs(f)).forEach(h=>counts.set(h,(counts.get(h)||0)+1)));return [...counts].sort((a,b)=>b[1]-a[1])}
 function r9Set(ids){['r9a','r9b','r9c'].forEach((k,i)=>$(k).value=ids[i]||'');renderR9Comparison()}
-function renderR9Comparison(){const ids=['r9a','r9b','r9c'].map(k=>$(k).value).filter(Boolean);const fs=[...new Set(ids)].map(id=>F.find(f=>f[0]===id)).filter(Boolean);
-const out=$('r9Comparison');if(fs.length<2){out.innerHTML='<p class="warn">異なる処方を2つ以上選択してください。</p>';return}
-const counts=r9Counts(fs),common=counts.filter(x=>x[1]===fs.length).map(x=>x[0]),risks=counts.filter(x=>x[1]>1&&['甘草','麻黄','附子','大黄','黄芩','山梔子'].includes(x[0]));
-const notes='<div class="r9-summary"><p><b>全処方に共通：</b>'+(common.map(r9Herb).join(' ・ ')||'同一表記の共通生薬なし')+'</p><p><b>重複している注意生薬：</b>'+(risks.map(x=>r9Herb(x[0])+'（'+x[1]+'処方）').join(' ・ ')||'登録した注意生薬6種の重複なし')+'</p><small>色付きセル＝収録データ上の配合あり。重複表示は併用の安全性を保証しません。</small></div>';
-const table='<table class="r9-table"><thead><tr><th scope="col">生薬</th>'+fs.map(f=>'<th scope="col">'+formulaLink(f)+'<br><small>'+r9Herbs(f).length+'種</small></th>').join('')+'</tr></thead><tbody>'+counts.map(([h,n])=>'<tr class="'+(n===fs.length?'r9-all':'r9-part')+'"><td>'+r9Herb(h)+'</td>'+fs.map(f=>r9Herbs(f).includes(h)?'<td class="r9-present">あり</td>':'<td class="r9-absent">—</td>').join('')+'</tr>').join('')+'</tbody></table>';
-out.innerHTML=(ids.length!==fs.length?'<p class="warn">同じ処方は1件として比較します。</p>':'')+'<div class="r9-clues">'+fs.map(f=>'<div>'+formulaLink(f)+'<p>'+f[4]+'</p><small class="warn">'+f[6]+'</small></div>').join('')+'</div>'+notes+table;
+const R9_RISK_DETAILS={
+'甘草':'偽アルドステロン症（高血圧・低K血症・浮腫）、ミオパチー',
+'麻黄':'交感神経刺激（動悸・頻脈・血圧上昇・不眠）',
+'附子':'アコニチン系アルカロイド中毒（口唇・舌・四肢のしびれ、悪心、動悸・不整脈）',
+'黄芩':'薬剤性間質性肺炎・薬物性肝障害との関連。発熱・乾性咳嗽・呼吸困難・黄疸に注意',
+'山梔子':'長期服用と腸間膜静脈硬化症との関連（腹痛・下痢・便秘・腹部膨満）',
+'大黄':'軟便・下痢・腹痛。製剤ごとの注意を確認'
+};
+function renderR9Comparison(){
+const ids=['r9a','r9b','r9c'].map(k=>$(k).value).filter(Boolean);
+const fs=[...new Set(ids)].map(id=>F.find(f=>f[0]===id)).filter(Boolean);
+const out=$('r9Comparison');
+if(fs.length<2){out.innerHTML='<p class="warn">異なる処方を2つ以上選択してください。</p>';return}
+const counts=r9Counts(fs);
+const common=counts.filter(x=>x[1]===fs.length).map(x=>x[0]);
+const repeatedRisks=counts.filter(x=>x[1]>1&&R9_RISK_DETAILS[x[0]]);
+const duplicateBlock=repeatedRisks.length
+?'<div class="r17-duplicate-warning"><b>選択した処方間で重複する注意生薬</b><p>'+repeatedRisks.map(x=>r9Herb(x[0])+'（'+x[1]+'処方）：'+R9_RISK_DETAILS[x[0]]).join(' ／ ')+'</p><small>同じ注意生薬が複数の選択処方に含まれるという意味。併用可否・発現リスク・用量を判定するものではない。</small></div>'
+:'<div class="r17-duplicate-warning"><b>注意生薬の重複</b><p>今回の選択範囲では、登録済みの注意生薬の重複は検出されなかった。</p><small>未登録の成分・相互作用もあり得るため、重複がないことは併用の安全性を保証しない。</small></div>';
+const cards=fs.map(f=>{
+ const herbs=r9Herbs(f);
+ const unique=herbs.filter(h=>{const found=counts.find(x=>x[0]===h);return found&&found[1]===1});
+ const cautions=herbs.filter(h=>R9_RISK_DETAILS[h]);
+ return '<article class="r17-compare-card"><h3>'+formulaLink(f)+'</h3><p><b>構成生薬：</b>'+herbs.length+'種類</p><p><b>この比較内で固有：</b>'+(unique.map(r9Herb).join(' ・ ')||'なし')+'</p><p><b>注意生薬：</b>'+(cautions.map(h=>r9Herb(h)+'（'+R9_RISK_DETAILS[h]+'）').join(' ・ ')||'登録済みの主要注意生薬なし')+'</p><p>'+f[4]+'</p><small class="warn">'+f[6]+'</small></article>';
+}).join('');
+const notes='<div class="r9-summary"><p><b>全処方に共通：</b>'+(common.map(r9Herb).join(' ・ ')||'同一表記の共通生薬なし')+'</p><small>比較内で固有の生薬は、選択した処方群の中で他の処方に含まれない生薬。生薬名の表記差は自動統合しない。</small></div>';
+const table='<div class="r17-table-scroll" role="region" aria-label="処方の構成生薬比較表" tabindex="0"><table class="r9-table"><thead><tr><th scope="col">生薬</th>'+fs.map(f=>'<th scope="col">'+formulaLink(f)+'<br><small>'+r9Herbs(f).length+'種</small></th>').join('')+'</tr></thead><tbody>'+counts.map(([h,n])=>'<tr class="'+(n===fs.length?'r9-all':'r9-part')+'"><td>'+r9Herb(h)+'</td>'+fs.map(f=>r9Herbs(f).includes(h)?'<td class="r9-present">あり</td>':'<td class="r9-absent">—</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+out.innerHTML=(ids.length!==fs.length?'<p class="warn">同じ処方は1件として比較します。</p>':'')+'<div class="r17-compare-grid">'+cards+'</div>'+duplicateBlock+notes+table;
 }
 function initR9(){const options=F.map(f=>'<option value="'+f[0]+'">TJ-'+Number(f[0])+' '+f[1]+'</option>').join('');['r9a','r9b','r9c'].forEach((id,i)=>{const el=$(id);el.innerHTML=(i===2?'<option value="">選択なし</option>':'')+options;el.onchange=renderR9Comparison});$('r9Presets').innerHTML=R9_PRESETS.map((p,i)=>'<button class="secondary" type="button" data-r9-preset="'+i+'">'+p[0]+'</button>').join('');$('r9Presets').classList.add('r9-presets');$('r9Presets').querySelectorAll('button').forEach(b=>b.onclick=()=>r9Set(R9_PRESETS[Number(b.dataset.r9Preset)][1]));r9Set(R9_PRESETS[0][1])}
 function renderPatternMap(p){const fs=p.ids.map(id=>F.find(f=>f[0]===id)).filter(Boolean);const counts=r9Counts(fs);const shared=counts.filter(x=>x[1]>1).slice(0,8);
@@ -404,16 +473,212 @@ findingButtons.forEach(b=>b.onclick=()=>showFinding(Number(b.dataset.r15Finding)
 }
 
 
-const R16_CASES=[
+const R17_CASES=[
 {title:'疲労・食欲低下',subtitle:'気虚を候補にする例',scenario:'疲れやすく、食欲が低下し、軟便が続く。声も弱々しい。',observed:['問診：易疲労、食欲低下、軟便','聞診：声が弱い','望診：舌・顔色はまだ未確認','切診：脈力・腹力・四肢温はまだ未確認'],hypothesis:'気虚を候補に挙げる。疲労・気力低下・食欲不振・声の弱さが同じ方向を示す。虚証の可能性も考える。',unknown:'寒熱（冷え・熱感）、表裏、六病位はこの情報だけでは決められない。軟便だけで太陰病と断定しない。',next:'寒がり／暑がり、温めると楽か、発汗・口渇、睡眠、尿、症状の経過を聞く。舌の色・大きさ・乾湿、脈力・腹力も確認する。',safety:'体重減少、血便、持続する下痢、発熱、脱水、貧血徴候などがあれば、消化器疾患・感染症・内分泌疾患などを現代医学的に評価する。'},
 {title:'喉のつかえ・ため息',subtitle:'気滞を候補にする例',scenario:'喉のつかえ感とため息が多く、胸や腹部の張りがある。症状はストレスや時間帯で変動する。',observed:['問診：喉のつかえ、胸腹部の張り、症状の変動','聞診：ため息が多い','望診：舌の状態はまだ未確認','切診：腹部の抵抗・脈の性状はまだ未確認'],hypothesis:'気の巡りの停滞である気滞を候補に挙げる。ため息、咽のつかえ、胸腹部の張り、変動性が手掛かり。',unknown:'虚実・寒熱・表裏・六病位はまだ決められない。気滞だけで全症状を説明できるとも限らない。',next:'症状の出現時期、食事・嚥下・逆流との関係、ストレスや姿勢による変化を聞く。胸脇部・腹部所見、舌・脈を照合する。',safety:'進行する嚥下障害、体重減少、消化管出血、胸痛、呼吸困難などがあれば、器質的疾患や心肺疾患の評価を優先する。'},
 {title:'皮膚乾燥・爪の変化',subtitle:'血虚を候補にする例',scenario:'皮膚が乾燥し、爪が割れやすく、脱毛や月経異常も気になる。',observed:['問診：皮膚乾燥、脱毛、月経異常','望診：舌色・舌形は未確認','聞診：声・咳などは未確認','切診：脈の幅・強さは未確認'],hypothesis:'血の不足を表す血虚を候補に挙げる。乾燥、爪・毛髪の変化、月経異常が手掛かり。',unknown:'気虚の合併や寒熱、虚実の程度はまだ不明。皮膚乾燥だけで血虚と決めない。',next:'月経量・出血歴、食事・栄養、睡眠、疲労、顔色、舌色、脈の幅や強さを確認する。',safety:'血虚は検査上の貧血と同義ではない。月経過多、貧血、鉄欠乏、甲状腺疾患、栄養障害、皮膚疾患などを必要に応じて評価する。'},
 {title:'浮腫・めまい・水様鼻汁',subtitle:'水滞を候補にする例',scenario:'むくみやめまいがあり、水様性鼻汁もみられる。舌は腫大し歯痕がある。',observed:['問診：浮腫、めまい、水様性鼻汁','望診：舌の腫大・歯痕','聞診：咳・腹鳴は未確認','切診：脈・腹部・皮膚温は未確認'],hypothesis:'水の分布や量の異常を捉える水滞を候補に挙げる。舌の腫大・歯痕も手掛かりの一つ。気虚が併存する可能性も検討する。',unknown:'浮腫の原因、寒熱、虚実、六病位はまだ決められない。舌の歯痕だけで水滞と確定しない。',next:'浮腫の部位・左右差・時間変化、体重、尿量、口渇、起立時症状、薬剤歴を確認。舌の乾湿、脈・腹部所見を照合する。',safety:'新規・急速な浮腫、呼吸困難、胸痛、片側下肢腫脹、尿量低下などは心不全、腎疾患、肝疾患、静脈血栓症、薬剤性などを速やかに評価する。'},
 {title:'疲労＋乾燥',subtitle:'複数の病態が重なる例',scenario:'疲れやすく食欲も低下している。加えて皮膚乾燥や爪の割れが目立つ。',observed:['問診：疲労、食欲低下、皮膚乾燥','望診：皮膚・爪の状態。舌色は追加確認','聞診：声の強さを確認','切診：脈力・腹力を確認'],hypothesis:'気虚と血虚の両方を示す所見がそろうなら、気血両虚という複合病態を候補にできる。',unknown:'どちらか一方の所見だけでは複合病態といえない。寒熱・表裏・六病位も別に評価する。',next:'気虚を支持する疲労・食欲低下・声の弱さと、血虚を支持する乾燥・爪・毛髪・月経所見を別々に確認する。',safety:'貧血、栄養障害、慢性炎症、内分泌疾患、睡眠障害など、現代医学的な原因を並行して評価する。'}
 ];
-function initR16(){const buttons=$('r16CaseButtons');buttons.innerHTML=R16_CASES.map((c,i)=>'<button type="button" data-r16-case="'+i+'" aria-pressed="'+(i===0)+'"><b>'+c.title+'</b><small>'+c.subtitle+'</small></button>').join('');const items=buttons.querySelectorAll('button');function show(i){const c=R16_CASES[i];items.forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.r16Case)===i)));$('r16CaseDetail').innerHTML='<h3>症例 '+(i+1)+'：'+c.title+'</h3><p><b>主訴・経過：</b>'+c.scenario+'</p><h4>① まず事実として拾う</h4><ul>'+c.observed.map(x=>'<li>'+x+'</li>').join('')+'</ul><h4>② いま立てられる漢方医学的な仮説</h4><p>'+c.hypothesis+'</p><h4>③ まだ決められないこと</h4><p>'+c.unknown+'</p><h4>④ 次に集める情報</h4><p>'+c.next+'</p><h4>⑤ 現代医学的に外さないこと</h4><p>'+c.safety+'</p>'}items.forEach(b=>b.onclick=()=>show(Number(b.dataset.r16Case)));show(0)}
+const R17_STEPS=[
+[
+{prompt:'まず追加で集める情報として、最も有用なのは？',options:[
+{label:'寒がり・暑がり、温めたときの変化、発汗・口渇',correct:true,why:'寒熱の評価には体温だけでなく、自覚的な冷え・熱感や温熱による症状変化を確認する。発汗・口渇も全体像を整理する材料になる。'},
+{label:'疲労だけで脾虚と決め、すぐ処方を選ぶ',correct:false,why:'疲労・食欲低下は気虚を考える手掛かりだが、単一の症状から証や処方を確定できない。'},
+{label:'脈拍数だけで寒熱・虚実を確定する',correct:false,why:'脈拍数だけでは寒熱・虚実を決められない。問診・望診・聞診・切診を合わせて評価する。'}
+]},
+{prompt:'現時点で最も妥当な漢方医学的整理は？',options:[
+{label:'気虚を候補にするが、寒熱・表裏・六病位は保留する',correct:true,why:'易疲労、食欲低下、軟便、声の弱さは気虚を考える材料。ただし寒熱・表裏・六病位を示す情報はまだ不足している。'},
+{label:'軟便があるため太陰病と確定する',correct:false,why:'軟便だけで六病位を確定できない。六病位は他の症候・所見を含めて総合的に考える。'},
+{label:'疲労があるため腎虚と確定する',correct:false,why:'疲労は非特異的であり、腎虚や特定処方を単独で決める根拠にはならない。'}
+]},
+{prompt:'現代医学的に見逃したくない徴候は？',options:[
+{label:'体重減少・血便・持続する下痢・発熱・脱水',correct:true,why:'消化器症状が持続する場合は感染症、炎症性疾患、出血、悪性疾患、脱水などを必要に応じて評価する。'},
+{label:'気虚が候補なので、追加評価は不要',correct:false,why:'漢方医学的な仮説は器質的疾患の除外に代わらない。'},
+{label:'声が弱いことだけで器質的疾患を除外する',correct:false,why:'声の強さは一つの所見にすぎず、警告徴候や経過を別に確認する必要がある。'}
+]}
+],
+[
+{prompt:'喉のつかえ感で、次に確認すべき情報は？',options:[
+{label:'嚥下困難の進行、体重減少、食事との関係、逆流症状',correct:true,why:'喉のつかえ感は気滞を考える手掛かりになる一方、嚥下障害・体重減少・逆流など器質的疾患を示す情報を先に確認する。'},
+{label:'精神的ストレスの有無だけを確認する',correct:false,why:'ストレスとの関連だけでは原因を限定できない。食道・咽頭の器質的疾患も考慮する。'},
+{label:'喉のつかえ感だけで処方を決定する',correct:false,why:'症状単独で処方を決めない。四診と現代医学的な鑑別を並行する。'}
+]},
+{prompt:'漢方医学的な仮説として最も妥当なのは？',options:[
+{label:'気滞を候補にするが、器質的疾患の評価は別に行う',correct:true,why:'ため息、胸腹部の張り、変動性は気滞を考える材料。ただし気滞は現代医学的な診断を代替しない。'},
+{label:'ストレスがあれば気滞が確定する',correct:false,why:'ストレスは関連することがあるが、それだけで証は確定できない。'},
+{label:'喉のつかえがあれば少陽病と確定する',correct:false,why:'一つの症状から六病位を決めることはできない。'}
+]},
+{prompt:'速やかな医療評価を優先するサインは？',options:[
+{label:'進行性嚥下障害、体重減少、嚥下痛、消化管出血',correct:true,why:'進行する嚥下障害や体重減少などは器質的疾患の評価が必要な警告徴候。漢方的な解釈だけで経過をみない。'},
+{label:'ため息が多いことだけ',correct:false,why:'ため息は気滞を考える材料の一つだが、単独では緊急性を示す所見ではない。'},
+{label:'症状が時間帯で変動することだけ',correct:false,why:'変動性は病態を考える材料だが、警告徴候の確認に代わらない。'}
+]}
+],
+[
+{prompt:'まず確認したい情報の組み合わせは？',options:[
+{label:'月経歴（該当する場合）・出血歴、食事・栄養、疲労、顔色',correct:true,why:'血虚を考える際は乾燥や爪の変化だけでなく、月経・出血歴、栄養状態、全身所見を合わせて確認する。'},
+{label:'皮膚乾燥だけで貧血と診断する',correct:false,why:'皮膚乾燥は非特異的であり、検査上の貧血を診断する所見ではない。'},
+{label:'爪の変化だけで血虚と確定する',correct:false,why:'爪の変化は手掛かりの一つ。ほかの四診や現代医学的な評価と照合する。'}
+]},
+{prompt:'最も妥当な漢方医学的整理は？',options:[
+{label:'血虚を候補にする。ただし検査上の貧血と同義ではない',correct:true,why:'血虚は漢方医学上の概念で、貧血と一対一に対応しない。出血・栄養・内分泌などの原因は別に評価する。'},
+{label:'血虚は必ず鉄欠乏性貧血を意味する',correct:false,why:'血虚と鉄欠乏性貧血は同義ではない。必要に応じて血算・鉄代謝を確認する。'},
+{label:'月経異常があれば必ず瘀血である',correct:false,why:'月経異常には多様な原因があり、単一の所見で瘀血と決めない。'}
+]},
+{prompt:'現代医学的に必要となり得る評価は？',options:[
+{label:'血算・鉄代謝、出血源、栄養状態、内分泌疾患など',correct:true,why:'症状や病歴に応じて貧血・鉄欠乏、出血源、栄養障害、甲状腺疾患などを評価する。'},
+{label:'舌所見だけで検査を省略する',correct:false,why:'舌所見は漢方医学的な観察情報であり、血液検査や原因検索を置き換えない。'},
+{label:'皮膚乾燥だけで経過観察と決める',correct:false,why:'乾燥の原因は多様。出血歴・月経・栄養状態なども確認する。'}
+]}
+],
+[
+{prompt:'浮腫の患者で、まず見逃したくない情報は？',options:[
+{label:'発症速度、左右差、呼吸困難・胸痛、尿量、薬剤歴',correct:true,why:'急速な浮腫、片側性、呼吸困難・胸痛、尿量低下は心・腎・血管系などの原因を評価するうえで重要。薬剤歴も確認する。'},
+{label:'舌の歯痕だけを確認する',correct:false,why:'舌の腫大・歯痕は水滞を考える手掛かりの一つだが、浮腫の原因や緊急性の評価に代わらない。'},
+{label:'浮腫があるため五苓散を先に選ぶ',correct:false,why:'浮腫は心不全、腎疾患、肝疾患、静脈血栓症、薬剤性など原因が多様。処方を先に決めない。'}
+]},
+{prompt:'漢方医学的な整理として最も妥当なのは？',options:[
+{label:'水滞を候補にするが、心・腎・肝・静脈・薬剤性の原因を評価する',correct:true,why:'水滞は候補の一つ。浮腫の原因を現代医学的に評価し、単一の所見で確定しない。'},
+{label:'歯痕があれば水滞が確定し、他の評価は不要',correct:false,why:'歯痕は非特異的な所見であり、水滞の確定診断ではない。'},
+{label:'浮腫があれば心不全は除外できる',correct:false,why:'浮腫は心不全でもみられる。呼吸困難や体重変化、尿量なども確認する。'}
+]},
+{prompt:'速やかな評価を優先する状況は？',options:[
+{label:'呼吸困難・胸痛、急速な浮腫、片側下肢腫脹、尿量低下',correct:true,why:'心不全・肺塞栓・深部静脈血栓症・急性腎障害などを含め、緊急性のある原因を評価する。'},
+{label:'水様鼻汁があることだけ',correct:false,why:'水様鼻汁は水滞を考える材料だが、浮腫の緊急性を判断する所見ではない。'},
+{label:'舌が腫大していることだけ',correct:false,why:'舌所見だけでは浮腫の原因・緊急性は判断できない。'}
+]}
+],
+[
+{prompt:'所見をどのように集めるのが適切？',options:[
+{label:'疲労・食欲低下と、乾燥・爪・毛髪・月経所見を分けて確認する',correct:true,why:'気虚を支持する所見と血虚を支持する所見を別々に集め、どちらも支持されるかを確かめる。'},
+{label:'皮膚乾燥だけで気血両虚と決める',correct:false,why:'皮膚乾燥だけでは気虚を支持する根拠にならず、複合病態を確定できない。'},
+{label:'すべての症状を一つの軸にまとめる',correct:false,why:'複数の症状を同じ原因にまとめる前に、異なる病態を支持する所見を分けて評価する。'}
+]},
+{prompt:'最も妥当な仮説は？',options:[
+{label:'両方を支持する所見がそろえば、気虚と血虚の併存を候補にする',correct:true,why:'気虚・血虚をそれぞれ支持する所見がそろう場合に、気血両虚という複合病態を仮説として置ける。単一所見で決めない。'},
+{label:'疲労と乾燥があれば必ず気血両虚である',correct:false,why:'疲労や乾燥は非特異的。病歴・四診・現代医学的鑑別を含めて判断する。'},
+{label:'気虚と血虚は同時に成立しない',correct:false,why:'漢方医学では複数の病態が重なることがある。'}
+]},
+{prompt:'並行して考える現代医学的な評価は？',options:[
+{label:'貧血・栄養障害・慢性炎症・内分泌疾患など',correct:true,why:'複合的な症状には複数の原因が関与し得る。病歴・身体所見に応じて血算や栄養・内分泌などを評価する。'},
+{label:'漢方の複合証が立てば原因検索は不要',correct:false,why:'漢方医学的な仮説は現代医学的な原因検索を代替しない。'},
+{label:'月経・出血歴は確認しない',correct:false,why:'該当する場合の月経歴や出血歴は、貧血・鉄欠乏などを評価するうえで重要な情報。'}
+]}
+]
+];
+function initR17(){
+ const buttons=$('r17CaseButtons'),detail=$('r17CaseDetail');
+ const practiceLink=$('r17OpenPractice');
+ if(practiceLink)practiceLink.onclick=()=>document.querySelector('[data-view="quiz"]').click();
+ const STORAGE_KEY='mqh.kampo.r017.case-progress';
+ let caseIndex=0,stepIndex=0;
+ let answers={};
+ try{
+  const saved=JSON.parse(localStorage.getItem(STORAGE_KEY)||'{}');
+  if(saved&&typeof saved==='object'&&saved.answers&&typeof saved.answers==='object'){
+   Object.entries(saved.answers).forEach(([key,value])=>{
+    const match=key.match(/^(\d+):(\d+)$/);
+    if(!match)return;
+    const ci=Number(match[1]),si=Number(match[2]),selected=value&&value.selected;
+    if(ci>=0&&ci<R17_CASES.length&&si>=0&&si<3&&Number.isInteger(selected)&&selected>=0&&selected<3)answers[key]={selected};
+   });
+   if(Number.isInteger(saved.caseIndex)&&saved.caseIndex>=0&&saved.caseIndex<R17_CASES.length)caseIndex=saved.caseIndex;
+   if(Number.isInteger(saved.stepIndex)&&saved.stepIndex>=0&&saved.stepIndex<=3)stepIndex=saved.stepIndex;
+  }
+ }catch(e){}
+ function persist(){
+  try{localStorage.setItem(STORAGE_KEY,JSON.stringify({caseIndex,stepIndex,answers}))}catch(e){}
+ }
+ function key(ci,si){return ci+':'+si}
+ function caseStats(ci){
+  const rows=R17_STEPS[ci].map((q,si)=>{
+   const a=answers[key(ci,si)];
+   return a?{question:q,selected:a.selected,correct:q.options[a.selected].correct}:null;
+  }).filter(Boolean);
+  return {answered:rows.length,correct:rows.filter(x=>x.correct).length,wrong:rows.filter(x=>!x.correct),rows};
+ }
+ function overallStats(){
+  const all=R17_STEPS.flatMap((steps,ci)=>steps.map((q,si)=>{
+   const a=answers[key(ci,si)];
+   return a?{question:q,selected:a.selected,correct:q.options[a.selected].correct}:null;
+  })).filter(Boolean);
+  return {answered:all.length,correct:all.filter(x=>x.correct).length};
+ }
+ function firstIncomplete(ci){
+  const i=R17_STEPS[ci].findIndex((q,si)=>!answers[key(ci,si)]);
+  return i<0?3:i;
+ }
+ function renderButtons(){
+  const total=overallStats();
+  const summary=$('r17Progress');
+  if(summary)summary.innerHTML='<b>解答進捗：</b>'+total.answered+' / 15問　・　正解 '+total.correct+'問';
+  buttons.innerHTML=R17_CASES.map((c,i)=>{
+   const st=caseStats(i);
+   return '<button type="button" data-r17-case="'+i+'" aria-pressed="'+(i===caseIndex)+'"><b>'+c.title+'</b><small>'+st.answered+'/3問 ・ 正解 '+st.correct+'問</small></button>';
+  }).join('');
+  buttons.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+   caseIndex=Number(b.dataset.r17Case);
+   stepIndex=firstIncomplete(caseIndex);
+   persist();render();
+  });
+ }
+ function showSummary(){
+  const c=R17_CASES[caseIndex],st=caseStats(caseIndex),total=overallStats();
+  const wrongReview=st.wrong.length
+   ?'<h4>今回、復習したい判断</h4><ol>'+st.wrong.map(x=>{
+     const selected=x.question.options[x.selected],correct=x.question.options.find(o=>o.correct);
+     return '<li><b>'+x.question.prompt+'</b><p>選んだ回答：'+selected.label+'</p><p>正解：'+correct.label+'</p><p>誤答の理由：'+selected.why+'</p><p>正解の根拠：'+correct.why+'</p></li>';
+    }).join('')+'</ol>'
+   :'<p>この症例では全段階で適切に判断できた。</p>';
+  detail.innerHTML='<div class="r17-summary"><small class="r17-case-meta">症例 '+(caseIndex+1)+' / '+R17_CASES.length+' ・ 完了</small><h3>この症例のまとめ：'+c.title+'</h3><p><b>今回の結果：</b>'+st.correct+' / 3問正解</p><p><b>全症例の進捗：</b>'+total.answered+' / 15問　・　正解 '+total.correct+'問</p><p><b>主訴・経過：</b>'+c.scenario+'</p><h4>漢方医学的な仮説</h4><p>'+c.hypothesis+'</p><h4>まだ決められないこと</h4><p>'+c.unknown+'</p><h4>次に集める情報</h4><p>'+c.next+'</p><h4>現代医学的に外さないこと</h4><p>'+c.safety+'</p>'+wrongReview+'<div class="r17-actions"><button type="button" class="secondary" id="r17Again">この症例を最初から解き直す</button><button type="button" class="primary" id="r17NextCase">次の症例へ</button></div></div>';
+  $('r17Again').onclick=()=>{
+   R17_STEPS[caseIndex].forEach((q,si)=>delete answers[key(caseIndex,si)]);
+   stepIndex=0;persist();render();
+  };
+  $('r17NextCase').onclick=()=>{
+   caseIndex=(caseIndex+1)%R17_CASES.length;
+   stepIndex=firstIncomplete(caseIndex);
+   persist();render();
+  };
+ }
+ function render(){
+  if(stepIndex>=R17_STEPS[caseIndex].length){showSummary();renderButtons();return}
+  renderButtons();
+  const c=R17_CASES[caseIndex],q=R17_STEPS[caseIndex][stepIndex],saved=answers[key(caseIndex,stepIndex)];
+  detail.innerHTML='<div class="r17-case-intro"><small class="r17-case-meta">症例 '+(caseIndex+1)+' / '+R17_CASES.length+' ・ STEP '+(stepIndex+1)+' / 3</small><h3>'+c.title+'｜'+c.subtitle+'</h3><p>'+c.scenario+'</p><details class="r17-observed"><summary>提示された所見を確認する</summary><ul>'+c.observed.map(x=>'<li>'+x+'</li>').join('')+'</ul></details></div><div class="r17-step"><h4>'+q.prompt+'</h4><div class="r17-options">'+q.options.map((o,i)=>'<button type="button" data-r17-choice="'+i+'" aria-pressed="'+String(!!saved&&saved.selected===i)+'">'+String.fromCharCode(65+i)+'. '+o.label+'</button>').join('')+'</div><div id="r17Feedback" class="r17-feedback" aria-live="polite" role="status" '+(saved?'':'hidden')+'></div><div class="r17-actions"><button type="button" class="primary" id="r17Next" '+(saved?'':'disabled')+'>'+(stepIndex===2?'症例のまとめを見る':'次の段階へ')+'</button></div></div>';
+  const choices=detail.querySelectorAll('[data-r17-choice]');
+  function showFeedback(selected){
+   const answer=q.options[selected],correct=q.options.find(o=>o.correct);
+   choices.forEach((x,i)=>{
+    x.disabled=true;
+    x.setAttribute('aria-pressed',String(i===selected));
+    if(q.options[i].correct){x.dataset.correct='true';x.setAttribute('aria-label','正解：'+q.options[i].label)}
+    if(i===selected&&!answer.correct)x.dataset.wrong='true';
+   });
+   const feedback=$('r17Feedback');
+   feedback.hidden=false;feedback.dataset.correct=String(answer.correct);
+   feedback.innerHTML=answer.correct
+    ?'<b>適切な判断。</b><p>判断根拠：'+answer.why+'</p>'
+    :'<b>この選択は不十分。</b><p>選んだ回答の問題点：'+answer.why+'</p><p><b>正解：</b>'+correct.label+'</p><p>正解の根拠：'+correct.why+'</p>';
+  }
+  choices.forEach(b=>b.onclick=()=>{
+   if(b.disabled)return;
+   const selected=Number(b.dataset.r17Choice);
+   answers[key(caseIndex,stepIndex)]={selected};
+   persist();showFeedback(selected);renderButtons();
+  });
+  if(saved)showFeedback(saved.selected);
+  $('r17Next').onclick=()=>{
+   if(!answers[key(caseIndex,stepIndex)])return;
+   stepIndex++;persist();render();
+  };
+ }
+ if(stepIndex===3&&firstIncomplete(caseIndex)<3)stepIndex=firstIncomplete(caseIndex);
+ render();
+}
 
-initHerbDialog();initR9();initR10();initR11();initR13();initR14();initR15();initR16();showPattern(selectedPattern);formulas();$('herbs').innerHTML=H.map(h=>`<article class="tile"><h3><button type="button" class="herb-name" data-herb="${h[0]}">${h[0]} ›</button> <small>${h[1]}</small></h3>${herbPhoto(h[0])}<p>${h[2]}</p><span class="chip">${h[3]}</span><p class="warn">${h[4]}</p></article>`).join('');const KEY='mqh.kampo.r001.quiz';let answers={};try{let data=JSON.parse(localStorage.getItem(KEY)||'{}');if(data&&typeof data==='object')for(let i=0;i<Q.length;i++)if(Number.isInteger(data[i])&&data[i]>=0&&data[i]<Q[i][1].length)answers[i]=data[i]}catch(e){}let index=Q.findIndex((q,i)=>answers[i]===undefined);if(index<0)index=Q.length;function persist(){try{localStorage.setItem(KEY,JSON.stringify(answers))}catch(e){}}function render(){let n=Object.keys(answers).length,correct=Q.filter((q,i)=>answers[i]===q[2]).length;$('overall').textContent=`演習 ${n}/${Q.length}`;$('progress').style.width=100*n/Q.length+'%';$('score').textContent=`正解 ${correct} / 解答 ${n}`;if(index>=Q.length){$('qnum').textContent='演習終了';$('question').textContent=`結果：${correct} / ${Q.length}`;$('choices').innerHTML='';$('feedback').textContent='間違えた生薬・処方を図鑑で確認し、もう一度挑戦できます。';$('next').disabled=true;return}let q=Q[index],a=answers[index];$('qnum').textContent=`問題 ${index+1} / ${Q.length}`;$('question').textContent=q[0];$('choices').innerHTML='';q[1].forEach((c,i)=>{let b=document.createElement('button');b.className='choice';b.textContent=String.fromCharCode(65+i)+'. '+c;if(a!==undefined){b.disabled=true;if(i===q[2])b.classList.add('correct');else if(i===a)b.classList.add('wrong')}b.onclick=()=>{if(answers[index]!==undefined)return;answers[index]=i;persist();render()};$('choices').append(b)});$('feedback').textContent=a===undefined?'選択肢を選ぶと解説を表示します。':(a===q[2]?'正解。':'不正解。正解：'+q[1][q[2]]+'。')+' '+q[3];$('next').disabled=a===undefined;$('next').textContent=index===Q.length-1?'結果を見る':'次の問題'}$('next').onclick=()=>{if(answers[index]===undefined)return;index++;render()};$('reset').onclick=()=>{if(!confirm('漢方Labの演習記録をリセットしますか？'))return;answers={};index=0;persist();render()};render();
+initHerbDialog();initR9();initR10();initR11();initR13();initR14();initR15();initR17();showPattern(selectedPattern);formulas();$('herbs').innerHTML=H.map(h=>`<article class="tile"><h3><button type="button" class="herb-name" data-herb="${h[0]}">${h[0]} ›</button> <small>${h[1]}</small></h3>${herbPhoto(h[0])}<p>${h[2]}</p><span class="chip">${h[3]}</span><p class="warn">${h[4]}</p></article>`).join('');const KEY='mqh.kampo.r001.quiz';let answers={};try{let data=JSON.parse(localStorage.getItem(KEY)||'{}');if(data&&typeof data==='object')for(let i=0;i<Q.length;i++)if(Number.isInteger(data[i])&&data[i]>=0&&data[i]<Q[i][1].length)answers[i]=data[i]}catch(e){}let index=Q.findIndex((q,i)=>answers[i]===undefined);if(index<0)index=Q.length;function persist(){try{localStorage.setItem(KEY,JSON.stringify(answers))}catch(e){}}function render(){let n=Object.keys(answers).length,correct=Q.filter((q,i)=>answers[i]===q[2]).length;$('overall').textContent=`小テスト ${n}/${Q.length}`;$('progress').style.width=100*n/Q.length+'%';$('score').textContent=`正解 ${correct} / 解答 ${n}`;if(index>=Q.length){$('qnum').textContent='演習終了';$('question').textContent=`結果：${correct} / ${Q.length}`;$('choices').innerHTML='';$('feedback').textContent='間違えた生薬・処方を図鑑で確認し、もう一度挑戦できます。';$('next').disabled=true;return}let q=Q[index],a=answers[index];$('qnum').textContent=`問題 ${index+1} / ${Q.length}`;$('question').textContent=q[0];$('choices').innerHTML='';q[1].forEach((c,i)=>{let b=document.createElement('button');b.className='choice';b.textContent=String.fromCharCode(65+i)+'. '+c;if(a!==undefined){b.disabled=true;if(i===q[2])b.classList.add('correct');else if(i===a)b.classList.add('wrong')}b.onclick=()=>{if(answers[index]!==undefined)return;answers[index]=i;persist();render()};$('choices').append(b)});$('feedback').textContent=a===undefined?'選択肢を選ぶと解説を表示します。':(a===q[2]?'正解。':'不正解。正解：'+q[1][q[2]]+'。')+' '+q[3];$('next').disabled=a===undefined;$('next').textContent=index===Q.length-1?'結果を見る':'次の問題'}$('next').onclick=()=>{if(answers[index]===undefined)return;index++;render()};$('reset').onclick=()=>{if(!confirm('漢方Labの演習記録をリセットしますか？'))return;answers={};index=0;persist();render()};render();
 </script>
 <script data-goatcounter="https://kaitoinoue.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <!-- site-footer: 運営者情報・お問い合わせ（共通） -->
