@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nucleotide Metabolism Lab R025</title><style>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nucleotide Metabolism Lab R026</title><style>
 :root{color-scheme:dark;--bg:#0f172a;--ink:#f8fafc;--mut:#94a3b8;--card:#1e293b;--line:#334155;--acc:#38bdf8;--n:#8ac5ff;--o:#ff9696;--p:#fbbf24}*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,sans-serif}main{max-width:1120px;margin:auto;padding:12px}h1{font-size:22px;margin:0}h2{font-size:16px;margin:0 0 8px}h3{font-size:14px;margin:0 0 6px}small{font-size:12px;color:var(--mut)}a{color:var(--acc)}nav{display:flex;gap:6px;position:sticky;top:0;background:var(--bg);padding:8px 0;z-index:2;overflow-x:auto;scrollbar-width:thin}button{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:6px;cursor:pointer}nav button{white-space:nowrap;flex:1 0 auto;min-width:86px;font-size:14px}button[aria-pressed=true]{border-color:var(--acc);background:#0c2a42}button:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:10px 0}.panel h2{font-size:17px;line-height:1.4}.panel p{margin:6px 0 10px}.grid,.three,.five{display:grid;gap:6px;grid-template-columns:repeat(2,minmax(0,1fr))}.three{grid-template-columns:repeat(3,minmax(0,1fr))}.five{grid-template-columns:repeat(5,minmax(0,1fr))}.mol{width:100%;background:#111d30;display:block;text-align:center;padding:5px}.mol svg{display:block;width:100%;height:140px;max-width:230px;margin:auto}.mol.nt svg{height:165px;max-width:380px}.mol b,.mol small{display:block}.mol b{font-size:13px}.node{background:#111d30;padding:8px;text-align:center;border:1px solid var(--line);border-radius:8px;font-weight:600}.arrow{text-align:center;font-size:21px;line-height:1.2;padding:4px;color:var(--mut)}.arrow small{display:block}.detail{border-left:3px solid var(--acc);background:#13263b;padding:9px 12px;border-radius:6px;min-height:50px;margin:7px 0;position:sticky;bottom:0;z-index:3}.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px}details{margin-top:8px}summary{color:var(--acc);cursor:pointer;min-height:40px;padding:8px 0}svg line{stroke:var(--ink);stroke-width:1.9;stroke-linecap:round}svg text{fill:var(--ink);font:600 13px Arial;dominant-baseline:middle;text-anchor:middle;stroke:#111d30;stroke-width:3px;paint-order:stroke}svg .N{fill:var(--n)}svg .O{fill:var(--o)}svg .P{fill:var(--p)}[hidden]{display:none!important}footer{font-size:12px;color:var(--mut);padding:10px 0}@media(max-width:600px){main{padding:8px}.panel{padding:7px}.five{grid-template-columns:repeat(2,minmax(0,1fr))}.three{grid-template-columns:1fr}.mol svg{height:130px}.mol.nt svg{height:145px}.mol b{font-size:13px}nav button{font-size:13px}.detail{font-size:12px}}
 
 .salvage-lead{font-size:15px;line-height:1.65;color:#dbeafe}
@@ -637,7 +637,15 @@
 .r25-family .r25-node{flex:0 0 128px;width:128px}.r25-family .r25-node .mol svg{height:78px}
 @media(max-width:760px){.r25-tracks{grid-template-columns:1fr}.r25-top{grid-template-columns:1fr 115px;padding:6px}.r25-top .mol svg,.r25-top .mol.nt svg{height:67px}.r25-node{flex-basis:100px;width:100px}.r25-edge{flex-basis:57px;width:57px}.r25-lane{padding:6px}.r25-family .r25-node{flex-basis:105px;width:105px}.r25-family .r25-node .mol svg{height:65px}}
 
-</style></head><body><main><a href="../biochemistry-atlas/" style="font-size:12px;display:inline-flex;min-height:44px;align-items:center">← Biochemistry Atlas</a><h1>ヌクレオチド代謝</h1><small>BIOCHEMISTRY ATLAS / R025 · 構造式で反応を追う（医学的独立検証前）</small><div class="legend"><span style="color:var(--n)">N 窒素</span><span style="color:var(--o)">O 酸素</span><span style="color:var(--p)">P リン</span><span>構造をタップ</span></div><nav aria-label="学習段階"><button data-tab="overview" aria-pressed="true">① 全体像</button><button data-tab="base" aria-pressed="false">② 構造</button><button data-tab="build" aria-pressed="false">③ 合成</button><button data-tab="salvage" aria-pressed="false">④ 再利用</button><button data-tab="break" aria-pressed="false">⑤ 分解</button><button data-tab="dna" aria-pressed="false">⑥ DNA</button><button data-tab="clinical" aria-pressed="false">⑦ 疾患</button></nav>
+
+/* R026: full-width focus view, 5'-polyphosphate structure extension. */
+.r26-mode{display:flex;gap:5px;flex-wrap:wrap;margin:6px 0 8px}.r26-mode button{min-height:36px;padding:5px 9px;font-size:12px}.r26-mode button[aria-pressed=true]{border-color:#7dd3fc;background:#15334d}
+.r25-tracks.r26-focus{grid-template-columns:1fr}.r26-focus .r25-node{flex-basis:180px;width:180px}.r26-focus .r25-node .mol svg,.r26-focus .r25-node .mol.nt svg{height:104px}.r26-focus .r25-node .mol b{font-size:13px}.r26-focus .r25-edge{flex-basis:90px;width:90px}.r26-focus .r25-edge small{font-size:12px}.r26-focus .r25-textnode{font-size:13px}
+.r25-lane .r26-end{display:block;color:#a8c4df;font-size:11px;margin-bottom:3px}.r25-lane .r26-end strong{color:#e2e8f0}.r25-node .mol.poly svg{height:64px}.r26-focus .r25-node .mol.poly svg{height:112px}
+.r25-scroll:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+@media(max-width:760px){.r26-mode{gap:4px}.r26-mode button{flex:1 0 auto;min-height:40px}.r26-focus .r25-node{flex-basis:155px;width:155px}.r26-focus .r25-node .mol svg,.r26-focus .r25-node .mol.nt svg{height:90px}.r26-focus .r25-edge{flex-basis:76px;width:76px}}
+
+</style></head><body><main><a href="../biochemistry-atlas/" style="font-size:12px;display:inline-flex;min-height:44px;align-items:center">← Biochemistry Atlas</a><h1>ヌクレオチド代謝</h1><small>BIOCHEMISTRY ATLAS / R026 · 構造式で反応を追う（医学的独立検証前）</small><div class="legend"><span style="color:var(--n)">N 窒素</span><span style="color:var(--o)">O 酸素</span><span style="color:var(--p)">P リン</span><span>構造をタップ</span></div><nav aria-label="学習段階"><button data-tab="overview" aria-pressed="true">① 全体像</button><button data-tab="base" aria-pressed="false">② 構造</button><button data-tab="build" aria-pressed="false">③ 合成</button><button data-tab="salvage" aria-pressed="false">④ 再利用</button><button data-tab="break" aria-pressed="false">⑤ 分解</button><button data-tab="dna" aria-pressed="false">⑥ DNA</button><button data-tab="clinical" aria-pressed="false">⑦ 疾患</button></nav>
 
 <section id="overview">
 <div class="quick-route" id="quickRoute"><h2>1つの塩基から、代謝全体を追う</h2><p>塩基を選び、構造式を矢印の順に追います。長い経路は横スクロールでき、中間体は必要なときに開きます。</p><p class="quick-reading">塩基 ＋ 糖 ＝ ヌクレオシド ／ ＋ リン酸 ＝ ヌクレオチド。日本語名を優先し、略語は小さく表示します。</p><div class="quick-tabs" id="quickTabs" role="group" aria-label="塩基の選択"></div><div id="quickFlow" aria-live="polite"></div><div class="quick-open"><button data-quick-open="base">構造の違い</button><button data-quick-open="build">合成の詳細</button><button data-quick-open="salvage">回収の詳細</button><button data-quick-open="clinical">疾患・薬剤</button></div></div>
@@ -1242,7 +1250,31 @@ const READABLE_ENZYMES=Object.freeze({ADSS:'アデニロコハク酸合成酵素
 function readableRoute(str){return str.replace(/\b(?:d?[A-Za-z][A-Za-z0-9]*)\b|→/g,t=>t==='→'?'<span class="route-arrow">→</span>':Object.hasOwn(READABLE_NAMES,t)?'<span class="route-token"><b>'+READABLE_NAMES[t]+'</b><small>'+t+'</small></span>':t)}
 function readableNote(str){return str.replace(/\b[A-Za-z][A-Za-z0-9]*\b/g,t=>Object.hasOwn(READABLE_ENZYMES,t)?READABLE_ENZYMES[t]+'（'+t+'）':t)}
 function moleculeLabel(name){return Object.hasOwn(READABLE_NAMES,name)?'<b class="jp-name">'+READABLE_NAMES[name]+'</b><small class="abbr-label">'+name+'</small>':'<b>'+name+'</b>'}
-function card(k){let [name,,b,m,desc,d]=E[k],is=m==='base',s=is?structure(b):sugar(d,m==='nt'||m==='prpp',b,m==='prpp');return '<button class="mol '+(is?'':'nt')+'" data-mol="'+k+'" aria-pressed="false"><svg viewBox="'+(is?'-15 -25 225 175':'-122 -20 455 230')+'" role="img" aria-label="'+name+'の構造式">'+s+'</svg>'+moleculeLabel(name)+'</button>'}
+function card(k){if(E[k]?.[3]==='poly')return r26PolyCard(k);let [name,,b,m,desc,d]=E[k],is=m==='base',s=is?structure(b):sugar(d,m==='nt'||m==='prpp',b,m==='prpp');return '<button class="mol '+(is?'':'nt')+'" data-mol="'+k+'" aria-pressed="false"><svg viewBox="'+(is?'-15 -25 225 175':'-122 -20 455 230')+'" role="img" aria-label="'+name+'の構造式">'+s+'</svg>'+moleculeLabel(name)+'</button>'}
+
+/* R026: reuse existing base/sugar geometry; extend the 5' phosphate by P–O–P.
+   Neutral-acid skeletal convention, not a pH-specific ionic or stereo depiction.
+   Reference: https://pubchem.ncbi.nlm.nih.gov/compound/adenosine-triphosphate */
+E.xmp=['XMP','','xan','nt','キサントシン一リン酸。IMPの酸化で生じ、GMP合成へ進む。'];
+const R26_POLY={};
+for(const [prefix,base,deoxy] of [['A','ade',false],['G','gua',false],['C','cyt',false],['U','ura',false],['dA','ade',true],['dG','gua',true],['dC','cyt',true],['dU','ura',true],['dT','thy',true]]){
+ for(const [ending,n] of [['DP',2],['TP',3]]){
+  const abbr=prefix+ending,key=abbr.toLowerCase();
+  R26_POLY[key]=n;
+  E[key]=[abbr,'',base,'poly',(deoxy?'デオキシリボース':'リボース')+'の5′位に'+n+'個のリン酸が連結。'+(deoxy?'DNA前駆体の経路に関与。':'リボヌクレオチド代謝に関与。'),deoxy];
+ }
+}
+function r26PolyCard(k){
+ const [name,,base,,desc,deoxy]=E[k],n=R26_POLY[k];
+ let svg=sugar(deoxy,true,base).replace(T([-103,79],'OH','O'),T([-103,79],'O','O'));
+ for(let i=1;i<n;i++){
+  const p=-66-82*i,bridge=p+45,terminal=p-37;
+  svg+=L([bridge-10,79],[p+9,79])+T([p,79],'P','P')+L([p,70],[p,53],true)+T([p,44],'O','O')+L([p,88],[p,103])+T([p,113],'OH','O')+L([p-9,79],[terminal+11,79])+T([terminal,79],i===n-1?'OH':'O','O');
+ }
+ const shift=82*(n-1);
+ return '<button class="mol nt poly" data-mol="'+k+'" aria-pressed="false"><svg viewBox="'+(-122-shift)+' -20 '+(455+shift)+' 230" role="img" aria-label="'+name+'の構造式（リン酸'+n+'個）">'+svg+'</svg>'+moleculeLabel(name)+'</button>';
+}
+
 const groups={core:['pur','pyr'],bases:['ade','gua','cyt','thy','ura'],adenosine:['ade','adenosine','amp'],sugars:['rib','deox'],prpp:['prpp'],imp:['imp'],ampgmp:['amp','gmp'],oro:['oro'],ump:['ump'],start:['hyp','gua'],xan:['xan'],urate:['urate'],pyrimidineDegradationBases:['ura','thy'],dnagrid:['rib','deox'],thymine:['dump','dtmp']};for(let [id,keys] of Object.entries(groups))document.getElementById(id).innerHTML=keys.map(card).join('');
 document.getElementById('salvagePrpp').innerHTML=card('prpp');
 function purineBaseLane(title,substrate,product,enzyme,equation,explain){
@@ -1936,14 +1968,15 @@ function r24Lane(kind,title,chains,keys,note){
 
 /* R025: explicit transformations using the existing structure renderer. Long pathways remain expandable. */
 const R25_ROUTES={
- A:{build:[[['prpp','imp','amp'],['環を作る（多段階）','分岐（2反応）']]],sal:[[['ade','amp'],['＋PRPP・APRT']],[['adenosine','amp'],['リン酸化・ADK']]],use:[[['amp','ATP','RNA'],['リン酸化（2段階）','RNA合成']],[['ADP','dADP','dATP','DNA'],['2′-OH→H・RNR','リン酸化','DNA合成']]],deg:[[['adenosine','inosine','hyp','xan','urate'],['脱アミノ・ADA','糖を外す・PNP','酸化・XOR','酸化・XOR']]],disease:[['hgprt','Lesch–Nyhan'],['ada','ADA欠損'],['xo','尿酸生成阻害']]},
- G:{build:[[['prpp','imp','XMP','gmp'],['環を作る（多段階）','酸化','アミノ化']]],sal:[[['gua','gmp'],['＋PRPP・HGPRT']],[['guanosine','gua','gmp'],['糖を外す・PNP','＋PRPP・HGPRT']]],use:[[['gmp','GTP','RNA'],['リン酸化（2段階）','RNA合成']],[['GDP','dGDP','dGTP','DNA'],['2′-OH→H・RNR','リン酸化','DNA合成']]],deg:[[['gmp','guanosine','gua','xan','urate'],['脱リン酸','糖を外す・PNP','脱アミノ','酸化・XOR']]],disease:[['hgprt','Lesch–Nyhan'],['pnp','PNP欠損'],['xdh','キサンチン尿症']]},
- C:{build:[[['oro','omp','ump','UTP','CTP'],['＋PRPP','脱炭酸','リン酸化（2段階）','アミノ化']]],sal:[[['cytidine','cmp'],['リン酸化・UCK']]],use:[[['cmp','CTP','RNA'],['リン酸化（2段階）','RNA合成']],[['CDP','dCDP','dCTP','DNA'],['2′-OH→H・RNR','リン酸化','DNA合成']]],deg:[[['cmp','cytidine','uridine','ura','β-アラニン'],['脱リン酸','脱アミノ','糖を外す','開環（多段階）']]],disease:[['umps','オロト酸尿症'],['dpyd','DPD欠損'],['rnr','RNR阻害']]},
- U:{build:[[['oro','omp','ump'],['＋PRPP','脱炭酸']]],sal:[[['uridine','ump'],['リン酸化・UCK']]],use:[[['ump','UTP','RNA'],['リン酸化（2段階）','RNA合成']],[['UDP','dUDP','dump','dtmp','dTTP','DNA'],['2′-OH→H・RNR','dUTP経由','メチル化・TS','リン酸化（2段階）','DNA合成']]],deg:[[['ump','uridine','ura','β-アラニン'],['脱リン酸','糖を外す','開環（多段階）']]],disease:[['umps','オロト酸尿症'],['dpyd','DPD欠損'],['ts','5-FU作用点']]},
- T:{build:[[['dump','dtmp'],['メチル化・TS']]],sal:[[['thymidine','dtmp'],['リン酸化・TK']]],use:[[['dtmp','dTTP','DNA'],['リン酸化（2段階）','DNA合成']]],deg:[[['dtmp','thymidine','thy','β-アミノイソ酪酸'],['脱リン酸','糖を外す・TYMP','開環（多段階）']]],disease:[['ts','5-FU作用点'],['tymp','MNGIE'],['tk2','TK2欠損']]}
+ A:{build:[[['prpp','imp','amp'],['環を作る（多段階）','分岐（2反応）']]],sal:[[['ade','amp'],['＋PRPP・APRT']],[['adenosine','amp'],['リン酸化・ADK']]],use:[[['amp','ADP','ATP','RNA'],['リン酸化','リン酸化','RNA合成']],[['ADP','dADP','dATP','DNA'],['2′-OH→H・RNR','リン酸化','DNA合成']]],deg:[[['amp','adenosine','inosine','hyp','xan','urate'],['脱リン酸','脱アミノ・ADA','糖を外す・PNP','酸化・XOR','酸化・XOR']]],disease:[['hgprt','Lesch–Nyhan'],['ada','ADA欠損'],['xo','尿酸生成阻害']]},
+ G:{build:[[['prpp','imp','XMP','gmp'],['環を作る（多段階）','酸化','アミノ化']]],sal:[[['gua','gmp'],['＋PRPP・HGPRT']],[['guanosine','gua','gmp'],['糖を外す・PNP','＋PRPP・HGPRT']]],use:[[['gmp','GDP','GTP','RNA'],['リン酸化','リン酸化','RNA合成']],[['GDP','dGDP','dGTP','DNA'],['2′-OH→H・RNR','リン酸化','DNA合成']]],deg:[[['gmp','guanosine','gua','xan','urate'],['脱リン酸','糖を外す・PNP','脱アミノ','酸化・XOR']]],disease:[['hgprt','Lesch–Nyhan'],['pnp','PNP欠損'],['xdh','キサンチン尿症']]},
+ C:{build:[[['oro','omp','ump','UTP','CTP'],['＋PRPP','脱炭酸','リン酸化（2段階）','アミノ化']]],sal:[[['cytidine','cmp'],['リン酸化・UCK']]],use:[[['cmp','CDP','CTP','RNA'],['リン酸化','リン酸化','RNA合成']],[['CDP','dCDP','dCTP','DNA'],['2′-OH→H・RNR','リン酸化','DNA合成']]],deg:[[['cmp','cytidine','uridine','ura','β-アラニン'],['脱リン酸','脱アミノ','糖を外す','開環（多段階）']]],disease:[['umps','オロト酸尿症'],['dpyd','DPD欠損'],['rnr','RNR阻害']]},
+ U:{build:[[['oro','omp','ump'],['＋PRPP','脱炭酸']]],sal:[[['uridine','ump'],['リン酸化・UCK']]],use:[[['ump','UDP','UTP','RNA'],['リン酸化','リン酸化','RNA合成']],[['UDP','dUDP','dump','dtmp','dTTP','DNA'],['2′-OH→H・RNR','dUTP経由','メチル化・TS','リン酸化（2段階）','DNA合成']]],deg:[[['ump','uridine','ura','β-アラニン'],['脱リン酸','糖を外す','開環（多段階）']]],disease:[['umps','オロト酸尿症'],['dpyd','DPD欠損'],['ts','5-FU作用点']]},
+ T:{build:[[['dump','dtmp'],['メチル化・TS']]],sal:[[['thymidine','dtmp'],['リン酸化・TK']]],use:[[['dtmp','dTDP','dTTP','DNA'],['リン酸化','リン酸化','DNA合成']]],deg:[[['dtmp','thymidine','thy','β-アミノイソ酪酸'],['脱リン酸','糖を外す・TYMP','開環（多段階）']]],disease:[['ts','5-FU作用点'],['tymp','MNGIE'],['tk2','TK2欠損']]}
 };
 function r25Node(key){
- if(Object.hasOwn(E,key))return '<div class="r25-node">'+card(key)+'</div>';
+ const molKey=key.toLowerCase();
+ if(Object.hasOwn(E,molKey))return '<div class="r25-node">'+card(molKey)+'</div>';
  const jp=READABLE_NAMES[key];
  return '<div class="r25-node"><div class="r25-textnode">'+(jp||key)+(jp?'<small>'+key+'</small>':'')+'</div></div>';
 }
@@ -1952,16 +1985,24 @@ function r25Track(row){
  return '<div class="r25-scroll" tabindex="0" aria-label="反応経路・横スクロール可能"><div class="r25-track">'+nodes.map((k,i)=>(i?'<div class="r25-edge"><small>'+edges[i-1]+'</small><b aria-label="反応方向">→</b></div>':'')+r25Node(k)).join('')+'</div></div>';
 }
 function r25Lane(kind,title,rows,full,note){
- return '<article class="r25-lane '+kind+'"><h3>'+title+'</h3>'+rows.map(r25Track).join('')+'<p>'+readableNote(note)+'</p><details><summary>主経路の中間体・順序を確認</summary>'+full.map(r24Chain).join('')+'</details></article>';
+ const ends=[...new Set(rows.map(row=>{const k=row[0].at(-1),e=E[k.toLowerCase()];return e?(READABLE_NAMES[e[0]]||e[0]):(READABLE_NAMES[k]||k)}))];
+ return '<article class="r25-lane '+kind+'" data-r26-lane="'+kind+'"><h3>'+title+'</h3><span class="r26-end">到達点：<strong>'+ends.join(' ／ ')+'</strong>　 横に続く場合はスクロール →</span>'+rows.map(r25Track).join('')+'<p>'+readableNote(note)+'</p><details><summary>主経路の中間体・順序を確認</summary>'+full.map(r24Chain).join('')+'</details></article>';
 }
 function quickRender(k){
  const d=R24_DATA[k],r=QUICK_ROUTES[k],v=R25_ROUTES[k];if(!d||!r||!v)return;
  quickTabs.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.quickBase===k)));
  const caption=k==='C'?'新規合成はCTPへ。再利用はCMPへ。両者は代謝回転でつながる。':k==='T'?'DNA用のデオキシ体。通常のRNA合成には使われない。':(k==='A'||k==='G'?'プリン：環を糖の上に作る。':'ピリミジン：環を先に作り糖を付ける。');
  const lane=r25Lane('build','① 新規合成',v.build,d.build,d.bn)+r25Lane('salvage','② 再利用',v.sal,d.sal,d.sn)+r25Lane('use','③ RNA・DNA合成',v.use,d.use,d.un)+r25Lane('break','④ 分解',v.deg,d.deg,d.dn);
- quickFlow.innerHTML='<div class="r25-top"><div><h3>'+r[0]+' 系の注目分子</h3><p>'+caption+'</p><small>構造式を押すと分子の説明。矢印の上は反応の種類。</small></div>'+card(r[1])+'</div><div class="r25-tracks">'+lane+'</div><div class="r24-focus-note"><strong>つながり：</strong>'+readableNote(r[11])+'</div><div class="r25-disease"><strong>関連疾患・薬剤：</strong>'+v.disease.map(([id,label])=>'<button type="button" data-r25-disease="'+id+'">'+label+'</button>').join('')+'</div><details class="r24-fold"><summary>塩基・糖・リン酸の構造比較</summary><div class="r24-family-caption">左から塩基・ヌクレオシド・ヌクレオチド。直接の反応式ではありません。</div><div class="r25-scroll" tabindex="0" aria-label="構造比較"><div class="r25-track r25-family">'+d.family.map((key,i)=>(i?'<div class="r25-edge"><small>'+(i===1?'糖が付いた構造':'リン酸が付いた構造')+'</small><b>›</b></div>':'')+r25Node(key)).join('')+'</div></div></details>';
+ quickFlow.innerHTML='<div class="r25-top"><div><h3>'+r[0]+' 系の注目分子</h3><p>'+caption+'</p><small>構造式を押すと分子の説明。矢印の上は反応の種類。</small></div>'+card(r[1])+'</div><div class="r26-mode" role="group" aria-label="経路の表示範囲"><button type="button" data-r26-mode="all" aria-pressed="true">4経路</button><button type="button" data-r26-mode="build" aria-pressed="false">合成を拡大</button><button type="button" data-r26-mode="salvage" aria-pressed="false">回収を拡大</button><button type="button" data-r26-mode="use" aria-pressed="false">利用を拡大</button><button type="button" data-r26-mode="break" aria-pressed="false">分解を拡大</button></div><div class="r25-tracks">'+lane+'</div><div class="r24-focus-note"><strong>つながり：</strong>'+readableNote(r[11])+'</div><div class="r25-disease"><strong>関連疾患・薬剤：</strong>'+v.disease.map(([id,label])=>'<button type="button" data-r25-disease="'+id+'">'+label+'</button>').join('')+'</div><details class="r24-fold"><summary>塩基・糖・リン酸の構造比較</summary><div class="r24-family-caption">左から塩基・ヌクレオシド・ヌクレオチド。直接の反応式ではありません。</div><div class="r25-scroll" tabindex="0" aria-label="構造比較"><div class="r25-track r25-family">'+d.family.map((key,i)=>(i?'<div class="r25-edge"><small>'+(i===1?'糖が付いた構造':'リン酸が付いた構造')+'</small><b>›</b></div>':'')+r25Node(key)).join('')+'</div></div></details>';
 }
 quickFlow.addEventListener('click',e=>{const b=e.target.closest('[data-r25-disease]');if(b)showPathway(b.dataset.r25Disease);});
+quickFlow.addEventListener('click',e=>{
+ const b=e.target.closest('[data-r26-mode]');if(!b)return;
+ const mode=b.dataset.r26Mode,root=quickFlow.querySelector('.r25-tracks');
+ root.classList.toggle('r26-focus',mode!=='all');
+ root.querySelectorAll('[data-r26-lane]').forEach(lane=>lane.hidden=mode!=='all'&&lane.dataset.r26Lane!==mode);
+ quickFlow.querySelectorAll('[data-r26-mode]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+});
 
 quickTabs.innerHTML=Object.entries(QUICK_ROUTES).map(([k,r])=>'<button type="button" data-quick-base="'+k+'" aria-pressed="false"><span class="base-name">'+r[0]+'</span><span class="base-letter">'+k+'</span></button>').join('');
 quickRender('A');
