@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nucleotide Metabolism Lab R035</title><style>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nucleotide Metabolism Lab R036</title><style>
 :root{color-scheme:dark;--bg:#0f172a;--ink:#f8fafc;--mut:#94a3b8;--card:#1e293b;--line:#334155;--acc:#38bdf8;--n:#8ac5ff;--o:#ff9696;--p:#fbbf24}*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,sans-serif}main{max-width:1120px;margin:auto;padding:12px}h1{font-size:22px;margin:0}h2{font-size:16px;margin:0 0 8px}h3{font-size:14px;margin:0 0 6px}small{font-size:12px;color:var(--mut)}a{color:var(--acc)}nav{display:flex;gap:6px;position:sticky;top:0;background:var(--bg);padding:8px 0;z-index:2;overflow-x:auto;scrollbar-width:thin}button{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:6px;cursor:pointer}nav button{white-space:nowrap;flex:1 0 auto;min-width:86px;font-size:14px}button[aria-pressed=true]{border-color:var(--acc);background:#0c2a42}button:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:10px 0}.panel h2{font-size:17px;line-height:1.4}.panel p{margin:6px 0 10px}.grid,.three,.five{display:grid;gap:6px;grid-template-columns:repeat(2,minmax(0,1fr))}.three{grid-template-columns:repeat(3,minmax(0,1fr))}.five{grid-template-columns:repeat(5,minmax(0,1fr))}.mol{width:100%;background:#111d30;display:block;text-align:center;padding:5px}.mol svg{display:block;width:100%;height:140px;max-width:230px;margin:auto}.mol.nt svg{height:165px;max-width:380px}.mol b,.mol small{display:block}.mol b{font-size:13px}.node{background:#111d30;padding:8px;text-align:center;border:1px solid var(--line);border-radius:8px;font-weight:600}.arrow{text-align:center;font-size:21px;line-height:1.2;padding:4px;color:var(--mut)}.arrow small{display:block}.detail{border-left:3px solid var(--acc);background:#13263b;padding:9px 12px;border-radius:6px;min-height:50px;margin:7px 0;position:sticky;bottom:0;z-index:3}.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px}details{margin-top:8px}summary{color:var(--acc);cursor:pointer;min-height:40px;padding:8px 0}svg line{stroke:var(--ink);stroke-width:1.9;stroke-linecap:round}svg text{fill:var(--ink);font:600 13px Arial;dominant-baseline:middle;text-anchor:middle;stroke:#111d30;stroke-width:3px;paint-order:stroke}svg .N{fill:var(--n)}svg .O{fill:var(--o)}svg .P{fill:var(--p)}[hidden]{display:none!important}footer{font-size:12px;color:var(--mut);padding:10px 0}@media(max-width:600px){main{padding:8px}.panel{padding:7px}.five{grid-template-columns:repeat(2,minmax(0,1fr))}.three{grid-template-columns:1fr}.mol svg{height:130px}.mol.nt svg{height:145px}.mol b{font-size:13px}nav button{font-size:13px}.detail{font-size:12px}}
 
 .salvage-lead{font-size:15px;line-height:1.65;color:#dbeafe}
@@ -700,6 +700,12 @@
 .r31-source-node summary{cursor:pointer;list-style:none}.r31-source-node summary::-webkit-details-marker{display:none}.r31-source-node summary b,.r31-source-node summary small,.r31-source-node summary em{display:block}.r31-source-node summary b{font-size:11px;overflow-wrap:anywhere}.r31-source-node summary small{font-size:11px;color:#94a3b8}.r31-source-node summary em{font-size:10px;color:#7dd3fc;font-style:normal;margin-top:3px}
 .r31-source-node figure{margin:6px 0 0;background:#fff;border-radius:6px;padding:5px}.r31-source-node img{display:block;width:100%;max-height:150px;object-fit:contain;margin:auto}.r31-source-node figcaption{font-size:9px;color:#334155;line-height:1.25;margin-top:3px}.r31-source-node>a{display:block;font-size:10px;margin-top:4px}
 .r35-origin-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:8px 0}.r35-atom{min-height:56px;border:1px solid #405674;border-radius:7px;padding:5px;text-align:center;background:#0c1728}.r35-atom b,.r35-atom small{display:block}.r35-atom b{font-size:14px}.r35-atom small{font-size:10px;line-height:1.3}.r35-aspartate{border-color:#86efac}.r35-glycine{border-color:#fbbf24}.r35-glutamine{border-color:#93c5fd}.r35-folate{border-color:#c4b5fd}.r35-bicarbonate{border-color:#fca5a5}.r35-origin-note{font-size:12px;color:#cbd5e1}
+.r31-step-trigger{display:block;width:100%;min-height:30px;padding:3px 2px;font-size:10px;line-height:1.2;background:#11283e;border-color:#46627c;color:#7dd3fc;margin-top:3px}
+.r31-step-trigger[aria-expanded=true]{border-color:#fbbf24;background:#3a301c;color:#fde68a}
+.r31-step-panel[hidden]{display:none!important}.r31-step-panel{margin-top:6px;padding:9px;background:#101b2d;border:1px solid #64748b;border-radius:8px}
+.r31-step-panel .head{display:flex;align-items:center;justify-content:space-between;gap:8px}.r31-step-panel .head strong{font-size:13px;color:#fde68a}.r31-step-panel .head button{min-height:32px;padding:3px 9px;font-size:11px}
+.r31-step-panel p{font-size:12px;line-height:1.5;margin:5px 0;color:#e2e8f0}.r31-step-panel .eq{font-family:ui-monospace,monospace;color:#bae6fd;overflow-wrap:anywhere}
+
 .r31-step-detail{position:absolute;z-index:4;top:calc(100% + 3px);left:0;width:min(270px,75vw);padding:6px;background:#101b2d;border:1px solid #64748b;border-radius:7px;box-shadow:0 8px 24px #0008;text-align:left;white-space:normal}
 .r25-edge{position:relative}.r31-step-detail summary{cursor:pointer;color:#7dd3fc;font-size:10px;line-height:1.3;list-style:none}.r31-step-detail summary::-webkit-details-marker{display:none}.r31-step-detail p{font-size:11px;line-height:1.4;margin:4px 0;color:#e2e8f0}.r31-step-detail strong{font-size:11px;color:#fde68a}
 .r31-step-detail[open]{z-index:6}.r31-step-detail .r31-reaction-eq{font-family:ui-monospace,monospace;font-size:10px;color:#bae6fd;overflow-wrap:anywhere}
@@ -714,7 +720,7 @@
 .r31-source-node.r31-selected{outline:2px solid #7dd3fc}
 .r30-clinical .r31-legend{font-size:11px;color:#cbd5e1}
 @media(max-width:480px){.r31-extra .r25-node{flex-basis:114px;width:114px}.r31-extra .r25-edge{flex-basis:72px;width:72px}}
-</style></head><body><main><a href="../biochemistry-atlas/" style="font-size:12px;display:inline-flex;min-height:44px;align-items:center">← Biochemistry Atlas</a><h1>ヌクレオチド代謝</h1><small>BIOCHEMISTRY ATLAS / R035 · 環原子の由来を可視化（医学的独立検証前）</small><div class="legend"><span style="color:var(--n)">N 窒素</span><span style="color:var(--o)">O 酸素</span><span style="color:var(--p)">P リン</span><span>構造をタップ</span></div><nav aria-label="学習段階"><button data-tab="overview" aria-pressed="true">① 全体像</button><button data-tab="base" aria-pressed="false">② 構造</button><button data-tab="build" aria-pressed="false">③ 合成</button><button data-tab="salvage" aria-pressed="false">④ 再利用</button><button data-tab="break" aria-pressed="false">⑤ 分解</button><button data-tab="dna" aria-pressed="false">⑥ DNA</button><button data-tab="clinical" aria-pressed="false">⑦ 疾患</button></nav>
+</style></head><body><main><a href="../biochemistry-atlas/" style="font-size:12px;display:inline-flex;min-height:44px;align-items:center">← Biochemistry Atlas</a><h1>ヌクレオチド代謝</h1><small>BIOCHEMISTRY ATLAS / R036 · 反応詳細を横幅いっぱいに表示（医学的独立検証前）</small><div class="legend"><span style="color:var(--n)">N 窒素</span><span style="color:var(--o)">O 酸素</span><span style="color:var(--p)">P リン</span><span>構造をタップ</span></div><nav aria-label="学習段階"><button data-tab="overview" aria-pressed="true">① 全体像</button><button data-tab="base" aria-pressed="false">② 構造</button><button data-tab="build" aria-pressed="false">③ 合成</button><button data-tab="salvage" aria-pressed="false">④ 再利用</button><button data-tab="break" aria-pressed="false">⑤ 分解</button><button data-tab="dna" aria-pressed="false">⑥ DNA</button><button data-tab="clinical" aria-pressed="false">⑦ 疾患</button></nav>
 
 <section id="overview">
 <div class="quick-route" id="quickRoute"><h2>1つの塩基から、代謝全体を追う</h2><p>塩基を選ぶと、中央のヌクレオチドを中心に4経路がつながります。各経路を押すと構造式と反応の詳細を表示します。</p><p class="quick-reading">塩基 ＋ 糖 ＝ ヌクレオシド ／ ＋ リン酸 ＝ ヌクレオチド。日本語名を優先し、略語は小さく表示します。</p><div class="quick-tabs" id="quickTabs" role="group" aria-label="塩基の選択"></div><div id="quickFlow" aria-live="polite"></div><div class="quick-open"><button data-quick-open="base">構造の違い</button><button data-quick-open="build">合成の詳細</button><button data-quick-open="salvage">回収の詳細</button><button data-quick-open="clinical">疾患・薬剤</button></div></div>
@@ -2201,14 +2207,15 @@ function r25Track(row){
  const [nodes,edges]=row;
  return '<div class="r28-row"><div class="r25-scroll" tabindex="0" aria-label="反応経路・横スクロール可能"><div class="r25-track">'+nodes.map((k,i)=>{
   let edge='';
-  if(i){const a=nodes[i-1].toLowerCase(),b=k.toLowerCase(),label=edges[i-1];edge='<div class="r25-edge" data-r30-from="'+a+'" data-r30-to="'+b+'" data-r30-label="'+label+'">'+(r28Comparable(a,b)?'<button type="button" class="r28-edge-btn" data-r28-from="'+a+'" data-r28-to="'+b+'" data-r28-label="'+label+'" aria-expanded="false"><small>'+label+'</small><b aria-hidden="true">→</b><em>変化を見る</em></button>':'<small>'+label+'</small><b aria-label="反応方向">→</b>')+'</div>'}
   if(i){
-   const pair=nodes[i-1].toLowerCase()+'>'+k.toLowerCase(),co=R31_COF[pair],detail=R31_REACTION_DETAILS[pair];
-   if(co)edge=edge.replace(/<\/div>$/,'<span class="r31-cofactor">'+co+'</span></div>');
-   if(detail)edge=edge.replace(/<\/div>$/,'<details class="r31-step-detail"><summary>反応の詳細を開く ▾</summary><div><strong>'+detail[0]+'</strong><p class="r31-reaction-eq">'+detail[1]+'</p><p>'+detail[2]+'</p></div></details></div>');
+   const a=nodes[i-1].toLowerCase(),b=k.toLowerCase(),pair=a+'>'+b,label=edges[i-1],co=R31_COF[pair],detail=R31_REACTION_DETAILS[pair];
+   edge='<div class="r25-edge" data-r30-from="'+a+'" data-r30-to="'+b+'" data-r30-label="'+label+'">'+(r28Comparable(a,b)?'<button type="button" class="r28-edge-btn" data-r28-from="'+a+'" data-r28-to="'+b+'" data-r28-label="'+label+'" aria-expanded="false"><small>'+label+'</small><b aria-hidden="true">→</b><em>変化を見る</em></button>':'<small>'+label+'</small><b aria-label="反応方向">→</b>');
+   if(co)edge+='<span class="r31-cofactor">'+co+'</span>';
+   if(detail)edge+='<button type="button" class="r31-step-trigger" data-r31-detail="'+pair+'" aria-expanded="false">反応詳細</button>';
+   edge+='</div>';
   }
   return edge+r25Node(k);
- }).join('')+'</div></div><div class="r28-compare" hidden></div></div>';
+ }).join('')+'</div></div><div class="r28-compare" hidden></div><div class="r31-step-panel" hidden></div></div>';
 }
 function r25Lane(kind,title,rows,full,note,k){
  const ends=[...new Set(rows.map(row=>{const k=row[0].at(-1),e=E[k.toLowerCase()];return e?(READABLE_NAMES[e[0]]||e[0]):(READABLE_NAMES[k]||k)}))];
@@ -2280,6 +2287,18 @@ quickFlow.addEventListener('click',e=>{
  row.querySelectorAll('[data-r28-from]').forEach(b=>b.setAttribute('aria-expanded','false'));
  panel.hidden=opened;
  if(!opened){edge.setAttribute('aria-expanded','true');panel.innerHTML=r28Compare(edge.dataset.r28From,edge.dataset.r28To,edge.dataset.r28Label)}
+});
+quickFlow.addEventListener('click',e=>{
+ const b=e.target.closest('[data-r31-detail]'),close=e.target.closest('[data-r31-detail-close]');
+ if(!b&&!close)return;
+ const row=(b||close).closest('.r28-row'),panel=row.querySelector('.r31-step-panel');
+ if(close){panel.hidden=true;row.querySelectorAll('[data-r31-detail]').forEach(x=>x.setAttribute('aria-expanded','false'));return}
+ const d=R31_REACTION_DETAILS[b.dataset.r31Detail];if(!d)return;
+ row.querySelectorAll('[data-r31-detail]').forEach(x=>x.setAttribute('aria-expanded','false'));
+ b.setAttribute('aria-expanded','true');
+ const co=R31_COF[b.dataset.r31Detail];
+ panel.innerHTML='<div class="head"><strong>'+d[0]+'</strong><button type="button" data-r31-detail-close>閉じる</button></div><p class="eq">'+d[1]+'</p><p>'+d[2]+'</p>'+(co?'<p><strong>材料・補酵素：</strong>'+co+'</p>':'');
+ panel.hidden=false;
 });
 quickFlow.addEventListener('click',e=>{
  const b=e.target.closest('[data-r26-mode]');if(!b)return;
