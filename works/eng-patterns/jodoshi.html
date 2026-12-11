@@ -208,6 +208,11 @@ svg .arA{stroke:var(--amb);stroke-width:2.2;fill:none;marker-end:url(#mA)}
 .st.wide svg{max-width:560px}
 svg .wire{stroke:var(--sub);stroke-width:1.8;fill:none}
 svg .bat{stroke:var(--ink);stroke-width:2.4}
+
+body.traps .sit>.dg.scene,body.traps .sit>.ex,body.traps .sh .uses,body.traps .txt>:not(.trap){display:none}
+body.traps .trap{margin-top:0;padding-top:0;border-top:0;font-size:14px;color:var(--ink)}
+body.traps .sit{padding-bottom:18px}
+@media(max-width:560px){header.top .brand{display:none}.tools{flex:1;min-width:0}#q{flex:1 1 60px;width:auto;min-width:0}.tools .tbtn{padding:6px 8px;font-size:12px}}
 </style>
 <script>try{var t=localStorage.getItem("pattern-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
@@ -219,7 +224,7 @@ svg .bat{stroke:var(--ink);stroke-width:2.4}
 <marker id="mA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--amb)"/></marker>
 </defs></svg>
 <header class="top"><button class="tbtn" id="menu" type="button" aria-controls="side" aria-expanded="false" aria-label="パターンの目次">☰</button><a class="brand" href="#top"><span class="logo">E</span><span class="tx">ENGLISH</span> <small>PATTERNS / 助動詞・仮定法</small></a>
-<div class="tools"><input id="q" type="search" placeholder="言葉で探す" aria-label="パターンを言葉で探す"><button id="quick" class="tbtn" type="button" aria-pressed="false">合言葉だけ</button><button id="theme" class="tbtn" type="button" aria-label="明るい表示と暗い表示を切り替える">明るく</button></div></header>
+<div class="tools"><input id="q" type="search" placeholder="言葉で探す" aria-label="パターンを言葉で探す"><button id="quick" class="tbtn" type="button" aria-pressed="false">合言葉だけ</button><button id="traps" class="tbtn" type="button" aria-pressed="false" title="各パターンのやりがちなミスだけを表示">ミスだけ</button><button id="theme" class="tbtn" type="button" aria-label="明るい表示と暗い表示を切り替える">明るく</button></div></header>
 <div class="overlay" id="ov"></div>
 <div class="layout">
 <nav class="side" id="side" aria-label="パターンの目次"><a href="#top">INDEX / パターン一覧</a><div class="grp">根本原理</div><a href="#rA"><span class="num">A</span><span>助動詞は、話し手の判断を動詞に足す</span></a><a href="#rB"><span class="num">B</span><span>過去への判断は 助動詞 ＋ have p.p.</span></a><a href="#rC"><span class="num">C</span><span>仮定法は、時制を 1 つ過去へずらす</span></a><div class="grp">パターン</div><div id="sidelist"></div><div class="grp">ほかの資料</div><a href="./jisei.html"><span class="num">←</span><span>時制・完了形<small>前の単元</small></span></a><a href="./futei.html"><span class="num">→</span><span>不定詞・動名詞<small>次の単元</small></span></a><a href="./index.html"><span class="num">≡</span><span>英文法パターン図鑑の目次<small>単元の一覧</small></span></a><a href="../eng-grammar-notes/"><span class="num">REF</span><span>英文法ノート<small>用法の表と例文の辞書</small></span></a></nav>
@@ -302,6 +307,8 @@ q.addEventListener('input',()=>{const w=q.value.trim().toLowerCase();let n=0;
  cnt.textContent=w?`「${q.value.trim()}」に当てはまるパターン：${n}`:''});
 }
 
+
+{/* ミスだけ */const tb=document.getElementById('traps'),qb2=document.getElementById('quick');const set=(b,cls,on)=>{b.setAttribute('aria-pressed',on);document.body.classList.toggle(cls,on)};tb.addEventListener('click',()=>{const on=tb.getAttribute('aria-pressed')!=='true';set(tb,'traps',on);if(on)set(qb2,'quick',false)});qb2.addEventListener('click',()=>{if(qb2.getAttribute('aria-pressed')==='true')set(tb,'traps',false)})}
 </script>
 </body>
 </html>
