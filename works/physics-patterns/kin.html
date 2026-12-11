@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#09090b">
+<title>高校物理 パターン図鑑 等加速度運動・放物運動</title>
+<meta name="claude:search" content="高校物理「等加速度運動・放物運動」を、傾きと面積・3つの式・横と縦は別々という根本原理と問題文の合図から6つのパターンに分けた図鑑。v-tグラフ、等加速度の公式、自由落下と投げ上げ、水平投射、斜方投射、相対速度。">
+<style>
+:root{--serif-ja:"Hiragino Mincho ProN","Hiragino Mincho Pro","Yu Mincho","YuMincho","Noto Serif CJK JP","Noto Serif JP",serif;--serif-en:"Baskerville","Times New Roman","Georgia",serif;--sans:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic UI","Yu Gothic","Noto Sans CJK JP",Meiryo,sans-serif;--mono:ui-monospace,SFMono-Regular,Consolas,monospace;--top:64px;--rail:258px;
+color-scheme:dark;--bg:#09090a;--surface:#121213;--raised:#19191c;--line:#303032;--ink:#f4f2ed;--sub:#c8c6c2;--mute:#a6a4a0;--gold:#c2aa86;--figbg:#0e0e12;
+--red:#ec8a80;--blue:#8fbbe3;--grn:#7fd1a4;--amb:#e6b06a;--rs:#2a1b1b;--bs:#16212d;--hl:#4a4224;--soft:#161618;--card:#121213}
+:root[data-theme=light]{color-scheme:light;--bg:#f6f4ef;--surface:#ffffff;--raised:#efece5;--line:#d9d5cc;--ink:#17161a;--sub:#45434a;--mute:#6c6a70;--gold:#8a6d3b;--figbg:#fbfaf7;
+--red:#b4261e;--blue:#1d5a94;--grn:#1e7a4f;--amb:#9a5a00;--rs:#fbecea;--bs:#e8f0f8;--hl:#fff0a6;--soft:#f6f4ef;--card:#ffffff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.85 var(--sans);letter-spacing:.015em;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3,h4{margin:0;line-height:1.4}
+sub,sup{font-size:.7em;line-height:0}
+i.v{font-family:var(--serif-en);font-size:1.08em}
+button,input{font:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+/* top */
+header.top{height:var(--top);position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:14px;padding:0 22px;background:color-mix(in srgb,var(--bg) 94%,transparent);border-bottom:1px solid var(--line);backdrop-filter:blur(16px)}
+.brand{display:flex;align-items:center;gap:11px;font:600 16px var(--serif-en);letter-spacing:.08em;white-space:nowrap;text-decoration:none}
+.logo{width:29px;height:29px;border:1px solid var(--ink);display:grid;place-items:center;font:400 19px var(--serif-en);border-radius:2px}
+.brand small{font:500 10px var(--sans);letter-spacing:.14em;color:var(--mute)}
+.tbtn{min-height:40px;background:var(--surface);border:1px solid var(--line);border-radius:8px;color:var(--sub);padding:6px 12px;font-size:13px;cursor:pointer;white-space:nowrap}
+.tbtn:hover{border-color:var(--mute);color:var(--ink)}
+.tbtn[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#menu{display:none}
+.tools{margin-left:auto;display:flex;gap:8px;align-items:center}
+#q{min-height:40px;width:min(36vw,240px);background:var(--surface);border:1px solid var(--line);border-radius:8px;color:var(--ink);padding:6px 12px;font-size:16px}
+/* layout */
+.layout{max-width:1510px;margin:auto;display:grid;grid-template-columns:var(--rail) minmax(0,1fr)}
+.side{position:sticky;top:var(--top);height:calc(100dvh - var(--top));overflow-y:auto;border-right:1px solid var(--line);padding:22px 14px 40px}
+.side .grp{font:700 10px var(--sans);color:var(--mute);letter-spacing:.15em;margin:20px 10px 6px}
+.side a{display:flex;gap:12px;align-items:baseline;font-size:13px;line-height:1.5;padding:10px;color:var(--sub);border-radius:6px;text-decoration:none}
+.side a:hover,.side a.cur{background:var(--raised);color:var(--ink)}
+.side a.cur{box-shadow:inset 2px 0 var(--ink)}
+.side a.done .num::after{content:" ✓";color:var(--grn)}
+.side a small{display:block;color:var(--mute);font-size:11px}
+.num{font:11px var(--mono);color:var(--mute);flex:none}
+.overlay{display:none}
+.main{min-width:0;max-width:1160px;padding:48px clamp(20px,4.5vw,64px) 90px}
+/* hero */
+.crumbs{display:flex;gap:9px;font-size:12px;color:var(--mute);margin-bottom:22px}
+.eyebrow{font:600 11px var(--mono);letter-spacing:.18em;color:var(--mute);margin-bottom:14px}
+.hero{border-bottom:1px solid var(--line);padding:6px 0 30px}
+.hero h1{font:400 clamp(52px,7vw,90px)/.98 var(--serif-en);letter-spacing:-.05em}
+.hero .jp{font:600 22px/1.5 var(--serif-ja);letter-spacing:.08em;margin:20px 0 10px}
+.hero p{font-size:14px;color:var(--sub);max-width:640px;margin:0}
+.stats{display:flex;gap:24px;margin:20px 0 0;color:var(--mute);font-size:12px}
+.stats b{color:var(--ink);font:600 20px var(--mono);margin-right:7px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 20px;margin:14px 0 0;font-size:13px;color:var(--mute)}
+.legend span::before{content:"";display:inline-block;width:22px;height:3px;vertical-align:middle;margin-right:6px;background:currentColor}
+.legend .lr{color:var(--red)}.legend .lb{color:var(--blue)}
+.group-head{display:flex;justify-content:space-between;align-items:baseline;margin:38px 0 12px}
+.group-head h2{font:600 22px/1.5 var(--serif-ja);letter-spacing:.045em}
+.group-head span{font:11px var(--mono);color:var(--mute)}
+.map{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.tile{display:flex;flex-direction:column;text-decoration:none;background:var(--surface);border:1px solid var(--line);border-radius:5px;padding:14px 16px;transition:border-color .15s,background .15s}
+.tile:hover{border-color:var(--mute);background:var(--raised)}
+.tile svg{display:block;width:100%;height:auto;margin:8px 0 10px}
+.tile .card-top{display:flex;justify-content:space-between;font:11px var(--mono);color:var(--mute);letter-spacing:.04em}
+.tile.done .card-top span:last-child{color:var(--grn)}
+.tile b{font:600 17px/1.5 var(--serif-ja);letter-spacing:.04em}
+.tile small{font-size:12px;color:var(--sub);margin-top:4px}
+.finder{margin-top:12px;border:1px solid var(--line);border-radius:5px;background:var(--surface);padding:6px 18px}
+.cuelist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 22px;margin:0;padding:0;list-style:none}
+.cuelist li{display:flex;gap:10px;align-items:baseline;border-bottom:1px solid var(--line);padding:10px 2px;font-size:14px}
+.cuelist li:nth-last-child(-n+1){border-bottom:0}
+.cuelist q{flex:1;color:var(--sub)}
+.cuelist q::before,.cuelist q::after{content:""}
+.cuelist a{flex:none;font:12px var(--mono);color:var(--gold);text-decoration:none;min-height:32px;display:inline-flex;align-items:center}
+.cuelist a:hover{text-decoration:underline}
+.cnt{margin:10px 0 0;font-size:13px;color:var(--mute)}.cnt:empty{margin:0}
+/* sections */
+.sechead{margin:44px 0 6px;padding-top:12px;border-top:1px solid var(--line)}
+.sechead h2{font:600 clamp(26px,4vw,40px)/1.45 var(--serif-ja);letter-spacing:.045em}
+.sechead p{margin:8px 0 0;color:var(--sub);font-size:15px}
+.sit{background:var(--surface);border:1px solid var(--line);border-radius:5px;margin:14px 0;padding:26px 28px;scroll-margin-top:80px}
+.sh{display:flex;gap:14px;align-items:flex-start;padding-bottom:16px;border-bottom:1px solid var(--line);margin-bottom:20px}
+.sh .n{flex:none;font:12px var(--mono);color:var(--mute);padding-top:9px}
+.sh>div{flex:1}
+.sh h3{font:600 24px/1.55 var(--serif-ja);letter-spacing:.025em}
+.cue{margin:6px 0 0;color:var(--sub);font-size:14px}
+.gist{margin:10px 0 0;border-left:2px solid var(--ink);padding:2px 0 2px 13px;font:600 17px/1.8 var(--serif-ja)}
+.gist b{font-weight:600}
+.gist::before{content:"合言葉";display:block;font:700 10px var(--sans);letter-spacing:.1em;color:var(--gold)}
+.got{flex:none;display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mute);min-height:40px;cursor:pointer;border:1px solid var(--line);border-radius:6px;padding:0 11px}
+.got input{width:18px;height:18px;accent-color:var(--grn)}
+.got:has(input:checked){color:var(--grn);border-color:var(--grn)}
+.body{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(18px,3vw,34px);align-items:start}
+.dg{margin:0;padding:14px 14px 10px;border:1px solid var(--line);border-radius:8px;background:var(--figbg)}
+.dg figcaption{font-size:12px;line-height:1.75;color:var(--sub);margin-top:8px}
+svg.d{display:block;width:100%;height:auto}
+svg text{font-family:var(--sans);font-size:13px;fill:var(--ink)}
+svg .r{fill:var(--red)}svg .b{fill:var(--blue)}svg .m{fill:var(--mute)}svg .g{fill:var(--grn)}svg .a{fill:var(--amb)}
+svg .big{font-size:16px;font-weight:700}
+svg .ln{stroke:var(--ink);stroke-width:1.6;fill:none}
+svg .ax{stroke:var(--mute);stroke-width:1.2;fill:none}
+svg .aux{stroke:var(--mute);stroke-width:1.3;stroke-dasharray:5 4;fill:none}
+svg .cr{stroke:var(--red);stroke-width:2.6;fill:none}
+svg .cb{stroke:var(--blue);stroke-width:2.6;fill:none}
+svg .ck{stroke:var(--ink);stroke-width:2.6;fill:none}
+svg .arR{stroke:var(--red);stroke-width:2.2;fill:none;marker-end:url(#mR)}
+svg .arB{stroke:var(--blue);stroke-width:2.2;fill:none;marker-end:url(#mB)}
+svg .arK{stroke:var(--ink);stroke-width:1.6;fill:none;marker-end:url(#mK)}
+svg .fr{fill:var(--rs);stroke:var(--red);stroke-width:1.5}
+svg .fb{fill:var(--bs);stroke:var(--blue);stroke-width:1.5}
+svg .fh{fill:var(--hl);stroke:none}
+svg .fk{fill:var(--raised);stroke:var(--line);stroke-width:1.4}
+svg .band-p{fill:color-mix(in srgb,#d6338a 20%,transparent)}
+svg .band-o{fill:color-mix(in srgb,var(--amb) 24%,transparent)}
+.txt h4{display:flex;align-items:baseline;gap:9px;margin:0 0 8px;font:700 12px var(--sans);letter-spacing:.06em;color:var(--ink)}
+.txt h4::before{content:"";width:14px;height:1px;background:var(--gold);align-self:center}
+.txt h4:not(:first-child){margin-top:20px}
+.pt{padding-left:1.4em;margin:0;font:15px/1.95 var(--serif-ja);letter-spacing:.02em}
+.pt li{margin:3px 0}
+.pt b{font-weight:700;text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:4px}
+.eq{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:10px 14px;font:600 16px/1.8 var(--serif-ja)}
+.eq small{display:block;color:var(--mute);font:400 12px/1.7 var(--sans);margin-top:4px}
+.why{margin:0;font:15px/2 var(--serif-ja);letter-spacing:.03em;color:var(--ink)}
+.trap{margin:18px 0 0;padding:12px 0 0;border-top:1px solid var(--mute);font-size:13px;line-height:1.85;color:var(--sub)}
+.trap::before{content:"ひっかけ注意";display:block;font:700 12px var(--sans);letter-spacing:.06em;color:var(--red);margin-bottom:4px}
+table{border-collapse:collapse;width:100%;font-size:13px;margin:10px 0 0;border:1px solid var(--line)}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line);border-right:1px solid var(--line)}
+th{background:var(--raised);font-weight:700}
+td:last-child,th:last-child{border-right:0}
+.ex{margin-top:22px;border-top:1px solid var(--line);padding-top:16px}
+.ex h4{display:flex;align-items:baseline;gap:9px;margin:14px 0 6px;font:700 12px var(--sans);letter-spacing:.06em}
+.ex h4:first-child{margin-top:0}
+.ex h4::before{content:"";width:14px;height:1px;background:var(--gold);align-self:center}
+.pr{background:var(--raised);border:1px solid var(--line);border-radius:7px;margin:8px 0}
+.pr>summary{display:flex;gap:12px;align-items:baseline;padding:11px 14px;min-height:44px;cursor:pointer;font-size:14px;line-height:1.75;list-style:none}
+.pr>summary::-webkit-details-marker{display:none}
+.pr>summary::after{content:"答え";margin-left:auto;flex:none;font:11px var(--mono);color:var(--gold);border:1px solid var(--line);border-radius:4px;padding:1px 7px}
+.pr[open]>summary::after{content:"閉じる"}
+.pr .k{flex:none;font:11px var(--mono);color:var(--mute)}
+.ans{padding:4px 16px 12px;border-top:1px solid var(--line);font:14px/1.95 var(--serif-ja)}
+.ans p{margin:.5em 0}
+.res{background:var(--hl);color:var(--ink);padding:0 6px;border-radius:3px;font-weight:700;white-space:nowrap}
+.hide{display:none!important}
+.lead{font-size:14px;color:var(--sub);max-width:680px;margin:10px 0 0}
+.chipkey{display:flex;flex-wrap:wrap;gap:6px 16px;margin:12px 0 0;font-size:12px;color:var(--mute)}
+.chipkey span{display:inline-flex;align-items:center;gap:6px}
+.roots{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:14px}
+.root{background:var(--surface);border:1px solid var(--line);border-radius:5px;padding:18px 18px 14px;scroll-margin-top:80px;display:flex;flex-direction:column}
+.root .rh{display:flex;align-items:baseline;gap:12px}
+.root .L{font:400 40px/1 var(--serif-en);color:var(--gold)}
+.root h3{font:600 18px/1.5 var(--serif-ja);letter-spacing:.03em}
+.root .rg{margin:10px 0;border-left:2px solid var(--ink);padding:2px 0 2px 12px;font:600 15px/1.8 var(--serif-ja)}
+.root svg{margin:4px 0 8px;background:var(--figbg);border:1px solid var(--line);border-radius:6px;padding:8px}
+.root p{margin:0;font:14px/1.95 var(--serif-ja);color:var(--ink)}
+.root .ru{margin-top:auto;padding-top:10px;font:12px var(--sans);color:var(--mute)}
+.ru a,.uses a{font:12px var(--mono);color:var(--gold);text-decoration:none;border:1px solid var(--line);border-radius:4px;padding:1px 7px;margin-left:4px;display:inline-block;min-height:24px}
+.uses{margin:10px 0 0;font-size:12px;color:var(--mute)}
+.scene{margin:0 0 22px;padding:14px 16px 12px}
+.scene .kick{margin:0 0 10px;font:700 11px var(--sans);letter-spacing:.1em;color:var(--gold)}
+.stages{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px 22px}
+.st{position:relative;text-align:center}
+.st svg{max-width:230px;margin:0 auto}
+.stl{line-height:1.45;margin-bottom:4px}
+.stl b{display:block;font:600 14px var(--serif-ja)}
+.stl small{display:block;font-size:12px;color:var(--mute);min-height:1.45em}
+.stc{font-size:12px;color:var(--sub);margin-top:2px}
+@media(min-width:760px){.st:not(:last-child)::after{content:"→";position:absolute;right:-17px;top:52%;color:var(--mute);font-size:14px}}
+.scene figcaption{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.scene .snote{margin:8px 0 0;font-size:12px;color:var(--mute)}
+svg .fs{fill:none;stroke:var(--mute);stroke-width:1.2;stroke-dasharray:3 3}
+svg .fx{fill:var(--figbg);stroke:var(--gold);stroke-width:1.4}
+svg .gd{fill:var(--gold)}
+svg .bk{fill:none;stroke:var(--sub);stroke-width:2;stroke-linejoin:round}
+svg .lq{fill:color-mix(in srgb,var(--blue) 9%,transparent)}
+svg .tk{font-size:12.5px;font-weight:600}
+body.quick .scene,body.quick .roots .root>p:not(.rg),body.quick .root svg{display:none}
+
+body.quick .body .dg,body.quick .why,body.quick .trap,body.quick .ex,body.quick .eqh,body.quick .eq,body.quick .whyh,body.quick table{display:none}
+body.quick .body{grid-template-columns:minmax(0,1fr)}
+.footer{border-top:1px solid var(--line);margin-top:45px;padding-top:20px;font-size:12px;color:var(--mute)}
+.footer p{max-width:60em}
+.nav-bottom{display:flex;justify-content:space-between;gap:12px;margin-top:30px}
+.nav-bottom a{padding:10px 14px;border:1px solid var(--line);border-radius:7px;font-size:13px;text-decoration:none}
+@media(max-width:1000px){.body{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:850px){:root{--top:58px}.layout{display:block}.main{padding:26px 16px 60px}
+.side{position:fixed;z-index:15;top:var(--top);left:0;width:min(320px,86vw);height:calc(100dvh - var(--top));background:var(--bg);transform:translateX(-105%);transition:transform .2s}
+.menu-open .side{transform:none}.menu-open .overlay{display:block;position:fixed;inset:var(--top) 0 0;background:#0009;z-index:14}
+#menu{display:inline-block}header.top{padding:0 12px;gap:8px}.brand small{display:none}
+.sit{padding:18px 15px}.sh{flex-wrap:wrap}.sh h3{font-size:20px}.got{margin-left:auto}
+.cuelist{grid-template-columns:minmax(0,1fr)}.cuelist li:nth-last-child(-n+1){border-bottom:0}
+.hero h1{font-size:clamp(46px,12vw,64px)}.hero .jp{font-size:18px}}
+@media(max-width:560px){.brand{font-size:13px}.brand .tx{display:none}#q{width:min(40vw,150px)}.map{grid-template-columns:repeat(2,minmax(0,1fr))}.tile{padding:10px}.tile small{display:none}.tile b{font-size:14px}}
+@media print{:root{--bg:#fff;--surface:#fff;--ink:#111}header.top,.side,.map,.finder,.got,.overlay{display:none!important}.layout{display:block}.sit{break-inside:avoid}}
+
+svg .fe{fill:color-mix(in srgb,var(--amb) 16%,var(--figbg));stroke:var(--amb);stroke-width:1.5}
+svg .pl{fill:var(--raised);stroke:var(--sub);stroke-width:1.4}
+svg .dep{fill:#b87333;stroke:none}
+svg .arA{stroke:var(--amb);stroke-width:2.2;fill:none;marker-end:url(#mA)}
+.sbox{border:1px solid var(--line);border-radius:6px;background:var(--bg);padding:12px 10px;font:600 15px/1.9 var(--serif-ja);min-height:96px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:2px}
+.sbox small{font:400 12px/1.6 var(--sans);color:var(--mute)}
+.sbox .hl{background:var(--hl);border-radius:3px;padding:0 3px}
+.body.one{grid-template-columns:minmax(0,1fr)}
+.halfs td{font-family:var(--serif-ja)}
+.st.wide svg{max-width:560px}
+svg .wire{stroke:var(--sub);stroke-width:1.8;fill:none}
+svg .bat{stroke:var(--ink);stroke-width:2.4}
+</style>
+<script>try{var t=localStorage.getItem("pattern-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<marker id="mR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--red)"/></marker>
+<marker id="mB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--blue)"/></marker>
+<marker id="mK" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--ink)"/></marker>
+<marker id="mA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--amb)"/></marker>
+</defs></svg>
+<header class="top"><button class="tbtn" id="menu" type="button" aria-controls="side" aria-expanded="false" aria-label="パターンの目次">☰</button><a class="brand" href="#top"><span class="logo">P</span><span class="tx">PHYSICS</span> <small>PATTERNS / 等加速度・放物運動</small></a>
+<div class="tools"><input id="q" type="search" placeholder="言葉で探す" aria-label="パターンを言葉で探す"><button id="quick" class="tbtn" type="button" aria-pressed="false">合言葉だけ</button><button id="theme" class="tbtn" type="button" aria-label="明るい表示と暗い表示を切り替える">明るく</button></div></header>
+<div class="overlay" id="ov"></div>
+<div class="layout">
+<nav class="side" id="side" aria-label="パターンの目次"><a href="#top">INDEX / パターン一覧</a><div class="grp">根本原理</div><a href="#rA"><span class="num">A</span><span>速度は傾き、変位は面積</span></a><a href="#rB"><span class="num">B</span><span>加速度一定なら 3 つの式</span></a><a href="#rC"><span class="num">C</span><span>横と縦は別々に動く</span></a><div class="grp">パターン</div><div id="sidelist"></div><div class="grp">ほかの資料</div><a href="./index.html"><span class="num">≡</span><span>物理パターン図鑑の目次<small>単元の一覧</small></span></a><a href="../physics-notes/"><span class="num">REF</span><span>高校物理ノート<small>要点と項目の辞書</small></span></a><a href="./force.html"><span class="num">→</span><span>パターン図鑑 力と運動方程式<small>次の単元</small></span></a></nav>
+<main class="main" id="top">
+<div class="crumbs"><span>物理</span><span>/</span><span>力学</span><span>/</span><span>等加速度運動</span></div>
+<section class="hero"><div class="eyebrow">PATTERN BOOK / KINEMATICS</div><h1>Patterns.</h1><div class="jp">運動の式を、パターンで解く。</div>
+<p>等加速度運動と放物運動の問題は、ほぼ 6 つのパターンでできています。どれも「速度は傾き、変位は面積」「加速度一定なら 3 つの式」「横と縦は別々に動く」の 3 つで説明がつきます。まず根本原理を読み、問題を解くときは「合図」からパターンを選んでください。</p>
+<div class="stats"><span><b>03</b>原理</span><span><b>06</b>パターン</span><span><b>12</b>問</span></div>
+<p class="legend"><span class="b">青</span><span class="m">グラフ・面積・横の動き</span><span class="r">赤</span><span class="m">縦の動き・注目する点・求める速度</span></p></section>
+<div class="group-head" id="roots"><h2>根本原理</h2><span>3 PRINCIPLES</span></div><p class="lead">6 つのパターンは、どれもこの 3 つから出てきます。式に入れる前に、v-t グラフか、横と縦に分けた図を描くと迷いません。</p><div class="roots"><section class="root" id="rA"><div class="rh"><span class="L">A</span><h3>速度は傾き、変位は面積</h3></div>
+<p class="rg"><i class="v">x</i>-<i class="v">t</i> グラフの傾きが速度、<i class="v">v</i>-<i class="v">t</i> グラフの傾きが加速度、<i class="v">v</i>-<i class="v">t</i> グラフと <i class="v">t</i> 軸の間の面積が変位。</p>
+<svg class="d" viewBox="0 0 300 170" role="img" aria-label="v-t グラフの傾きと面積"><polygon points="14.0,156.0 178.8,42.4 261.3,42.4 261.3,156.0" class="fb" style="opacity:0.35;stroke:none"/><path class="ax" d="M10 156.0H292"/><path class="ax" d="M14.0 160V8"/><text x="296" y="170.0" text-anchor="end" class="m" style="font-size:11px">t〔s〕</text><text x="19.0" y="16" class="m" style="font-size:11px">v〔m/s〕</text><polyline class="cb" points="14.0,156.0 178.8,42.4 261.3,42.4"/><text x="63.5" y="70.8" text-anchor="start" class="r" style="font-size:11px">傾き ＝ 加速度</text><text x="154.1" y="113.4" text-anchor="middle" class="b" style="font-size:13px">面積 ＝ 変位</text><path class="aux" d="M55.2 127.6H137.6V70.8"/></svg>
+<p>速度は「1 秒あたりの位置の変化」なので <i class="v">x</i>-<i class="v">t</i> の傾き。変位は「速度 × 時間」を足し合わせたものなので、<i class="v">v</i>-<i class="v">t</i> グラフの面積。グラフが <i class="v">t</i> 軸の下に来たら、逆向きに進んでいる。公式を忘れても、グラフを描けば面積と傾きで全部出せる。</p>
+<p class="ru">使うパターン <a href="#p01">01</a> <a href="#p02">02</a></p></section><section class="root" id="rB"><div class="rh"><span class="L">B</span><h3>加速度一定なら 3 つの式</h3></div>
+<p class="rg">加速度 <i class="v">a</i> が一定なら、<i class="v">v</i>-<i class="v">t</i> グラフは直線。その傾きと面積を式にしたのが 3 つの公式。</p>
+<svg class="d" viewBox="0 0 300 148" role="img" aria-label="等加速度運動の 3 つの式"><text x="150" y="34" text-anchor="middle" style="font-size:14px">v ＝ v₀ ＋ at</text><text x="150" y="70" text-anchor="middle" style="font-size:14px">x ＝ v₀t ＋ ½at²</text><text x="150" y="106" text-anchor="middle" style="font-size:14px">v² − v₀² ＝ 2ax</text><text x="150" y="136" text-anchor="middle" class="m" style="font-size:11px">t がない問題は 3 本目。使わない量を見て選ぶ</text></svg>
+<p>1 本目は傾きの式、2 本目は台形の面積、3 本目は 1・2 本目から <i class="v">t</i> を消したもの。問題に出てこない量（<i class="v">t</i> か <i class="v">x</i> か <i class="v">v</i>）を見て、それを含まない式を選ぶ。向きを決めて、逆向きの量は負で入れる。鉛直方向なら加速度は大きさ <i class="v">g</i> ＝ 9.8 m/s² で下向き。</p>
+<p class="ru">使うパターン <a href="#p02">02</a> <a href="#p03">03</a></p></section><section class="root" id="rC"><div class="rh"><span class="L">C</span><h3>横と縦は別々に動く</h3></div>
+<p class="rg">投げたものは、横方向は等速、縦方向は重力だけで加速する。2 つは同じ時刻 <i class="v">t</i> でつながっている。</p>
+<svg class="d" viewBox="0 0 300 170" role="img" aria-label="放物運動を横と縦に分けた図"><path class="ax" d="M10 129.8H292"/><path class="ax" d="M48.0 160V8"/><polyline class="ck" points="48.0,92.5 58.2,82.1 68.4,73.1 78.6,65.4 88.8,59.1 99.0,54.0 109.2,50.3 119.4,47.9 129.6,46.8 139.8,47.0 150.0,48.5 160.2,51.4 170.4,55.6 180.6,61.1 190.8,67.9 201.0,76.0 211.2,85.4 221.4,96.2 231.6,108.3 241.8,121.7 252.0,136.4"/><circle cx="48.0" cy="92.5" r="3.5" style="fill:var(--blue)"/><circle cx="82.0" cy="63.2" r="3.5" style="fill:var(--blue)"/><circle cx="116.0" cy="48.5" r="3.5" style="fill:var(--blue)"/><circle cx="150.0" cy="48.5" r="3.5" style="fill:var(--blue)"/><circle cx="184.0" cy="63.2" r="3.5" style="fill:var(--blue)"/><circle cx="218.0" cy="92.5" r="3.5" style="fill:var(--blue)"/><circle cx="48.0" cy="137.3" r="2.6" style="fill:var(--blue);opacity:.55"/><circle cx="36.7" cy="92.5" r="2.6" style="fill:var(--red);opacity:.55"/><circle cx="82.0" cy="137.3" r="2.6" style="fill:var(--blue);opacity:.55"/><circle cx="36.7" cy="63.2" r="2.6" style="fill:var(--red);opacity:.55"/><circle cx="116.0" cy="137.3" r="2.6" style="fill:var(--blue);opacity:.55"/><circle cx="36.7" cy="48.5" r="2.6" style="fill:var(--red);opacity:.55"/><circle cx="150.0" cy="137.3" r="2.6" style="fill:var(--blue);opacity:.55"/><circle cx="36.7" cy="48.5" r="2.6" style="fill:var(--red);opacity:.55"/><circle cx="184.0" cy="137.3" r="2.6" style="fill:var(--blue);opacity:.55"/><circle cx="36.7" cy="63.2" r="2.6" style="fill:var(--red);opacity:.55"/><circle cx="218.0" cy="137.3" r="2.6" style="fill:var(--blue);opacity:.55"/><circle cx="36.7" cy="92.5" r="2.6" style="fill:var(--red);opacity:.55"/><text x="104.7" y="152.3" text-anchor="start" class="b" style="font-size:11px">横：等間隔（等速）</text><text x="50.8" y="23.3" text-anchor="start" class="r" style="font-size:11px">縦：投げ上げと同じ</text></svg>
+<p>重力は真下にしか働かないので、横の速さは変わらない。縦は投げ上げや自由落下と同じ動き。だから放物運動は「横の等速」と「縦の等加速度」の 2 つに分けて解き、着地や最高点の時刻を縦から決めて、その時刻を横に入れる。相対速度も、速度を成分に分けて引き算する。</p>
+<p class="ru">使うパターン <a href="#p04">04</a> <a href="#p05">05</a> <a href="#p06">06</a></p></section></div>
+<div class="group-head"><h2>パターン一覧</h2><span>06 PATTERNS</span></div>
+<nav class="map" id="map" aria-label="パターンの一覧"></nav>
+<div class="group-head"><h2>問題文の言葉から引く</h2><span>CUE → PATTERN</span></div>
+<section class="finder" aria-label="問題文の言葉から引く"><ul class="cuelist"><li><q>v-t グラフから</q><a href="#p01">→ 01</a></li><li><q>初速と加速度から v・x</q><a href="#p02">→ 02</a></li><li><q>真上に投げる・落とす</q><a href="#p03">→ 03</a></li><li><q>水平に投げる</q><a href="#p04">→ 04</a></li><li><q>角度をつけて投げる</q><a href="#p05">→ 05</a></li><li><q>○ から見た速度</q><a href="#p06">→ 06</a></li></ul></section>
+<p class="cnt" id="cnt" role="status"></p>
+<div class="sechead"><h2>等加速度運動・放物運動</h2><p>まず正の向きを決め、グラフか分解図を描く。</p></div>
+<section class="sit" id="p01" data-k="v-tグラフ x-tグラフ 傾き 面積 加速度 変位 移動距離"><div class="sh"><span class="n">PATTERN 01</span><div><h3>v-t グラフを読む</h3><p class="cue">合図：「v-t グラフから加速度と移動距離を求めよ」「グラフを描け」</p><p class="gist"><b>傾きが加速度、t 軸との間の面積が変位</b></p><p class="uses">使う原理<a href="#rA">A 速度は傾き、変位は面積</a></p></div><label class="got"><input type="checkbox" data-id="p01">覚えた</label></div><figure class="dg scene"><p class="kick">図で起きていること</p><div class="stages"><div class="st"><div class="stl"><b>v-t グラフ</b><small></small></div><svg class="d" viewBox="0 0 200 160" role="img" aria-label="v-t グラフ "><polygon points="14.0,146.0 115.2,40.4 165.8,40.4 165.8,146.0" class="fb" style="opacity:0.35;stroke:none"/><path class="ax" d="M10 146.0H192"/><path class="ax" d="M14.0 150V8"/><text x="196" y="160.0" text-anchor="end" class="m" style="font-size:11px">t〔s〕</text><text x="19.0" y="16" class="m" style="font-size:11px">v〔m/s〕</text><polyline class="cb" points="14.0,146.0 115.2,40.4 165.8,40.4"/><text x="79.8" y="114.3" text-anchor="middle" class="b" style="font-size:13px">16</text><text x="140.5" y="93.2" text-anchor="middle" class="b" style="font-size:13px">16</text><path class="aux" d="M115.2 10V150"/><text x="115.2" y="159" text-anchor="middle" class="m" style="font-size:11px">4</text><path class="aux" d="M165.8 10V150"/><text x="165.8" y="159" text-anchor="middle" class="m" style="font-size:11px">6</text></svg><div class="stc">三角形 ＋ 長方形</div></div><div class="st"><div class="stl"><b>読む</b><small></small></div><div class="sbox">加速度：8/4 ＝ <span class="hl">2 m/s²</span><br>変位：½ × 4 × 8 ＋ 8 × 2<small>＝ <span class="hl">32 m</span></small></div><div class="stc"></div></div></div><figcaption><p class="why">最初の 4 秒は直線の傾き 8/4 が加速度（原理 A）。進んだ距離は、グラフと t 軸の間の面積を三角形と長方形に分けて足す。式を使うより、図形の面積で考えたほうが速くて間違えにくい。</p></figcaption></figure><div class="body one"><div class="txt"><h4>解き方の型</h4><ol class="pt"><li>区間ごとに直線の傾き（加速度）を読む</li><li>面積を三角形・長方形・台形に分けて足す</li><li>t 軸の下の面積は逆向きの変位（負）</li><li>移動距離は向きを問わず面積を全部足す</li></ol><h4 class="eqh">立てる式</h4><div class="eq">a ＝ Δv/Δt　変位 ＝ 面積<small></small></div><p class="trap">「変位」と「移動距離」は、途中で向きが変わるとちがう値になる。</p></div></div><div class="ex"><h4>例題</h4><details class="pr"><summary><span class="k">例1</span><span>0〜4 s で 0 → 8 m/s に一様に加速し、その後 2 s 等速。加速度と 6 s 間の変位は。</span></summary><div class="ans"><p><span class="res">2 m/s²、32 m</span></p></div></details><h4>確認問題</h4><details class="pr"><summary><span class="k">問</span><span>10 m/s から一様に減速して 5 s で止まった。止まるまでの距離は。</span></summary><div class="ans"><p>½ × 5 × 10 ＝ <span class="res">25 m</span></p></div></details></div></section><section class="sit" id="p02" data-k="等加速度直線運動 公式 v=v0+at x=v0t+1/2at^2 v^2-v0^2=2ax 停止距離"><div class="sh"><span class="n">PATTERN 02</span><div><h3>等加速度運動の 3 つの式</h3><p class="cue">合図：「初速度 ○、加速度 ○ で ○ 秒後の速さ・位置」「止まるまでの距離」</p><p class="gist"><b>向きを決め、出てこない量を含まない式を 1 本選ぶ</b></p><p class="uses">使う原理<a href="#rA">A 速度は傾き、変位は面積</a><a href="#rB">B 加速度一定なら 3 つの式</a></p></div><label class="got"><input type="checkbox" data-id="p02">覚えた</label></div><figure class="dg scene"><p class="kick">式で起きていること</p><div class="stages"><div class="st"><div class="stl"><b>わかっている量</b><small>v₀ ＝ 4 m/s、a ＝ 2 m/s²、t ＝ 3 s</small></div><div class="sbox">求めるもの：v と x</div><div class="stc"></div></div><div class="st"><div class="stl"><b>式を選ぶ</b><small></small></div><div class="sbox">v ＝ 4 ＋ 2 × 3 ＝ <span class="hl">10 m/s</span><br>x ＝ 4 × 3 ＋ ½ × 2 × 9 ＝ <span class="hl">21 m</span></div><div class="stc"></div></div><div class="st"><div class="stl"><b>グラフで確かめる</b><small></small></div><div class="sbox">台形 (4 ＋ 10) × 3 ÷ 2 ＝ 21<small>面積と一致</small></div><div class="stc"></div></div></div><figcaption><p class="why">加速度が一定なので 3 つの式が使える（原理 B）。x の式は v-t グラフの台形の面積そのもの（原理 A）。t がわからない問題なら v² − v₀² ＝ 2ax を使う。</p></figcaption></figure><div class="body one"><div class="txt"><h4>解き方の型</h4><ol class="pt"><li>正の向きを決める</li><li>v₀、a、t、v、x のうち、わかっているものと求めるものを書く</li><li>出てこない量を含まない式を選ぶ</li><li>逆向きの量は負で入れる</li></ol><h4 class="eqh">立てる式</h4><div class="eq">v ＝ v₀ ＋ at　x ＝ v₀t ＋ ½at²　v² − v₀² ＝ 2ax<small></small></div><p class="trap">減速は a を負にして入れる。大きさのまま入れない。</p></div></div><div class="ex"><h4>例題</h4><details class="pr"><summary><span class="k">例1</span><span>v₀ ＝ 4 m/s、a ＝ 2 m/s² で 3 s 後の v と x は。</span></summary><div class="ans"><p><span class="res">10 m/s、21 m</span></p></div></details><h4>確認問題</h4><details class="pr"><summary><span class="k">問</span><span>20 m/s で走る車が 4 m/s² で減速して止まるまでの距離は。</span></summary><div class="ans"><p>0 − 400 ＝ 2 × (−4) × x　→　<span class="res">50 m</span></p></div></details></div></section><section class="sit" id="p03" data-k="自由落下 鉛直投げ上げ 鉛直投げ下ろし 重力加速度 最高点 g=9.8"><div class="sh"><span class="n">PATTERN 03</span><div><h3>自由落下・鉛直投げ上げ</h3><p class="cue">合図：「初速 19.6 m/s で真上に投げた」「高さ ○ m から静かに離した」</p><p class="gist"><b>上向きを正にして a ＝ −9.8。最高点は v ＝ 0</b></p><p class="uses">使う原理<a href="#rA">A 速度は傾き、変位は面積</a><a href="#rB">B 加速度一定なら 3 つの式</a></p></div><label class="got"><input type="checkbox" data-id="p03">覚えた</label></div><figure class="dg scene"><p class="kick">図で起きていること</p><div class="stages"><div class="st"><div class="stl"><b>鉛直投げ上げの v-t</b><small>初速 19.6 m/s、上向きを正</small></div><svg class="d" viewBox="0 0 200 160" role="img" aria-label="鉛直投げ上げの v-t 初速 19.6 m/s、上向きを正"><polygon points="27.8,85.0 27.8,27.0 96.6,85.0" class="fb" style="opacity:0.35;stroke:none"/><path class="ax" d="M10 85.0H192"/><path class="ax" d="M27.8 160V8"/><text x="196" y="99.0" text-anchor="end" class="m" style="font-size:11px">t〔s〕</text><text x="32.8" y="16" class="m" style="font-size:11px">v</text><polyline class="cb" points="27.8,27.0 165.4,143.0"/><circle cx="96.6" cy="85.0" r="4" style="fill:var(--red)"/><text x="102.6" y="77.0" text-anchor="start" class="r" style="font-size:11px">最高点 t ＝ 2</text></svg><div class="stc">傾き −9.8、面積 19.6 m</div></div><div class="st"><div class="stl"><b>最高点の条件</b><small></small></div><div class="sbox">最高点で v ＝ 0<br>0 ＝ 19.6 − 9.8t → t ＝ 2 s<small>高さ ½ × 2 × 19.6 ＝ <span class="hl">19.6 m</span></small></div><div class="stc"></div></div></div><figcaption><p class="why">上向きを正にすると加速度は −9.8 m/s²（原理 B）。最高点は「速度が 0 になる点」で、そこまでの面積が高さ（原理 A）。グラフは t ＝ 2 をはさんで対称なので、4 秒後に投げた高さへ同じ速さで戻ってくる。</p></figcaption></figure><div class="body one"><div class="txt"><h4>解き方の型</h4><ol class="pt"><li>上向き（または下向き）を正と決める</li><li>加速度は −g（下向きを正なら ＋g）</li><li>最高点は v ＝ 0</li><li>戻ってくる時間は上がる時間の 2 倍</li></ol><h4 class="eqh">立てる式</h4><div class="eq">最高点：t ＝ v₀/g、h ＝ v₀²/(2g)<small>g ＝ 9.8 m/s²</small></div><p class="trap">最高点で加速度は 0 ではない。いつも −g。</p></div></div><div class="ex"><h4>例題</h4><details class="pr"><summary><span class="k">例1</span><span>19.6 m/s で真上に投げた。最高点の高さは。</span></summary><div class="ans"><p>t ＝ 2 s　→　<span class="res">19.6 m</span></p></div></details><h4>確認問題</h4><details class="pr"><summary><span class="k">問</span><span>高さ 19.6 m から静かに離した。着地までの時間と、着地の速さは。</span></summary><div class="ans"><p>19.6 ＝ 4.9t²　→　<span class="res">2 s、19.6 m/s</span></p></div></details></div></section><section class="sit" id="p04" data-k="水平投射 放物運動 自由落下 着地 水平距離"><div class="sh"><span class="n">PATTERN 04</span><div><h3>水平投射</h3><p class="cue">合図：「高さ ○ m から水平に ○ m/s で投げた」</p><p class="gist"><b>縦の自由落下で着地時刻を出し、横の等速に掛ける</b></p><p class="uses">使う原理<a href="#rC">C 横と縦は別々に動く</a></p></div><label class="got"><input type="checkbox" data-id="p04">覚えた</label></div><figure class="dg scene"><p class="kick">図で起きていること</p><div class="stages"><div class="st"><div class="stl"><b>水平投射</b><small>高さ 19.6 m、横に 5 m/s</small></div><svg class="d" viewBox="0 0 220 190" role="img" aria-label="水平投射 高さ 19.6 m、横に 5 m/s"><path class="ax" d="M10 168.8H212"/><path class="ax" d="M34.1 180V8"/><polyline class="ck" points="34.1,27.7 41.2,28.0 48.4,29.1 55.6,30.9 62.7,33.3 69.9,36.5 77.0,40.4 84.2,45.0 91.4,50.3 98.5,56.3 105.7,63.0 112.9,70.4 120.0,78.5 127.2,87.3 134.4,96.8 141.5,107.1 148.7,118.0 155.9,129.6 163.0,142.0 170.2,155.0 177.3,168.8"/><circle cx="34.1" cy="27.7" r="3.5" style="fill:var(--blue)"/><circle cx="62.7" cy="33.3" r="3.5" style="fill:var(--blue)"/><circle cx="91.4" cy="50.3" r="3.5" style="fill:var(--blue)"/><circle cx="120.0" cy="78.5" r="3.5" style="fill:var(--blue)"/><circle cx="148.7" cy="118.0" r="3.5" style="fill:var(--blue)"/><circle cx="177.3" cy="168.8" r="3.5" style="fill:var(--blue)"/><circle cx="24.0" cy="27.7" r="2.5" style="fill:var(--red);opacity:.6"/><circle cx="24.0" cy="33.3" r="2.5" style="fill:var(--red);opacity:.6"/><circle cx="24.0" cy="50.3" r="2.5" style="fill:var(--red);opacity:.6"/><circle cx="24.0" cy="78.5" r="2.5" style="fill:var(--red);opacity:.6"/><circle cx="24.0" cy="118.0" r="2.5" style="fill:var(--red);opacity:.6"/><circle cx="24.0" cy="168.8" r="2.5" style="fill:var(--red);opacity:.6"/><circle cx="177.3" cy="168.8" r="4" style="fill:var(--red)"/><text x="173.3" y="160.8" text-anchor="end" class="r" style="font-size:11px">10 m</text></svg><div class="stc">縦は自由落下と同じ並び</div></div><div class="st"><div class="stl"><b>縦で時間、横で距離</b><small></small></div><div class="sbox">縦：19.6 ＝ ½ × 9.8 × t² → t ＝ 2 s<small>横：5 × 2 ＝ <span class="hl">10 m</span></small></div><div class="stc"></div></div></div><figcaption><p class="why">横に投げても、縦方向は真下に落とすのと同じ速さで落ちる（原理 C）。だから着地までの時間は高さだけで決まり、横の速さには関係ない。その時間に横の速さを掛けると水平距離。</p><p class="snote">左の赤い点は、同じ時刻に真下へ落とした物体の位置です。</p></figcaption></figure><div class="body one"><div class="txt"><h4>解き方の型</h4><ol class="pt"><li>横：等速 v₀、縦：初速 0 の自由落下に分ける</li><li>縦の式 h ＝ ½gt² で着地時刻 t</li><li>横の距離 ＝ v₀t</li><li>着地の速さは √(v₀² ＋ (gt)²)</li></ol><h4 class="eqh">立てる式</h4><div class="eq">x ＝ v₀t、y ＝ ½gt²（下向き正）<small></small></div><p class="trap">着地の時間は横の速さに関係しない。</p></div></div><div class="ex"><h4>例題</h4><details class="pr"><summary><span class="k">例1</span><span>高さ 19.6 m から水平に 5 m/s で投げた。水平距離は。</span></summary><div class="ans"><p><span class="res">10 m</span></p></div></details><h4>確認問題</h4><details class="pr"><summary><span class="k">問</span><span>同じ投げ方で、着地の直前の速さは（√ のまま可）。</span></summary><div class="ans"><p>横 5、縦 19.6　→　<span class="res">√(5² ＋ 19.6²) ≒ 20 m/s</span></p></div></details></div></section><section class="sit" id="p05" data-k="斜方投射 放物運動 最高点 到達距離 45度 v0cosθ v0sinθ"><div class="sh"><span class="n">PATTERN 05</span><div><h3>斜方投射</h3><p class="cue">合図：「角 30° で 19.6 m/s で投げ上げた」「最高点の高さ」「水平到達距離」</p><p class="gist"><b>初速を横と縦に分け、縦で時刻を決め、横に入れる</b></p><p class="uses">使う原理<a href="#rC">C 横と縦は別々に動く</a></p></div><label class="got"><input type="checkbox" data-id="p05">覚えた</label></div><figure class="dg scene"><p class="kick">図で起きていること</p><div class="stages"><div class="st wide"><div class="stl"><b>30° で 19.6 m/s</b><small></small></div><svg class="d" viewBox="0 0 300 150" role="img" aria-label="30° で 19.6 m/s "><path class="ax" d="M10 121.6H292"/><path class="ax" d="M24.9 140V8"/><polyline class="cb" points="24.9,121.6 37.2,108.3 49.5,96.3 61.8,85.8 74.1,76.6 86.4,68.9 98.8,62.6 111.1,57.6 123.4,54.1 135.7,52.0 148.0,51.3 160.3,52.0 172.6,54.1 184.9,57.6 197.2,62.6 209.6,68.9 221.9,76.6 234.2,85.8 246.5,96.3 258.8,108.3 271.1,121.6"/><circle cx="148.0" cy="51.3" r="4" style="fill:var(--red)"/><text x="154.0" y="45.3" text-anchor="start" class="r" style="font-size:11px">最高点 1 s、4.9 m</text><circle cx="271.1" cy="121.6" r="4" style="fill:var(--red)"/><text x="267.1" y="113.6" text-anchor="end" class="r" style="font-size:11px">2 s で約 34 m</text><path class="arR" d="M24.9 121.6L82.9 55.4"/></svg><div class="stc">横 16.97 m/s、縦の初速 9.8 m/s</div></div><div class="st"><div class="stl"><b>分けて解く</b><small></small></div><div class="sbox">縦：0 ＝ 9.8 − 9.8t → 最高点 t ＝ 1 s<br>着地は対称に t ＝ 2 s<small>横：19.6 cos 30° × 2 ＝ 19.6√3 ≒ <span class="hl">34 m</span></small></div><div class="stc"></div></div></div><figcaption><p class="why">初速を横 v₀ cos θ と縦 v₀ sin θ に分ける（原理 C）。縦は投げ上げと同じで、最高点まで 1 秒、戻るまで 2 秒。その 2 秒間、横は等速で進む。最高点でも横の速度は残っていて、0 になるのは縦の速度だけ。</p></figcaption></figure><div class="body one"><div class="txt"><h4>解き方の型</h4><ol class="pt"><li>横 v₀ cos θ（等速）、縦 v₀ sin θ（投げ上げ）に分ける</li><li>最高点：縦の速度 0 → t ＝ v₀ sin θ / g</li><li>同じ高さに戻るのは 2 倍の時刻</li><li>その時刻に横の速度を掛けて距離</li></ol><h4 class="eqh">立てる式</h4><div class="eq">到達距離 R ＝ v₀² sin 2θ / g<small>同じ v₀ なら θ ＝ 45° で最大</small></div><p class="trap">最高点の速度は 0 ではなく v₀ cos θ（横だけ残る）。</p></div></div><div class="ex"><h4>例題</h4><details class="pr"><summary><span class="k">例1</span><span>19.6 m/s、30° で投げた。最高点の高さと水平到達距離は。</span></summary><div class="ans"><p><span class="res">4.9 m、19.6√3 ≒ 34 m</span></p></div></details><h4>確認問題</h4><details class="pr"><summary><span class="k">問</span><span>14 m/s、45° で投げたときの水平到達距離は。</span></summary><div class="ans"><p>14² × 1 / 9.8 ＝ <span class="res">20 m</span></p></div></details></div></section><section class="sit" id="p06" data-k="相対速度 観測者 雨 電車 ベクトル 引き算"><div class="sh"><span class="n">PATTERN 06</span><div><h3>相対速度</h3><p class="cue">合図：「B から見た A の速度」「電車の中から見た雨」</p><p class="gist"><b>見る人の速度を引く。向きがちがえば成分ごとに</b></p><p class="uses">使う原理<a href="#rC">C 横と縦は別々に動く</a></p></div><label class="got"><input type="checkbox" data-id="p06">覚えた</label></div><figure class="dg scene"><p class="kick">図で起きていること</p><div class="stages"><div class="st"><div class="stl"><b>引き算する</b><small>A 東へ 20 m/s、B 東へ 15 m/s</small></div><div class="sbox">B から見た A ＝ A の速度 − B の速度<small>20 − 15 ＝ <span class="hl">東へ 5 m/s</span></small></div><div class="stc"></div></div><div class="st"><div class="stl"><b>成分で引く</b><small>雨：下へ 4 m/s、人：東へ 3 m/s</small></div><svg class="d" viewBox="0 0 200 160" role="img" aria-label="成分で引く 雨：下へ 4 m/s、人：東へ 3 m/s"><path class="ax" d="M10 32.7H192"/><path class="ax" d="M100.0 130V8"/><path class="arB" d="M100.0 32.7L100.0 107.3"/><path class="arA" d="M100.0 107.3L43.9 107.3"/><path class="arR" d="M100.0 32.7L43.9 107.3"/><text x="105.6" y="70.0" text-anchor="start" class="b" style="font-size:11px">雨</text><text x="72.0" y="118.5" text-anchor="middle" class="a" style="font-size:11px">−（人の速度）</text><text x="51.4" y="62.5" text-anchor="start" class="r" style="font-size:11px">5 m/s</text></svg><div class="stc">人から見ると斜め前から降る</div></div></div><figcaption><p class="why">「B から見た A」は、A の速度から B の速度を引いたもの（原理 C の成分の考え）。向きのちがう速度なら成分ごとに引く。雨の例では、下向き 4 と西向き 3 の合成なので 3 : 4 : 5 の直角三角形で 5 m/s。</p></figcaption></figure><div class="body one"><div class="txt"><h4>解き方の型</h4><ol class="pt"><li>正の向き（または x・y 軸）を決める</li><li>「B から見た A」＝ A の速度 − B の速度</li><li>2 次元なら成分ごとに引き、三平方で大きさ</li></ol><h4 class="eqh">立てる式</h4><div class="eq">v<sub>BA</sub> ＝ v<sub>A</sub> − v<sub>B</sub><small>（B から見た A）</small></div><p class="trap">引く順番を逆にすると向きが反対になる。</p></div></div><div class="ex"><h4>例題</h4><details class="pr"><summary><span class="k">例1</span><span>A 東へ 20 m/s、B 東へ 15 m/s。B から見た A は。</span></summary><div class="ans"><p><span class="res">東へ 5 m/s</span></p></div></details><h4>確認問題</h4><details class="pr"><summary><span class="k">問</span><span>雨が真下に 4 m/s、人が東へ 3 m/s で歩く。人から見た雨の速さは。</span></summary><div class="ans"><p>西 3、下 4　→　<span class="res">5 m/s</span></p></div></details></div></section>
+<div class="footer"><p>重力加速度は g ＝ 9.8 m/s² とし、空気抵抗は考えません。グラフは形を見るための概略です。</p><p>「覚えた」の印と表示の明暗は、このブラウザにだけ保存されます。</p></div>
+</main></div>
+<script>
+{
+const P=[
+ ["p01","v-t グラフを読む","傾きと面積"],
+ ["p02","等加速度運動の 3 つの式","使わない量で選ぶ"],
+ ["p03","自由落下・鉛直投げ上げ","a ＝ −g"],
+ ["p04","水平投射","縦で時間、横で距離"],
+ ["p05","斜方投射","v₀cos θ と v₀sin θ"],
+ ["p06","相対速度","相手の速度を引く"]];
+const MINI={
+p01:'<path class="ax" d="M14 74H186M20 80V6"/><path d="M20 74L110 26H170V74Z" class="fb" style="opacity:.35"/><path class="cb" d="M20 74L110 26H170"/>',
+p02:'<text x="20" y="30" style="font-size:12px">v ＝ v₀ ＋ at</text><text x="20" y="52" style="font-size:12px">x ＝ v₀t ＋ ½at²</text><text x="20" y="74" style="font-size:12px">v² − v₀² ＝ 2ax</text>',
+p03:'<path class="ax" d="M20 74H186"/><path class="ck" d="M100 74V10"/><circle cx="100" cy="10" r="4" style="fill:var(--red)"/><path class="arB" d="M120 66V26"/>',
+p04:'<path class="ax" d="M20 74H186M20 80V6"/><path class="ck" d="M20 10Q80 12 150 74"/><circle cx="20" cy="10" r="4" style="fill:var(--blue)"/>',
+p05:'<path class="ax" d="M14 74H186"/><path class="cb" d="M20 74Q100 -20 180 74"/><path class="arR" d="M20 74L60 40"/>',
+p06:'<path class="arB" d="M30 50H150"/><path class="arA" d="M30 70H110"/><text x="160" y="54" class="b" style="font-size:11px">A</text><text x="120" y="74" class="a" style="font-size:11px">B</text>'};
+const map=document.getElementById('map');
+map.innerHTML=P.map(([id,t,g])=>`<a class="tile" href="#${id}" data-id="${id}"><span class="card-top"><span>${id.slice(1)} / PATTERN</span><span></span></span><svg viewBox="0 0 200 84" aria-hidden="true">${MINI[id]}</svg><b>${t}</b><small>${g}</small></a>`).join('');
+document.getElementById('sidelist').innerHTML=P.map(([id,t])=>`<a href="#${id}" data-id="${id}"><span class="num">${id.slice(1)}</span><span>${t}</span></a>`).join('');
+/* menu */
+const mb=document.getElementById('menu'),ov=document.getElementById('ov');
+const setMenu=o=>{document.body.classList.toggle('menu-open',o);mb.setAttribute('aria-expanded',o)};
+mb.addEventListener('click',()=>setMenu(!document.body.classList.contains('menu-open')));
+ov.addEventListener('click',()=>setMenu(false));
+document.getElementById('side').addEventListener('click',e=>{if(e.target.closest('a'))setMenu(false)});
+/* theme */
+const tb=document.getElementById('theme'),root=document.documentElement;
+const label=()=>{tb.textContent=root.dataset.theme==='light'?'暗く':'明るく'};
+tb.addEventListener('click',()=>{root.dataset.theme=root.dataset.theme==='light'?'dark':'light';try{localStorage.setItem('pattern-theme',root.dataset.theme)}catch(e){}label()});
+label();
+/* current in side */
+const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){document.querySelectorAll('#sidelist a').forEach(a=>a.classList.toggle('cur',a.dataset.id===en.target.id))}})},{rootMargin:'-40% 0px -55% 0px'});
+document.querySelectorAll('.sit').forEach(c=>io.observe(c));
+/* 覚えた */
+let got={};try{got=JSON.parse(localStorage.getItem('phys-pat-kin')||'{}')}catch(e){}
+const sync=()=>{document.querySelectorAll('.tile').forEach(a=>{a.classList.toggle('done',!!got[a.dataset.id]);a.querySelector('.card-top span:last-child').textContent=got[a.dataset.id]?'覚えた':''});document.querySelectorAll('#sidelist a').forEach(a=>a.classList.toggle('done',!!got[a.dataset.id]))};
+document.querySelectorAll('.got input').forEach(c=>{c.checked=!!got[c.dataset.id];c.addEventListener('change',()=>{got[c.dataset.id]=c.checked;try{localStorage.setItem('phys-pat-kin',JSON.stringify(got))}catch(e){}sync()})});
+sync();
+/* 合言葉だけ */
+const qb=document.getElementById('quick');
+qb.addEventListener('click',()=>{const on=qb.getAttribute('aria-pressed')!=='true';qb.setAttribute('aria-pressed',on);document.body.classList.toggle('quick',on)});
+/* 検索 */
+const q=document.getElementById('q'),cnt=document.getElementById('cnt'),cards=[...document.querySelectorAll('.sit')];
+q.addEventListener('input',()=>{const w=q.value.trim().toLowerCase();let n=0;
+ cards.forEach(c=>{const hit=!w||(c.dataset.k+' '+c.textContent).toLowerCase().includes(w);c.classList.toggle('hide',!hit);
+  const tile=map.querySelector(`[data-id="${c.id}"]`);if(tile)tile.classList.toggle('hide',!hit);if(hit)n++});
+ cnt.textContent=w?`「${q.value.trim()}」に当てはまるパターン：${n}`:''});
+}
+
+</script>
+</body>
+</html>
