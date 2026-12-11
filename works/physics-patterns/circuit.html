@@ -311,7 +311,7 @@ q.addEventListener('input',()=>{const w=q.value.trim().toLowerCase();let n=0;
 }
 
 
-{/* ミスだけ */const tb=document.getElementById('traps'),qb2=document.getElementById('quick');const set=(b,cls,on)=>{b.setAttribute('aria-pressed',on);document.body.classList.toggle(cls,on)};tb.addEventListener('click',()=>{const on=tb.getAttribute('aria-pressed')!=='true';set(tb,'traps',on);if(on)set(qb2,'quick',false)});qb2.addEventListener('click',()=>{if(qb2.getAttribute('aria-pressed')==='true')set(tb,'traps',false)})}
+{/* ミスだけ */const tb=document.getElementById('traps'),qb2=document.getElementById('quick');const set=(b,cls,on)=>{b.setAttribute('aria-pressed',on);document.body.classList.toggle(cls,on)};tb.addEventListener('click',()=>{const on=tb.getAttribute('aria-pressed')!=='true';set(tb,'traps',on);if(on)set(qb2,'quick',false)});qb2.addEventListener('click',()=>{if(qb2.getAttribute('aria-pressed')==='true')set(tb,'traps',false)});try{if(new URLSearchParams(location.search).get('view')==='traps')tb.click()}catch(e){}}
 </script>
 </body>
 </html>
