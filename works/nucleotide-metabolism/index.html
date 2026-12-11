@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nucleotide Metabolism Lab R021</title><style>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nucleotide Metabolism Lab R022</title><style>
 :root{color-scheme:dark;--bg:#0f172a;--ink:#f8fafc;--mut:#94a3b8;--card:#1e293b;--line:#334155;--acc:#38bdf8;--n:#8ac5ff;--o:#ff9696;--p:#fbbf24}*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,sans-serif}main{max-width:1120px;margin:auto;padding:12px}h1{font-size:22px;margin:0}h2{font-size:16px;margin:0 0 8px}h3{font-size:14px;margin:0 0 6px}small{font-size:12px;color:var(--mut)}a{color:var(--acc)}nav{display:flex;gap:6px;position:sticky;top:0;background:var(--bg);padding:8px 0;z-index:2;overflow-x:auto;scrollbar-width:thin}button{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:6px;cursor:pointer}nav button{white-space:nowrap;flex:1 0 auto;min-width:86px;font-size:14px}button[aria-pressed=true]{border-color:var(--acc);background:#0c2a42}button:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:10px 0}.panel h2{font-size:17px;line-height:1.4}.panel p{margin:6px 0 10px}.grid,.three,.five{display:grid;gap:6px;grid-template-columns:repeat(2,minmax(0,1fr))}.three{grid-template-columns:repeat(3,minmax(0,1fr))}.five{grid-template-columns:repeat(5,minmax(0,1fr))}.mol{width:100%;background:#111d30;display:block;text-align:center;padding:5px}.mol svg{display:block;width:100%;height:140px;max-width:230px;margin:auto}.mol.nt svg{height:165px;max-width:380px}.mol b,.mol small{display:block}.mol b{font-size:13px}.node{background:#111d30;padding:8px;text-align:center;border:1px solid var(--line);border-radius:8px;font-weight:600}.arrow{text-align:center;font-size:21px;line-height:1.2;padding:4px;color:var(--mut)}.arrow small{display:block}.detail{border-left:3px solid var(--acc);background:#13263b;padding:9px 12px;border-radius:6px;min-height:50px;margin:7px 0;position:sticky;bottom:0;z-index:3}.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px}details{margin-top:8px}summary{color:var(--acc);cursor:pointer;min-height:40px;padding:8px 0}svg line{stroke:var(--ink);stroke-width:1.9;stroke-linecap:round}svg text{fill:var(--ink);font:600 13px Arial;dominant-baseline:middle;text-anchor:middle;stroke:#111d30;stroke-width:3px;paint-order:stroke}svg .N{fill:var(--n)}svg .O{fill:var(--o)}svg .P{fill:var(--p)}[hidden]{display:none!important}footer{font-size:12px;color:var(--mut);padding:10px 0}@media(max-width:600px){main{padding:8px}.panel{padding:7px}.five{grid-template-columns:repeat(2,minmax(0,1fr))}.three{grid-template-columns:1fr}.mol svg{height:130px}.mol.nt svg{height:145px}.mol b{font-size:13px}nav button{font-size:13px}.detail{font-size:12px}}
 
 .salvage-lead{font-size:15px;line-height:1.65;color:#dbeafe}
@@ -525,7 +525,64 @@
 .quick-box .mol{margin-top:5px}.quick-box .mol svg{height:75px}.quick-connector{text-align:center;color:#a8c4df;font-size:23px}
 .quick-open{display:flex;flex-wrap:wrap;gap:5px}.quick-open button{min-height:36px;font-size:12px;padding:5px 8px}.quick-legacy>summary,.overview-start>summary{font-weight:650;padding:8px}
 @media(max-width:650px){.quick-route{padding:8px}.quick-flow{grid-template-columns:1fr;gap:4px}.quick-stack{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}.quick-connector{transform:rotate(90deg);height:24px}.quick-center .mol{max-width:240px}.quick-center .mol svg{height:110px}.quick-box{font-size:12px;padding:6px}.quick-box .mol svg{height:68px}}
-</style></head><body><main><a href="../biochemistry-atlas/" style="font-size:12px;display:inline-flex;min-height:44px;align-items:center">← Biochemistry Atlas</a><h1>ヌクレオチド代謝</h1><small>BIOCHEMISTRY ATLAS / R021 · 塩基別に代謝を追う（医学的独立検証前）</small><div class="legend"><span style="color:var(--n)">N 窒素</span><span style="color:var(--o)">O 酸素</span><span style="color:var(--p)">P リン酸</span><span>構造をタップ</span></div><nav aria-label="学習段階"><button data-tab="overview" aria-pressed="true">① 全体像</button><button data-tab="base" aria-pressed="false">② 構造</button><button data-tab="build" aria-pressed="false">③ 合成</button><button data-tab="salvage" aria-pressed="false">④ 再利用</button><button data-tab="break" aria-pressed="false">⑤ 分解</button><button data-tab="dna" aria-pressed="false">⑥ DNA</button><button data-tab="clinical" aria-pressed="false">⑦ 疾患</button></nav>
+
+/* R022: compact synthesis maps; keep clickable structure formulas and all reaction text. */
+#build .panel{padding:10px;margin:7px 0}
+#build .build-lead{margin:4px 0 7px;line-height:1.5}
+#build .build-common-prpp{grid-template-columns:minmax(0,1fr) 190px;gap:6px;padding:5px 8px}
+#build #prpp{width:100%;max-width:190px!important}
+#build .mol{padding:2px 4px;min-height:44px}
+#build .mol svg,#build .mol.nt svg{height:80px;max-width:175px}
+#build .mol b{font-size:12px;line-height:1.3}
+#build .build-summary-grid{grid-template-columns:1fr;gap:6px;margin-top:6px}
+#build .build-summary-card{padding:6px 8px}
+#build .build-summary-card h3{display:inline;font-size:14px}
+#build .build-summary-card>p{display:inline;margin-left:8px;font-size:12px}
+#build .build-track-scroll{overflow-x:auto;scrollbar-width:thin;margin-top:4px}
+#build .build-track{display:grid;align-items:center;gap:4px;min-width:510px}
+#build .purine-track{grid-template-columns:minmax(65px,.65fr) 55px minmax(110px,1fr) 48px minmax(220px,2fr)}
+#build .pyrimidine-track{grid-template-columns:minmax(120px,1fr) 68px minmax(100px,1fr) 76px minmax(110px,1fr)}
+#build .build-track .arrow{padding:0;font-size:19px}
+#build .build-track .arrow small{font-size:10px;line-height:1.25}
+#build .build-track .node{padding:5px;font-size:12px}
+#build #ampgmp{gap:4px}
+#build .build-steps-grid{gap:4px;margin:6px 0}
+#build .build-step{grid-template-columns:20px minmax(0,1.1fr) minmax(0,1fr);gap:3px 5px;padding:5px 6px;align-items:start;border-radius:5px}
+#build .build-step-number{grid-row:1;width:19px;height:19px;font-size:10px}
+#build .build-step-main{gap:1px}
+#build .build-step-main strong{font-size:12px;line-height:1.35}
+#build .build-step-main small{font-size:10px;line-height:1.3}
+#build .build-step-detail{grid-column:3;gap:1px;border-top:0;border-left:1px solid var(--line);padding:0 0 0 5px}
+#build .build-step-detail b{font-size:11px;line-height:1.35}
+#build .build-step-detail span{font-size:10px;line-height:1.35}
+#build .build-note,#build .build-branch-card,#build .build-pyrimidine-end{padding:6px 8px;margin-top:6px}
+#build .build-branch-grid{gap:5px;margin-top:6px}
+#build .build-branch-card p{margin:3px 0 0}
+.synthesis-compact.overview-grid{grid-template-columns:1fr;gap:6px}
+.synthesis-compact .overview-route{padding:8px}
+.synthesis-compact .overview-track{gap:4px;padding:4px 2px 6px}
+.synthesis-compact .overview-node{flex-basis:100px;min-height:88px;padding:2px}
+.synthesis-compact .overview-node .mol{min-height:76px;padding:1px}
+.synthesis-compact .overview-node .mol svg,.synthesis-compact .overview-node .mol.nt svg{height:65px;max-width:100px}
+.synthesis-compact .overview-node .mol b{font-size:11px;line-height:1.2}
+.synthesis-compact .overview-arrow{flex-basis:70px;padding:1px}
+.synthesis-compact .overview-arrow small,.synthesis-compact .overview-arrow em{font-size:10px}
+.synthesis-compact .overview-step,.synthesis-compact .overview-metabolite{flex-basis:110px;padding:5px;gap:3px}
+.synthesis-compact .overview-branch-grid{gap:5px}
+.synthesis-compact .overview-branch{grid-template-columns:minmax(0,1fr) 100px;padding:5px;gap:4px}
+.synthesis-compact .overview-branch .overview-node{min-height:88px}
+.synthesis-compact .overview-branch .overview-node .mol{min-height:76px}
+@media(max-width:700px){
+ #build .panel{padding:7px}
+ #build .build-common-prpp{grid-template-columns:minmax(0,1fr) 145px}
+ #build .mol svg,#build .mol.nt svg{height:72px}
+ #build .build-steps-grid{grid-template-columns:1fr}
+ #build .build-step{grid-template-columns:20px minmax(0,1fr) minmax(0,.9fr)}
+ #build .build-step-main small,#build .build-step-detail span{font-size:11px}
+ .synthesis-compact .overview-branch-grid{grid-template-columns:1fr}
+}
+
+</style></head><body><main><a href="../biochemistry-atlas/" style="font-size:12px;display:inline-flex;min-height:44px;align-items:center">← Biochemistry Atlas</a><h1>ヌクレオチド代謝</h1><small>BIOCHEMISTRY ATLAS / R022 · 合成経路のコンパクト表示（医学的独立検証前）</small><div class="legend"><span style="color:var(--n)">N 窒素</span><span style="color:var(--o)">O 酸素</span><span style="color:var(--p)">P リン酸</span><span>構造をタップ</span></div><nav aria-label="学習段階"><button data-tab="overview" aria-pressed="true">① 全体像</button><button data-tab="base" aria-pressed="false">② 構造</button><button data-tab="build" aria-pressed="false">③ 合成</button><button data-tab="salvage" aria-pressed="false">④ 再利用</button><button data-tab="break" aria-pressed="false">⑤ 分解</button><button data-tab="dna" aria-pressed="false">⑥ DNA</button><button data-tab="clinical" aria-pressed="false">⑦ 疾患</button></nav>
 
 <section id="overview">
 <div class="quick-route" id="quickRoute"><h2>1つの塩基から、代謝全体を追う</h2><p>塩基を選択 → 左から右へ（スマホでは上から下へ）。構造式はタップで説明。</p><div class="quick-tabs" id="quickTabs" role="group" aria-label="塩基の選択"></div><div id="quickFlow" aria-live="polite"></div><div class="quick-open"><button data-quick-open="base">構造の違い</button><button data-quick-open="build">合成の詳細</button><button data-quick-open="salvage">回収の詳細</button><button data-quick-open="clinical">疾患・薬剤</button></div></div>
@@ -600,8 +657,8 @@
     <p class="build-lead">どちらも最終的にヌクレオチドを作りますが、環を作る順番が異なります。プリンはPRPPの上に環を組み立て、ピリミジンは環を先に作ってからPRPP由来の糖を付けます。</p>
     <div class="build-common-prpp"><div><strong>共通材料</strong><span>リボース5-リン酸 → PRPP</span></div><div id="prpp" style="max-width:300px;margin:auto"></div></div>
     <div class="build-summary-grid">
-      <div class="build-summary-card"><h3>プリン</h3><p>糖の上に環を組み立てる</p><div class="node">PRPP</div><div class="arrow">↓<small>10反応</small></div><div id="imp"></div><div class="arrow">↙　↘</div><div class="grid" id="ampgmp"></div></div>
-      <div class="build-summary-card"><h3>ピリミジン</h3><p>環を先に作り、最後に糖を付ける</p><div class="node">グルタミン・HCO₃⁻・アスパラギン酸</div><div class="arrow">↓<small>環を形成 → オロト酸</small></div><div id="oro"></div><div class="arrow">↓<small>＋ PRPP → OMP → UMP</small></div><div id="ump"></div></div>
+      <div class="build-summary-card"><h3>プリン</h3><p>糖の上に環を組み立てる</p><div class="build-track-scroll" tabindex="0" aria-label="プリン合成の経路"><div class="build-track purine-track"><div class="node">PRPP</div><div class="arrow">→<small>10反応</small></div><div id="imp"></div><div class="arrow">→<small>分岐</small></div><div class="grid" id="ampgmp"></div></div></div></div>
+      <div class="build-summary-card"><h3>ピリミジン</h3><p>環を先に作り、最後に糖を付ける</p><div class="build-track-scroll" tabindex="0" aria-label="ピリミジン合成の経路"><div class="build-track pyrimidine-track"><div class="node">グルタミン・HCO₃⁻・アスパラギン酸</div><div class="arrow">→<small>環を形成</small></div><div id="oro"></div><div class="arrow">→<small>＋ PRPP<br>OMP経由</small></div><div id="ump"></div></div></div></div>
     </div>
   </div>
   <div class="panel">
@@ -1244,7 +1301,7 @@ function renderOverview(){
       overviewNode('prpp','prps1')
     ])+
     '<p class="overview-note">PRPPは活性化リボース。プリン新規合成では環を糖の上に組み立て、プリン塩基のサルベージでは既存の環にリボースリン酸を渡す。ピリミジン新規合成では、先に作った環へPRPP由来の糖を付ける。</p></article>'+
-    '<div class="overview-grid">'+
+    '<div class="overview-grid synthesis-compact">'+
       '<article class="overview-route"><h3>① プリン新規合成｜環を糖の上に作る</h3><p class="overview-note">PRPPにグルタミン・グリシン・アスパラギン酸・CO₂・N¹⁰-formyl-THF由来の一炭素単位を順次加え、IMPを作る。</p>'+
         overviewFlow([overviewNode('prpp','adsl mtx'),overviewArrow('環を順次組み立てる','多段階反応','adsl mtx'),overviewNode('imp','adsl')])+
         '<div class="overview-step" data-focus="adsl"><strong>ADSLの2つの反応</strong><small>SAICAR → AICAR ／ アデニロコハク酸 → AMP</small></div>'+
