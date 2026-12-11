@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#09090b">
+<title>高校化学 パターン図鑑 物質量と濃度</title>
+<meta name="claude:search" content="高校化学の「物質量と濃度」を、mol は粒の数という根本原理と問題文の合図から6つのパターンに分けた図鑑。物質量の変換、濃度の換算、希釈、反応の量、過不足、溶解度。">
+<style>
+:root{--serif-ja:"Hiragino Mincho ProN","Hiragino Mincho Pro","Yu Mincho","YuMincho","Noto Serif CJK JP","Noto Serif JP",serif;--serif-en:"Baskerville","Times New Roman","Georgia",serif;--sans:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic UI","Yu Gothic","Noto Sans CJK JP",Meiryo,sans-serif;--mono:ui-monospace,SFMono-Regular,Consolas,monospace;--top:64px;--rail:258px;
+color-scheme:dark;--bg:#09090a;--surface:#121213;--raised:#19191c;--line:#303032;--ink:#f4f2ed;--sub:#c8c6c2;--mute:#a6a4a0;--gold:#c2aa86;--figbg:#0e0e12;
+--red:#ec8a80;--blue:#8fbbe3;--grn:#7fd1a4;--amb:#e6b06a;--rs:#2a1b1b;--bs:#16212d;--hl:#4a4224;--soft:#161618;--card:#121213}
+:root[data-theme=light]{color-scheme:light;--bg:#f6f4ef;--surface:#ffffff;--raised:#efece5;--line:#d9d5cc;--ink:#17161a;--sub:#45434a;--mute:#6c6a70;--gold:#8a6d3b;--figbg:#fbfaf7;
+--red:#b4261e;--blue:#1d5a94;--grn:#1e7a4f;--amb:#9a5a00;--rs:#fbecea;--bs:#e8f0f8;--hl:#fff0a6;--soft:#f6f4ef;--card:#ffffff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.85 var(--sans);letter-spacing:.015em;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3,h4{margin:0;line-height:1.4}
+sub,sup{font-size:.7em;line-height:0}
+i.v{font-family:var(--serif-en);font-size:1.08em}
+button,input{font:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+/* top */
+header.top{height:var(--top);position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:14px;padding:0 22px;background:color-mix(in srgb,var(--bg) 94%,transparent);border-bottom:1px solid var(--line);backdrop-filter:blur(16px)}
+.brand{display:flex;align-items:center;gap:11px;font:600 16px var(--serif-en);letter-spacing:.08em;white-space:nowrap;text-decoration:none}
+.logo{width:29px;height:29px;border:1px solid var(--ink);display:grid;place-items:center;font:400 19px var(--serif-en);border-radius:2px}
+.brand small{font:500 10px var(--sans);letter-spacing:.14em;color:var(--mute)}
+.tbtn{min-height:40px;background:var(--surface);border:1px solid var(--line);border-radius:8px;color:var(--sub);padding:6px 12px;font-size:13px;cursor:pointer;white-space:nowrap}
+.tbtn:hover{border-color:var(--mute);color:var(--ink)}
+.tbtn[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#menu{display:none}
+.tools{margin-left:auto;display:flex;gap:8px;align-items:center}
+#q{min-height:40px;width:min(36vw,240px);background:var(--surface);border:1px solid var(--line);border-radius:8px;color:var(--ink);padding:6px 12px;font-size:16px}
+/* layout */
+.layout{max-width:1510px;margin:auto;display:grid;grid-template-columns:var(--rail) minmax(0,1fr)}
+.side{position:sticky;top:var(--top);height:calc(100dvh - var(--top));overflow-y:auto;border-right:1px solid var(--line);padding:22px 14px 40px}
+.side .grp{font:700 10px var(--sans);color:var(--mute);letter-spacing:.15em;margin:20px 10px 6px}
+.side a{display:flex;gap:12px;align-items:baseline;font-size:13px;line-height:1.5;padding:10px;color:var(--sub);border-radius:6px;text-decoration:none}
+.side a:hover,.side a.cur{background:var(--raised);color:var(--ink)}
+.side a.cur{box-shadow:inset 2px 0 var(--ink)}
+.side a.done .num::after{content:" ✓";color:var(--grn)}
+.side a small{display:block;color:var(--mute);font-size:11px}
+.num{font:11px var(--mono);color:var(--mute);flex:none}
+.overlay{display:none}
+.main{min-width:0;max-width:1160px;padding:48px clamp(20px,4.5vw,64px) 90px}
+/* hero */
+.crumbs{display:flex;gap:9px;font-size:12px;color:var(--mute);margin-bottom:22px}
+.eyebrow{font:600 11px var(--mono);letter-spacing:.18em;color:var(--mute);margin-bottom:14px}
+.hero{border-bottom:1px solid var(--line);padding:6px 0 30px}
+.hero h1{font:400 clamp(52px,7vw,90px)/.98 var(--serif-en);letter-spacing:-.05em}
+.hero .jp{font:600 22px/1.5 var(--serif-ja);letter-spacing:.08em;margin:20px 0 10px}
+.hero p{font-size:14px;color:var(--sub);max-width:640px;margin:0}
+.stats{display:flex;gap:24px;margin:20px 0 0;color:var(--mute);font-size:12px}
+.stats b{color:var(--ink);font:600 20px var(--mono);margin-right:7px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 20px;margin:14px 0 0;font-size:13px;color:var(--mute)}
+.legend span::before{content:"";display:inline-block;width:22px;height:3px;vertical-align:middle;margin-right:6px;background:currentColor}
+.legend .lr{color:var(--red)}.legend .lb{color:var(--blue)}
+.group-head{display:flex;justify-content:space-between;align-items:baseline;margin:38px 0 12px}
+.group-head h2{font:600 22px/1.5 var(--serif-ja);letter-spacing:.045em}
+.group-head span{font:11px var(--mono);color:var(--mute)}
+.map{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.tile{display:flex;flex-direction:column;text-decoration:none;background:var(--surface);border:1px solid var(--line);border-radius:5px;padding:14px 16px;transition:border-color .15s,background .15s}
+.tile:hover{border-color:var(--mute);background:var(--raised)}
+.tile svg{display:block;width:100%;height:auto;margin:8px 0 10px}
+.tile .card-top{display:flex;justify-content:space-between;font:11px var(--mono);color:var(--mute);letter-spacing:.04em}
+.tile.done .card-top span:last-child{color:var(--grn)}
+.tile b{font:600 17px/1.5 var(--serif-ja);letter-spacing:.04em}
+.tile small{font-size:12px;color:var(--sub);margin-top:4px}
+.finder{margin-top:12px;border:1px solid var(--line);border-radius:5px;background:var(--surface);padding:6px 18px}
+.cuelist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 22px;margin:0;padding:0;list-style:none}
+.cuelist li{display:flex;gap:10px;align-items:baseline;border-bottom:1px solid var(--line);padding:10px 2px;font-size:14px}
+.cuelist li:nth-last-child(-n+1){border-bottom:0}
+.cuelist q{flex:1;color:var(--sub)}
+.cuelist q::before,.cuelist q::after{content:""}
+.cuelist a{flex:none;font:12px var(--mono);color:var(--gold);text-decoration:none;min-height:32px;display:inline-flex;align-items:center}
+.cuelist a:hover{text-decoration:underline}
+.cnt{margin:10px 0 0;font-size:13px;color:var(--mute)}.cnt:empty{margin:0}
+/* sections */
+.sechead{margin:44px 0 6px;padding-top:12px;border-top:1px solid var(--line)}
+.sechead h2{font:600 clamp(26px,4vw,40px)/1.45 var(--serif-ja);letter-spacing:.045em}
+.sechead p{margin:8px 0 0;color:var(--sub);font-size:15px}
+.sit{background:var(--surface);border:1px solid var(--line);border-radius:5px;margin:14px 0;padding:26px 28px;scroll-margin-top:80px}
+.sh{display:flex;gap:14px;align-items:flex-start;padding-bottom:16px;border-bottom:1px solid var(--line);margin-bottom:20px}
+.sh .n{flex:none;font:12px var(--mono);color:var(--mute);padding-top:9px}
+.sh>div{flex:1}
+.sh h3{font:600 24px/1.55 var(--serif-ja);letter-spacing:.025em}
+.cue{margin:6px 0 0;color:var(--sub);font-size:14px}
+.gist{margin:10px 0 0;border-left:2px solid var(--ink);padding:2px 0 2px 13px;font:600 17px/1.8 var(--serif-ja)}
+.gist b{font-weight:600}
+.gist::before{content:"合言葉";display:block;font:700 10px var(--sans);letter-spacing:.1em;color:var(--gold)}
+.got{flex:none;display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mute);min-height:40px;cursor:pointer;border:1px solid var(--line);border-radius:6px;padding:0 11px}
+.got input{width:18px;height:18px;accent-color:var(--grn)}
+.got:has(input:checked){color:var(--grn);border-color:var(--grn)}
+.body{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(18px,3vw,34px);align-items:start}
+.dg{margin:0;padding:14px 14px 10px;border:1px solid var(--line);border-radius:8px;background:var(--figbg)}
+.dg figcaption{font-size:12px;line-height:1.75;color:var(--sub);margin-top:8px}
+svg.d{display:block;width:100%;height:auto}
+svg text{font-family:var(--sans);font-size:13px;fill:var(--ink)}
+svg .r{fill:var(--red)}svg .b{fill:var(--blue)}svg .m{fill:var(--mute)}svg .g{fill:var(--grn)}svg .a{fill:var(--amb)}
+svg .big{font-size:16px;font-weight:700}
+svg .ln{stroke:var(--ink);stroke-width:1.6;fill:none}
+svg .ax{stroke:var(--mute);stroke-width:1.2;fill:none}
+svg .aux{stroke:var(--mute);stroke-width:1.3;stroke-dasharray:5 4;fill:none}
+svg .cr{stroke:var(--red);stroke-width:2.6;fill:none}
+svg .cb{stroke:var(--blue);stroke-width:2.6;fill:none}
+svg .ck{stroke:var(--ink);stroke-width:2.6;fill:none}
+svg .arR{stroke:var(--red);stroke-width:2.2;fill:none;marker-end:url(#mR)}
+svg .arB{stroke:var(--blue);stroke-width:2.2;fill:none;marker-end:url(#mB)}
+svg .arK{stroke:var(--ink);stroke-width:1.6;fill:none;marker-end:url(#mK)}
+svg .fr{fill:var(--rs);stroke:var(--red);stroke-width:1.5}
+svg .fb{fill:var(--bs);stroke:var(--blue);stroke-width:1.5}
+svg .fh{fill:var(--hl);stroke:none}
+svg .fk{fill:var(--raised);stroke:var(--line);stroke-width:1.4}
+svg .band-p{fill:color-mix(in srgb,#d6338a 20%,transparent)}
+svg .band-o{fill:color-mix(in srgb,var(--amb) 24%,transparent)}
+.txt h4{display:flex;align-items:baseline;gap:9px;margin:0 0 8px;font:700 12px var(--sans);letter-spacing:.06em;color:var(--ink)}
+.txt h4::before{content:"";width:14px;height:1px;background:var(--gold);align-self:center}
+.txt h4:not(:first-child){margin-top:20px}
+.pt{padding-left:1.4em;margin:0;font:15px/1.95 var(--serif-ja);letter-spacing:.02em}
+.pt li{margin:3px 0}
+.pt b{font-weight:700;text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:4px}
+.eq{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:10px 14px;font:600 16px/1.8 var(--serif-ja)}
+.eq small{display:block;color:var(--mute);font:400 12px/1.7 var(--sans);margin-top:4px}
+.why{margin:0;font:15px/2 var(--serif-ja);letter-spacing:.03em;color:var(--ink)}
+.trap{margin:18px 0 0;padding:12px 0 0;border-top:1px solid var(--mute);font-size:13px;line-height:1.85;color:var(--sub)}
+.trap::before{content:"ひっかけ注意";display:block;font:700 12px var(--sans);letter-spacing:.06em;color:var(--red);margin-bottom:4px}
+table{border-collapse:collapse;width:100%;font-size:13px;margin:10px 0 0;border:1px solid var(--line)}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line);border-right:1px solid var(--line)}
+th{background:var(--raised);font-weight:700}
+td:last-child,th:last-child{border-right:0}
+.ex{margin-top:22px;border-top:1px solid var(--line);padding-top:16px}
+.ex h4{display:flex;align-items:baseline;gap:9px;margin:14px 0 6px;font:700 12px var(--sans);letter-spacing:.06em}
+.ex h4:first-child{margin-top:0}
+.ex h4::before{content:"";width:14px;height:1px;background:var(--gold);align-self:center}
+.pr{background:var(--raised);border:1px solid var(--line);border-radius:7px;margin:8px 0}
+.pr>summary{display:flex;gap:12px;align-items:baseline;padding:11px 14px;min-height:44px;cursor:pointer;font-size:14px;line-height:1.75;list-style:none}
+.pr>summary::-webkit-details-marker{display:none}
+.pr>summary::after{content:"答え";margin-left:auto;flex:none;font:11px var(--mono);color:var(--gold);border:1px solid var(--line);border-radius:4px;padding:1px 7px}
+.pr[open]>summary::after{content:"閉じる"}
+.pr .k{flex:none;font:11px var(--mono);color:var(--mute)}
+.ans{padding:4px 16px 12px;border-top:1px solid var(--line);font:14px/1.95 var(--serif-ja)}
+.ans p{margin:.5em 0}
+.res{background:var(--hl);color:var(--ink);padding:0 6px;border-radius:3px;font-weight:700;white-space:nowrap}
+.hide{display:none!important}
+.lead{font-size:14px;color:var(--sub);max-width:680px;margin:10px 0 0}
+.chipkey{display:flex;flex-wrap:wrap;gap:6px 16px;margin:12px 0 0;font-size:12px;color:var(--mute)}
+.chipkey span{display:inline-flex;align-items:center;gap:6px}
+.roots{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:14px}
+.root{background:var(--surface);border:1px solid var(--line);border-radius:5px;padding:18px 18px 14px;scroll-margin-top:80px;display:flex;flex-direction:column}
+.root .rh{display:flex;align-items:baseline;gap:12px}
+.root .L{font:400 40px/1 var(--serif-en);color:var(--gold)}
+.root h3{font:600 18px/1.5 var(--serif-ja);letter-spacing:.03em}
+.root .rg{margin:10px 0;border-left:2px solid var(--ink);padding:2px 0 2px 12px;font:600 15px/1.8 var(--serif-ja)}
+.root svg{margin:4px 0 8px;background:var(--figbg);border:1px solid var(--line);border-radius:6px;padding:8px}
+.root p{margin:0;font:14px/1.95 var(--serif-ja);color:var(--ink)}
+.root .ru{margin-top:auto;padding-top:10px;font:12px var(--sans);color:var(--mute)}
+.ru a,.uses a{font:12px var(--mono);color:var(--gold);text-decoration:none;border:1px solid var(--line);border-radius:4px;padding:1px 7px;margin-left:4px;display:inline-block;min-height:24px}
+.uses{margin:10px 0 0;font-size:12px;color:var(--mute)}
+.scene{margin:0 0 22px;padding:14px 16px 12px}
+.scene .kick{margin:0 0 10px;font:700 11px var(--sans);letter-spacing:.1em;color:var(--gold)}
+.stages{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px 22px}
+.st{position:relative;text-align:center}
+.st svg{max-width:230px;margin:0 auto}
+.stl{line-height:1.45;margin-bottom:4px}
+.stl b{display:block;font:600 14px var(--serif-ja)}
+.stl small{display:block;font-size:12px;color:var(--mute);min-height:1.45em}
+.stc{font-size:12px;color:var(--sub);margin-top:2px}
+@media(min-width:760px){.st:not(:last-child)::after{content:"→";position:absolute;right:-17px;top:52%;color:var(--mute);font-size:14px}}
+.scene figcaption{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.scene .snote{margin:8px 0 0;font-size:12px;color:var(--mute)}
+svg .fs{fill:none;stroke:var(--mute);stroke-width:1.2;stroke-dasharray:3 3}
+svg .fx{fill:var(--figbg);stroke:var(--gold);stroke-width:1.4}
+svg .gd{fill:var(--gold)}
+svg .bk{fill:none;stroke:var(--sub);stroke-width:2;stroke-linejoin:round}
+svg .lq{fill:color-mix(in srgb,var(--blue) 9%,transparent)}
+svg .tk{font-size:12.5px;font-weight:600}
+body.quick .scene,body.quick .roots .root>p:not(.rg),body.quick .root svg{display:none}
+
+body.quick .body .dg,body.quick .why,body.quick .trap,body.quick .ex,body.quick .eqh,body.quick .eq,body.quick .whyh,body.quick table{display:none}
+body.quick .body{grid-template-columns:minmax(0,1fr)}
+.footer{border-top:1px solid var(--line);margin-top:45px;padding-top:20px;font-size:12px;color:var(--mute)}
+.footer p{max-width:60em}
+.nav-bottom{display:flex;justify-content:space-between;gap:12px;margin-top:30px}
+.nav-bottom a{padding:10px 14px;border:1px solid var(--line);border-radius:7px;font-size:13px;text-decoration:none}
+@media(max-width:1000px){.body{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:850px){:root{--top:58px}.layout{display:block}.main{padding:26px 16px 60px}
+.side{position:fixed;z-index:15;top:var(--top);left:0;width:min(320px,86vw);height:calc(100dvh - var(--top));background:var(--bg);transform:translateX(-105%);transition:transform .2s}
+.menu-open .side{transform:none}.menu-open .overlay{display:block;position:fixed;inset:var(--top) 0 0;background:#0009;z-index:14}
+#menu{display:inline-block}header.top{padding:0 12px;gap:8px}.brand small{display:none}
+.sit{padding:18px 15px}.sh{flex-wrap:wrap}.sh h3{font-size:20px}.got{margin-left:auto}
+.cuelist{grid-template-columns:minmax(0,1fr)}.cuelist li:nth-last-child(-n+1){border-bottom:0}
+.hero h1{font-size:clamp(46px,12vw,64px)}.hero .jp{font-size:18px}}
+@media(max-width:560px){.brand{font-size:13px}.brand .tx{display:none}#q{width:min(40vw,150px)}.map{grid-template-columns:repeat(2,minmax(0,1fr))}.tile{padding:10px}.tile small{display:none}.tile b{font-size:14px}}
+@media print{:root{--bg:#fff;--surface:#fff;--ink:#111}header.top,.side,.map,.finder,.got,.overlay{display:none!important}.layout{display:block}.sit{break-inside:avoid}}
+
+svg .fe{fill:color-mix(in srgb,var(--amb) 16%,var(--figbg));stroke:var(--amb);stroke-width:1.5}
+svg .pl{fill:var(--raised);stroke:var(--sub);stroke-width:1.4}
+svg .dep{fill:#b87333;stroke:none}
+svg .arA{stroke:var(--amb);stroke-width:2.2;fill:none;marker-end:url(#mA)}
+.sbox{border:1px solid var(--line);border-radius:6px;background:var(--bg);padding:12px 10px;font:600 15px/1.9 var(--serif-ja);min-height:96px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:2px}
+.sbox small{font:400 12px/1.6 var(--sans);color:var(--mute)}
+.sbox .hl{background:var(--hl);border-radius:3px;padding:0 3px}
+.body.one{grid-template-columns:minmax(0,1fr)}
+.halfs td{font-family:var(--serif-ja)}
+.st.wide svg{max-width:560px}
+svg .wire{stroke:var(--sub);stroke-width:1.8;fill:none}
+svg .bat{stroke:var(--ink);stroke-width:2.4}
+</style>
+<script>try{var t=localStorage.getItem("pattern-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<marker id="mR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--red)"/></marker>
+<marker id="mB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--blue)"/></marker>
+<marker id="mK" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--ink)"/></marker>
+<marker id="mA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--amb)"/></marker>
+</defs></svg>
+<header class="top"><button class="tbtn" id="menu" type="button" aria-controls="side" aria-expanded="false" aria-label="パターンの目次">☰</button><a class="brand" href="#top"><span class="logo">C</span><span class="tx">CHEMISTRY</span> <small>PATTERNS / 物質量と濃度</small></a>
+<div class="tools"><input id="q" type="search" placeholder="言葉で探す" aria-label="パターンを言葉で探す"><button id="quick" class="tbtn" type="button" aria-pressed="false">合言葉だけ</button><button id="theme" class="tbtn" type="button" aria-label="明るい表示と暗い表示を切り替える">明るく</button></div></header>
+<div class="overlay" id="ov"></div>
+<div class="layout">
+<nav class="side" id="side" aria-label="パターンの目次"><a href="#top">INDEX / パターン一覧</a><div class="grp">根本原理</div><a href="#rA"><span class="num">A</span><span>mol は粒の数のまとまり</span></a><a href="#rB"><span class="num">B</span><span>単位は道をたどって変える</span></a><a href="#rC"><span class="num">C</span><span>係数は粒の数の比</span></a><div class="grp">パターン</div><div id="sidelist"></div><div class="grp">ほかの資料</div><a href="./index.html"><span class="num">≡</span><span>化学パターン図鑑の目次<small>単元の一覧</small></span></a><a href="../chem-atlas/"><span class="num">REF</span><span>化学Atlas<small>用語と知識の辞書</small></span></a><a href="./equil.html"><span class="num">←</span><span>パターン図鑑 化学平衡<small>前の単元</small></span></a><a href="./acid-base.html"><span class="num">→</span><span>パターン図鑑 酸と塩基<small>最初の単元へ</small></span></a></nav>
+<main class="main" id="top">
+<div class="crumbs"><span>化学</span><span>/</span><span>理論化学</span><span>/</span><span>物質量と濃度</span></div>
+<section class="hero"><div class="eyebrow">PATTERN BOOK / AMOUNT OF SUBSTANCE</div><h1>Patterns.</h1><div class="jp">物質量と濃度を、パターンで解く。</div>
+<p>物質量と濃度の計算は、化学のほかの単元すべての土台です。ほぼ 6 つのパターンでできていて、どれも「mol は粒の数」で説明がつきます。まず 3 つの根本原理を読み、問題を解くときは「合図」からパターンを選んでください。</p>
+<div class="stats"><span><b>03</b>原理</span><span><b>06</b>パターン</span><span><b>12</b>問</span></div>
+<p class="legend"><span class="m">図の粒の数は、物質量の比を表しています（溶解度の図を除く）</span></p></section>
+<div class="group-head" id="roots"><h2>根本原理</h2><span>3 PRINCIPLES</span></div><p class="lead">6 つのパターンは、どれもこの 3 つから出てきます。ほかの単元の計算も、最後はここに戻ってきます。</p><div class="chipkey" aria-label="図の見方"><span><svg viewBox="0 0 40 24" width="40" height="24" aria-hidden="true"><rect x="2.0" y="1.0" width="36.0" height="22" rx="11" class="fx"/><text x="20.0" y="16.5" text-anchor="middle" class="tk gd">HCl</text></svg>溶けている物質</span><span><svg viewBox="0 0 34 24" width="34" height="24" aria-hidden="true"><rect x="2.0" y="1.0" width="30.0" height="22" rx="11" class="fk"/><text x="17.0" y="16.5" text-anchor="middle" class="tk">Mg</text></svg>反応する物質</span><span><svg viewBox="0 0 37 24" width="37" height="24" aria-hidden="true"><rect x="2.0" y="1.0" width="33.0" height="22" rx="11" class="fk"/><text x="18.5" y="16.5" text-anchor="middle" class="tk">H₂O</text></svg>生成物</span></div><div class="roots"><section class="root" id="rA"><div class="rh"><span class="L">A</span><h3>mol は粒の数のまとまり</h3></div>
+<p class="rg">1 mol は粒 6.0 × 10²³ 個のまとまり。質量・体積・濃度は、どれも mol に直してから比べる。</p>
+<svg class="d" viewBox="0 0 300 170" role="img" aria-label="物質量を中心に質量、粒子数、気体の体積、溶液の体積がつながる図"><circle cx="150" cy="85" r="30" class="fx"/><text x="150" y="90" text-anchor="middle" class="big">mol</text><rect x="116" y="7" width="68" height="26" rx="6" class="fk"/><text x="150" y="25" text-anchor="middle" class="tk">質量 g</text><rect x="116" y="139" width="68" height="26" rx="6" class="fk"/><text x="150" y="157" text-anchor="middle" class="tk">溶液 L</text><rect x="6" y="72" width="68" height="26" rx="6" class="fk"/><text x="40" y="90" text-anchor="middle" class="tk">粒の数</text><rect x="226" y="72" width="68" height="26" rx="6" class="fk"/><text x="260" y="90" text-anchor="middle" class="tk">気体 L</text><path class="ax" d="M150 33V55M150 115V139M74 85H120M180 85H226"/><text x="156" y="49" class="r" style="font-size:11px">M〔g/mol〕</text><text x="156" y="132" class="b" style="font-size:11px">c〔mol/L〕</text><text x="97" y="78" text-anchor="middle" class="a" style="font-size:10px">6.0×10²³</text><text x="203" y="78" text-anchor="middle" class="g" style="font-size:11px">22.4 L</text></svg>
+<p>鉛筆を「12 本で 1 ダース」と数えるように、原子や分子は 6.0 × 10<sup>23</sup> 個を 1 mol として数える。1 mol の質量はモル質量 M〔g/mol〕、気体なら標準状態で 22.4 L、溶液なら モル濃度 × 体積。どの量も一度 mol に直せば、ほかの量に変えられる。</p>
+<p class="ru">使うパターン <a href="#p01">01</a> <a href="#p03">03</a> <a href="#p04">04</a> <a href="#p05">05</a></p></section><section class="root" id="rB"><div class="rh"><span class="L">B</span><h3>単位は道をたどって変える</h3></div>
+<p class="rg">濃度の換算は公式を覚えるより、「1 L の溶液」から 1 段ずつ単位をたどる。</p>
+<svg class="d" viewBox="0 0 300 110" role="img" aria-label="質量パーセント濃度からモル濃度への換算の道筋"><rect x="10" y="40" width="60" height="30" rx="6" class="fk"/><text x="40" y="60" text-anchor="middle" class="tk">1 L</text><rect x="84" y="40" width="60" height="30" rx="6" class="fk"/><text x="114" y="60" text-anchor="middle" class="tk">1180 g</text><path class="arK" d="M72 55H82"/><text x="77" y="30" text-anchor="middle" class="m" style="font-size:10px">× 密度</text><rect x="158" y="40" width="60" height="30" rx="6" class="fk"/><text x="188" y="60" text-anchor="middle" class="tk">431 g</text><path class="arK" d="M146 55H156"/><text x="151" y="30" text-anchor="middle" class="m" style="font-size:10px">× 36.5 %</text><rect x="232" y="40" width="60" height="30" rx="6" class="fx"/><text x="262" y="60" text-anchor="middle" class="tk">11.8 mol</text><path class="arK" d="M220 55H230"/><text x="225" y="30" text-anchor="middle" class="m" style="font-size:10px">÷ 36.5</text><text x="40" y="92" text-anchor="middle" class="m" style="font-size:11px">溶液</text><text x="114" y="92" text-anchor="middle" class="m" style="font-size:11px">溶液の質量</text><text x="188" y="92" text-anchor="middle" class="m" style="font-size:11px">溶質の質量</text><text x="262" y="92" text-anchor="middle" class="m" style="font-size:11px">溶質の mol</text></svg>
+<p>質量パーセント濃度は「溶液の質量に対する溶質の質量」、モル濃度は「溶液 1 L 中の溶質の mol」。両方をつなぐのは密度。溶液を 1 L と決めて、密度で g に、パーセントで溶質の g に、モル質量で mol にすれば、途中で何をしているかが見える。</p>
+<p class="ru">使うパターン <a href="#p02">02</a> <a href="#p03">03</a> <a href="#p06">06</a></p></section><section class="root" id="rC"><div class="rh"><span class="L">C</span><h3>係数は粒の数の比</h3></div>
+<p class="rg">反応式の係数は、反応する粒の数（mol）の比。質量の比ではない。</p>
+<svg class="d" viewBox="0 0 300 120" role="img" aria-label="2H2 と O2 から 2H2O ができる粒の数の図"><rect x="10.0" y="23.0" width="30.0" height="22" rx="11" class="fb"/><text x="25.0" y="38.5" text-anchor="middle" class="tk b">H₂</text><rect x="46.0" y="23.0" width="30.0" height="22" rx="11" class="fb"/><text x="61.0" y="38.5" text-anchor="middle" class="tk b">H₂</text><text x="78" y="39" class="tk">＋</text><rect x="92.0" y="23.0" width="30.0" height="22" rx="11" class="fr"/><text x="107.0" y="38.5" text-anchor="middle" class="tk r">O₂</text><path class="arK" d="M134 34H164"/><rect x="172.0" y="23.0" width="33.0" height="22" rx="11" class="fk"/><text x="188.5" y="38.5" text-anchor="middle" class="tk">H₂O</text><rect x="211.0" y="23.0" width="33.0" height="22" rx="11" class="fk"/><text x="227.5" y="38.5" text-anchor="middle" class="tk">H₂O</text><text x="150" y="80" text-anchor="middle" style="font-size:13px">粒の数 2 ： 1 ： 2 ＝ 物質量の比</text><text x="150" y="104" text-anchor="middle" class="m" style="font-size:11px">質量の比（4 ： 32 ： 36）ではない</text></svg>
+<p>2H<sub>2</sub> ＋ O<sub>2</sub> → 2H<sub>2</sub>O は「H<sub>2</sub> 2 個と O<sub>2</sub> 1 個から H<sub>2</sub>O 2 個」という意味。だから反応の量の計算は、与えられた量を mol に直し、係数の比で相手の mol を出し、最後に求める単位に戻す。片方が足りなければ、足りないほうの量で反応が止まる。</p>
+<p class="ru">使うパターン <a href="#p04">04</a> <a href="#p05">05</a></p></section></div>
+<div class="group-head"><h2>パターン一覧</h2><span>06 PATTERNS</span></div>
+<nav class="map" id="map" aria-label="パターンの一覧"></nav>
+<div class="group-head"><h2>問題文の言葉から引く</h2><span>CUE → PATTERN</span></div>
+<section class="finder" aria-label="問題文の言葉から引く"><ul class="cuelist"><li><q>○ g は何 mol／何個／何 L</q><a href="#p01">→ 01</a></li><li><q>% と密度からモル濃度</q><a href="#p02">→ 02</a></li><li><q>薄めて ○ mol/L をつくる</q><a href="#p03">→ 03</a></li><li><q>○ g 反応させると何 L 発生</q><a href="#p04">→ 04</a></li><li><q>両方の量が与えられている</q><a href="#p05">→ 05</a></li><li><q>飽和溶液を冷やして析出</q><a href="#p06">→ 06</a></li></ul></section>
+<p class="cnt" id="cnt" role="status"></p>
+<div class="sechead"><h2>物質量と濃度</h2><p>どの量も、まず mol に直す。</p></div>
+<section class="sit" id="p01" data-k="物質量 mol モル質量 アボガドロ数 6.0×10^23 標準状態 22.4 粒子数 質量"><div class="sh"><span class="n">PATTERN 01</span><div><h3>質量・粒の数・体積の変換</h3><p class="cue">合図：「○ g の CO₂ は何 mol」「分子は何個」「標準状態で何 L」</p><p class="gist"><b>どの量も一度 mol に直してから、求める量へ</b></p><p class="uses">使う原理<a href="#rA">A mol は粒の数のまとまり</a></p></div><label class="got"><input type="checkbox" data-id="p01">覚えた</label></div><figure class="dg scene"><p class="kick">変換の流れ</p><div class="stages"><div class="st"><div class="stl"><b>CO₂ 4.4 g</b><small></small></div><div class="sbox">4.4 ÷ 44 ＝ <span class="hl">0.10 mol</span><small>まず mol に直す</small></div><div class="stc"></div></div><div class="st"><div class="stl"><b>粒の数</b><small></small></div><div class="sbox">0.10 × 6.0 × 10²³<small>＝ 6.0 × 10²² 個</small></div><div class="stc"></div></div><div class="st"><div class="stl"><b>気体の体積</b><small>標準状態</small></div><div class="sbox">0.10 × 22.4<small>＝ 2.24 L</small></div><div class="stc"></div></div></div><figcaption><p class="why">どの量からどの量へ変えるときも、真ん中に mol を通す（原理 A）。質量 → mol はモル質量で割る、mol → 粒の数は 6.0 × 10<sup>23</sup> をかける、mol → 気体の体積は 22.4 L をかける。「g から L へ」と直接変えようとすると迷う。</p></figcaption></figure><div class="body one"><div class="txt"><h4>解き方の型</h4><ol class="pt"><li>与えられた量を mol に直す（g ÷ M、個 ÷ 6.0 × 10<sup>23</sup>、L ÷ 22.4）</li><li>mol を求める量に直す</li><li>分子中の原子の数を聞かれたら、分子の mol に原子の数をかける</li></ol><h4 class="eqh">立てる式</h4><div class="eq"><i class="v">n</i> ＝ <i class="v">w</i> ÷ <i class="v">M</i> ＝ <i class="v">N</i> ÷ 6.0 × 10²³ ＝ <i class="v">V</i> ÷ 22.4<small>22.4 L/mol は標準状態（0 ℃、1.013 × 10⁵ Pa）の気体だけ</small></div><p class="trap">「分子の数」と「原子の数」を取り違えない。H<sub>2</sub>O 1 mol には原子が 3 mol ある。</p></div></div><div class="ex"><h4>例題</h4><details class="pr"><summary><span class="k">例1</span><span>CO<sub>2</sub> 4.4 g について、物質量・分子の数・標準状態の体積は。</span></summary><div class="ans"><p><span class="res">0.10 mol</span>、<span class="res">6.0 × 10²² 個</span>、<span class="res">2.24 L</span></p></div></details><h4>確認問題</h4><details class="pr"><summary><span class="k">問</span><span>H<sub>2</sub>O 9.0 g に含まれる水素原子の数は。</span></summary><div class="ans"><p>9.0 ÷ 18 ＝ 0.50 mol　H 原子は 2 倍の 1.0 mol　→　<span class="res">6.0 × 10²³ 個</span></p></div></details></div></section><section class="sit" id="p02" data-k="モル濃度 質量パーセント濃度 密度 換算 濃硫酸 濃塩酸 g/cm3 mol/L"><div class="sh"><span class="n">PATTERN 02</span><div><h3>濃度の換算</h3><p class="cue">合図：「質量パーセント濃度 ○ %、密度 ○ g/cm³ の溶液のモル濃度」</p><p class="gist"><b>溶液を 1 L と決めて、密度 → % → モル質量の順にたどる</b></p><p class="uses">使う原理<a href="#rB">B 単位は道をたどって変える</a></p></div><label class="got"><input type="checkbox" data-id="p02">覚えた</label></div><figure class="dg scene"><p class="kick">換算の流れ</p><div class="stages"><div class="st"><div class="stl"><b>① 溶液を 1 L とする</b><small>密度 1.18 g/cm³</small></div><div class="sbox">1000 cm³ × 1.18 ＝ 1180 g<small>溶液全体の質量</small></div><div class="stc"></div></div><div class="st"><div class="stl"><b>② 溶質の質量</b><small>36.5 %</small></div><div class="sbox">1180 × 0.365 ＝ 431 g<small>そのうち HCl の質量</small></div><div class="stc"></div></div><div class="st"><div class="stl"><b>③ mol に</b><small>HCl ＝ 36.5</small></div><div class="sbox">431 ÷ 36.5 ＝ <span class="hl">11.8 mol/L</span></div><div class="stc"></div></div></div><figcaption><p class="why">濃度の換算は、量を自分で決めると見通しがよくなる（原理 B）。モル濃度を求めたいなら溶液を 1 L、質量パーセント濃度を求めたいなら溶液を 100 g と決める。あとは密度・パーセント・モル質量の順に 1 段ずつたどる。</p></figcaption></figure><div class="body one"><div class="txt"><h4>解き方の型</h4><ol class="pt"><li>溶液を 1 L（1000 cm<sup>3</sup>）とおく</li><li>× 密度 で溶液の質量</li><li>× パーセントで溶質の質量</li><li>÷ モル質量で mol（＝ mol/L）</li></ol><h4 class="eqh">立てる式</h4><div class="eq">c ＝ 1000 × 密度 × (%/100) ÷ M<small>逆に mol/L → % なら、溶液 1 L の質量と溶質の質量の比</small></div><p class="trap">密度は溶液の密度で、溶媒（水）の密度ではない。cm³ と L の換算（× 1000）を忘れない。</p></div></div><div class="ex"><h4>例題</h4><details class="pr"><summary><span class="k">例1</span><span>質量パーセント濃度 36.5 %、密度 1.18 g/cm<sup>3</sup> の濃塩酸のモル濃度は。</span></summary><div class="ans"><p>1000 × 1.18 × 0.365 ÷ 36.5 ＝ <span class="res">11.8 mol/L</span></p></div></details><h4>確認問題</h4><details class="pr"><summary><span class="k">問</span><span>98 %、密度 1.84 g/cm<sup>3</sup> の濃硫酸（H<sub>2</sub>SO<sub>4</sub> ＝ 98）のモル濃度は。</span></summary><div class="ans"><p>1000 × 1.84 × 0.98 ÷ 98 ＝ <span class="res">18.4 mol/L</span></p></div></details></div></section><section class="sit" id="p03" data-k="希釈 薄める c1V1=c2V2 メスフラスコ ホールピペット 調製"><div class="sh"><span class="n">PATTERN 03</span><div><h3>溶液を薄める</h3><p class="cue">合図：「○ mol/L の溶液を薄めて ○ mol/L を ○ mL つくるには」</p><p class="gist"><b>薄める前の mol ＝ 薄めた後の mol</b></p><p class="uses">使う原理<a href="#rA">A mol は粒の数のまとまり</a><a href="#rB">B 単位は道をたどって変える</a></p></div><label class="got"><input type="checkbox" data-id="p03">覚えた</label></div><figure class="dg scene"><p class="kick">ビーカーの中で起きていること</p><div class="stages"><div class="st"><div class="stl"><b>① 濃い溶液を量りとる</b><small>6.0 mol/L を 50 mL</small></div><svg class="d" viewBox="0 0 200 190" role="img" aria-label="① 濃い溶液を量りとる 6.0 mol/L を 50 mL"><path class="lq" d="M14 114.4H186V172Q186 184 174 184H26Q14 184 14 172Z"/><path class="bk" d="M7 6Q14 10 14 18V172Q14 184 26 184H174Q186 184 186 172V18Q186 10 193 6"/><rect x="41.0" y="128.0" width="36.0" height="22" rx="11" class="fx"/><text x="59.0" y="143.5" text-anchor="middle" class="tk gd">HCl</text><rect x="82.0" y="128.0" width="36.0" height="22" rx="11" class="fx"/><text x="100.0" y="143.5" text-anchor="middle" class="tk gd">HCl</text><rect x="123.0" y="128.0" width="36.0" height="22" rx="11" class="fx"/><text x="141.0" y="143.5" text-anchor="middle" class="tk gd">HCl</text><rect x="41.0" y="154.0" width="36.0" height="22" rx="11" class="fx"/><text x="59.0" y="169.5" text-anchor="middle" class="tk gd">HCl</text><rect x="82.0" y="154.0" width="36.0" height="22" rx="11" class="fx"/><text x="100.0" y="169.5" text-anchor="middle" class="tk gd">HCl</text><rect x="123.0" y="154.0" width="36.0" height="22" rx="11" class="fx"/><text x="141.0" y="169.5" text-anchor="middle" class="tk gd">HCl</text></svg><div class="stc">HCl 0.30 mol</div></div><div class="st"><div class="stl"><b>② 水を加えて 200 mL に</b><small></small></div><svg class="d" viewBox="0 0 200 190" role="img" aria-label="② 水を加えて 200 mL に "><path class="lq" d="M14 27.4H186V172Q186 184 174 184H26Q14 184 14 172Z"/><path class="bk" d="M7 6Q14 10 14 18V172Q14 184 26 184H174Q186 184 186 172V18Q186 10 193 6"/><rect x="29.3" y="60.1" width="36.0" height="22" rx="11" class="fx"/><text x="47.3" y="75.6" text-anchor="middle" class="tk gd">HCl</text><rect x="82.0" y="60.1" width="36.0" height="22" rx="11" class="fx"/><text x="100.0" y="75.6" text-anchor="middle" class="tk gd">HCl</text><rect x="134.7" y="60.1" width="36.0" height="22" rx="11" class="fx"/><text x="152.7" y="75.6" text-anchor="middle" class="tk gd">HCl</text><rect x="42.5" y="131.3" width="36.0" height="22" rx="11" class="fx"/><text x="60.5" y="146.8" text-anchor="middle" class="tk gd">HCl</text><rect x="95.2" y="131.3" width="36.0" height="22" rx="11" class="fx"/><text x="113.2" y="146.8" text-anchor="middle" class="tk gd">HCl</text><rect x="147.8" y="131.3" width="36.0" height="22" rx="11" class="fx"/><text x="165.8" y="146.8" text-anchor="middle" class="tk gd">HCl</text></svg><div class="stc">HCl 0.30 mol のまま → 1.5 mol/L</div></div></div><figcaption><p class="why">水で薄めても、溶けている粒の数（溶質の mol）は変わらない（原理 A）。変わるのは体積だけ。だから「薄める前の mol ＝ 薄めた後の mol」、つまり c₁V₁ ＝ c₂V₂ で解ける。</p><p class="snote">粒の数は比率を表しています。</p></figcaption></figure><div class="body one"><div class="txt"><h4>解き方の型</h4><ol class="pt"><li>作りたい溶液に含まれる溶質の mol を出す</li><li>それと同じ mol を含む濃い溶液の体積を出す</li><li>体積は mL と L をそろえる</li></ol><h4 class="eqh">立てる式</h4><div class="eq"><i class="v">c</i>₁<i class="v">V</i>₁ ＝ <i class="v">c</i>₂<i class="v">V</i>₂<small>濃度が % で与えられたら、パターン 02 で mol/L に直してから</small></div><p class="trap">「水を ○ mL 加える」と「全体を ○ mL にする」は違う。混ぜると体積はぴったり足し算にならない。</p></div></div><div class="ex"><h4>例題</h4><details class="pr"><summary><span class="k">例1</span><span>6.0 mol/L 塩酸から 1.5 mol/L 塩酸を 200 mL つくる。必要な 6.0 mol/L 塩酸は。</span></summary><div class="ans"><p>1.5 × 0.200 ＝ 0.30 mol　0.30 ÷ 6.0 ＝ 0.050 L ＝ <span class="res">50 mL</span></p></div></details><h4>確認問題</h4><details class="pr"><summary><span class="k">問</span><span>18.4 mol/L 濃硫酸から 0.50 mol/L 硫酸を 500 mL つくる。必要な濃硫酸は何 mL か（有効数字 2 桁）。</span></summary><div class="ans"><p>0.50 × 0.500 ＝ 0.25 mol　0.25 ÷ 18.4 ≒ 0.0136 L ＝ <span class="res">14 mL</span></p></div></details></div></section><section class="sit" id="p04" data-k="化学反応式 係数 量的関係 発生 気体 炭酸カルシウム マグネシウム 塩酸 質量"><div class="sh"><span class="n">PATTERN 04</span><div><h3>反応の量の計算</h3><p class="cue">合図：「○ g を反応させると、気体は標準状態で何 L 発生するか」</p><p class="gist"><b>mol に直す → 係数の比 → 求める単位に戻す</b></p><p class="uses">使う原理<a href="#rC">C 係数は粒の数の比</a><a href="#rA">A mol は粒の数のまとまり</a></p></div><label class="got"><input type="checkbox" data-id="p04">覚えた</label></div><figure class="dg scene"><p class="kick">ビーカーの中で起きていること</p><div class="stages"><div class="st"><div class="stl"><b>① 反応前</b><small>CaCO₃ 10 g ＝ 0.10 mol</small></div><svg class="d" viewBox="0 0 200 190" role="img" aria-label="① 反応前 CaCO₃ 10 g ＝ 0.10 mol"><path class="lq" d="M14 58.7H186V172Q186 184 174 184H26Q14 184 14 172Z"/><path class="bk" d="M7 6Q14 10 14 18V172Q14 184 26 184H174Q186 184 186 172V18Q186 10 193 6"/><rect x="34.5" y="154.0" width="49.0" height="22" rx="11" class="fk"/><text x="59.0" y="169.5" text-anchor="middle" class="tk">CaCO₃</text><rect x="88.5" y="154.0" width="36.0" height="22" rx="11" class="fr"/><text x="106.5" y="169.5" text-anchor="middle" class="tk r">HCl</text><rect x="129.5" y="154.0" width="36.0" height="22" rx="11" class="fr"/><text x="147.5" y="169.5" text-anchor="middle" class="tk r">HCl</text></svg><div class="stc">HCl は十分ある</div></div><div class="st"><div class="stl"><b>② 反応後</b><small>CaCO₃ ＋ 2HCl → CaCl₂ ＋ H₂O ＋ CO₂</small></div><svg class="d" viewBox="0 0 200 190" role="img" aria-label="② 反応後 CaCO₃ ＋ 2HCl → CaCl₂ ＋ H₂O ＋ CO₂"><path class="lq" d="M14 58.7H186V172Q186 184 174 184H26Q14 184 14 172Z"/><path class="bk" d="M7 6Q14 10 14 18V172Q14 184 26 184H174Q186 184 186 172V18Q186 10 193 6"/><rect x="37.5" y="154.0" width="49.0" height="22" rx="11" class="fx"/><text x="62.0" y="169.5" text-anchor="middle" class="tk gd">CaCl₂</text><rect x="91.5" y="154.0" width="33.0" height="22" rx="11" class="fk"/><text x="108.0" y="169.5" text-anchor="middle" class="tk">H₂O</text><rect x="129.5" y="154.0" width="33.0" height="22" rx="11" class="fr"/><text x="146.0" y="169.5" text-anchor="middle" class="tk r">CO₂</text></svg><div class="stc">CO₂ 0.10 mol ＝ 2.24 L</div></div></div><figcaption><p class="why">係数の比 CaCO<sub>3</sub> ： CO<sub>2</sub> ＝ 1 ： 1 なので、CaCO<sub>3</sub> 0.10 mol から CO<sub>2</sub> は 0.10 mol できる（原理 C）。与えられた量を mol に直す → 係数の比で相手の mol → 求める単位に戻す、の 3 段。</p><p class="snote">粒 1 個が 0.10 mol です。</p></figcaption></figure><div class="body one"><div class="txt"><h4>解き方の型</h4><ol class="pt"><li>反応式を書き、係数を合わせる</li><li>与えられた量を mol に直す</li><li>係数の比で求める物質の mol を出す</li><li>質量・体積・粒の数に戻す</li></ol><h4 class="eqh">立てる式</h4><div class="eq"><i class="v">n</i>(求める) ＝ <i class="v">n</i>(与えられた) × (求める係数 ÷ 与えられた係数)<small></small></div><p class="trap">係数の比を質量の比として使わない。</p></div></div><div class="ex"><h4>例題</h4><details class="pr"><summary><span class="k">例1</span><span>CaCO<sub>3</sub> 10 g に十分な量の塩酸を加えた。発生する CO<sub>2</sub> は標準状態で何 L か。CaCO<sub>3</sub> ＝ 100</span></summary><div class="ans"><p>0.10 mol → CO<sub>2</sub> 0.10 mol → <span class="res">2.24 L</span></p></div></details><h4>確認問題</h4><details class="pr"><summary><span class="k">問</span><span>Mg 2.4 g を十分な量の塩酸に溶かした。発生する H<sub>2</sub> は標準状態で何 L か。Mg ＝ 24</span></summary><div class="ans"><p>Mg 0.10 mol、Mg ＋ 2HCl → MgCl<sub>2</sub> ＋ H<sub>2</sub> で H<sub>2</sub> 0.10 mol　→　<span class="res">2.24 L</span></p></div></details></div></section><section class="sit" id="p05" data-k="過不足 限定反応物 残る 余る 不足 反応量"><div class="sh"><span class="n">PATTERN 05</span><div><h3>過不足のある反応</h3><p class="cue">合図：「Mg 0.10 mol と HCl 0.10 mol を反応させた」「どちらが何 mol 残るか」</p><p class="gist"><b>両方を mol にし、係数で割って小さいほうが先になくなる</b></p><p class="uses">使う原理<a href="#rC">C 係数は粒の数の比</a></p></div><label class="got"><input type="checkbox" data-id="p05">覚えた</label></div><figure class="dg scene"><p class="kick">ビーカーの中で起きていること</p><div class="stages"><div class="st"><div class="stl"><b>① 反応前</b><small>Mg 0.10 mol、HCl 0.10 mol</small></div><svg class="d" viewBox="0 0 200 190" role="img" aria-label="① 反応前 Mg 0.10 mol、HCl 0.10 mol"><path class="lq" d="M14 58.7H186V172Q186 184 174 184H26Q14 184 14 172Z"/><path class="bk" d="M7 6Q14 10 14 18V172Q14 184 26 184H174Q186 184 186 172V18Q186 10 193 6"/><rect x="26.5" y="154.0" width="30.0" height="22" rx="11" class="fk"/><text x="41.5" y="169.5" text-anchor="middle" class="tk">Mg</text><rect x="61.5" y="154.0" width="30.0" height="22" rx="11" class="fk"/><text x="76.5" y="169.5" text-anchor="middle" class="tk">Mg</text><rect x="96.5" y="154.0" width="36.0" height="22" rx="11" class="fr"/><text x="114.5" y="169.5" text-anchor="middle" class="tk r">HCl</text><rect x="137.5" y="154.0" width="36.0" height="22" rx="11" class="fr"/><text x="155.5" y="169.5" text-anchor="middle" class="tk r">HCl</text></svg><div class="stc">Mg 1 個に HCl 2 個が必要</div></div><div class="st"><div class="stl"><b>② 反応後</b><small>Mg ＋ 2HCl → MgCl₂ ＋ H₂</small></div><svg class="d" viewBox="0 0 200 190" role="img" aria-label="② 反応後 Mg ＋ 2HCl → MgCl₂ ＋ H₂"><path class="lq" d="M14 58.7H186V172Q186 184 174 184H26Q14 184 14 172Z"/><path class="bk" d="M7 6Q14 10 14 18V172Q14 184 26 184H174Q186 184 186 172V18Q186 10 193 6"/><rect x="40.5" y="154.0" width="30.0" height="22" rx="11" class="fk"/><text x="55.5" y="169.5" text-anchor="middle" class="tk">Mg</text><rect x="75.5" y="154.0" width="49.0" height="22" rx="11" class="fx"/><text x="100.0" y="169.5" text-anchor="middle" class="tk gd">MgCl₂</text><rect x="129.5" y="154.0" width="30.0" height="22" rx="11" class="fb"/><text x="144.5" y="169.5" text-anchor="middle" class="tk b">H₂</text></svg><div class="stc">HCl がなくなって止まる</div></div></div><figcaption><p class="why">Mg 1 個と反応するには HCl が 2 個いる（原理 C）。Mg 0.10 mol をすべて反応させるには HCl が 0.20 mol 必要だが、0.10 mol しかない。だから HCl を使い切ったところで反応は止まり、Mg が余る。生成物の量は、足りないほうから決まる。</p><p class="snote">粒 1 個が 0.050 mol です。</p></figcaption></figure><div class="body one"><div class="txt"><h4>解き方の型</h4><ol class="pt"><li>両方の反応物を mol に直す</li><li>それぞれの mol を係数で割り、小さいほうが「足りないほう」</li><li>足りないほうの量から、生成物と、余るほうの残りを出す</li><li>「はじめ・変化・後」の表にすると確実</li></ol><h4 class="eqh">立てる式</h4><div class="eq">残り ＝ はじめ − 反応した量<small></small></div><p class="trap">mol が少ないほうが足りないとは限らない。係数で割ってから比べる。</p></div></div><div class="ex"><h4>例題</h4><details class="pr"><summary><span class="k">例1</span><span>Mg 0.10 mol と HCl 0.10 mol を反応させた。H<sub>2</sub> は標準状態で何 L か。残るのは何か。</span></summary><div class="ans"><p>Mg 0.10/1 ＞ HCl 0.10/2 なので HCl が足りない。H<sub>2</sub> 0.050 mol ＝ <span class="res">1.12 L</span>、<span class="res">Mg 0.050 mol が残る</span></p></div></details><h4>確認問題</h4><details class="pr"><summary><span class="k">問</span><span>H<sub>2</sub> 3.0 mol と O<sub>2</sub> 2.0 mol を反応させた。H<sub>2</sub>O は何 mol できて、何が何 mol 残るか。</span></summary><div class="ans"><p>2H<sub>2</sub> ＋ O<sub>2</sub>：H<sub>2</sub> 3.0/2 ＝ 1.5 ＜ O<sub>2</sub> 2.0/1。H<sub>2</sub>O <span class="res">3.0 mol</span>、<span class="res">O₂ 0.50 mol が残る</span></p></div></details></div></section><section class="sit" id="p06" data-k="溶解度 飽和 析出 再結晶 冷却 硝酸カリウム 溶解度曲線 水和水 結晶水"><div class="sh"><span class="n">PATTERN 06</span><div><h3>溶解度と析出量</h3><p class="cue">合図：「60 ℃ の飽和水溶液 ○ g を 20 ℃ に冷やすと、何 g の結晶が析出するか」</p><p class="gist"><b>「水 100 g の場合」で溶液・溶質・析出の 1 組を作り、比で直す</b></p><p class="uses">使う原理<a href="#rB">B 単位は道をたどって変える</a></p></div><label class="got"><input type="checkbox" data-id="p06">覚えた</label></div><figure class="dg scene"><p class="kick">ビーカーの中で起きていること</p><div class="stages"><div class="st"><div class="stl"><b>① 60 ℃ で飽和</b><small>水 100 g に KNO₃ 109 g</small></div><svg class="d" viewBox="0 0 200 190" role="img" aria-label="① 60 ℃ で飽和 水 100 g に KNO₃ 109 g"><path class="lq" d="M14 44.8H186V172Q186 184 174 184H26Q14 184 14 172Z"/><path class="bk" d="M7 6Q14 10 14 18V172Q14 184 26 184H174Q186 184 186 172V18Q186 10 193 6"/><rect x="26.8" y="62.7" width="41.0" height="22" rx="11" class="fx"/><text x="47.3" y="78.2" text-anchor="middle" class="tk gd">KNO₃</text><rect x="79.5" y="62.7" width="41.0" height="22" rx="11" class="fx"/><text x="100.0" y="78.2" text-anchor="middle" class="tk gd">KNO₃</text><rect x="132.2" y="62.7" width="41.0" height="22" rx="11" class="fx"/><text x="152.7" y="78.2" text-anchor="middle" class="tk gd">KNO₃</text><rect x="40.0" y="104.4" width="41.0" height="22" rx="11" class="fx"/><text x="60.5" y="119.9" text-anchor="middle" class="tk gd">KNO₃</text><rect x="92.7" y="104.4" width="41.0" height="22" rx="11" class="fx"/><text x="113.2" y="119.9" text-anchor="middle" class="tk gd">KNO₃</text><rect x="145.3" y="104.4" width="41.0" height="22" rx="11" class="fx"/><text x="165.8" y="119.9" text-anchor="middle" class="tk gd">KNO₃</text><rect x="26.8" y="146.1" width="41.0" height="22" rx="11" class="fx"/><text x="47.3" y="161.6" text-anchor="middle" class="tk gd">KNO₃</text></svg><div class="stc">溶液 209 g</div></div><div class="st"><div class="stl"><b>② 20 ℃ に冷やす</b><small>溶けていられるのは 32 g まで</small></div><svg class="d" viewBox="0 0 200 190" role="img" aria-label="② 20 ℃ に冷やす 溶けていられるのは 32 g まで"><path class="lq" d="M14 44.8H186V172Q186 184 174 184H26Q14 184 14 172Z"/><path class="bk" d="M7 6Q14 10 14 18V172Q14 184 26 184H174Q186 184 186 172V18Q186 10 193 6"/><rect x="56.5" y="154.0" width="41.0" height="22" rx="11" class="fx"/><text x="77.0" y="169.5" text-anchor="middle" class="tk gd">KNO₃</text><rect x="102.5" y="154.0" width="41.0" height="22" rx="11" class="fx"/><text x="123.0" y="169.5" text-anchor="middle" class="tk gd">KNO₃</text></svg><div class="stc">109 − 32 ＝ 77 g が結晶に</div></div><div class="st"><div class="stl"><b>③ 比で直す</b><small></small></div><div class="sbox">溶液 209 g あたり 77 g<small>溶液 100 g なら 77 × 100/209 ＝ <span class="hl">37 g</span></small></div><div class="stc"></div></div></div><figcaption><p class="why">溶解度は「水 100 g に溶ける最大の質量」で、温度で決まる上限（原理 B）。冷やして上限が下がると、超えた分が結晶として出てくる。問題の溶液の量が違うときは、「水 100 g の場合」で 1 組作り、比で直す。</p><p class="snote">溶解度（g/水 100 g）は 60 ℃ で 109、20 ℃ で 32 としています。図の粒の数は比率を表していません。</p></figcaption></figure><div class="body one"><div class="txt"><h4>解き方の型</h4><ol class="pt"><li>「水 100 g の場合」の飽和溶液の質量（100 ＋ 溶解度）を出す</li><li>冷やしたときの析出量（溶解度の差）を出す</li><li>問題の溶液の質量との比で直す</li><li>結晶水を含む結晶なら、水和水の分も水として数える</li></ol><h4 class="eqh">立てる式</h4><div class="eq">析出量 ＝ (溶解度の差) × (溶液の質量 ÷ (100 ＋ 高温の溶解度))<small>溶解度は「溶液 100 g」ではなく「水 100 g」あたり</small></div><p class="trap">溶液 100 g と水 100 g を取り違えない。</p></div></div><div class="ex"><h4>例題</h4><details class="pr"><summary><span class="k">例1</span><span>60 ℃ の KNO<sub>3</sub> 飽和水溶液 100 g を 20 ℃ に冷やした。析出する KNO<sub>3</sub> は。溶解度 60 ℃ 109、20 ℃ 32</span></summary><div class="ans"><p>水 100 g なら溶液 209 g から 77 g 析出。100 g なら 77 × 100/209 ≒ <span class="res">37 g</span></p></div></details><h4>確認問題</h4><details class="pr"><summary><span class="k">問</span><span>20 ℃ で水 50 g に KNO<sub>3</sub> は何 g まで溶けるか。</span></summary><div class="ans"><p>32 × 50/100 ＝ <span class="res">16 g</span></p></div></details></div></section>
+<div class="footer"><p>アボガドロ定数 6.0 × 10<sup>23</sup>/mol、標準状態の気体 22.4 L/mol を使っています。溶解度の値は教科書でよく使われる概数です。</p><p>「覚えた」の印と表示の明暗は、このブラウザにだけ保存されます。</p></div>
+</main></div>
+<script>
+{
+const P=[
+ ["p01","質量・粒の数・体積の変換","まず mol"],
+ ["p02","濃度の換算","1 L から たどる"],
+ ["p03","溶液を薄める","mol は変わらない"],
+ ["p04","反応の量の計算","係数の比"],
+ ["p05","過不足のある反応","足りないほうで決まる"],
+ ["p06","溶解度と析出量","水 100 g で 1 組"]];
+const MINI={
+p01:'<circle cx="80" cy="44" r="20" class="fx"/><text x="80" y="49" text-anchor="middle" class="tk">mol</text><path class="ax" d="M20 44H58M102 44H140M80 10V22M80 66V78"/>',
+p02:'<rect x="10" y="30" width="34" height="22" rx="4" class="fk"/><path class="arK" d="M48 41H62"/><rect x="66" y="30" width="34" height="22" rx="4" class="fk"/><path class="arK" d="M104 41H118"/><rect x="122" y="30" width="34" height="22" rx="4" class="fx"/>',
+p03:'<path class="bk" d="M20 20V70H60V20"/><rect x="21" y="56" width="38" height="13" class="lq"/><path class="arK" d="M70 45H96"/><path class="bk" d="M106 20V70H146V20"/><rect x="107" y="28" width="38" height="41" class="lq"/>',
+p04:'<text x="14" y="30" style="font-size:12px">g → mol</text><text x="14" y="52" class="r" style="font-size:12px">× 係数の比</text><text x="14" y="74" style="font-size:12px">mol → L</text>',
+p05:'<text x="14" y="34" style="font-size:12px">mol ÷ 係数</text><text x="14" y="60" class="r" style="font-size:12px">小さいほうが先に尽きる</text>',
+p06:'<path class="ax" d="M20 10V74H170"/><path class="cr" d="M20 66C80 60 120 40 170 12"/><text x="30" y="24" class="m" style="font-size:11px">溶解度</text>'};
+const map=document.getElementById('map');
+map.innerHTML=P.map(([id,t,g])=>`<a class="tile" href="#${id}" data-id="${id}"><span class="card-top"><span>${id.slice(1)} / PATTERN</span><span></span></span><svg viewBox="0 0 200 84" aria-hidden="true">${MINI[id]}</svg><b>${t}</b><small>${g}</small></a>`).join('');
+document.getElementById('sidelist').innerHTML=P.map(([id,t])=>`<a href="#${id}" data-id="${id}"><span class="num">${id.slice(1)}</span><span>${t}</span></a>`).join('');
+/* menu */
+const mb=document.getElementById('menu'),ov=document.getElementById('ov');
+const setMenu=o=>{document.body.classList.toggle('menu-open',o);mb.setAttribute('aria-expanded',o)};
+mb.addEventListener('click',()=>setMenu(!document.body.classList.contains('menu-open')));
+ov.addEventListener('click',()=>setMenu(false));
+document.getElementById('side').addEventListener('click',e=>{if(e.target.closest('a'))setMenu(false)});
+/* theme */
+const tb=document.getElementById('theme'),root=document.documentElement;
+const label=()=>{tb.textContent=root.dataset.theme==='light'?'暗く':'明るく'};
+tb.addEventListener('click',()=>{root.dataset.theme=root.dataset.theme==='light'?'dark':'light';try{localStorage.setItem('pattern-theme',root.dataset.theme)}catch(e){}label()});
+label();
+/* current in side */
+const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){document.querySelectorAll('#sidelist a').forEach(a=>a.classList.toggle('cur',a.dataset.id===en.target.id))}})},{rootMargin:'-40% 0px -55% 0px'});
+document.querySelectorAll('.sit').forEach(c=>io.observe(c));
+/* 覚えた */
+let got={};try{got=JSON.parse(localStorage.getItem('chem-pat-mol')||'{}')}catch(e){}
+const sync=()=>{document.querySelectorAll('.tile').forEach(a=>{a.classList.toggle('done',!!got[a.dataset.id]);a.querySelector('.card-top span:last-child').textContent=got[a.dataset.id]?'覚えた':''});document.querySelectorAll('#sidelist a').forEach(a=>a.classList.toggle('done',!!got[a.dataset.id]))};
+document.querySelectorAll('.got input').forEach(c=>{c.checked=!!got[c.dataset.id];c.addEventListener('change',()=>{got[c.dataset.id]=c.checked;try{localStorage.setItem('chem-pat-mol',JSON.stringify(got))}catch(e){}sync()})});
+sync();
+/* 合言葉だけ */
+const qb=document.getElementById('quick');
+qb.addEventListener('click',()=>{const on=qb.getAttribute('aria-pressed')!=='true';qb.setAttribute('aria-pressed',on);document.body.classList.toggle('quick',on)});
+/* 検索 */
+const q=document.getElementById('q'),cnt=document.getElementById('cnt'),cards=[...document.querySelectorAll('.sit')];
+q.addEventListener('input',()=>{const w=q.value.trim().toLowerCase();let n=0;
+ cards.forEach(c=>{const hit=!w||(c.dataset.k+' '+c.textContent).toLowerCase().includes(w);c.classList.toggle('hide',!hit);
+  const tile=map.querySelector(`[data-id="${c.id}"]`);if(tile)tile.classList.toggle('hide',!hit);if(hit)n++});
+ cnt.textContent=w?`「${q.value.trim()}」に当てはまるパターン：${n}`:''});
+}
+
+</script>
+</body>
+</html>

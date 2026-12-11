@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#09090b">
+<title>高校化学 パターン図鑑 気体の法則</title>
+<meta name="claude:search" content="高校化学の「気体の法則」を、粒が壁をたたく勢いという根本原理と問題文の合図から6つのパターンに分けた図鑑。状態方程式、ボイル・シャルル、分圧、水上置換、蒸気圧、反応前後の圧力。">
+<style>
+:root{--serif-ja:"Hiragino Mincho ProN","Hiragino Mincho Pro","Yu Mincho","YuMincho","Noto Serif CJK JP","Noto Serif JP",serif;--serif-en:"Baskerville","Times New Roman","Georgia",serif;--sans:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic UI","Yu Gothic","Noto Sans CJK JP",Meiryo,sans-serif;--mono:ui-monospace,SFMono-Regular,Consolas,monospace;--top:64px;--rail:258px;
+color-scheme:dark;--bg:#09090a;--surface:#121213;--raised:#19191c;--line:#303032;--ink:#f4f2ed;--sub:#c8c6c2;--mute:#a6a4a0;--gold:#c2aa86;--figbg:#0e0e12;
+--red:#ec8a80;--blue:#8fbbe3;--grn:#7fd1a4;--amb:#e6b06a;--rs:#2a1b1b;--bs:#16212d;--hl:#4a4224;--soft:#161618;--card:#121213}
+:root[data-theme=light]{color-scheme:light;--bg:#f6f4ef;--surface:#ffffff;--raised:#efece5;--line:#d9d5cc;--ink:#17161a;--sub:#45434a;--mute:#6c6a70;--gold:#8a6d3b;--figbg:#fbfaf7;
+--red:#b4261e;--blue:#1d5a94;--grn:#1e7a4f;--amb:#9a5a00;--rs:#fbecea;--bs:#e8f0f8;--hl:#fff0a6;--soft:#f6f4ef;--card:#ffffff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.85 var(--sans);letter-spacing:.015em;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3,h4{margin:0;line-height:1.4}
+sub,sup{font-size:.7em;line-height:0}
+i.v{font-family:var(--serif-en);font-size:1.08em}
+button,input{font:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+/* top */
+header.top{height:var(--top);position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:14px;padding:0 22px;background:color-mix(in srgb,var(--bg) 94%,transparent);border-bottom:1px solid var(--line);backdrop-filter:blur(16px)}
+.brand{display:flex;align-items:center;gap:11px;font:600 16px var(--serif-en);letter-spacing:.08em;white-space:nowrap;text-decoration:none}
+.logo{width:29px;height:29px;border:1px solid var(--ink);display:grid;place-items:center;font:400 19px var(--serif-en);border-radius:2px}
+.brand small{font:500 10px var(--sans);letter-spacing:.14em;color:var(--mute)}
+.tbtn{min-height:40px;background:var(--surface);border:1px solid var(--line);border-radius:8px;color:var(--sub);padding:6px 12px;font-size:13px;cursor:pointer;white-space:nowrap}
+.tbtn:hover{border-color:var(--mute);color:var(--ink)}
+.tbtn[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#menu{display:none}
+.tools{margin-left:auto;display:flex;gap:8px;align-items:center}
+#q{min-height:40px;width:min(36vw,240px);background:var(--surface);border:1px solid var(--line);border-radius:8px;color:var(--ink);padding:6px 12px;font-size:16px}
+/* layout */
+.layout{max-width:1510px;margin:auto;display:grid;grid-template-columns:var(--rail) minmax(0,1fr)}
+.side{position:sticky;top:var(--top);height:calc(100dvh - var(--top));overflow-y:auto;border-right:1px solid var(--line);padding:22px 14px 40px}
+.side .grp{font:700 10px var(--sans);color:var(--mute);letter-spacing:.15em;margin:20px 10px 6px}
+.side a{display:flex;gap:12px;align-items:baseline;font-size:13px;line-height:1.5;padding:10px;color:var(--sub);border-radius:6px;text-decoration:none}
+.side a:hover,.side a.cur{background:var(--raised);color:var(--ink)}
+.side a.cur{box-shadow:inset 2px 0 var(--ink)}
+.side a.done .num::after{content:" ✓";color:var(--grn)}
+.side a small{display:block;color:var(--mute);font-size:11px}
+.num{font:11px var(--mono);color:var(--mute);flex:none}
+.overlay{display:none}
+.main{min-width:0;max-width:1160px;padding:48px clamp(20px,4.5vw,64px) 90px}
+/* hero */
+.crumbs{display:flex;gap:9px;font-size:12px;color:var(--mute);margin-bottom:22px}
+.eyebrow{font:600 11px var(--mono);letter-spacing:.18em;color:var(--mute);margin-bottom:14px}
+.hero{border-bottom:1px solid var(--line);padding:6px 0 30px}
+.hero h1{font:400 clamp(52px,7vw,90px)/.98 var(--serif-en);letter-spacing:-.05em}
+.hero .jp{font:600 22px/1.5 var(--serif-ja);letter-spacing:.08em;margin:20px 0 10px}
+.hero p{font-size:14px;color:var(--sub);max-width:640px;margin:0}
+.stats{display:flex;gap:24px;margin:20px 0 0;color:var(--mute);font-size:12px}
+.stats b{color:var(--ink);font:600 20px var(--mono);margin-right:7px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 20px;margin:14px 0 0;font-size:13px;color:var(--mute)}
+.legend span::before{content:"";display:inline-block;width:22px;height:3px;vertical-align:middle;margin-right:6px;background:currentColor}
+.legend .lr{color:var(--red)}.legend .lb{color:var(--blue)}
+.group-head{display:flex;justify-content:space-between;align-items:baseline;margin:38px 0 12px}
+.group-head h2{font:600 22px/1.5 var(--serif-ja);letter-spacing:.045em}
+.group-head span{font:11px var(--mono);color:var(--mute)}
+.map{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.tile{display:flex;flex-direction:column;text-decoration:none;background:var(--surface);border:1px solid var(--line);border-radius:5px;padding:14px 16px;transition:border-color .15s,background .15s}
+.tile:hover{border-color:var(--mute);background:var(--raised)}
+.tile svg{display:block;width:100%;height:auto;margin:8px 0 10px}
+.tile .card-top{display:flex;justify-content:space-between;font:11px var(--mono);color:var(--mute);letter-spacing:.04em}
+.tile.done .card-top span:last-child{color:var(--grn)}
+.tile b{font:600 17px/1.5 var(--serif-ja);letter-spacing:.04em}
+.tile small{font-size:12px;color:var(--sub);margin-top:4px}
+.finder{margin-top:12px;border:1px solid var(--line);border-radius:5px;background:var(--surface);padding:6px 18px}
+.cuelist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 22px;margin:0;padding:0;list-style:none}
+.cuelist li{display:flex;gap:10px;align-items:baseline;border-bottom:1px solid var(--line);padding:10px 2px;font-size:14px}
+.cuelist li:nth-last-child(-n+1){border-bottom:0}
+.cuelist q{flex:1;color:var(--sub)}
+.cuelist q::before,.cuelist q::after{content:""}
+.cuelist a{flex:none;font:12px var(--mono);color:var(--gold);text-decoration:none;min-height:32px;display:inline-flex;align-items:center}
+.cuelist a:hover{text-decoration:underline}
+.cnt{margin:10px 0 0;font-size:13px;color:var(--mute)}.cnt:empty{margin:0}
+/* sections */
+.sechead{margin:44px 0 6px;padding-top:12px;border-top:1px solid var(--line)}
+.sechead h2{font:600 clamp(26px,4vw,40px)/1.45 var(--serif-ja);letter-spacing:.045em}
+.sechead p{margin:8px 0 0;color:var(--sub);font-size:15px}
+.sit{background:var(--surface);border:1px solid var(--line);border-radius:5px;margin:14px 0;padding:26px 28px;scroll-margin-top:80px}
+.sh{display:flex;gap:14px;align-items:flex-start;padding-bottom:16px;border-bottom:1px solid var(--line);margin-bottom:20px}
+.sh .n{flex:none;font:12px var(--mono);color:var(--mute);padding-top:9px}
+.sh>div{flex:1}
+.sh h3{font:600 24px/1.55 var(--serif-ja);letter-spacing:.025em}
+.cue{margin:6px 0 0;color:var(--sub);font-size:14px}
+.gist{margin:10px 0 0;border-left:2px solid var(--ink);padding:2px 0 2px 13px;font:600 17px/1.8 var(--serif-ja)}
+.gist b{font-weight:600}
+.gist::before{content:"合言葉";display:block;font:700 10px var(--sans);letter-spacing:.1em;color:var(--gold)}
+.got{flex:none;display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mute);min-height:40px;cursor:pointer;border:1px solid var(--line);border-radius:6px;padding:0 11px}
+.got input{width:18px;height:18px;accent-color:var(--grn)}
+.got:has(input:checked){color:var(--grn);border-color:var(--grn)}
+.body{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(18px,3vw,34px);align-items:start}
+.dg{margin:0;padding:14px 14px 10px;border:1px solid var(--line);border-radius:8px;background:var(--figbg)}
+.dg figcaption{font-size:12px;line-height:1.75;color:var(--sub);margin-top:8px}
+svg.d{display:block;width:100%;height:auto}
+svg text{font-family:var(--sans);font-size:13px;fill:var(--ink)}
+svg .r{fill:var(--red)}svg .b{fill:var(--blue)}svg .m{fill:var(--mute)}svg .g{fill:var(--grn)}svg .a{fill:var(--amb)}
+svg .big{font-size:16px;font-weight:700}
+svg .ln{stroke:var(--ink);stroke-width:1.6;fill:none}
+svg .ax{stroke:var(--mute);stroke-width:1.2;fill:none}
+svg .aux{stroke:var(--mute);stroke-width:1.3;stroke-dasharray:5 4;fill:none}
+svg .cr{stroke:var(--red);stroke-width:2.6;fill:none}
+svg .cb{stroke:var(--blue);stroke-width:2.6;fill:none}
+svg .ck{stroke:var(--ink);stroke-width:2.6;fill:none}
+svg .arR{stroke:var(--red);stroke-width:2.2;fill:none;marker-end:url(#mR)}
+svg .arB{stroke:var(--blue);stroke-width:2.2;fill:none;marker-end:url(#mB)}
+svg .arK{stroke:var(--ink);stroke-width:1.6;fill:none;marker-end:url(#mK)}
+svg .fr{fill:var(--rs);stroke:var(--red);stroke-width:1.5}
+svg .fb{fill:var(--bs);stroke:var(--blue);stroke-width:1.5}
+svg .fh{fill:var(--hl);stroke:none}
+svg .fk{fill:var(--raised);stroke:var(--line);stroke-width:1.4}
+svg .band-p{fill:color-mix(in srgb,#d6338a 20%,transparent)}
+svg .band-o{fill:color-mix(in srgb,var(--amb) 24%,transparent)}
+.txt h4{display:flex;align-items:baseline;gap:9px;margin:0 0 8px;font:700 12px var(--sans);letter-spacing:.06em;color:var(--ink)}
+.txt h4::before{content:"";width:14px;height:1px;background:var(--gold);align-self:center}
+.txt h4:not(:first-child){margin-top:20px}
+.pt{padding-left:1.4em;margin:0;font:15px/1.95 var(--serif-ja);letter-spacing:.02em}
+.pt li{margin:3px 0}
+.pt b{font-weight:700;text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:4px}
+.eq{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:10px 14px;font:600 16px/1.8 var(--serif-ja)}
+.eq small{display:block;color:var(--mute);font:400 12px/1.7 var(--sans);margin-top:4px}
+.why{margin:0;font:15px/2 var(--serif-ja);letter-spacing:.03em;color:var(--ink)}
+.trap{margin:18px 0 0;padding:12px 0 0;border-top:1px solid var(--mute);font-size:13px;line-height:1.85;color:var(--sub)}
+.trap::before{content:"ひっかけ注意";display:block;font:700 12px var(--sans);letter-spacing:.06em;color:var(--red);margin-bottom:4px}
+table{border-collapse:collapse;width:100%;font-size:13px;margin:10px 0 0;border:1px solid var(--line)}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line);border-right:1px solid var(--line)}
+th{background:var(--raised);font-weight:700}
+td:last-child,th:last-child{border-right:0}
+.ex{margin-top:22px;border-top:1px solid var(--line);padding-top:16px}
+.ex h4{display:flex;align-items:baseline;gap:9px;margin:14px 0 6px;font:700 12px var(--sans);letter-spacing:.06em}
+.ex h4:first-child{margin-top:0}
+.ex h4::before{content:"";width:14px;height:1px;background:var(--gold);align-self:center}
+.pr{background:var(--raised);border:1px solid var(--line);border-radius:7px;margin:8px 0}
+.pr>summary{display:flex;gap:12px;align-items:baseline;padding:11px 14px;min-height:44px;cursor:pointer;font-size:14px;line-height:1.75;list-style:none}
+.pr>summary::-webkit-details-marker{display:none}
+.pr>summary::after{content:"答え";margin-left:auto;flex:none;font:11px var(--mono);color:var(--gold);border:1px solid var(--line);border-radius:4px;padding:1px 7px}
+.pr[open]>summary::after{content:"閉じる"}
+.pr .k{flex:none;font:11px var(--mono);color:var(--mute)}
+.ans{padding:4px 16px 12px;border-top:1px solid var(--line);font:14px/1.95 var(--serif-ja)}
+.ans p{margin:.5em 0}
+.res{background:var(--hl);color:var(--ink);padding:0 6px;border-radius:3px;font-weight:700;white-space:nowrap}
+.hide{display:none!important}
+.lead{font-size:14px;color:var(--sub);max-width:680px;margin:10px 0 0}
+.chipkey{display:flex;flex-wrap:wrap;gap:6px 16px;margin:12px 0 0;font-size:12px;color:var(--mute)}
+.chipkey span{display:inline-flex;align-items:center;gap:6px}
+.roots{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:14px}
+.root{background:var(--surface);border:1px solid var(--line);border-radius:5px;padding:18px 18px 14px;scroll-margin-top:80px;display:flex;flex-direction:column}
+.root .rh{display:flex;align-items:baseline;gap:12px}
+.root .L{font:400 40px/1 var(--serif-en);color:var(--gold)}
+.root h3{font:600 18px/1.5 var(--serif-ja);letter-spacing:.03em}
+.root .rg{margin:10px 0;border-left:2px solid var(--ink);padding:2px 0 2px 12px;font:600 15px/1.8 var(--serif-ja)}
+.root svg{margin:4px 0 8px;background:var(--figbg);border:1px solid var(--line);border-radius:6px;padding:8px}
+.root p{margin:0;font:14px/1.95 var(--serif-ja);color:var(--ink)}
+.root .ru{margin-top:auto;padding-top:10px;font:12px var(--sans);color:var(--mute)}
+.ru a,.uses a{font:12px var(--mono);color:var(--gold);text-decoration:none;border:1px solid var(--line);border-radius:4px;padding:1px 7px;margin-left:4px;display:inline-block;min-height:24px}
+.uses{margin:10px 0 0;font-size:12px;color:var(--mute)}
+.scene{margin:0 0 22px;padding:14px 16px 12px}
+.scene .kick{margin:0 0 10px;font:700 11px var(--sans);letter-spacing:.1em;color:var(--gold)}
+.stages{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px 22px}
+.st{position:relative;text-align:center}
+.st svg{max-width:230px;margin:0 auto}
+.stl{line-height:1.45;margin-bottom:4px}
+.stl b{display:block;font:600 14px var(--serif-ja)}
+.stl small{display:block;font-size:12px;color:var(--mute);min-height:1.45em}
+.stc{font-size:12px;color:var(--sub);margin-top:2px}
+@media(min-width:760px){.st:not(:last-child)::after{content:"→";position:absolute;right:-17px;top:52%;color:var(--mute);font-size:14px}}
+.scene figcaption{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.scene .snote{margin:8px 0 0;font-size:12px;color:var(--mute)}
+svg .fs{fill:none;stroke:var(--mute);stroke-width:1.2;stroke-dasharray:3 3}
+svg .fx{fill:var(--figbg);stroke:var(--gold);stroke-width:1.4}
+svg .gd{fill:var(--gold)}
+svg .bk{fill:none;stroke:var(--sub);stroke-width:2;stroke-linejoin:round}
+svg .lq{fill:color-mix(in srgb,var(--blue) 9%,transparent)}
+svg .tk{font-size:12.5px;font-weight:600}
+body.quick .scene,body.quick .roots .root>p:not(.rg),body.quick .root svg{display:none}
+
+body.quick .body .dg,body.quick .why,body.quick .trap,body.quick .ex,body.quick .eqh,body.quick .eq,body.quick .whyh,body.quick table{display:none}
+body.quick .body{grid-template-columns:minmax(0,1fr)}
+.footer{border-top:1px solid var(--line);margin-top:45px;padding-top:20px;font-size:12px;color:var(--mute)}
+.footer p{max-width:60em}
+.nav-bottom{display:flex;justify-content:space-between;gap:12px;margin-top:30px}
+.nav-bottom a{padding:10px 14px;border:1px solid var(--line);border-radius:7px;font-size:13px;text-decoration:none}
+@media(max-width:1000px){.body{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:850px){:root{--top:58px}.layout{display:block}.main{padding:26px 16px 60px}
+.side{position:fixed;z-index:15;top:var(--top);left:0;width:min(320px,86vw);height:calc(100dvh - var(--top));background:var(--bg);transform:translateX(-105%);transition:transform .2s}
+.menu-open .side{transform:none}.menu-open .overlay{display:block;position:fixed;inset:var(--top) 0 0;background:#0009;z-index:14}
+#menu{display:inline-block}header.top{padding:0 12px;gap:8px}.brand small{display:none}
+.sit{padding:18px 15px}.sh{flex-wrap:wrap}.sh h3{font-size:20px}.got{margin-left:auto}
+.cuelist{grid-template-columns:minmax(0,1fr)}.cuelist li:nth-last-child(-n+1){border-bottom:0}
+.hero h1{font-size:clamp(46px,12vw,64px)}.hero .jp{font-size:18px}}
+@media(max-width:560px){.brand{font-size:13px}.brand .tx{display:none}#q{width:min(40vw,150px)}.map{grid-template-columns:repeat(2,minmax(0,1fr))}.tile{padding:10px}.tile small{display:none}.tile b{font-size:14px}}
+@media print{:root{--bg:#fff;--surface:#fff;--ink:#111}header.top,.side,.map,.finder,.got,.overlay{display:none!important}.layout{display:block}.sit{break-inside:avoid}}
+
+svg .fe{fill:color-mix(in srgb,var(--amb) 16%,var(--figbg));stroke:var(--amb);stroke-width:1.5}
+svg .pl{fill:var(--raised);stroke:var(--sub);stroke-width:1.4}
+svg .dep{fill:#b87333;stroke:none}
+svg .arA{stroke:var(--amb);stroke-width:2.2;fill:none;marker-end:url(#mA)}
+.sbox{border:1px solid var(--line);border-radius:6px;background:var(--bg);padding:12px 10px;font:600 15px/1.9 var(--serif-ja);min-height:96px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:2px}
+.sbox small{font:400 12px/1.6 var(--sans);color:var(--mute)}
+.sbox .hl{background:var(--hl);border-radius:3px;padding:0 3px}
+.body.one{grid-template-columns:minmax(0,1fr)}
+.halfs td{font-family:var(--serif-ja)}
+.st.wide svg{max-width:560px}
+svg .wire{stroke:var(--sub);stroke-width:1.8;fill:none}
+svg .bat{stroke:var(--ink);stroke-width:2.4}
+svg .vel{stroke:var(--mute);stroke-width:1.4;fill:none;marker-end:url(#mK)}</style>
+<script>try{var t=localStorage.getItem("pattern-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<marker id="mR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--red)"/></marker>
+<marker id="mB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--blue)"/></marker>
+<marker id="mK" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--ink)"/></marker>
+<marker id="mA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--amb)"/></marker>
+</defs></svg>
+<header class="top"><button class="tbtn" id="menu" type="button" aria-controls="side" aria-expanded="false" aria-label="パターンの目次">☰</button><a class="brand" href="#top"><span class="logo">C</span><span class="tx">CHEMISTRY</span> <small>PATTERNS / 気体の法則</small></a>
+<div class="tools"><input id="q" type="search" placeholder="言葉で探す" aria-label="パターンを言葉で探す"><button id="quick" class="tbtn" type="button" aria-pressed="false">合言葉だけ</button><button id="theme" class="tbtn" type="button" aria-label="明るい表示と暗い表示を切り替える">明るく</button></div></header>
+<div class="overlay" id="ov"></div>
+<div class="layout">
+<nav class="side" id="side" aria-label="パターンの目次"><a href="#top">INDEX / パターン一覧</a><div class="grp">根本原理</div><a href="#rA"><span class="num">A</span><span>圧力は粒が壁をたたく勢い</span></a><a href="#rB"><span class="num">B</span><span>混ぜても各気体は独立</span></a><a href="#rC"><span class="num">C</span><span>液体があれば蒸気圧で止まる</span></a><div class="grp">パターン</div><div id="sidelist"></div><div class="grp">ほかの資料</div><a href="./index.html"><span class="num">≡</span><span>化学パターン図鑑の目次<small>単元の一覧</small></span></a><a href="../chem-atlas/"><span class="num">REF</span><span>化学Atlas<small>用語と知識の辞書</small></span></a><a href="./electro.html"><span class="num">←</span><span>パターン図鑑 電池と電気分解<small>前の単元</small></span></a><a href="./thermo.html"><span class="num">→</span><span>パターン図鑑 熱化学<small>次の単元</small></span></a></nav>
+<main class="main" id="top">
+<div class="crumbs"><span>化学</span><span>/</span><span>理論化学</span><span>/</span><span>気体の法則</span></div>
+<section class="hero"><div class="eyebrow">PATTERN BOOK / GASES</div><h1>Patterns.</h1><div class="jp">気体の法則を、パターンで解く。</div>
+<p>気体の計算問題は、ほぼ 6 つのパターンでできています。どれも「容器の中の粒の数・速さ・空間の広さ」で説明がつきます。まず 3 つの根本原理を読み、問題を解くときは「合図」からパターンを選んでください。</p>
+<div class="stats"><span><b>03</b>原理</span><span><b>06</b>パターン</span><span><b>14</b>問</span></div>
+<p class="legend"><span class="lb">気体の粒</span><span class="m">矢印は粒の速さ</span></p></section>
+<div class="group-head" id="roots"><h2>根本原理</h2><span>3 PRINCIPLES</span></div><p class="lead">6 つのパターンは、どれもこの 3 つから出てきます。気体の問題は、容器の中を飛び回る粒を思い浮かべると、式の意味がわかります。</p><div class="chipkey" aria-label="図の見方"><span><svg viewBox="0 0 34 24" width="34" height="24" aria-hidden="true"><rect x="2.0" y="1.0" width="30.0" height="22" rx="11" class="fb"/><text x="17.0" y="16.5" text-anchor="middle" class="tk b">H₂</text></svg>気体の粒（1）</span><span><svg viewBox="0 0 34 24" width="34" height="24" aria-hidden="true"><rect x="2.0" y="1.0" width="30.0" height="22" rx="11" class="fr"/><text x="17.0" y="16.5" text-anchor="middle" class="tk r">O₂</text></svg>気体の粒（2）</span><span><svg viewBox="0 0 37 24" width="37" height="24" aria-hidden="true"><rect x="2.0" y="1.0" width="33.0" height="22" rx="11" class="fk"/><text x="18.5" y="16.5" text-anchor="middle" class="tk">H₂O</text></svg>水</span></div><div class="roots"><section class="root" id="rA"><div class="rh"><span class="L">A</span><h3>圧力は粒が壁をたたく勢い</h3></div>
+<p class="rg">粒が多いほど、速いほど、狭いほど、圧力は高い。気体の種類は関係ない。</p>
+<svg class="d" viewBox="0 0 300 150" role="img" aria-label="気体の粒が壁にぶつかって圧力を生む図"><rect x="14" y="12" width="150" height="124" rx="6" class="bk"/><path class="vel" d="M48.7 46.0l13.2 4.8"/><circle cx="48.7" cy="46.0" r="6" class="fb"/><path class="vel" d="M95.3 42.0l-10.7 9.0"/><circle cx="95.3" cy="42.0" r="6" class="fb"/><path class="vel" d="M131.8 54.0l-4.8 -13.2"/><circle cx="131.8" cy="54.0" r="6" class="fb"/><path class="vel" d="M66.3 76.0l7.0 -12.1"/><circle cx="66.3" cy="76.0" r="6" class="fb"/><path class="vel" d="M114.2 79.0l4.8 13.2"/><circle cx="114.2" cy="79.0" r="6" class="fb"/><path class="vel" d="M41.1 102.0l-13.2 -4.8"/><circle cx="41.1" cy="102.0" r="6" class="fb"/><path class="vel" d="M86.5 106.0l12.1 -7.0"/><circle cx="86.5" cy="106.0" r="6" class="fb"/><path class="vel" d="M134.4 104.0l-4.8 13.2"/><circle cx="134.4" cy="104.0" r="6" class="fb"/><path class="arR" d="M168 40H186"/><path class="arR" d="M168 74H186"/><path class="arR" d="M168 108H186"/><text x="196" y="52" class="tk">粒が多い</text><text x="196" y="76" class="tk">速い（高温）</text><text x="196" y="100" class="tk">空間が狭い</text><text x="196" y="128" class="r tk">→ 圧力が高い</text></svg>
+<p>気体の圧力は、たくさんの粒が壁にぶつかる力の合計。粒の数 <i class="v">n</i> が 2 倍なら 2 倍、温度 <i class="v">T</i>（粒の速さ）が上がれば強く、体積 <i class="v">V</i> が半分ならぶつかる回数が 2 倍になる。これをまとめたのが <i class="v">PV</i> ＝ <i class="v">nRT</i>。粒の重さの違いは、速さの違いで打ち消されるので、種類によらない。</p>
+<p class="ru">使うパターン <a href="#p01">01</a> <a href="#p02">02</a> <a href="#p03">03</a> <a href="#p05">05</a> <a href="#p06">06</a></p></section><section class="root" id="rB"><div class="rh"><span class="L">B</span><h3>混ぜても各気体は独立</h3></div>
+<p class="rg">混合気体の中でも、それぞれの気体はほかがいないのと同じようにふるまう。</p>
+<svg class="d" viewBox="0 0 300 150" role="img" aria-label="2種類の気体を混ぜても圧力は足し算になる図"><rect x="8" y="14" width="80" height="90" rx="6" class="bk"/><path class="vel" d="M30.1 40.5l13.2 4.8"/><circle cx="30.1" cy="40.5" r="6" class="fb"/><path class="vel" d="M50.8 37.9l-10.7 9.0"/><circle cx="50.8" cy="37.9" r="6" class="fb"/><path class="vel" d="M67.0 45.8l-4.8 -13.2"/><circle cx="67.0" cy="45.8" r="6" class="fb"/><path class="vel" d="M37.9 60.3l7.0 -12.1"/><circle cx="37.9" cy="60.3" r="6" class="fb"/><rect x="108" y="14" width="80" height="90" rx="6" class="bk"/><path class="vel" d="M130.1 40.5l13.2 4.8"/><circle cx="130.1" cy="40.5" r="6" class="fr"/><path class="vel" d="M150.8 37.9l-10.7 9.0"/><circle cx="150.8" cy="37.9" r="6" class="fr"/><rect x="208" y="14" width="80" height="90" rx="6" class="bk"/><path class="vel" d="M230.1 40.5l13.2 4.8"/><circle cx="230.1" cy="40.5" r="6" class="fb"/><path class="vel" d="M250.8 37.9l-10.7 9.0"/><circle cx="250.8" cy="37.9" r="6" class="fb"/><path class="vel" d="M267.0 45.8l-4.8 -13.2"/><circle cx="267.0" cy="45.8" r="6" class="fb"/><path class="vel" d="M237.9 60.3l7.0 -12.1"/><circle cx="237.9" cy="60.3" r="6" class="fb"/><path class="vel" d="M259.2 62.3l4.8 13.2"/><circle cx="259.2" cy="62.3" r="6" class="fr"/><path class="vel" d="M226.7 77.5l-13.2 -4.8"/><circle cx="226.7" cy="77.5" r="6" class="fr"/><text x="98" y="64" text-anchor="middle" class="tk">＋</text><text x="198" y="64" text-anchor="middle" class="tk">＝</text><text x="48" y="126" text-anchor="middle" class="b tk">N₂ だけ</text><text x="148" y="126" text-anchor="middle" class="r tk">O₂ だけ</text><text x="248" y="126" text-anchor="middle" class="tk">混合</text><text x="150" y="146" text-anchor="middle" class="m" style="font-size:12px">全圧 ＝ 分圧の和、分圧の比 ＝ mol の比</text></svg>
+<p>気体の粒どうしの間はすかすかなので、N<sub>2</sub> の粒が壁をたたく勢いは、O<sub>2</sub> がいてもいなくても変わらない。それぞれが単独で同じ容器に入ったときの圧力が分圧で、全圧はその和。同じ容器・同じ温度なら、分圧の比は物質量の比になる。</p>
+<p class="ru">使うパターン <a href="#p03">03</a> <a href="#p04">04</a> <a href="#p06">06</a></p></section><section class="root" id="rC"><div class="rh"><span class="L">C</span><h3>液体があれば蒸気圧で止まる</h3></div>
+<p class="rg">液体と蒸気が一緒にあるとき、蒸気の圧力は温度だけで決まる値（飽和蒸気圧）になる。</p>
+<svg class="d" viewBox="0 0 300 160" role="img" aria-label="水の飽和蒸気圧曲線"><path class="ax" d="M40 10V130H284"/><polyline points="40.0,129.3 64.0,128.6 88.0,127.4 104.8,126.1 136.0,121.9 160.0,116.5 184.0,108.1 208.0,95.7 232.0,77.9 256.0,52.9 280.0,18.6" class="cb"/><circle cx="280.0" cy="18.6" r="4" style="fill:var(--blue)"/><text x="274.0" y="22.6" text-anchor="end" style="font-size:11px">100 ℃ で 1.013 × 10⁵ Pa</text><circle cx="104.8" cy="126.1" r="4" style="fill:var(--red)"/><text x="108.8" y="118.1" class="r" style="font-size:11px">27 ℃ で 3.6 × 10³ Pa</text><text x="40" y="148" class="m" style="font-size:11px">0 ℃</text><text x="284" y="148" text-anchor="end" class="m" style="font-size:11px">100 ℃</text><text x="46" y="20" class="m" style="font-size:11px">蒸気圧</text></svg>
+<p>液体の表面からは粒が飛び出し（蒸発）、蒸気の粒は表面に戻る（凝縮）。蒸気が増えると戻る粒も増え、出入りがつりあったところで蒸気の圧力が止まる。それが飽和蒸気圧で、体積や量によらず温度で決まる。押し縮めても、増えた分は液体になるだけで圧力は上がらない。</p>
+<p class="ru">使うパターン <a href="#p04">04</a> <a href="#p05">05</a></p></section></div>
+<div class="group-head"><h2>パターン一覧</h2><span>06 PATTERNS</span></div>
+<nav class="map" id="map" aria-label="パターンの一覧"></nav>
+<div class="group-head"><h2>問題文の言葉から引く</h2><span>CUE → PATTERN</span></div>
+<section class="finder" aria-label="問題文の言葉から引く"><ul class="cuelist"><li><q>○ Pa、○ L、○ ℃ の気体の物質量／分子量</q><a href="#p01">→ 01</a></li><li><q>温度・体積を変えたときの圧力</q><a href="#p02">→ 02</a></li><li><q>混合気体の分圧／容器をつないだ</q><a href="#p03">→ 03</a></li><li><q>水上置換で捕集した</q><a href="#p04">→ 04</a></li><li><q>液体が存在するか／飽和蒸気圧</q><a href="#p05">→ 05</a></li><li><q>点火して反応させた後の全圧</q><a href="#p06">→ 06</a></li></ul></section>
+<p class="cnt" id="cnt" role="status"></p>
+<div class="sechead"><h2>気体の法則</h2><p>まず粒の数（物質量）で考える。式はそのあと。</p></div>
+<section class="sit" id="p01" data-k="状態方程式 PV=nRT 物質量 分子量 気体定数 体積 圧力 温度 密度"><div class="sh"><span class="n">PATTERN 01</span><div><h3>状態方程式で量を出す</h3><p class="cue">合図：「○ Pa、○ L、○ ℃ の気体の物質量」「気体の分子量を求めよ」</p><p class="gist"><b>P・V・T のうち 3 つがわかれば n が決まる。種類は関係ない</b></p><p class="uses">使う原理<a href="#rA">A 圧力は粒が壁をたたく勢い</a></p></div><label class="got"><input type="checkbox" data-id="p01">覚えた</label></div><figure class="dg scene"><p class="kick">容器の中で起きていること</p><div class="stages"><div class="st"><div class="stl"><b>He 1 mol</b><small>軽くて速い粒</small></div><svg class="d" viewBox="0 0 200 172" role="img" aria-label="He 1 mol 軽くて速い粒"><rect x="10" y="10" width="180" height="150" rx="6" class="bk"/><path class="vel" d="M50.1 49.7l18.4 6.7"/><circle cx="50.1" cy="49.7" r="6" class="fb"/><path class="vel" d="M107.8 44.7l-15.0 12.6"/><circle cx="107.8" cy="44.7" r="6" class="fb"/><path class="vel" d="M153.0 59.8l-6.7 -18.4"/><circle cx="153.0" cy="59.8" r="6" class="fb"/><path class="vel" d="M71.9 87.5l9.8 -17.0"/><circle cx="71.9" cy="87.5" r="6" class="fb"/><path class="vel" d="M131.2 91.3l6.7 18.4"/><circle cx="131.2" cy="91.3" r="6" class="fb"/><path class="vel" d="M40.7 120.3l-18.4 -6.7"/><circle cx="40.7" cy="120.3" r="6" class="fb"/></svg><div class="stc">圧力 P</div></div><div class="st"><div class="stl"><b>CO₂ 1 mol</b><small>重くて遅い粒</small></div><svg class="d" viewBox="0 0 200 172" role="img" aria-label="CO₂ 1 mol 重くて遅い粒"><rect x="10" y="10" width="180" height="150" rx="6" class="bk"/><path class="vel" d="M50.1 49.7l9.2 3.4"/><circle cx="50.1" cy="49.7" r="6" class="fx"/><path class="vel" d="M107.8 44.7l-7.5 6.3"/><circle cx="107.8" cy="44.7" r="6" class="fx"/><path class="vel" d="M153.0 59.8l-3.4 -9.2"/><circle cx="153.0" cy="59.8" r="6" class="fx"/><path class="vel" d="M71.9 87.5l4.9 -8.5"/><circle cx="71.9" cy="87.5" r="6" class="fx"/><path class="vel" d="M131.2 91.3l3.4 9.2"/><circle cx="131.2" cy="91.3" r="6" class="fx"/><path class="vel" d="M40.7 120.3l-9.2 -3.4"/><circle cx="40.7" cy="120.3" r="6" class="fx"/></svg><div class="stc">圧力 P（同じ）</div></div><div class="st"><div class="stl"><b>He 2 mol</b><small>粒が 2 倍</small></div><svg class="d" viewBox="0 0 200 172" role="img" aria-label="He 2 mol 粒が 2 倍"><rect x="10" y="10" width="180" height="150" rx="6" class="bk"/><path class="vel" d="M50.1 49.7l18.4 6.7"/><circle cx="50.1" cy="49.7" r="6" class="fb"/><path class="vel" d="M107.8 44.7l-15.0 12.6"/><circle cx="107.8" cy="44.7" r="6" class="fb"/><path class="vel" d="M153.0 59.8l-6.7 -18.4"/><circle cx="153.0" cy="59.8" r="6" class="fb"/><path class="vel" d="M71.9 87.5l9.8 -17.0"/><circle cx="71.9" cy="87.5" r="6" class="fb"/><path class="vel" d="M131.2 91.3l6.7 18.4"/><circle cx="131.2" cy="91.3" r="6" class="fb"/><path class="vel" d="M40.7 120.3l-18.4 -6.7"/><circle cx="40.7" cy="120.3" r="6" class="fb"/><path class="vel" d="M96.9 125.3l17.0 -9.8"/><circle cx="96.9" cy="125.3" r="6" class="fb"/><path class="vel" d="M156.2 122.8l-6.7 18.4"/><circle cx="156.2" cy="122.8" r="6" class="fb"/><path class="vel" d="M65.7 67.4l13.9 13.9"/><circle cx="65.7" cy="67.4" r="6" class="fb"/><path class="vel" d="M118.7 72.4l-19.3 3.4"/><circle cx="118.7" cy="72.4" r="6" class="fb"/><path class="vel" d="M84.4 105.2l-3.4 -19.3"/><circle cx="84.4" cy="105.2" r="6" class="fb"/><path class="vel" d="M143.7 105.2l18.9 5.1"/><circle cx="143.7" cy="105.2" r="6" class="fb"/></svg><div class="stc">圧力 2P</div></div></div><figcaption><p class="why">同じ温度・同じ体積なら、粒の数が同じ気体は種類によらず同じ圧力になる。軽い粒は速く、重い粒は遅く動き、壁をたたく勢いが温度だけで決まるから（原理 A）。だから気体の量は質量ではなく<b>物質量</b>で数え、<i class="v">P</i>・<i class="v">V</i>・<i class="v">T</i> のうち 3 つがわかれば残りが決まる。分子量を求める問題は、<i class="v">PV</i> ＝ <i class="v">nRT</i> で <i class="v">n</i> を出し、質量を <i class="v">n</i> で割るだけ。</p><p class="snote">同じ温度・同じ体積の容器です。矢印の長さは粒の速さを表します。</p></figcaption></figure><div class="body one"><div class="txt"><h4>解き方の型</h4><ol class="pt"><li>温度を <b>K</b> に直す（℃ ＋ 273）</li><li>単位を Pa・L・K・mol にそろえる</li><li><i class="v">PV</i> ＝ <i class="v">nRT</i> に入れて、わからない 1 つを求める</li><li>分子量なら <i class="v">M</i> ＝ 質量 ÷ <i class="v">n</i></li></ol><h4 class="eqh">立てる式</h4><div class="eq"><i class="v">PV</i> ＝ <i class="v">nRT</i>　　<i class="v">M</i> ＝ <i class="v">wRT</i> ÷ <i class="v">PV</i><small><i class="v">R</i> ＝ 8.3 × 10³ Pa·L/(K·mol)。<i class="v">w</i> は気体の質量〔g〕</small></div><p class="trap">体積を mL のまま入れない（L に直す）。温度は必ず K。</p></div></div><div class="ex"><h4>例題</h4><details class="pr"><summary><span class="k">例1</span><span>27 ℃、1.0 × 10<sup>5</sup> Pa で 2.49 L を占める気体の物質量は。</span></summary><div class="ans"><p><i class="v">n</i> ＝ (1.0 × 10<sup>5</sup> × 2.49) ÷ (8.3 × 10<sup>3</sup> × 300) ＝ <span class="res">0.10 mol</span></p></div></details><details class="pr"><summary><span class="k">例2</span><span>ある気体 0.50 g が、27 ℃、1.0 × 10<sup>5</sup> Pa で 415 mL を占めた。分子量は。</span></summary><div class="ans"><p><i class="v">n</i> ＝ (1.0 × 10<sup>5</sup> × 0.415) ÷ (8.3 × 10<sup>3</sup> × 300) ＝ 1.67 × 10<sup>−2</sup> mol</p><p><i class="v">M</i> ＝ 0.50 ÷ 0.0167 ＝ <span class="res">30</span></p></div></details><h4>確認問題</h4><details class="pr"><summary><span class="k">問</span><span>0.20 mol の気体を 27 ℃ で 4.98 L の容器に入れた。圧力は。</span></summary><div class="ans"><p><i class="v">P</i> ＝ 0.20 × 8.3 × 10<sup>3</sup> × 300 ÷ 4.98 ＝ <span class="res">1.0 × 10⁵ Pa</span></p></div></details></div></section><section class="sit" id="p02" data-k="ボイル シャルル ボイルシャルル 体積 温度 圧力 変化 一定 膨張 圧縮"><div class="sh"><span class="n">PATTERN 02</span><div><h3>条件を変えたときの圧力・体積</h3><p class="cue">合図：「温度を ○ ℃ にすると圧力は」「体積を ○ L にした」「同じ気体を別の条件に」</p><p class="gist"><b>量が同じなら <i class="v">PV</i>/<i class="v">T</i> は変わらない</b></p><p class="uses">使う原理<a href="#rA">A 圧力は粒が壁をたたく勢い</a></p></div><label class="got"><input type="checkbox" data-id="p02">覚えた</label></div><figure class="dg scene"><p class="kick">容器の中で起きていること</p><div class="stages"><div class="st"><div class="stl"><b>① はじめ</b><small>V、T</small></div><svg class="d" viewBox="0 0 200 172" role="img" aria-label="① はじめ V、T"><rect x="10" y="10" width="180" height="150" rx="6" class="bk"/><path class="vel" d="M50.1 49.7l13.2 4.8"/><circle cx="50.1" cy="49.7" r="6" class="fb"/><path class="vel" d="M107.8 44.7l-10.7 9.0"/><circle cx="107.8" cy="44.7" r="6" class="fb"/><path class="vel" d="M153.0 59.8l-4.8 -13.2"/><circle cx="153.0" cy="59.8" r="6" class="fb"/><path class="vel" d="M71.9 87.5l7.0 -12.1"/><circle cx="71.9" cy="87.5" r="6" class="fb"/><path class="vel" d="M131.2 91.3l4.8 13.2"/><circle cx="131.2" cy="91.3" r="6" class="fb"/><path class="vel" d="M40.7 120.3l-13.2 -4.8"/><circle cx="40.7" cy="120.3" r="6" class="fb"/></svg><div class="stc">圧力 P</div></div><div class="st"><div class="stl"><b>② 温度を上げる</b><small>体積はそのまま</small></div><svg class="d" viewBox="0 0 200 172" role="img" aria-label="② 温度を上げる 体積はそのまま"><rect x="10" y="10" width="180" height="150" rx="6" class="bk"/><path class="vel" d="M50.1 49.7l22.4 8.1"/><circle cx="50.1" cy="49.7" r="6" class="fb"/><path class="vel" d="M107.8 44.7l-18.2 15.3"/><circle cx="107.8" cy="44.7" r="6" class="fb"/><path class="vel" d="M153.0 59.8l-8.1 -22.4"/><circle cx="153.0" cy="59.8" r="6" class="fb"/><path class="vel" d="M71.9 87.5l11.9 -20.6"/><circle cx="71.9" cy="87.5" r="6" class="fb"/><path class="vel" d="M131.2 91.3l8.1 22.4"/><circle cx="131.2" cy="91.3" r="6" class="fb"/><path class="vel" d="M40.7 120.3l-22.4 -8.1"/><circle cx="40.7" cy="120.3" r="6" class="fb"/></svg><div class="stc">強くたたく → P が上がる</div></div><div class="st"><div class="stl"><b>③ 体積を半分に</b><small>温度はそのまま</small></div><svg class="d" viewBox="0 0 200 172" role="img" aria-label="③ 体積を半分に 温度はそのまま"><rect x="55" y="10" width="90" height="150" rx="6" class="bk"/><path class="vel" d="M78.9 49.7l13.2 4.8"/><circle cx="78.9" cy="49.7" r="6" class="fb"/><path class="vel" d="M103.3 44.7l-10.7 9.0"/><circle cx="103.3" cy="44.7" r="6" class="fb"/><path class="vel" d="M122.4 59.8l-4.8 -13.2"/><circle cx="122.4" cy="59.8" r="6" class="fb"/><path class="vel" d="M88.1 87.5l7.0 -12.1"/><circle cx="88.1" cy="87.5" r="6" class="fb"/><path class="vel" d="M113.2 91.3l4.8 13.2"/><circle cx="113.2" cy="91.3" r="6" class="fb"/><path class="vel" d="M74.9 120.3l-13.2 -4.8"/><circle cx="74.9" cy="120.3" r="6" class="fb"/></svg><div class="stc">ぶつかる回数 2 倍 → 2P</div></div></div><figcaption><p class="why">粒の数が変わらないとき、圧力を変えるのは温度と体積だけ（原理 A）。温度を上げると粒が速くなって壁を強くたたく。体積を半分にすると、同じ粒が壁にぶつかる回数が 2 倍になる。この 2 つをまとめると「<i class="v">PV</i>/<i class="v">T</i> が一定」で、ボイルの法則とシャルルの法則はその特別な場合。温度は必ず絶対温度（K）で比べる。</p></figcaption></figure><div class="body one"><div class="txt"><h4>解き方の型</h4><ol class="pt"><li>気体の量（<i class="v">n</i>）が変わらないことを確かめる</li><li>前と後の <i class="v">P</i>・<i class="v">V</i>・<i class="v">T</i> を書き出す（T は K）</li><li><i class="v">P</i>₁<i class="v">V</i>₁/<i class="v">T</i>₁ ＝ <i class="v">P</i>₂<i class="v">V</i>₂/<i class="v">T</i>₂ で残りを求める</li></ol><h4 class="eqh">立てる式</h4><div class="eq"><i class="v">P</i>₁<i class="v">V</i>₁ ÷ <i class="v">T</i>₁ ＝ <i class="v">P</i>₂<i class="v">V</i>₂ ÷ <i class="v">T</i>₂<small>温度一定ならボイル（<i class="v">PV</i> 一定）、圧力一定ならシャルル（<i class="v">V</i>/<i class="v">T</i> 一定）</small></div><p class="trap">27 ℃ → 54 ℃ で「温度 2 倍」ではない。300 K → 327 K で 1.09 倍。</p></div></div><div class="ex"><h4>例題</h4><details class="pr"><summary><span class="k">例1</span><span>27 ℃、1.0 × 10<sup>5</sup> Pa、3.0 L の気体を、127 ℃、2.0 L にすると圧力は。</span></summary><div class="ans"><p>1.0 × 10<sup>5</sup> × 3.0 ÷ 300 ＝ <i class="v">P</i> × 2.0 ÷ 400　→　<i class="v">P</i> ＝ <span class="res">2.0 × 10⁵ Pa</span></p></div></details><h4>確認問題</h4><details class="pr"><summary><span class="k">問</span><span>圧力一定で、0 ℃ の気体を 273 ℃ にすると体積は何倍か。</span></summary><div class="ans"><p>273 K → 546 K で 2 倍なので、<span class="res">2 倍</span>。</p></div></details></div></section><section class="sit" id="p03" data-k="分圧 全圧 モル分率 混合気体 コック 連結 平均分子量 空気"><div class="sh"><span class="n">PATTERN 03</span><div><h3>混合気体の分圧</h3><p class="cue">合図：「混合気体」「分圧を求めよ」「コックを開いて 2 つの容器をつないだ」</p><p class="gist"><b>分圧の比 ＝ 物質量の比。全圧は分圧の和</b></p><p class="uses">使う原理<a href="#rB">B 混ぜても各気体は独立</a><a href="#rA">A 圧力は粒が壁をたたく勢い</a></p></div><label class="got"><input type="checkbox" data-id="p03">覚えた</label></div><figure class="dg scene"><p class="kick">容器の中で起きていること</p><div class="stages"><div class="st"><div class="stl"><b>① N₂ だけ</b><small>0.30 mol</small></div><svg class="d" viewBox="0 0 200 172" role="img" aria-label="① N₂ だけ 0.30 mol"><rect x="10" y="10" width="180" height="150" rx="6" class="bk"/><path class="vel" d="M50.1 49.7l13.2 4.8"/><circle cx="50.1" cy="49.7" r="6" class="fb"/><path class="vel" d="M107.8 44.7l-10.7 9.0"/><circle cx="107.8" cy="44.7" r="6" class="fb"/><path class="vel" d="M153.0 59.8l-4.8 -13.2"/><circle cx="153.0" cy="59.8" r="6" class="fb"/><path class="vel" d="M71.9 87.5l7.0 -12.1"/><circle cx="71.9" cy="87.5" r="6" class="fb"/><path class="vel" d="M131.2 91.3l4.8 13.2"/><circle cx="131.2" cy="91.3" r="6" class="fb"/><path class="vel" d="M40.7 120.3l-13.2 -4.8"/><circle cx="40.7" cy="120.3" r="6" class="fb"/></svg><div class="stc">1.5 × 10⁵ Pa</div></div><div class="st"><div class="stl"><b>② O₂ だけ</b><small>0.10 mol</small></div><svg class="d" viewBox="0 0 200 172" role="img" aria-label="② O₂ だけ 0.10 mol"><rect x="10" y="10" width="180" height="150" rx="6" class="bk"/><path class="vel" d="M50.1 49.7l13.2 4.8"/><circle cx="50.1" cy="49.7" r="6" class="fr"/><path class="vel" d="M107.8 44.7l-10.7 9.0"/><circle cx="107.8" cy="44.7" r="6" class="fr"/></svg><div class="stc">0.50 × 10⁵ Pa</div></div><div class="st"><div class="stl"><b>③ 同じ容器で混ぜる</b><small>0.40 mol</small></div><svg class="d" viewBox="0 0 200 172" role="img" aria-label="③ 同じ容器で混ぜる 0.40 mol"><rect x="10" y="10" width="180" height="150" rx="6" class="bk"/><path class="vel" d="M50.1 49.7l13.2 4.8"/><circle cx="50.1" cy="49.7" r="6" class="fb"/><path class="vel" d="M107.8 44.7l-10.7 9.0"/><circle cx="107.8" cy="44.7" r="6" class="fb"/><path class="vel" d="M153.0 59.8l-4.8 -13.2"/><circle cx="153.0" cy="59.8" r="6" class="fb"/><path class="vel" d="M71.9 87.5l7.0 -12.1"/><circle cx="71.9" cy="87.5" r="6" class="fb"/><path class="vel" d="M131.2 91.3l4.8 13.2"/><circle cx="131.2" cy="91.3" r="6" class="fb"/><path class="vel" d="M40.7 120.3l-13.2 -4.8"/><circle cx="40.7" cy="120.3" r="6" class="fb"/><path class="vel" d="M96.9 125.3l12.1 -7.0"/><circle cx="96.9" cy="125.3" r="6" class="fr"/><path class="vel" d="M156.2 122.8l-4.8 13.2"/><circle cx="156.2" cy="122.8" r="6" class="fr"/></svg><div class="stc">全圧 2.0 × 10⁵ Pa</div></div></div><figcaption><p class="why">混ぜても N<sub>2</sub> の粒が壁をたたく勢いは変わらない（原理 B）。だから混合気体の全圧は、それぞれが単独で入ったときの圧力（分圧）の和になる。同じ容器・同じ温度では圧力は粒の数に比例するので、分圧の比は物質量の比、分圧 ＝ 全圧 × モル分率。</p><p class="snote">同じ容器、同じ温度です。</p></figcaption></figure><div class="body one"><div class="txt"><h4>解き方の型</h4><ol class="pt"><li>各気体の物質量（または、単独で全体積に広がったときの圧力）を出す</li><li>分圧 ＝ 全圧 × その気体のモル分率</li><li>つないだ容器なら、各気体を<b>全体積に広げた</b>圧力（ボイル）をそれぞれ出し、足す</li><li>平均分子量 ＝ Σ（分子量 × モル分率）</li></ol><h4 class="eqh">立てる式</h4><div class="eq"><i class="v">P</i>ᵢ ＝ <i class="v">P</i>全 × <i class="v">n</i>ᵢ ÷ <i class="v">n</i>全<small>同じ <i class="v">V</i>・<i class="v">T</i> なら <i class="v">P</i>ᵢ ∝ <i class="v">n</i>ᵢ</small></div><p class="trap">容器をつないだとき、全圧を「2 つの圧力の平均」としない。各気体の体積が広がった分だけ分圧が下がる。</p></div></div><div class="ex"><h4>例題</h4><details class="pr"><summary><span class="k">例1</span><span>N<sub>2</sub> 0.30 mol と O<sub>2</sub> 0.10 mol の混合気体の全圧が 2.0 × 10<sup>5</sup> Pa のとき、各分圧は。</span></summary><div class="ans"><p>N<sub>2</sub>：2.0 × 10<sup>5</sup> × 0.30/0.40 ＝ <span class="res">1.5 × 10⁵ Pa</span>　O<sub>2</sub>：<span class="res">0.50 × 10⁵ Pa</span></p></div></details><details class="pr"><summary><span class="k">例2</span><span>N<sub>2</sub> と O<sub>2</sub> が物質量の比 4：1 の空気の平均分子量は。</span></summary><div class="ans"><p>28 × 0.8 ＋ 32 × 0.2 ＝ <span class="res">28.8</span></p></div></details><h4>確認問題</h4><details class="pr"><summary><span class="k">問</span><span>2.0 L の容器 A に 3.0 × 10<sup>5</sup> Pa の N<sub>2</sub>、1.0 L の容器 B に 6.0 × 10<sup>5</sup> Pa の O<sub>2</sub> がある。温度一定でコックを開くと全圧は。</span></summary><div class="ans"><p>N<sub>2</sub>：3.0 × 10<sup>5</sup> × 2.0/3.0 ＝ 2.0 × 10<sup>5</sup>　O<sub>2</sub>：6.0 × 10<sup>5</sup> × 1.0/3.0 ＝ 2.0 × 10<sup>5</sup></p><p>全圧 <span class="res">4.0 × 10⁵ Pa</span></p></div></details></div></section><section class="sit" id="p04" data-k="水上置換 水蒸気圧 飽和蒸気圧 捕集 大気圧 水素 酸素 分圧"><div class="sh"><span class="n">PATTERN 04</span><div><h3>水上置換と水蒸気圧</h3><p class="cue">合図：「水上置換で捕集した」「その温度の水蒸気圧は ○ Pa」</p><p class="gist"><b>集めた気体の分圧 ＝ 大気圧 − 水蒸気圧</b></p><p class="uses">使う原理<a href="#rB">B 混ぜても各気体は独立</a><a href="#rC">C 液体があれば蒸気圧で止まる</a></p></div><label class="got"><input type="checkbox" data-id="p04">覚えた</label></div><figure class="dg scene"><p class="kick">管の中で起きていること</p><div class="stages"><div class="st"><div class="stl"><b>水上置換で集めた気体</b><small>H₂ と水蒸気が混ざっている</small></div><svg class="d" viewBox="0 0 200 172" role="img" aria-label="水上置換で集めた気体 H₂ と水蒸気が混ざっている"><rect x="20" y="120" width="160" height="46" rx="4" class="lq"/><path class="bk" d="M70 168V40Q70 22 88 22H112Q130 22 130 40V168"/><rect x="71" y="120" width="58" height="48" class="lq"/><circle cx="86" cy="46" r="6" class="fb"/><circle cx="110" cy="58" r="6" class="fb"/><circle cx="92" cy="80" r="6" class="fb"/><circle cx="114" cy="96" r="6" class="fb"/><circle cx="84" cy="104" r="6" class="fk"/><circle cx="108" cy="40" r="6" class="fk"/><path class="aux" d="M4 120H196"/><text x="190" y="112" text-anchor="end" class="m" style="font-size:11px">水面の高さをそろえる</text></svg><div class="stc">管の中の全圧 ＝ 大気圧</div></div><div class="st"><div class="stl"><b>H₂ の分圧</b><small></small></div><div class="sbox"><i class="v">P</i>(H₂) ＝ 大気圧 − 水蒸気圧<small>1.013 × 10⁵ − 0.036 × 10⁵ ＝ 0.977 × 10⁵ Pa</small></div><div class="stc"></div></div></div><figcaption><p class="why">水上置換で集めた気体には、水面から蒸発した水蒸気が必ず混ざっている。水があるので、水蒸気の分圧はその温度の飽和蒸気圧で止まっている（原理 C）。管の内と外の水面の高さをそろえると、管の中の全圧が大気圧に等しくなる。混合気体の全圧は分圧の和なので（原理 B）、集めたい気体の分圧は「大気圧 − 水蒸気圧」。</p><p class="snote">青は H₂、灰色は水蒸気の粒です。</p></figcaption></figure><div class="body one"><div class="txt"><h4>解き方の型</h4><ol class="pt"><li>管の中の全圧 ＝ 大気圧（内外の水面をそろえたとき）</li><li>水蒸気の分圧 ＝ その温度の<b>飽和蒸気圧</b></li><li>集めた気体の分圧 ＝ 大気圧 − 水蒸気圧</li><li>その分圧で <i class="v">PV</i> ＝ <i class="v">nRT</i></li></ol><h4 class="eqh">立てる式</h4><div class="eq"><i class="v">P</i>（気体）× <i class="v">V</i> ＝ <i class="v">nRT</i>　　<i class="v">P</i>（気体）＝ <i class="v">P</i>大気 − <i class="v">P</i>水蒸気<small>水面の高さに差があれば、その水柱の分の圧力も考える</small></div><p class="trap">大気圧をそのまま <i class="v">PV</i> ＝ <i class="v">nRT</i> に入れない。全圧ではなく、集めた気体だけの分圧を使う。</p></div></div><div class="ex"><h4>例題</h4><details class="pr"><summary><span class="k">例1</span><span>27 ℃、1.013 × 10<sup>5</sup> Pa で、水上置換により H<sub>2</sub> を 415 mL 集めた。27 ℃ の水蒸気圧を 3.6 × 10<sup>3</sup> Pa とすると、H<sub>2</sub> の物質量は。</span></summary><div class="ans"><p><i class="v">P</i>(H<sub>2</sub>) ＝ 1.013 × 10<sup>5</sup> − 0.036 × 10<sup>5</sup> ＝ 0.977 × 10<sup>5</sup> Pa</p><p><i class="v">n</i> ＝ 0.977 × 10<sup>5</sup> × 0.415 ÷ (8.3 × 10<sup>3</sup> × 300) ＝ <span class="res">1.6 × 10⁻² mol</span></p></div></details><h4>確認問題</h4><details class="pr"><summary><span class="k">問</span><span>同じ条件で集めた O<sub>2</sub> の分圧が 0.977 × 10<sup>5</sup> Pa だった。全圧の何 % が O<sub>2</sub> か（有効数字 2 桁）。</span></summary><div class="ans"><p>0.977/1.013 ＝ 0.964…　<span class="res">96 %</span></p></div></details></div></section><section class="sit" id="p05" data-k="飽和蒸気圧 凝縮 液化 判定 仮定 体積 温度 水 エタノール 容器"><div class="sh"><span class="n">PATTERN 05</span><div><h3>液体が生じるかの判定</h3><p class="cue">合図：「容器に水（液体）を入れて温度を下げた」「液体が存在するか」「圧力は何 Pa か」</p><p class="gist"><b>全部気体と仮定した圧力が飽和蒸気圧を超えたら、圧力は飽和蒸気圧で止まる</b></p><p class="uses">使う原理<a href="#rC">C 液体があれば蒸気圧で止まる</a><a href="#rA">A 圧力は粒が壁をたたく勢い</a></p></div><label class="got"><input type="checkbox" data-id="p05">覚えた</label></div><figure class="dg scene"><p class="kick">容器の中で起きていること</p><div class="stages"><div class="st"><div class="stl"><b>① 全部気体と仮定</b><small>H₂O 0.010 mol、8.3 L、27 ℃</small></div><svg class="d" viewBox="0 0 200 172" role="img" aria-label="① 全部気体と仮定 H₂O 0.010 mol、8.3 L、27 ℃"><rect x="10" y="10" width="180" height="150" rx="6" class="bk"/><path class="vel" d="M50.1 49.7l13.2 4.8"/><circle cx="50.1" cy="49.7" r="6" class="fk"/><path class="vel" d="M107.8 44.7l-10.7 9.0"/><circle cx="107.8" cy="44.7" r="6" class="fk"/><path class="vel" d="M153.0 59.8l-4.8 -13.2"/><circle cx="153.0" cy="59.8" r="6" class="fk"/><path class="vel" d="M71.9 87.5l7.0 -12.1"/><circle cx="71.9" cy="87.5" r="6" class="fk"/><path class="vel" d="M131.2 91.3l4.8 13.2"/><circle cx="131.2" cy="91.3" r="6" class="fk"/></svg><div class="stc">3.0 × 10³ Pa ＜ 3.6 × 10³ → 全部気体</div></div><div class="st"><div class="stl"><b>② 体積を半分に</b><small>4.15 L</small></div><svg class="d" viewBox="0 0 200 172" role="img" aria-label="② 体積を半分に 4.15 L"><rect x="55" y="10" width="90" height="150" rx="6" class="bk"/><rect x="56" y="134" width="88" height="25" rx="4" class="lq"/><circle cx="77.5" cy="147.0" r="6" class="fk"/><circle cx="122.5" cy="147.0" r="6" class="fk"/><path class="vel" d="M78.9 44.0l13.2 4.8"/><circle cx="78.9" cy="44.0" r="6" class="fk"/><path class="vel" d="M103.3 40.0l-10.7 9.0"/><circle cx="103.3" cy="40.0" r="6" class="fk"/><path class="vel" d="M122.4 52.0l-4.8 -13.2"/><circle cx="122.4" cy="52.0" r="6" class="fk"/></svg><div class="stc">仮定 6.0 × 10³ ＞ 3.6 × 10³ → 液体ができる</div></div><div class="st"><div class="stl"><b>③ 圧力は止まる</b><small></small></div><div class="sbox"><i class="v">P</i>(H₂O) ＝ <span class="hl">3.6 × 10³ Pa</span><small>気体 0.0060 mol、液体 0.0040 mol</small></div><div class="stc"></div></div></div><figcaption><p class="why">まず「全部気体」と仮定して圧力を計算する。それが飽和蒸気圧より小さければ、本当に全部気体。大きければ、そんな圧力にはなれないので、超えた分の粒は液体になり、蒸気の圧力は飽和蒸気圧で止まる（原理 C）。気体として残る量は、飽和蒸気圧を <i class="v">PV</i> ＝ <i class="v">nRT</i> に入れて求める。</p><p class="snote">27 ℃ の水の飽和蒸気圧を 3.6 × 10³ Pa としています。</p></figcaption></figure><div class="body one"><div class="txt"><h4>解き方の型</h4><ol class="pt"><li>その物質が<b>全部気体</b>だと仮定して圧力を出す</li><li>飽和蒸気圧と比べる</li><li>小さければ全部気体で、その値が答え</li><li>大きければ液体が生じ、蒸気の分圧 ＝ <b>飽和蒸気圧</b>。気体として残る量は飽和蒸気圧から逆算</li></ol><h4 class="eqh">立てる式</h4><div class="eq"><i class="v">n</i>（気体）＝ <i class="v">P</i>飽和 × <i class="v">V</i> ÷ <i class="v">RT</i>　　液体 ＝ 全体 − 気体<small>ほかの気体が混ざっていても、その気体の分圧には影響しない</small></div><p class="trap">液体がある容器を押し縮めても、蒸気の圧力は上がらない。圧力が変わるのは温度を変えたときだけ。</p></div></div><div class="ex"><h4>例題</h4><details class="pr"><summary><span class="k">例1</span><span>8.3 L の容器に H<sub>2</sub>O 0.010 mol を入れ 27 ℃ にした。さらに体積を 4.15 L にすると、水蒸気の圧力と液体の水の物質量は。27 ℃ の飽和蒸気圧 3.6 × 10<sup>3</sup> Pa</span></summary><div class="ans"><p>8.3 L：仮定 0.010 × 8.3 × 10<sup>3</sup> × 300 ÷ 8.3 ＝ 3.0 × 10<sup>3</sup> Pa ＜ 3.6 × 10<sup>3</sup> で全部気体。</p><p>4.15 L：仮定 6.0 × 10<sup>3</sup> Pa ＞ 3.6 × 10<sup>3</sup> なので液体ができ、圧力は <span class="res">3.6 × 10³ Pa</span>。</p><p>気体 3.6 × 10<sup>3</sup> × 4.15 ÷ (8.3 × 10<sup>3</sup> × 300) ＝ 0.0060 mol、液体 <span class="res">0.0040 mol</span></p></div></details><h4>確認問題</h4><details class="pr"><summary><span class="k">問</span><span>8.3 L の容器に H<sub>2</sub>O 0.020 mol を入れて 27 ℃ にした。水蒸気の圧力は。</span></summary><div class="ans"><p>仮定 6.0 × 10<sup>3</sup> Pa ＞ 3.6 × 10<sup>3</sup> なので <span class="res">3.6 × 10³ Pa</span>（液体 0.008 mol が残る）</p></div></details></div></section><section class="sit" id="p06" data-k="燃焼 反応 点火 反応前後 全圧 物質量 表 メタン 水素 酸素"><div class="sh"><span class="n">PATTERN 06</span><div><h3>反応前後の圧力</h3><p class="cue">合図：「混合気体に点火して完全に反応させた」「反応後の全圧」</p><p class="gist"><b>同じ V・T なら、圧力は粒の数（物質量）に比例</b></p><p class="uses">使う原理<a href="#rA">A 圧力は粒が壁をたたく勢い</a><a href="#rB">B 混ぜても各気体は独立</a></p></div><label class="got"><input type="checkbox" data-id="p06">覚えた</label></div><figure class="dg scene"><p class="kick">容器の中で起きていること</p><div class="stages"><div class="st"><div class="stl"><b>① 反応前</b><small></small></div><svg class="d" viewBox="0 0 200 148" role="img" aria-label="① 反応前 "><rect x="10" y="10" width="180" height="128" rx="6" class="bk"/><rect x="22.0" y="19.0" width="30.0" height="22" rx="11" class="fb"/><text x="37.0" y="34.5" text-anchor="middle" class="tk b">H₂</text><rect x="58.0" y="19.0" width="30.0" height="22" rx="11" class="fb"/><text x="73.0" y="34.5" text-anchor="middle" class="tk b">H₂</text><rect x="94.0" y="19.0" width="30.0" height="22" rx="11" class="fb"/><text x="109.0" y="34.5" text-anchor="middle" class="tk b">H₂</text><rect x="130.0" y="19.0" width="30.0" height="22" rx="11" class="fb"/><text x="145.0" y="34.5" text-anchor="middle" class="tk b">H₂</text><rect x="22.0" y="47.0" width="30.0" height="22" rx="11" class="fr"/><text x="37.0" y="62.5" text-anchor="middle" class="tk r">O₂</text><rect x="58.0" y="47.0" width="30.0" height="22" rx="11" class="fr"/><text x="73.0" y="62.5" text-anchor="middle" class="tk r">O₂</text><rect x="94.0" y="47.0" width="30.0" height="22" rx="11" class="fr"/><text x="109.0" y="62.5" text-anchor="middle" class="tk r">O₂</text><rect x="130.0" y="47.0" width="30.0" height="22" rx="11" class="fr"/><text x="145.0" y="62.5" text-anchor="middle" class="tk r">O₂</text></svg><div class="stc">粒 8 個</div></div><div class="st"><div class="stl"><b>② 反応後</b><small>2H₂ ＋ O₂ → 2H₂O</small></div><svg class="d" viewBox="0 0 200 148" role="img" aria-label="② 反応後 2H₂ ＋ O₂ → 2H₂O"><rect x="10" y="10" width="180" height="128" rx="6" class="bk"/><rect x="22.0" y="19.0" width="30.0" height="22" rx="11" class="fr"/><text x="37.0" y="34.5" text-anchor="middle" class="tk r">O₂</text><rect x="58.0" y="19.0" width="30.0" height="22" rx="11" class="fr"/><text x="73.0" y="34.5" text-anchor="middle" class="tk r">O₂</text><rect x="94.0" y="19.0" width="33.0" height="22" rx="11" class="fk"/><text x="110.5" y="34.5" text-anchor="middle" class="tk">H₂O</text><rect x="133.0" y="19.0" width="33.0" height="22" rx="11" class="fk"/><text x="149.5" y="34.5" text-anchor="middle" class="tk">H₂O</text><rect x="22.0" y="47.0" width="33.0" height="22" rx="11" class="fk"/><text x="38.5" y="62.5" text-anchor="middle" class="tk">H₂O</text><rect x="61.0" y="47.0" width="33.0" height="22" rx="11" class="fk"/><text x="77.5" y="62.5" text-anchor="middle" class="tk">H₂O</text></svg><div class="stc">粒 6 個 → 圧力は 6/8</div></div></div><figcaption><p class="why">体積と温度が同じなら、圧力は粒の数だけで決まる（原理 A）。反応で粒の数が変われば、圧力もその比で変わる。だから反応前・変化量・反応後の物質量を表にして、反応後の合計を出せばよい。それぞれの気体の分圧も、反応後の物質量の比で分ければ出る（原理 B）。</p><p class="snote">生じた水がすべて気体として存在する温度を考えています。</p></figcaption></figure><div class="body one"><div class="txt"><h4>解き方の型</h4><ol class="pt"><li>反応式を書く</li><li>反応前・変化量・反応後の物質量を表にする</li><li>反応後の気体の物質量の合計を出す（液体になったものは除く）</li><li>圧力 ＝ 反応前の圧力 × (反応後 mol ÷ 反応前 mol)</li></ol><h4 class="eqh">立てる式</h4><div class="eq"><i class="v">P</i>後 ＝ <i class="v">P</i>前 × <i class="v">n</i>後 ÷ <i class="v">n</i>前（<i class="v">V</i>・<i class="v">T</i> 一定）<small>温度が変わるなら <i class="v">PV</i> ＝ <i class="v">nRT</i> で直接計算する</small></div><p class="trap">反応後に温度を下げる問題では、生じた水が液体になっていないかをパターン 05 で確かめる。</p></div></div><div class="ex"><h4>例題</h4><details class="pr"><summary><span class="k">例1</span><span>一定体積の容器に H<sub>2</sub> 0.20 mol と O<sub>2</sub> 0.20 mol を入れると 127 ℃ で 4.0 × 10<sup>5</sup> Pa だった。完全に反応させ 127 ℃ に戻すと全圧は。</span></summary><div class="ans"><p>2H<sub>2</sub> ＋ O<sub>2</sub> → 2H<sub>2</sub>O：反応後 O<sub>2</sub> 0.10、H<sub>2</sub>O 0.20、計 0.30 mol（127 ℃ なので水も気体）</p><p>4.0 × 10<sup>5</sup> × 0.30/0.40 ＝ <span class="res">3.0 × 10⁵ Pa</span></p></div></details><h4>確認問題</h4><details class="pr"><summary><span class="k">問</span><span>CH<sub>4</sub> 0.10 mol と O<sub>2</sub> 0.30 mol を 127 ℃ で完全燃焼させた。反応前後で全圧はどうなるか（温度・体積一定）。</span></summary><div class="ans"><p>CH<sub>4</sub> ＋ 2O<sub>2</sub> → CO<sub>2</sub> ＋ 2H<sub>2</sub>O：反応後 O<sub>2</sub> 0.10、CO<sub>2</sub> 0.10、H<sub>2</sub>O 0.20、計 0.40 mol。反応前も 0.40 mol なので <span class="res">変わらない</span>。</p></div></details></div></section>
+<div class="footer"><p>気体定数 8.3 × 10<sup>3</sup> Pa·L/(K·mol)、0 ℃ ＝ 273 K、27 ℃ の水の飽和蒸気圧 3.6 × 10<sup>3</sup> Pa を使っています。蒸気圧曲線は水の文献値をもとにした概略です。</p><p>「覚えた」の印と表示の明暗は、このブラウザにだけ保存されます。</p></div>
+</main></div>
+<script>
+{
+const P=[
+ ["p01","状態方程式で量を出す","PV＝nRT"],
+ ["p02","条件を変えたときの圧力・体積","PV/T 一定"],
+ ["p03","混合気体の分圧","分圧＝全圧×モル分率"],
+ ["p04","水上置換と水蒸気圧","大気圧 − 水蒸気圧"],
+ ["p05","液体が生じるかの判定","まず全部気体と仮定"],
+ ["p06","反応前後の圧力","粒の数の比"]];
+const MINI={
+p01:'<rect x="20" y="12" width="90" height="62" rx="6" class="bk"/><circle cx="40" cy="30" r="5" class="fb"/><circle cx="80" cy="34" r="5" class="fb"/><circle cx="58" cy="56" r="5" class="fb"/><text x="122" y="48" style="font-size:15px"><tspan font-style="italic">PV</tspan>＝<tspan font-style="italic">nRT</tspan></text>',
+p02:'<rect x="16" y="14" width="80" height="60" rx="6" class="bk"/><rect x="130" y="14" width="40" height="60" rx="6" class="bk"/><path d="M100 44H124" class="arK"/><text x="104" y="80" class="m" style="font-size:11px">PV/T 一定</text>',
+p03:'<rect x="20" y="12" width="70" height="62" rx="6" class="bk"/><circle cx="38" cy="30" r="5" class="fb"/><circle cx="70" cy="28" r="5" class="fb"/><circle cx="52" cy="56" r="5" class="fr"/><text x="104" y="40" style="font-size:12px">分圧の比</text><text x="104" y="62" style="font-size:12px">＝ mol の比</text>',
+p04:'<path d="M70 76V26Q70 14 82 14H118Q130 14 130 26V76" class="bk"/><rect x="40" y="56" width="120" height="22" class="lq"/><circle cx="90" cy="34" r="5" class="fb"/><circle cx="110" cy="44" r="5" class="fk"/>',
+p05:'<rect x="30" y="12" width="70" height="62" rx="6" class="bk"/><rect x="31" y="56" width="68" height="17" class="lq"/><circle cx="50" cy="30" r="5" class="fk"/><circle cx="80" cy="38" r="5" class="fk"/><text x="112" y="48" class="m" style="font-size:12px">飽和で止まる</text>',
+p06:'<text x="14" y="36" style="font-size:13px">粒 8 個 → 6 個</text><text x="14" y="64" class="m" style="font-size:12px">圧力も 6/8</text>'};
+const map=document.getElementById('map');
+map.innerHTML=P.map(([id,t,g])=>`<a class="tile" href="#${id}" data-id="${id}"><span class="card-top"><span>${id.slice(1)} / PATTERN</span><span></span></span><svg viewBox="0 0 200 84" aria-hidden="true">${MINI[id]}</svg><b>${t}</b><small>${g}</small></a>`).join('');
+document.getElementById('sidelist').innerHTML=P.map(([id,t])=>`<a href="#${id}" data-id="${id}"><span class="num">${id.slice(1)}</span><span>${t}</span></a>`).join('');
+/* menu */
+const mb=document.getElementById('menu'),ov=document.getElementById('ov');
+const setMenu=o=>{document.body.classList.toggle('menu-open',o);mb.setAttribute('aria-expanded',o)};
+mb.addEventListener('click',()=>setMenu(!document.body.classList.contains('menu-open')));
+ov.addEventListener('click',()=>setMenu(false));
+document.getElementById('side').addEventListener('click',e=>{if(e.target.closest('a'))setMenu(false)});
+/* theme */
+const tb=document.getElementById('theme'),root=document.documentElement;
+const label=()=>{tb.textContent=root.dataset.theme==='light'?'暗く':'明るく'};
+tb.addEventListener('click',()=>{root.dataset.theme=root.dataset.theme==='light'?'dark':'light';try{localStorage.setItem('pattern-theme',root.dataset.theme)}catch(e){}label()});
+label();
+/* current in side */
+const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){document.querySelectorAll('#sidelist a').forEach(a=>a.classList.toggle('cur',a.dataset.id===en.target.id))}})},{rootMargin:'-40% 0px -55% 0px'});
+document.querySelectorAll('.sit').forEach(c=>io.observe(c));
+/* 覚えた */
+let got={};try{got=JSON.parse(localStorage.getItem('chem-pat-gas')||'{}')}catch(e){}
+const sync=()=>{document.querySelectorAll('.tile').forEach(a=>{a.classList.toggle('done',!!got[a.dataset.id]);a.querySelector('.card-top span:last-child').textContent=got[a.dataset.id]?'覚えた':''});document.querySelectorAll('#sidelist a').forEach(a=>a.classList.toggle('done',!!got[a.dataset.id]))};
+document.querySelectorAll('.got input').forEach(c=>{c.checked=!!got[c.dataset.id];c.addEventListener('change',()=>{got[c.dataset.id]=c.checked;try{localStorage.setItem('chem-pat-gas',JSON.stringify(got))}catch(e){}sync()})});
+sync();
+/* 合言葉だけ */
+const qb=document.getElementById('quick');
+qb.addEventListener('click',()=>{const on=qb.getAttribute('aria-pressed')!=='true';qb.setAttribute('aria-pressed',on);document.body.classList.toggle('quick',on)});
+/* 検索 */
+const q=document.getElementById('q'),cnt=document.getElementById('cnt'),cards=[...document.querySelectorAll('.sit')];
+q.addEventListener('input',()=>{const w=q.value.trim().toLowerCase();let n=0;
+ cards.forEach(c=>{const hit=!w||(c.dataset.k+' '+c.textContent).toLowerCase().includes(w);c.classList.toggle('hide',!hit);
+  const tile=map.querySelector(`[data-id="${c.id}"]`);if(tile)tile.classList.toggle('hide',!hit);if(hit)n++});
+ cnt.textContent=w?`「${q.value.trim()}」に当てはまるパターン：${n}`:''});
+}
+
+</script>
+</body>
+</html>
