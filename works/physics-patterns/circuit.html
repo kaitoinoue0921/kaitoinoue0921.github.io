@@ -214,6 +214,8 @@ body.traps .sit>.dg.scene,body.traps .sit>.ex,body.traps .sh .uses,body.traps .t
 body.traps .trap{margin-top:0;padding-top:0;border-top:0;font-size:14px;color:var(--ink)}
 body.traps .sit{padding-bottom:18px}
 @media(max-width:560px){header.top .brand{display:none}.tools{flex:1;min-width:0}#q{flex:1 1 60px;width:auto;min-width:0}.tools .tbtn{padding:6px 8px;font-size:12px}}
+
+.howto{margin:10px 0 0;font-size:13px;line-height:1.8;color:var(--sub)}
 </style>
 <script>try{var t=localStorage.getItem("pattern-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
@@ -234,7 +236,7 @@ body.traps .sit{padding-bottom:18px}
 <section class="hero"><div class="eyebrow">PATTERN BOOK / CIRCUITS</div><h1>Patterns.</h1><div class="jp">回路を、パターンで解く。</div>
 <p>電気回路の問題は、ほぼ 7 つのパターンでできています。どれも「電流は保存し、電位は坂のように下がる」「1 周すれば起電力 ＝ 電圧降下の和」「コンデンサーは Q ＝ CV、充電後は電流 0」の 3 つで説明がつきます。直列か並列かを見きわめ、まとめられなければ文字でおいて連立します。</p>
 <div class="stats"><span><b>03</b>原理</span><span><b>07</b>パターン</span><span><b>14</b>問</span></div>
-<p class="legend"><span class="r">赤</span><span class="m">電池・電位</span><span class="b">青</span><span class="m">コンデンサー</span><span class="a">黄</span><span class="m">電流の向き・合成の式</span></p></section>
+<p class="legend"><span class="r">赤</span><span class="m">電池・電位</span><span class="b">青</span><span class="m">コンデンサー</span><span class="a">黄</span><span class="m">電流の向き・合成の式</span></p><p class="howto">見直しは右上のボタンで。「合言葉だけ」は合図と要点だけ、「ミスだけ」はひっかけ注意とその図だけを並べます。</p></section>
 <div class="group-head" id="roots"><h2>根本原理</h2><span>3 PRINCIPLES</span></div><p class="lead">7 つのパターンは、どれもこの 3 つから出てきます。導線でつながった点は同じ電位なので、まず回路図に電位の記号を書きこむと、どこにどれだけ電圧がかかるかが見えます。</p><div class="roots"><section class="root" id="rA"><div class="rh"><span class="L">A</span><h3>電流は保存し、電位は坂のように下がる</h3></div>
 <p class="rg">分かれ道に入った電流と出た電流の和は等しい。抵抗を電流の向きに通ると、電位が <i class="v">R</i><i class="v">I</i> だけ下がる（オームの法則）。</p>
 <svg class="d" viewBox="0 0 300 160" role="img" aria-label="オームの法則と電位"><path class="ck" d="M60 100L60 34L120 34" style="stroke-width:1.6"/><path class="ck" d="M120 34h6l4.0 -6l4.0 6l4.0 6l4.0 -6l4.0 -6l4.0 6l4.0 6l4.0 -6l4.0 -6l4.0 6l4.0 6l4.0 -6h6" style="stroke-width:1.6"/><path class="ck" d="M180 34L240 34L240 128L60 128L60 108" style="stroke-width:1.6"/><path class="ck" d="M48 100H72" style="stroke-width:2"/><path class="ck" d="M54 108H66" style="stroke-width:3.4"/><path class="arA" d="M200.0 26.0L236.0 26.0"/><path class="cr" d="M250 40L250 52H262L262 118"/><text x="150.0" y="24" text-anchor="middle" class="m hal" style="font-size:11px">R</text><text x="44" y="108" text-anchor="end" class="r hal" style="font-size:11px">V</text><text x="242.0" y="30.0" text-anchor="start" class="a hal" style="font-size:11px">I</text><text x="266" y="46" text-anchor="start" class="r hal" style="font-size:10px">高</text><text x="266" y="122" text-anchor="start" class="r hal" style="font-size:10px">低</text><text x="150" y="80" text-anchor="middle" class="tk hal" style="font-size:14px">V ＝ R I</text><text x="150" y="150" text-anchor="middle" class="m hal" style="font-size:11px">抵抗を通るたびに電位が RI 下がる</text></svg>
