@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#09090b">
+<title>高校物理 パターン図鑑 仕事とエネルギー</title>
+<meta name="claude:search" content="高校物理「仕事とエネルギー」を、仕事の定義・仕事と運動エネルギー・力学的エネルギー保存という根本原理と問題文の合図から7つのパターンに分けた図鑑。仕事、仕事率、運動エネルギー、保存則、ばね、摩擦、2物体。">
+<style>
+:root{--serif-ja:"Hiragino Mincho ProN","Hiragino Mincho Pro","Yu Mincho","YuMincho","Noto Serif CJK JP","Noto Serif JP",serif;--serif-en:"Baskerville","Times New Roman","Georgia",serif;--sans:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic UI","Yu Gothic","Noto Sans CJK JP",Meiryo,sans-serif;--mono:ui-monospace,SFMono-Regular,Consolas,monospace;--top:64px;--rail:258px;
+color-scheme:dark;--bg:#09090a;--surface:#121213;--raised:#19191c;--line:#303032;--ink:#f4f2ed;--sub:#c8c6c2;--mute:#a6a4a0;--gold:#c2aa86;--figbg:#0e0e12;
+--red:#ec8a80;--blue:#8fbbe3;--grn:#7fd1a4;--amb:#e6b06a;--rs:#2a1b1b;--bs:#16212d;--hl:#4a4224;--soft:#161618;--card:#121213}
+:root[data-theme=light]{color-scheme:light;--bg:#f6f4ef;--surface:#ffffff;--raised:#efece5;--line:#d9d5cc;--ink:#17161a;--sub:#45434a;--mute:#6c6a70;--gold:#8a6d3b;--figbg:#fbfaf7;
+--red:#b4261e;--blue:#1d5a94;--grn:#1e7a4f;--amb:#9a5a00;--rs:#fbecea;--bs:#e8f0f8;--hl:#fff0a6;--soft:#f6f4ef;--card:#ffffff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.85 var(--sans);letter-spacing:.015em;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3,h4{margin:0;line-height:1.4}
+sub,sup{font-size:.7em;line-height:0}
+i.v{font-family:var(--serif-en);font-size:1.08em}
+button,input{font:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+/* top */
+header.top{height:var(--top);position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:14px;padding:0 22px;background:color-mix(in srgb,var(--bg) 94%,transparent);border-bottom:1px solid var(--line);backdrop-filter:blur(16px)}
+.brand{display:flex;align-items:center;gap:11px;font:600 16px var(--serif-en);letter-spacing:.08em;white-space:nowrap;text-decoration:none}
+.logo{width:29px;height:29px;border:1px solid var(--ink);display:grid;place-items:center;font:400 19px var(--serif-en);border-radius:2px}
+.brand small{font:500 10px var(--sans);letter-spacing:.14em;color:var(--mute)}
+.tbtn{min-height:40px;background:var(--surface);border:1px solid var(--line);border-radius:8px;color:var(--sub);padding:6px 12px;font-size:13px;cursor:pointer;white-space:nowrap}
+.tbtn:hover{border-color:var(--mute);color:var(--ink)}
+.tbtn[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#menu{display:none}
+.tools{margin-left:auto;display:flex;gap:8px;align-items:center}
+#q{min-height:40px;width:min(36vw,240px);background:var(--surface);border:1px solid var(--line);border-radius:8px;color:var(--ink);padding:6px 12px;font-size:16px}
+/* layout */
+.layout{max-width:1510px;margin:auto;display:grid;grid-template-columns:var(--rail) minmax(0,1fr)}
+.side{position:sticky;top:var(--top);height:calc(100dvh - var(--top));overflow-y:auto;border-right:1px solid var(--line);padding:22px 14px 40px}
+.side .grp{font:700 10px var(--sans);color:var(--mute);letter-spacing:.15em;margin:20px 10px 6px}
+.side a{display:flex;gap:12px;align-items:baseline;font-size:13px;line-height:1.5;padding:10px;color:var(--sub);border-radius:6px;text-decoration:none}
+.side a:hover,.side a.cur{background:var(--raised);color:var(--ink)}
+.side a.cur{box-shadow:inset 2px 0 var(--ink)}
+.side a.done .num::after{content:" ✓";color:var(--grn)}
+.side a small{display:block;color:var(--mute);font-size:11px}
+.num{font:11px var(--mono);color:var(--mute);flex:none}
+.overlay{display:none}
+.main{min-width:0;max-width:1160px;padding:48px clamp(20px,4.5vw,64px) 90px}
+/* hero */
+.crumbs{display:flex;gap:9px;font-size:12px;color:var(--mute);margin-bottom:22px}
+.eyebrow{font:600 11px var(--mono);letter-spacing:.18em;color:var(--mute);margin-bottom:14px}
+.hero{border-bottom:1px solid var(--line);padding:6px 0 30px}
+.hero h1{font:400 clamp(52px,7vw,90px)/.98 var(--serif-en);letter-spacing:-.05em}
+.hero .jp{font:600 22px/1.5 var(--serif-ja);letter-spacing:.08em;margin:20px 0 10px}
+.hero p{font-size:14px;color:var(--sub);max-width:640px;margin:0}
+.stats{display:flex;gap:24px;margin:20px 0 0;color:var(--mute);font-size:12px}
+.stats b{color:var(--ink);font:600 20px var(--mono);margin-right:7px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 20px;margin:14px 0 0;font-size:13px;color:var(--mute)}
+.legend span::before{content:"";display:inline-block;width:22px;height:3px;vertical-align:middle;margin-right:6px;background:currentColor}
+.legend .lr{color:var(--red)}.legend .lb{color:var(--blue)}
+.group-head{display:flex;justify-content:space-between;align-items:baseline;margin:38px 0 12px}
+.group-head h2{font:600 22px/1.5 var(--serif-ja);letter-spacing:.045em}
+.group-head span{font:11px var(--mono);color:var(--mute)}
+.map{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.tile{display:flex;flex-direction:column;text-decoration:none;background:var(--surface);border:1px solid var(--line);border-radius:5px;padding:14px 16px;transition:border-color .15s,background .15s}
+.tile:hover{border-color:var(--mute);background:var(--raised)}
+.tile svg{display:block;width:100%;height:auto;margin:8px 0 10px}
+.tile .card-top{display:flex;justify-content:space-between;font:11px var(--mono);color:var(--mute);letter-spacing:.04em}
+.tile.done .card-top span:last-child{color:var(--grn)}
+.tile b{font:600 17px/1.5 var(--serif-ja);letter-spacing:.04em}
+.tile small{font-size:12px;color:var(--sub);margin-top:4px}
+.finder{margin-top:12px;border:1px solid var(--line);border-radius:5px;background:var(--surface);padding:6px 18px}
+.cuelist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 22px;margin:0;padding:0;list-style:none}
+.cuelist li{display:flex;gap:10px;align-items:baseline;border-bottom:1px solid var(--line);padding:10px 2px;font-size:14px}
+.cuelist li:nth-last-child(-n+1){border-bottom:0}
+.cuelist q{flex:1;color:var(--sub)}
+.cuelist q::before,.cuelist q::after{content:""}
+.cuelist a{flex:none;font:12px var(--mono);color:var(--gold);text-decoration:none;min-height:32px;display:inline-flex;align-items:center}
+.cuelist a:hover{text-decoration:underline}
+.cnt{margin:10px 0 0;font-size:13px;color:var(--mute)}.cnt:empty{margin:0}
+/* sections */
+.sechead{margin:44px 0 6px;padding-top:12px;border-top:1px solid var(--line)}
+.sechead h2{font:600 clamp(26px,4vw,40px)/1.45 var(--serif-ja);letter-spacing:.045em}
+.sechead p{margin:8px 0 0;color:var(--sub);font-size:15px}
+.sit{background:var(--surface);border:1px solid var(--line);border-radius:5px;margin:14px 0;padding:26px 28px;scroll-margin-top:80px}
+.sh{display:flex;gap:14px;align-items:flex-start;padding-bottom:16px;border-bottom:1px solid var(--line);margin-bottom:20px}
+.sh .n{flex:none;font:12px var(--mono);color:var(--mute);padding-top:9px}
+.sh>div{flex:1}
+.sh h3{font:600 24px/1.55 var(--serif-ja);letter-spacing:.025em}
+.cue{margin:6px 0 0;color:var(--sub);font-size:14px}
+.gist{margin:10px 0 0;border-left:2px solid var(--ink);padding:2px 0 2px 13px;font:600 17px/1.8 var(--serif-ja)}
+.gist b{font-weight:600}
+.gist::before{content:"合言葉";display:block;font:700 10px var(--sans);letter-spacing:.1em;color:var(--gold)}
+.got{flex:none;display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mute);min-height:40px;cursor:pointer;border:1px solid var(--line);border-radius:6px;padding:0 11px}
+.got input{width:18px;height:18px;accent-color:var(--grn)}
+.got:has(input:checked){color:var(--grn);border-color:var(--grn)}
+.body{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(18px,3vw,34px);align-items:start}
+.dg{margin:0;padding:14px 14px 10px;border:1px solid var(--line);border-radius:8px;background:var(--figbg)}
+.dg figcaption{font-size:12px;line-height:1.75;color:var(--sub);margin-top:8px}
+svg.d{display:block;width:100%;height:auto}
+svg text{font-family:var(--sans);font-size:13px;fill:var(--ink)}
+svg .r{fill:var(--red)}svg .b{fill:var(--blue)}svg .m{fill:var(--mute)}svg .g{fill:var(--grn)}svg .a{fill:var(--amb)}
+svg .big{font-size:16px;font-weight:700}
+svg .ln{stroke:var(--ink);stroke-width:1.6;fill:none}
+svg .ax{stroke:var(--mute);stroke-width:1.2;fill:none}
+svg .aux{stroke:var(--mute);stroke-width:1.3;stroke-dasharray:5 4;fill:none}
+svg .cr{stroke:var(--red);stroke-width:2.6;fill:none}
+svg .cb{stroke:var(--blue);stroke-width:2.6;fill:none}
+svg .ck{stroke:var(--ink);stroke-width:2.6;fill:none}
+svg .arR{stroke:var(--red);stroke-width:2.2;fill:none;marker-end:url(#mR)}
+svg .arB{stroke:var(--blue);stroke-width:2.2;fill:none;marker-end:url(#mB)}
+svg .arK{stroke:var(--ink);stroke-width:1.6;fill:none;marker-end:url(#mK)}
+svg .fr{fill:var(--rs);stroke:var(--red);stroke-width:1.5}
+svg .fb{fill:var(--bs);stroke:var(--blue);stroke-width:1.5}
+svg .fh{fill:var(--hl);stroke:none}
+svg .fk{fill:var(--raised);stroke:var(--line);stroke-width:1.4}
+svg .band-p{fill:color-mix(in srgb,#d6338a 20%,transparent)}
+svg .band-o{fill:color-mix(in srgb,var(--amb) 24%,transparent)}
+.txt h4{display:flex;align-items:baseline;gap:9px;margin:0 0 8px;font:700 12px var(--sans);letter-spacing:.06em;color:var(--ink)}
+.txt h4::before{content:"";width:14px;height:1px;background:var(--gold);align-self:center}
+.txt h4:not(:first-child){margin-top:20px}
+.pt{padding-left:1.4em;margin:0;font:15px/1.95 var(--serif-ja);letter-spacing:.02em}
+.pt li{margin:3px 0}
+.pt b{font-weight:700;text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:4px}
+.eq{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:10px 14px;font:600 16px/1.8 var(--serif-ja)}
+.eq small{display:block;color:var(--mute);font:400 12px/1.7 var(--sans);margin-top:4px}
+.why{margin:0;font:15px/2 var(--serif-ja);letter-spacing:.03em;color:var(--ink)}
+.trap{margin:18px 0 0;padding:12px 0 0;border-top:1px solid var(--mute);font-size:13px;line-height:1.85;color:var(--sub)}
+.trap::before{content:"ひっかけ注意";display:block;font:700 12px var(--sans);letter-spacing:.06em;color:var(--red);margin-bottom:4px}
+table{border-collapse:collapse;width:100%;font-size:13px;margin:10px 0 0;border:1px solid var(--line)}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line);border-right:1px solid var(--line)}
+th{background:var(--raised);font-weight:700}
+td:last-child,th:last-child{border-right:0}
+.ex{margin-top:22px;border-top:1px solid var(--line);padding-top:16px}
+.ex h4{display:flex;align-items:baseline;gap:9px;margin:14px 0 6px;font:700 12px var(--sans);letter-spacing:.06em}
+.ex h4:first-child{margin-top:0}
+.ex h4::before{content:"";width:14px;height:1px;background:var(--gold);align-self:center}
+.pr{background:var(--raised);border:1px solid var(--line);border-radius:7px;margin:8px 0}
+.pr>summary{display:flex;gap:12px;align-items:baseline;padding:11px 14px;min-height:44px;cursor:pointer;font-size:14px;line-height:1.75;list-style:none}
+.pr>summary::-webkit-details-marker{display:none}
+.pr>summary::after{content:"答え";margin-left:auto;flex:none;font:11px var(--mono);color:var(--gold);border:1px solid var(--line);border-radius:4px;padding:1px 7px}
+.pr[open]>summary::after{content:"閉じる"}
+.pr .k{flex:none;font:11px var(--mono);color:var(--mute)}
+.ans{padding:4px 16px 12px;border-top:1px solid var(--line);font:14px/1.95 var(--serif-ja)}
+.ans p{margin:.5em 0}
+.res{background:var(--hl);color:var(--ink);padding:0 6px;border-radius:3px;font-weight:700;white-space:nowrap}
+.hide{display:none!important}
+.lead{font-size:14px;color:var(--sub);max-width:680px;margin:10px 0 0}
+.chipkey{display:flex;flex-wrap:wrap;gap:6px 16px;margin:12px 0 0;font-size:12px;color:var(--mute)}
+.chipkey span{display:inline-flex;align-items:center;gap:6px}
+.roots{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:14px}
+.root{background:var(--surface);border:1px solid var(--line);border-radius:5px;padding:18px 18px 14px;scroll-margin-top:80px;display:flex;flex-direction:column}
+.root .rh{display:flex;align-items:baseline;gap:12px}
+.root .L{font:400 40px/1 var(--serif-en);color:var(--gold)}
+.root h3{font:600 18px/1.5 var(--serif-ja);letter-spacing:.03em}
+.root .rg{margin:10px 0;border-left:2px solid var(--ink);padding:2px 0 2px 12px;font:600 15px/1.8 var(--serif-ja)}
+.root svg{margin:4px 0 8px;background:var(--figbg);border:1px solid var(--line);border-radius:6px;padding:8px}
+.root p{margin:0;font:14px/1.95 var(--serif-ja);color:var(--ink)}
+.root .ru{margin-top:auto;padding-top:10px;font:12px var(--sans);color:var(--mute)}
+.ru a,.uses a{font:12px var(--mono);color:var(--gold);text-decoration:none;border:1px solid var(--line);border-radius:4px;padding:1px 7px;margin-left:4px;display:inline-block;min-height:24px}
+.uses{margin:10px 0 0;font-size:12px;color:var(--mute)}
+.scene{margin:0 0 22px;padding:14px 16px 12px}
+.scene .kick{margin:0 0 10px;font:700 11px var(--sans);letter-spacing:.1em;color:var(--gold)}
+.stages{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px 22px}
+.st{position:relative;text-align:center}
+.st svg{max-width:230px;margin:0 auto}
+.stl{line-height:1.45;margin-bottom:4px}
+.stl b{display:block;font:600 14px var(--serif-ja)}
+.stl small{display:block;font-size:12px;color:var(--mute);min-height:1.45em}
+.stc{font-size:12px;color:var(--sub);margin-top:2px}
+@media(min-width:760px){.st:not(:last-child)::after{content:"→";position:absolute;right:-17px;top:52%;color:var(--mute);font-size:14px}}
+.scene figcaption{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.scene .snote{margin:8px 0 0;font-size:12px;color:var(--mute)}
+svg .fs{fill:none;stroke:var(--mute);stroke-width:1.2;stroke-dasharray:3 3}
+svg .fx{fill:var(--figbg);stroke:var(--gold);stroke-width:1.4}
+svg .gd{fill:var(--gold)}
+svg .bk{fill:none;stroke:var(--sub);stroke-width:2;stroke-linejoin:round}
+svg .lq{fill:color-mix(in srgb,var(--blue) 9%,transparent)}
+svg .tk{font-size:12.5px;font-weight:600}
+body.quick .scene,body.quick .roots .root>p:not(.rg),body.quick .root svg{display:none}
+
+body.quick .body .dg,body.quick .why,body.quick .trap,body.quick .ex,body.quick .eqh,body.quick .eq,body.quick .whyh,body.quick table{display:none}
+body.quick .body{grid-template-columns:minmax(0,1fr)}
+.footer{border-top:1px solid var(--line);margin-top:45px;padding-top:20px;font-size:12px;color:var(--mute)}
+.footer p{max-width:60em}
+.nav-bottom{display:flex;justify-content:space-between;gap:12px;margin-top:30px}
+.nav-bottom a{padding:10px 14px;border:1px solid var(--line);border-radius:7px;font-size:13px;text-decoration:none}
+@media(max-width:1000px){.body{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:850px){:root{--top:58px}.layout{display:block}.main{padding:26px 16px 60px}
+.side{position:fixed;z-index:15;top:var(--top);left:0;width:min(320px,86vw);height:calc(100dvh - var(--top));background:var(--bg);transform:translateX(-105%);transition:transform .2s}
+.menu-open .side{transform:none}.menu-open .overlay{display:block;position:fixed;inset:var(--top) 0 0;background:#0009;z-index:14}
+#menu{display:inline-block}header.top{padding:0 12px;gap:8px}.brand small{display:none}
+.sit{padding:18px 15px}.sh{flex-wrap:wrap}.sh h3{font-size:20px}.got{margin-left:auto}
+.cuelist{grid-template-columns:minmax(0,1fr)}.cuelist li:nth-last-child(-n+1){border-bottom:0}
+.hero h1{font-size:clamp(46px,12vw,64px)}.hero .jp{font-size:18px}}
+@media(max-width:560px){.brand{font-size:13px}.brand .tx{display:none}#q{width:min(40vw,150px)}.map{grid-template-columns:repeat(2,minmax(0,1fr))}.tile{padding:10px}.tile small{display:none}.tile b{font-size:14px}}
+@media print{:root{--bg:#fff;--surface:#fff;--ink:#111}header.top,.side,.map,.finder,.got,.overlay{display:none!important}.layout{display:block}.sit{break-inside:avoid}}
+
+svg .fe{fill:color-mix(in srgb,var(--amb) 16%,var(--figbg));stroke:var(--amb);stroke-width:1.5}
+svg .pl{fill:var(--raised);stroke:var(--sub);stroke-width:1.4}
+svg .dep{fill:#b87333;stroke:none}
+svg .arA{stroke:var(--amb);stroke-width:2.2;fill:none;marker-end:url(#mA)}
+.sbox{border:1px solid var(--line);border-radius:6px;background:var(--bg);padding:12px 10px;font:600 15px/1.9 var(--serif-ja);min-height:96px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:2px}
+.sbox small{font:400 12px/1.6 var(--sans);color:var(--mute)}
+.sbox .hl{background:var(--hl);border-radius:3px;padding:0 3px}
+.body.one{grid-template-columns:minmax(0,1fr)}
+.halfs td{font-family:var(--serif-ja)}
+.st.wide svg{max-width:560px}
+svg .wire{stroke:var(--sub);stroke-width:1.8;fill:none}
+svg .bat{stroke:var(--ink);stroke-width:2.4}
+</style>
+<script>try{var t=localStorage.getItem("pattern-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<marker id="mR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--red)"/></marker>
+<marker id="mB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--blue)"/></marker>
+<marker id="mK" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--ink)"/></marker>
+<marker id="mA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--amb)"/></marker>
+</defs></svg>
+<header class="top"><button class="tbtn" id="menu" type="button" aria-controls="side" aria-expanded="false" aria-label="パターンの目次">☰</button><a class="brand" href="#top"><span class="logo">P</span><span class="tx">PHYSICS</span> <small>PATTERNS / 仕事とエネルギー</small></a>
+<div class="tools"><input id="q" type="search" placeholder="言葉で探す" aria-label="パターンを言葉で探す"><button id="quick" class="tbtn" type="button" aria-pressed="false">合言葉だけ</button><button id="theme" class="tbtn" type="button" aria-label="明るい表示と暗い表示を切り替える">明るく</button></div></header>
+<div class="overlay" id="ov"></div>
+<div class="layout">
+<nav class="side" id="side" aria-label="パターンの目次"><a href="#top">INDEX / パターン一覧</a><div class="grp">根本原理</div><a href="#rA"><span class="num">A</span><span>仕事は「力 × 力の向きに動いた距離」</span></a><a href="#rB"><span class="num">B</span><span>仕事の分だけ運動エネルギーが変わる</span></a><a href="#rC"><span class="num">C</span><span>保存力だけなら力学的エネルギーは一定</span></a><div class="grp">パターン</div><div id="sidelist"></div><div class="grp">ほかの資料</div><a href="./index.html"><span class="num">≡</span><span>物理パターン図鑑の目次<small>単元の一覧</small></span></a><a href="../physics-notes/"><span class="num">REF</span><span>高校物理ノート<small>要点と項目の辞書</small></span></a><a href="./force.html"><span class="num">←</span><span>パターン図鑑 力と運動方程式<small>前の単元</small></span></a><a href="./momentum.html"><span class="num">→</span><span>パターン図鑑 運動量と力積<small>次の単元</small></span></a></nav>
+<main class="main" id="top">
+<div class="crumbs"><span>物理</span><span>/</span><span>力学</span><span>/</span><span>仕事とエネルギー</span></div>
+<section class="hero"><div class="eyebrow">PATTERN BOOK / ENERGY</div><h1>Patterns.</h1><div class="jp">エネルギーを、パターンで解く。</div>
+<p>仕事とエネルギーの問題は、ほぼ 7 つのパターンでできています。どれも「仕事は力 × 力の向きの距離」「仕事の分だけ運動エネルギーが変わる」「保存力だけなら力学的エネルギーは一定」の 3 つで説明がつきます。時間を聞かれていない問題では、運動方程式よりこちらが速く解けます。</p>
+<div class="stats"><span><b>03</b>原理</span><span><b>07</b>パターン</span><span><b>14</b>問</span></div>
+<p class="legend"><span class="r">赤</span><span class="m">位置エネルギー</span><span class="b">青</span><span class="m">運動エネルギー・力</span><span class="a">黄</span><span class="m">仕事・移動</span></p></section>
+<div class="group-head" id="roots"><h2>根本原理</h2><span>3 PRINCIPLES</span></div><p class="lead">7 つのパターンは、どれもこの 3 つから出てきます。エネルギーは「前」と「後」の 2 枚の絵を描いて、棒グラフで増減を数えるのが近道です。</p><div class="roots"><section class="root" id="rA"><div class="rh"><span class="L">A</span><h3>仕事は「力 × 力の向きに動いた距離」</h3></div>
+<p class="rg">力 <i class="v">F</i> が働いて物体が <i class="v">x</i> 動いたとき、仕事は <i class="v">W</i> ＝ <i class="v">F</i><i class="v">x</i> cos θ。力の向きの成分だけが仕事をする。</p>
+<svg class="d" viewBox="0 0 300 160" role="img" aria-label="仕事は力の向きの成分と移動距離の積"><path class="ax" d="M20 110H280"/><path class="aux" d="M28 110l-6 7"/><path class="aux" d="M40 110l-6 7"/><path class="aux" d="M52 110l-6 7"/><path class="aux" d="M64 110l-6 7"/><path class="aux" d="M76 110l-6 7"/><path class="aux" d="M88 110l-6 7"/><path class="aux" d="M100 110l-6 7"/><path class="aux" d="M112 110l-6 7"/><path class="aux" d="M124 110l-6 7"/><path class="aux" d="M136 110l-6 7"/><path class="aux" d="M148 110l-6 7"/><path class="aux" d="M160 110l-6 7"/><path class="aux" d="M172 110l-6 7"/><path class="aux" d="M184 110l-6 7"/><path class="aux" d="M196 110l-6 7"/><path class="aux" d="M208 110l-6 7"/><path class="aux" d="M220 110l-6 7"/><path class="aux" d="M232 110l-6 7"/><path class="aux" d="M244 110l-6 7"/><path class="aux" d="M256 110l-6 7"/><path class="aux" d="M268 110l-6 7"/><rect x="90" y="70" width="50" height="40" rx="3" class="fb" style="opacity:.55"/><text x="115.0" y="94.0" text-anchor="middle" style="font-size:11px">m</text><path class="arB" d="M140.0 84.0L205.8 46.0"/><text x="211.8" y="46.0" text-anchor="start" class="b" style="font-size:11px">F</text><path class="aux" d="M140 84H205.8"/><text x="190" y="98" text-anchor="middle" class="a" style="font-size:11px">F cos θ</text><text x="158" y="78" text-anchor="middle" class="a" style="font-size:11px">θ</text><path class="arK" d="M90.0 130.0L230.0 130.0"/><text x="230.0" y="146.0" text-anchor="middle" class="" style="font-size:11px">x（動いた距離）</text><text x="150" y="22" text-anchor="middle" class="tk" style="font-size:13px">W ＝ F x cos θ</text></svg>
+<p>移動と同じ向きの力は ＋、逆向きの力（摩擦など）は − の仕事、移動と垂直な力（床の垂直抗力、等速円運動の向心力）は仕事 0。力の大きさが変わるときは、F-x グラフの面積が仕事になる。1 秒あたりの仕事が仕事率 <i class="v">P</i> ＝ <i class="v">W</i>/<i class="v">t</i> ＝ <i class="v">F</i><i class="v">v</i>。</p>
+<p class="ru">使うパターン <a href="#p01">01</a> <a href="#p02">02</a> <a href="#p03">03</a></p></section><section class="root" id="rB"><div class="rh"><span class="L">B</span><h3>仕事の分だけ運動エネルギーが変わる</h3></div>
+<p class="rg">物体に働く全部の力の仕事の合計が、運動エネルギー ½<i class="v">m</i><i class="v">v</i>² の増えた分になる。</p>
+<svg class="d" viewBox="0 0 300 160" role="img" aria-label="仕事と運動エネルギーの関係"><rect x="40" y="100.0" width="22" height="30.0" class="fb" style="opacity:.6"/><text x="51" y="146" text-anchor="middle" class="m" style="font-size:11px">前</text><text x="90" y="95" text-anchor="middle" class="m" style="font-size:16px">＋</text><rect x="110" y="80.0" width="22" height="50.0" class="fe" style="opacity:.6"/><text x="121" y="146" text-anchor="middle" class="m" style="font-size:11px">仕事 W</text><text x="160" y="95" text-anchor="middle" class="m" style="font-size:16px">＝</text><rect x="180" y="50.0" width="22" height="80.0" class="fb" style="opacity:.6"/><text x="191" y="146" text-anchor="middle" class="m" style="font-size:11px">後</text><text x="150" y="26" text-anchor="middle" class="tk" style="font-size:12px">½mv₀² ＋ W（合力の仕事）＝ ½mv²</text></svg>
+<p>運動方程式 <i class="v">m</i><i class="v">a</i> ＝ <i class="v">F</i> に等加速度の式 <i class="v">v</i>² − <i class="v">v</i>₀² ＝ 2<i class="v">a</i><i class="v">x</i> を入れると出てくる関係で、新しい法則ではない。加速度や時間を通らずに「速さと距離」を直接つなげるのが強み。摩擦で止まるまでの距離のように、時間を聞かれていない問題で使う。</p>
+<p class="ru">使うパターン <a href="#p03">03</a> <a href="#p06">06</a></p></section><section class="root" id="rC"><div class="rh"><span class="L">C</span><h3>保存力だけなら力学的エネルギーは一定</h3></div>
+<p class="rg">重力やばねの力（保存力）だけが仕事をするなら、運動エネルギー ＋ 位置エネルギーは変わらない。</p>
+<svg class="d" viewBox="0 0 300 160" role="img" aria-label="力学的エネルギー保存"><path class="ck" d="M30 40Q60 140 150 140H280"/><circle cx="34" cy="34" r="7" class="fk" style="opacity:.7"/><circle cx="200" cy="133" r="7" class="fk" style="opacity:.7"/><rect x="56" y="34" width="14" height="36" class="fr" style="opacity:.6"/><text x="63" y="82" text-anchor="middle" class="m" style="font-size:10px">上</text><rect x="226" y="84" width="14" height="36" class="fb" style="opacity:.6"/><text x="233" y="132" text-anchor="middle" class="m" style="font-size:10px">下</text><text x="98" y="40" text-anchor="start" class="r" style="font-size:11px">位置 mgh</text><text x="250" y="76" text-anchor="middle" class="b" style="font-size:11px">運動 ½mv²</text><text x="160" y="22" text-anchor="middle" class="tk" style="font-size:12px">合計は一定（なめらかなとき）</text></svg>
+<p>重力の仕事は高さの差だけで決まり、通った道によらない。だから「仕事」を「位置エネルギー <i class="v">m</i><i class="v">g</i><i class="v">h</i>、½<i class="v">k</i><i class="v">x</i>²」として先に数えておける。摩擦や手で押す力（非保存力）が仕事をすると、その分だけ合計が変わる。糸でつながった 2 物体は、2 つまとめた系で考えると張力の仕事が打ち消し合う。</p>
+<p class="ru">使うパターン <a href="#p04">04</a> <a href="#p05">05</a> <a href="#p06">06</a> <a href="#p07">07</a></p></section></div>
+<div class="group-head"><h2>パターン一覧</h2><span>07 PATTERNS</span></div>
+<nav class="map" id="map" aria-label="パターンの一覧"></nav>
+<div class="group-head"><h2>問題文の言葉から引く</h2><span>CUE → PATTERN</span></div>
+<section class="finder" aria-label="問題文の言葉から引く"><ul class="cuelist"><li><q>斜めに引いて動かす</q><a href="#p01">→ 01</a></li><li><q>○ 秒で・ワット</q><a href="#p02">→ 02</a></li><li><q>押したあとの速さ</q><a href="#p03">→ 03</a></li><li><q>なめらか・高さから</q><a href="#p04">→ 04</a></li><li><q>ばねを縮めて離す</q><a href="#p05">→ 05</a></li><li><q>粗い面・失われた</q><a href="#p06">→ 06</a></li><li><q>滑車で静かに離す</q><a href="#p07">→ 07</a></li></ul></section>
+<p class="cnt" id="cnt" role="status"></p>
+<div class="sechead"><h2>仕事とエネルギー</h2><p>「前」と「後」を決め、エネルギーの出入りを数える。</p></div>
+<section class="sit" id="p01" data-k="仕事 W=Fxcosθ ジュール 負の仕事 垂直抗力 重力の仕事"><div class="sh"><span class="n">PATTERN 01</span><div><h3>仕事の計算</h3><p class="cue">合図：「○ N の力で斜めに引いて ○ m 動かした」「重力がした仕事」「摩擦力のした仕事」</p><p class="gist"><b>移動の向きの力の成分 × 距離。逆向きなら負、垂直なら 0</b></p><p class="uses">使う原理<a href="#rA">A 仕事は「力 × 力の向きに動いた距離」</a></p></div><label class="got"><input type="checkbox" data-id="p01">覚えた</label></div><figure class="dg scene"><p class="kick">エネルギーの図で起きていること</p><div class="stages"><div class="st wide"><div class="stl"><b>力と移動を描く</b><small>10 N で斜め 30° 上に引いて 5 m</small></div><svg class="d" viewBox="0 0 280 150" role="img" aria-label="力と移動を描く 10 N で斜め 30° 上に引いて 5 m"><path class="ax" d="M10 100H270"/><path class="aux" d="M18 100l-6 7"/><path class="aux" d="M30 100l-6 7"/><path class="aux" d="M42 100l-6 7"/><path class="aux" d="M54 100l-6 7"/><path class="aux" d="M66 100l-6 7"/><path class="aux" d="M78 100l-6 7"/><path class="aux" d="M90 100l-6 7"/><path class="aux" d="M102 100l-6 7"/><path class="aux" d="M114 100l-6 7"/><path class="aux" d="M126 100l-6 7"/><path class="aux" d="M138 100l-6 7"/><path class="aux" d="M150 100l-6 7"/><path class="aux" d="M162 100l-6 7"/><path class="aux" d="M174 100l-6 7"/><path class="aux" d="M186 100l-6 7"/><path class="aux" d="M198 100l-6 7"/><path class="aux" d="M210 100l-6 7"/><path class="aux" d="M222 100l-6 7"/><path class="aux" d="M234 100l-6 7"/><path class="aux" d="M246 100l-6 7"/><path class="aux" d="M258 100l-6 7"/><rect x="70" y="64" width="50" height="36" rx="3" class="fb" style="opacity:.55"/><path class="arB" d="M120.0 78.0L180.6 43.0"/><text x="186.6" y="43.0" text-anchor="start" class="b" style="font-size:11px">10 N</text><path class="aux" d="M120 78H180.6"/><text x="136" y="74" text-anchor="middle" class="a" style="font-size:10px">30°</text><path class="arK" d="M70.0 122.0L230.0 122.0"/><text x="230.0" y="138.0" text-anchor="middle" class="" style="font-size:11px">5 m</text></svg><div class="stc">重力と垂直抗力は移動と垂直</div></div><div class="st"><div class="stl"><b>仕事</b><small></small></div><div class="sbox">W ＝ 10 × 5 × cos 30°<small>＝ 25√3 ≒ <span class="hl">43 J</span></small></div><div class="stc"></div></div></div><figcaption><p class="why">移動は水平なので、引く力のうち水平成分 10 cos 30° だけが仕事をする（原理 A）。重力と垂直抗力は移動と垂直なので仕事 0。斜めの成分を取り出してから掛けるのがコツ。</p></figcaption></figure><div class="body one"><div class="txt"><h4>解き方の型</h4><ol class="pt"><li>移動の向きを決める</li><li>力を、移動の向きと垂直な向きに分ける</li><li>移動の向きの成分 × 距離（逆向きなら −）</li><li>力が変わるなら F-x グラフの面積</li></ol><h4 class="eqh">立てる式</h4><div class="eq">W ＝ F x cos θ<small></small></div><p class="trap">力がかかっていても、その向きに動かなければ仕事は 0。</p></div></div><div class="ex"><h4>例題</h4><details class="pr"><summary><span class="k">例1</span><span>水平な床の物体を、10 N で斜め 30° 上に引いて 5 m 動かした。仕事は。</span></summary><div class="ans"><p>10 × 5 × cos 30°　→　<span class="res">約 43 J</span></p></div></details><h4>確認問題</h4><details class="pr"><summary><span class="k">問</span><span>2 kg の物体を 3 m 持ち上げた。重力のした仕事は。</span></summary><div class="ans"><p>移動と逆向き　→　<span class="res">−58.8 J</span></p></div></details></div></section><section class="sit" id="p02" data-k="仕事率 ワット W P=W/t P=Fv モーター 一定の速さ"><div class="sh"><span class="n">PATTERN 02</span><div><h3>仕事率</h3><p class="cue">合図：「○ 秒で持ち上げた」「仕事率」「一定の速さで引き上げるモーター」</p><p class="gist"><b>1 秒あたりの仕事。等速なら P ＝ 力 × 速さ</b></p><p class="uses">使う原理<a href="#rA">A 仕事は「力 × 力の向きに動いた距離」</a></p></div><label class="got"><input type="checkbox" data-id="p02">覚えた</label></div><figure class="dg scene"><p class="kick">エネルギーの図で起きていること</p><div class="stages"><div class="st wide"><div class="stl"><b>1 秒に注目</b><small>50 N で押して 2 m/s で等速</small></div><svg class="d" viewBox="0 0 280 150" role="img" aria-label="1 秒に注目 50 N で押して 2 m/s で等速"><path class="ax" d="M10 100H270"/><path class="aux" d="M18 100l-6 7"/><path class="aux" d="M30 100l-6 7"/><path class="aux" d="M42 100l-6 7"/><path class="aux" d="M54 100l-6 7"/><path class="aux" d="M66 100l-6 7"/><path class="aux" d="M78 100l-6 7"/><path class="aux" d="M90 100l-6 7"/><path class="aux" d="M102 100l-6 7"/><path class="aux" d="M114 100l-6 7"/><path class="aux" d="M126 100l-6 7"/><path class="aux" d="M138 100l-6 7"/><path class="aux" d="M150 100l-6 7"/><path class="aux" d="M162 100l-6 7"/><path class="aux" d="M174 100l-6 7"/><path class="aux" d="M186 100l-6 7"/><path class="aux" d="M198 100l-6 7"/><path class="aux" d="M210 100l-6 7"/><path class="aux" d="M222 100l-6 7"/><path class="aux" d="M234 100l-6 7"/><path class="aux" d="M246 100l-6 7"/><path class="aux" d="M258 100l-6 7"/><rect x="90" y="64" width="50" height="36" rx="3" class="fb" style="opacity:.55"/><path class="arB" d="M40.0 82.0L88.0 82.0"/><text x="88.0" y="74.0" text-anchor="middle" class="b" style="font-size:11px">50 N</text><path class="arA" d="M150.0 50.0L210.0 50.0"/><text x="216.0" y="54.0" text-anchor="start" class="a" style="font-size:11px">v ＝ 2 m/s</text><text x="140" y="134" text-anchor="middle" class="m" style="font-size:11px">1 秒で 2 m 進む → 1 秒の仕事は 50 × 2</text></svg><div class="stc">仕事率は 1 秒あたりの仕事</div></div><div class="st"><div class="stl"><b>仕事率</b><small></small></div><div class="sbox">P ＝ F v ＝ 50 × 2<small>＝ <span class="hl">100 W</span></small></div><div class="stc"></div></div></div><figcaption><p class="why">仕事率は 1 秒あたりの仕事（原理 A）。1 秒で進む距離が速さ v なので、P ＝ F × v。等速なら押す力は摩擦などとつりあっていて、その分の仕事は熱になっている。</p></figcaption></figure><div class="body one"><div class="txt"><h4>解き方の型</h4><ol class="pt"><li>全体の仕事 W と時間 t がわかれば P ＝ W/t</li><li>速さ v で動いているなら P ＝ F v</li><li>単位は W（＝ J/s）</li></ol><h4 class="eqh">立てる式</h4><div class="eq">P ＝ W / t ＝ F v<small></small></div><p class="trap">P ＝ Fv の F は、その速さの向きに働いている力。合力ではない。</p></div></div><div class="ex"><h4>例題</h4><details class="pr"><summary><span class="k">例1</span><span>50 N で押して 2 m/s の等速で動かす。押す力の仕事率は。</span></summary><div class="ans"><p><span class="res">100 W</span></p></div></details><h4>確認問題</h4><details class="pr"><summary><span class="k">問</span><span>60 kg の人が 10 秒で 5 m の階段を上った。重力に逆らう仕事率は。</span></summary><div class="ans"><p>60 × 9.8 × 5 / 10　→　<span class="res">294 W</span></p></div></details></div></section><section class="sit" id="p03" data-k="運動エネルギー 仕事 エネルギーの原理 止まるまでの距離 動摩擦"><div class="sh"><span class="n">PATTERN 03</span><div><h3>仕事と運動エネルギー</h3><p class="cue">合図：「○ m 押したあとの速さ」「止まるまでに進む距離」（時間を聞かれていない）</p><p class="gist"><b>前の ½mv² ＋ 合力の仕事 ＝ 後の ½mv²</b></p><p class="uses">使う原理<a href="#rA">A 仕事は「力 × 力の向きに動いた距離」</a><a href="#rB">B 仕事の分だけ運動エネルギーが変わる</a></p></div><label class="got"><input type="checkbox" data-id="p03">覚えた</label></div><figure class="dg scene"><p class="kick">エネルギーの図で起きていること</p><div class="stages"><div class="st wide"><div class="stl"><b>エネルギーの増減</b><small>2 kg が 3 m/s、同じ向きに 10 N で 4 m 押す</small></div><svg class="d" viewBox="0 0 280 146" role="img" aria-label="エネルギーの増減 2 kg が 3 m/s、同じ向きに 10 N で 4 m 押す"><rect x="50" y="103.8" width="22" height="16.2" class="fb" style="opacity:.6"/><text x="76" y="115.9" style="font-size:10px" class="m">9 J</text><text x="61" y="136" text-anchor="middle" class="m" style="font-size:11px">前</text><text x="105" y="90" text-anchor="middle" class="m" style="font-size:16px">＋</text><rect x="124" y="48.0" width="22" height="72.0" class="fe" style="opacity:.6"/><text x="150" y="88.0" style="font-size:10px" class="m">40 J</text><text x="135" y="136" text-anchor="middle" class="m" style="font-size:11px">仕事</text><text x="186" y="90" text-anchor="middle" class="m" style="font-size:16px">＝</text><rect x="206" y="31.8" width="22" height="88.2" class="fb" style="opacity:.6"/><text x="232" y="79.9" style="font-size:10px" class="m">49 J</text><text x="217" y="136" text-anchor="middle" class="m" style="font-size:11px">後</text></svg><div class="stc">床はなめらか</div></div><div class="st"><div class="stl"><b>式</b><small></small></div><div class="sbox">½ × 2 × v² ＝ 9 ＋ 40<small>v² ＝ 49 → v ＝ <span class="hl">7 m/s</span></small></div><div class="stc"></div></div></div><figcaption><p class="why">最初の運動エネルギー ½ × 2 × 3² ＝ 9 J に、押す力の仕事 10 × 4 ＝ 40 J が加わる（原理 B）。重力と垂直抗力は仕事をしないので、合力の仕事は 40 J。加速度も時間も使わずに速さが出る。</p></figcaption></figure><div class="body one"><div class="txt"><h4>解き方の型</h4><ol class="pt"><li>前と後の速さを書く</li><li>働く力を全部描き、それぞれの仕事を出す</li><li>仕事の合計を ½mv² の増加に等しいとおく</li></ol><h4 class="eqh">立てる式</h4><div class="eq">½mv² − ½mv₀² ＝ W（合力の仕事）<small></small></div><p class="trap">押す力の仕事だけを入れて、摩擦の負の仕事を忘れない。</p></div></div><div class="ex"><h4>例題</h4><details class="pr"><summary><span class="k">例1</span><span>なめらかな床で 3 m/s の 2 kg を、同じ向きに 10 N で 4 m 押した。速さは。</span></summary><div class="ans"><p><span class="res">7 m/s</span></p></div></details><h4>確認問題</h4><details class="pr"><summary><span class="k">問</span><span>4 m/s で動く 1 kg が、動摩擦係数 0.2 の床で止まるまでの距離は。</span></summary><div class="ans"><p>8 ＝ 0.2 × 9.8 × d　→　<span class="res">約 4.1 m</span></p></div></details></div></section><section class="sit" id="p04" data-k="力学的エネルギー保存 位置エネルギー mgh なめらか 振り子 最下点"><div class="sh"><span class="n">PATTERN 04</span><div><h3>力学的エネルギー保存</h3><p class="cue">合図：「なめらかな面」「高さ ○ m から」「振り子の最下点での速さ」</p><p class="gist"><b>高さが下がった分の mgh が ½mv² になる</b></p><p class="uses">使う原理<a href="#rC">C 保存力だけなら力学的エネルギーは一定</a></p></div><label class="got"><input type="checkbox" data-id="p04">覚えた</label></div><figure class="dg scene"><p class="kick">エネルギーの図で起きていること</p><div class="stages"><div class="st wide"><div class="stl"><b>高さが速さに変わる</b><small>高さ 5 m からなめらかな面をすべり下りる</small></div><svg class="d" viewBox="0 0 280 150" role="img" aria-label="高さが速さに変わる 高さ 5 m からなめらかな面をすべり下りる"><path class="ck" d="M30 30Q60 130 150 130H270"/><circle cx="34" cy="24" r="7" class="fk" style="opacity:.7"/><circle cx="220" cy="123" r="7" class="fk" style="opacity:.7"/><path class="aux" d="M14 30V130"/><text x="10" y="84" text-anchor="end" class="a" style="font-size:10px">h ＝ 5 m</text><rect x="62" y="34" width="14" height="32" class="fr" style="opacity:.6"/><text x="84" y="50" text-anchor="start" class="r" style="font-size:10px">mgh</text><rect x="244" y="80" width="14" height="32" class="fb" style="opacity:.6"/><text x="251" y="74" text-anchor="middle" class="b" style="font-size:10px">½mv²</text></svg><div class="stc">質量はどちらにもかかる</div></div><div class="st"><div class="stl"><b>式</b><small></small></div><div class="sbox">m g h ＝ ½ m v²<small>v ＝ √(2 × 9.8 × 5) ＝ √98 ≒ <span class="hl">9.9 m/s</span></small></div><div class="stc"></div></div></div><figcaption><p class="why">重力だけが仕事をし、垂直抗力は移動と垂直なので仕事 0。だから上での位置エネルギーが、下でそのまま運動エネルギーになる（原理 C）。坂の形によらず、質量も両辺で消える。</p></figcaption></figure><div class="body one"><div class="txt"><h4>解き方の型</h4><ol class="pt"><li>摩擦がない（保存力だけ）ことを確かめる</li><li>高さの基準を決める</li><li>2 つの位置で mgh ＋ ½mv² が等しい式</li></ol><h4 class="eqh">立てる式</h4><div class="eq">mgh₁ ＋ ½mv₁² ＝ mgh₂ ＋ ½mv₂²<small></small></div><p class="trap">「摩擦あり」「途中で手で押す」なら、そのままでは使えない。</p></div></div><div class="ex"><h4>例題</h4><details class="pr"><summary><span class="k">例1</span><span>高さ 5 m からなめらかな面をすべり下りた。下での速さは。</span></summary><div class="ans"><p>√(2 × 9.8 × 5)　→　<span class="res">約 9.9 m/s</span></p></div></details><h4>確認問題</h4><details class="pr"><summary><span class="k">問</span><span>最下点で 3 m/s の振り子のおもりは、最下点から何 m の高さまで上がるか。</span></summary><div class="ans"><p>9 / 19.6　→　<span class="res">約 0.46 m</span></p></div></details></div></section><section class="sit" id="p05" data-k="ばね 弾性エネルギー ½kx² ばね定数 最大の縮み 押し出す"><div class="sh"><span class="n">PATTERN 05</span><div><h3>ばねの弾性エネルギー</h3><p class="cue">合図：「ばねを ○ m 縮めて離す」「ばねに衝突して最大でいくら縮むか」</p><p class="gist"><b>½kx² と ½mv² が入れかわる</b></p><p class="uses">使う原理<a href="#rC">C 保存力だけなら力学的エネルギーは一定</a></p></div><label class="got"><input type="checkbox" data-id="p05">覚えた</label></div><figure class="dg scene"><p class="kick">エネルギーの図で起きていること</p><div class="stages"><div class="st wide"><div class="stl"><b>ばねが押し出す</b><small>k ＝ 100 N/m を 0.2 m 縮め、0.25 kg を押し出す</small></div><svg class="d" viewBox="0 0 280 130" role="img" aria-label="ばねが押し出す k ＝ 100 N/m を 0.2 m 縮め、0.25 kg を押し出す"><path class="ax" d="M20 40V110"/><path class="ax" d="M20 110H270"/><path class="aux" d="M28 110l-6 7"/><path class="aux" d="M40 110l-6 7"/><path class="aux" d="M52 110l-6 7"/><path class="aux" d="M64 110l-6 7"/><path class="aux" d="M76 110l-6 7"/><path class="aux" d="M88 110l-6 7"/><path class="aux" d="M100 110l-6 7"/><path class="aux" d="M112 110l-6 7"/><path class="aux" d="M124 110l-6 7"/><path class="aux" d="M136 110l-6 7"/><path class="aux" d="M148 110l-6 7"/><path class="aux" d="M160 110l-6 7"/><path class="aux" d="M172 110l-6 7"/><path class="aux" d="M184 110l-6 7"/><path class="aux" d="M196 110l-6 7"/><path class="aux" d="M208 110l-6 7"/><path class="aux" d="M220 110l-6 7"/><path class="aux" d="M232 110l-6 7"/><path class="aux" d="M244 110l-6 7"/><path class="aux" d="M256 110l-6 7"/><path class="aux" d="M268 110l-6 7"/><path class="ck" d="M20 92h6l2.2 -7l4.3 14l2.2 -7l2.2 -7l4.3 14l2.2 -7l2.2 -7l4.3 14l2.2 -7l2.2 -7l4.3 14l2.2 -7l2.2 -7l4.3 14l2.2 -7l2.2 -7l4.3 14l2.2 -7h6"/><rect x="84" y="76" width="34" height="34" rx="3" class="fb" style="opacity:.55"/><path class="arA" d="M150.0 70.0L200.0 70.0"/><text x="206.0" y="74.0" text-anchor="start" class="a" style="font-size:11px">v</text><text x="52" y="70" text-anchor="middle" class="a" style="font-size:10px">0.2 m 縮み</text></svg><div class="stc">ばねを離れるのは自然長のところ</div></div><div class="st"><div class="stl"><b>式</b><small></small></div><div class="sbox">½ × 100 × 0.2² ＝ ½ × 0.25 × v²<small>2 J ＝ 0.125 v² → v ＝ <span class="hl">4 m/s</span></small></div><div class="stc"></div></div></div><figcaption><p class="why">ばねにたくわえられた弾性エネルギー ½kx² ＝ 2 J が、自然長にもどったときに全部運動エネルギーになる（原理 C）。床がなめらかで、ばねの力だけが仕事をするから使える。</p></figcaption></figure><div class="body one"><div class="txt"><h4>解き方の型</h4><ol class="pt"><li>x は自然長からののび・縮みと確認する</li><li>最大の縮みでは速さ 0</li><li>½kx² ＋ ½mv² ＝ 一定（なめらかな面）</li></ol><h4 class="eqh">立てる式</h4><div class="eq">½mv² ＋ ½kx² ＝ 一定<small></small></div><p class="trap">x はばねの長さではなく、自然長からの変化。</p></div></div><div class="ex"><h4>例題</h4><details class="pr"><summary><span class="k">例1</span><span>k ＝ 100 N/m のばねを 0.2 m 縮め、0.25 kg を押し出した。速さは。</span></summary><div class="ans"><p><span class="res">4 m/s</span></p></div></details><h4>確認問題</h4><details class="pr"><summary><span class="k">問</span><span>2 m/s の 1 kg が k ＝ 400 N/m のばねに当たった。最大の縮みは。</span></summary><div class="ans"><p>2 ＝ 200 x²　→　<span class="res">0.1 m</span></p></div></details></div></section><section class="sit" id="p06" data-k="非保存力 摩擦 熱 失われたエネルギー 動摩擦 粗い面"><div class="sh"><span class="n">PATTERN 06</span><div><h3>摩擦があるとき</h3><p class="cue">合図：「粗い面」「動摩擦係数 ○」「失われた力学的エネルギー」</p><p class="gist"><b>後の力学的エネルギー − 前 ＝ 摩擦（非保存力）の仕事</b></p><p class="uses">使う原理<a href="#rB">B 仕事の分だけ運動エネルギーが変わる</a><a href="#rC">C 保存力だけなら力学的エネルギーは一定</a></p></div><label class="got"><input type="checkbox" data-id="p06">覚えた</label></div><figure class="dg scene"><p class="kick">エネルギーの図で起きていること</p><div class="stages"><div class="st wide"><div class="stl"><b>減った分を数える</b><small>1 kg が高さ 2 m の粗い斜面をすべり下り、下で 5 m/s</small></div><svg class="d" viewBox="0 0 280 146" role="img" aria-label="減った分を数える 1 kg が高さ 2 m の粗い斜面をすべり下り、下で 5 m/s"><rect x="50" y="41.6" width="22" height="78.4" class="fr" style="opacity:.6"/><text x="76" y="84.8" style="font-size:10px" class="m">19.6 J</text><text x="61" y="136" text-anchor="middle" class="m" style="font-size:11px">上（位置）</text><rect x="170" y="70.0" width="22" height="50.0" class="fb" style="opacity:.6"/><text x="196" y="99.0" style="font-size:10px" class="m">12.5 J</text><rect x="170" y="41.6" width="22" height="28.4" class="fs" style="opacity:.6"/><text x="196" y="59.8" style="font-size:10px" class="m">7.1 J</text><text x="181" y="136" text-anchor="middle" class="m" style="font-size:11px">下（運動 ＋ 熱）</text></svg><div class="stc">灰色が摩擦で熱になった分</div></div><div class="st"><div class="stl"><b>式</b><small></small></div><div class="sbox">19.6 − ½ × 1 × 5²<small>＝ 19.6 − 12.5 ＝ <span class="hl">7.1 J</span>（摩擦がした負の仕事の大きさ）</small></div><div class="stc"></div></div></div><figcaption><p class="why">摩擦は非保存力なので、力学的エネルギーは保存しない。減った分がちょうど摩擦の仕事の大きさで、熱になる（原理 B、C）。「後 − 前 ＝ 非保存力の仕事」と書けば、向きの符号もまちがえにくい。</p></figcaption></figure><div class="body one"><div class="txt"><h4>解き方の型</h4><ol class="pt"><li>前と後の力学的エネルギーを書く</li><li>摩擦の仕事は −μ′N × 距離</li><li>後 − 前 ＝ 非保存力の仕事</li></ol><h4 class="eqh">立てる式</h4><div class="eq">E後 − E前 ＝ W（非保存力）<small></small></div><p class="trap">斜面の摩擦では N ＝ mg cos θ。mg のままにしない。</p></div></div><div class="ex"><h4>例題</h4><details class="pr"><summary><span class="k">例1</span><span>1 kg が高さ 2 m の粗い斜面をすべり下り、下で 5 m/s だった。熱になったエネルギーは。</span></summary><div class="ans"><p>19.6 − 12.5　→　<span class="res">7.1 J</span></p></div></details><h4>確認問題</h4><details class="pr"><summary><span class="k">問</span><span>続けて動摩擦係数 0.25 の水平面を進んだ。止まるまでの距離は。</span></summary><div class="ans"><p>12.5 ＝ 0.25 × 9.8 × d　→　<span class="res">約 5.1 m</span></p></div></details></div></section><section class="sit" id="p07" data-k="2物体 滑車 系 張力 エネルギー保存 アトウッド"><div class="sh"><span class="n">PATTERN 07</span><div><h3>糸でつながる 2 物体</h3><p class="cue">合図：「滑車の両側につるして静かに離す」「○ m 動いたときの速さ」</p><p class="gist"><b>2 物体まとめて位置エネルギーの減少 ＝ 運動エネルギーの和</b></p><p class="uses">使う原理<a href="#rC">C 保存力だけなら力学的エネルギーは一定</a></p></div><label class="got"><input type="checkbox" data-id="p07">覚えた</label></div><figure class="dg scene"><p class="kick">エネルギーの図で起きていること</p><div class="stages"><div class="st wide"><div class="stl"><b>系全体で数える</b><small>滑車の両側に 3 kg と 1 kg、静かに離す</small></div><svg class="d" viewBox="0 0 280 146" role="img" aria-label="系全体で数える 滑車の両側に 3 kg と 1 kg、静かに離す"><path class="ax" d="M60 12H220"/><path class="ax" d="M140 12V22"/><circle cx="140" cy="36" r="14" class="aux" style="fill:none"/><path class="ck" d="M126 36V90M154 36V70"/><rect x="110" y="90" width="32" height="30" rx="3" class="fb" style="opacity:.55"/><text x="126.0" y="109.0" text-anchor="middle" style="font-size:11px">3 kg</text><rect x="140" y="70" width="28" height="24" rx="3" class="fb" style="opacity:.55"/><text x="154.0" y="86.0" text-anchor="middle" style="font-size:11px">1 kg</text><path class="arA" d="M96.0 96.0L96.0 132.0"/><text x="92.0" y="138.0" text-anchor="end" class="a" style="font-size:11px">1 m 下</text><path class="arA" d="M184.0 92.0L184.0 56.0"/><text x="190.0" y="62.0" text-anchor="start" class="a" style="font-size:11px">1 m 上</text></svg><div class="stc">張力の仕事は打ち消し合う</div></div><div class="st"><div class="stl"><b>式</b><small></small></div><div class="sbox">3g × 1 − 1g × 1 ＝ ½ × (3 ＋ 1) × v²<small>19.6 ＝ 2v² → v ≒ <span class="hl">3.1 m/s</span></small></div><div class="stc"></div></div></div><figcaption><p class="why">3 kg が 1 m 下がって位置エネルギー 29.4 J を失い、1 kg が 1 m 上がって 9.8 J 得る。差の 19.6 J が 2 つの運動エネルギーになる（原理 C）。どちらか 1 つだけで保存を使うと、張力の仕事が抜けてまちがえる。</p></figcaption></figure><div class="body one"><div class="txt"><h4>解き方の型</h4><ol class="pt"><li>2 物体の速さは同じ v</li><li>下がるほうの mgh の減少と、上がるほうの mgh の増加を出す</li><li>差 ＝ ½(m₁ ＋ m₂)v²</li></ol><h4 class="eqh">立てる式</h4><div class="eq">(m₁ − m₂)g h ＝ ½(m₁ ＋ m₂)v²<small></small></div><p class="trap">1 物体だけでエネルギー保存を立てない（張力が仕事をしている）。</p></div></div><div class="ex"><h4>例題</h4><details class="pr"><summary><span class="k">例1</span><span>滑車の両側に 3 kg と 1 kg。静かに離し、1 m 動いたときの速さは。</span></summary><div class="ans"><p>19.6 ＝ 2v²　→　<span class="res">約 3.1 m/s</span></p></div></details><h4>確認問題</h4><details class="pr"><summary><span class="k">問</span><span>なめらかな台の A 3 kg と、滑車を通してつるした B 2 kg。B が 0.5 m 下がったときの速さは。</span></summary><div class="ans"><p>9.8 ＝ 2.5 v²　→　<span class="res">約 2.0 m/s</span></p></div></details></div></section>
+<div class="footer"><p>重力加速度は g ＝ 9.8 m/s² とし、糸とばねの質量は考えません。棒グラフの長さは目安です。</p><p>「覚えた」の印と表示の明暗は、このブラウザにだけ保存されます。</p></div>
+</main></div>
+<script>
+{
+const P=[
+ ["p01","仕事の計算","F x cos θ"],
+ ["p02","仕事率","P ＝ Fv"],
+ ["p03","仕事と運動エネルギー","½mv² の増加 ＝ 仕事"],
+ ["p04","力学的エネルギー保存","mgh ＋ ½mv² ＝ 一定"],
+ ["p05","ばねの弾性エネルギー","½kx²"],
+ ["p06","摩擦があるとき","減った分 ＝ 熱"],
+ ["p07","糸でつながる 2 物体","系全体で保存"]];
+const MINI={
+p01:'<path class="ax" d="M14 66H186"/><rect x="50" y="38" width="34" height="28" class="fb" style="opacity:.55"/><path class="arB" d="M84 52L130 26"/><path class="arK" d="M50 78H150"/>',
+p02:'<path class="ax" d="M14 66H186"/><rect x="70" y="38" width="34" height="28" class="fb" style="opacity:.55"/><path class="arB" d="M30 52H68"/><path class="arA" d="M114 26H160"/>',
+p03:'<rect x="30" y="50" width="18" height="16" class="fb" style="opacity:.6"/><rect x="80" y="30" width="18" height="36" class="fe" style="opacity:.6"/><rect x="140" y="14" width="18" height="52" class="fb" style="opacity:.6"/><path class="ax" d="M14 66H186"/>',
+p04:'<path class="ck" d="M20 14Q40 70 100 70H186"/><circle cx="24" cy="12" r="6" class="fk" style="opacity:.7"/><rect x="150" y="40" width="12" height="26" class="fb" style="opacity:.6"/>',
+p05:'<path class="ax" d="M14 30V66H186"/><path class="ck" d="M14 52h6l4-6 8 12 8-12 8 12 8-12 4 6h6"/><rect x="66" y="40" width="26" height="26" class="fb" style="opacity:.55"/>',
+p06:'<rect x="40" y="16" width="20" height="50" class="fr" style="opacity:.6"/><rect x="130" y="36" width="20" height="30" class="fb" style="opacity:.6"/><rect x="130" y="16" width="20" height="20" class="fs" style="opacity:.6"/><path class="ax" d="M14 66H186"/>',
+p07:'<path class="ax" d="M50 8H150"/><circle cx="100" cy="22" r="10" class="aux" style="fill:none"/><path class="ck" d="M90 22V56M110 22V44"/><rect x="78" y="56" width="22" height="20" class="fb" style="opacity:.55"/><rect x="104" y="44" width="16" height="14" class="fb" style="opacity:.55"/>'};
+const map=document.getElementById('map');
+map.innerHTML=P.map(([id,t,g])=>`<a class="tile" href="#${id}" data-id="${id}"><span class="card-top"><span>${id.slice(1)} / PATTERN</span><span></span></span><svg viewBox="0 0 200 84" aria-hidden="true">${MINI[id]}</svg><b>${t}</b><small>${g}</small></a>`).join('');
+document.getElementById('sidelist').innerHTML=P.map(([id,t])=>`<a href="#${id}" data-id="${id}"><span class="num">${id.slice(1)}</span><span>${t}</span></a>`).join('');
+/* menu */
+const mb=document.getElementById('menu'),ov=document.getElementById('ov');
+const setMenu=o=>{document.body.classList.toggle('menu-open',o);mb.setAttribute('aria-expanded',o)};
+mb.addEventListener('click',()=>setMenu(!document.body.classList.contains('menu-open')));
+ov.addEventListener('click',()=>setMenu(false));
+document.getElementById('side').addEventListener('click',e=>{if(e.target.closest('a'))setMenu(false)});
+/* theme */
+const tb=document.getElementById('theme'),root=document.documentElement;
+const label=()=>{tb.textContent=root.dataset.theme==='light'?'暗く':'明るく'};
+tb.addEventListener('click',()=>{root.dataset.theme=root.dataset.theme==='light'?'dark':'light';try{localStorage.setItem('pattern-theme',root.dataset.theme)}catch(e){}label()});
+label();
+/* current in side */
+const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){document.querySelectorAll('#sidelist a').forEach(a=>a.classList.toggle('cur',a.dataset.id===en.target.id))}})},{rootMargin:'-40% 0px -55% 0px'});
+document.querySelectorAll('.sit').forEach(c=>io.observe(c));
+/* 覚えた */
+let got={};try{got=JSON.parse(localStorage.getItem('phys-pat-energy')||'{}')}catch(e){}
+const sync=()=>{document.querySelectorAll('.tile').forEach(a=>{a.classList.toggle('done',!!got[a.dataset.id]);a.querySelector('.card-top span:last-child').textContent=got[a.dataset.id]?'覚えた':''});document.querySelectorAll('#sidelist a').forEach(a=>a.classList.toggle('done',!!got[a.dataset.id]))};
+document.querySelectorAll('.got input').forEach(c=>{c.checked=!!got[c.dataset.id];c.addEventListener('change',()=>{got[c.dataset.id]=c.checked;try{localStorage.setItem('phys-pat-energy',JSON.stringify(got))}catch(e){}sync()})});
+sync();
+/* 合言葉だけ */
+const qb=document.getElementById('quick');
+qb.addEventListener('click',()=>{const on=qb.getAttribute('aria-pressed')!=='true';qb.setAttribute('aria-pressed',on);document.body.classList.toggle('quick',on)});
+/* 検索 */
+const q=document.getElementById('q'),cnt=document.getElementById('cnt'),cards=[...document.querySelectorAll('.sit')];
+q.addEventListener('input',()=>{const w=q.value.trim().toLowerCase();let n=0;
+ cards.forEach(c=>{const hit=!w||(c.dataset.k+' '+c.textContent).toLowerCase().includes(w);c.classList.toggle('hide',!hit);
+  const tile=map.querySelector(`[data-id="${c.id}"]`);if(tile)tile.classList.toggle('hide',!hit);if(hit)n++});
+ cnt.textContent=w?`「${q.value.trim()}」に当てはまるパターン：${n}`:''});
+}
+
+</script>
+</body>
+</html>
