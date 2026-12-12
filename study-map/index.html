@@ -646,7 +646,7 @@ button{cursor:pointer}
     <div class="side-main">
     <div class="controls" id="spotFilters">
       <div class="row"><select id="studyPurpose" aria-label="勉強スタイル別ランキング">
-        <option value="">総合評価</option><option value="pc">PC作業</option><option value="exam">試験勉強</option><option value="night">夜間学習</option><option value="free">完全無料</option><option value="long">長時間学習</option>
+        <option value="">総合評価</option><option value="pc">PC作業</option><option value="exam">試験勉強</option><option value="night">夜間学習</option><option value="long">長時間学習</option>
         </select><button type="button" class="back" id="saveStudyFilters">条件を保存</button><button type="button" class="back" id="loadStudyFilters">復元</button></div>
       <div class="rankfilter" id="rankf">
         <button data-r="S" data-on="1">S</button>
@@ -686,7 +686,6 @@ button{cursor:pointer}
         <button class="chip" data-f="privacy">集中ムード</button>
         <button class="chip" data-f="refresh">息抜きしやすい</button>
         <button class="chip" data-f="aircon">空調・空間</button>
-        <button class="chip" data-f="free">完全無料</button>
       </div>
       <div class="access-filters" role="group" aria-label="公式情報で確認できた自習の利用条件">
         <button type="button" class="chip" data-f="highSchool" aria-pressed="false">高校生OK</button>
@@ -1434,7 +1433,7 @@ function matchesTerms(sp,terms){
   return terms.every(term=>text.includes(term));
 }
 const compareIds=new Set();
-const PURPOSE_LABEL={pc:'PC作業',exam:'試験勉強',night:'夜間学習',free:'完全無料',long:'長時間学習'};
+const PURPOSE_LABEL={pc:'PC作業',exam:'試験勉強',night:'夜間学習',long:'長時間学習'};
 function feeClass(sp){
   const fee=String(sp.fee||'').trim().normalize('NFKC');
   if(!fee||/^(不明|未確認|要確認|[-—])$/.test(fee))return 'unknown';
@@ -1453,12 +1452,9 @@ function syncFeeFilter(){
   const b=document.getElementById('feeToggle'),include=!state.chips.free;
   b.setAttribute('aria-pressed',String(include));
   b.textContent=include?'有料も含む':'無料のみ';
-  const chip=document.querySelector('#spotFilters .chip[data-f="free"]');
-  if(chip){chip.dataset.on=include?'0':'1';chip.setAttribute('aria-pressed',String(!include));}
 }
 document.getElementById('feeToggle').onclick=()=>{
   state.chips.free=!state.chips.free;
-  if(state.purpose==='free'&&!state.chips.free){state.purpose='';document.getElementById('studyPurpose').value='';}
   syncFeeFilter();render();
   if(!document.getElementById('searchsuggest').hidden)renderSuggest();
 };
@@ -1468,7 +1464,6 @@ function purposeScore(sp,p){
   if(p==='pc'){if(facOf(sp,'wifi')!==1||facOf(sp,'power')!==1)return null;return Math.round((a.seat*.4+a.quiet*.25+a.privacy*.2+a.aircon*.15)*20);}
   if(p==='exam')return Math.round((a.quiet*.45+a.privacy*.35+a.seat*.2)*20);
   if(p==='night'){const c=closeHour(sp);return c>=19&&!['closed_today','unavailable'].includes(openStatus(sp))?Math.round(Math.min(c,24)/24*50+score100(sp)/2):null;}
-  if(p==='free')return trulyFree(sp)?score100(sp):null;
   if(p==='long')return Math.round((a.seat*.35+a.aircon*.3+a.refresh*.25+a.quiet*.1)*20);
   return score100(sp);
 }
@@ -1510,7 +1505,7 @@ document.getElementById('saveStudyFilters').onclick=()=>{
 };
 document.getElementById('loadStudyFilters').onclick=()=>{
   try{const v=JSON.parse(localStorage.getItem('study-map.filters.v1')||'null');if(!v){toast('保存した条件がありません');return;}
-    state.cat=v.cat||'';state.sort=v.sort==='dist'&&!state.near?'score':v.sort||'score';state.purpose=PURPOSE_LABEL[v.purpose]?v.purpose:'';state.chips=v.chips||{};state.ranks={...state.ranks,...v.ranks};
+    state.cat=v.cat||'';state.sort=v.sort==='dist'&&!state.near?'score':v.sort||'score';state.purpose=PURPOSE_LABEL[v.purpose]?v.purpose:'';state.chips={...(v.chips||{})};if(v.purpose==='free')state.chips.free=true;state.ranks={...state.ranks,...v.ranks};
     for(const [id,val] of [['cat',state.cat],['sort',state.sort],['studyPurpose',state.purpose]])document.getElementById(id).value=val;
     document.querySelectorAll('#rankf button').forEach(b=>b.dataset.on=state.ranks[b.dataset.r]?'1':'0');
     document.querySelectorAll('#spotFilters .chip').forEach(b=>{b.dataset.on=state.chips[b.dataset.f]?'1':'0';b.setAttribute('aria-pressed',String(!!state.chips[b.dataset.f]));});render();
@@ -2658,7 +2653,7 @@ document.getElementById('applyFilters').onclick=()=>{
   if(MapA) MapA.fit(filtered());
 };
 document.getElementById('resetFilters').onclick=()=>{
-  state.cat=''; state.sort='score'; state.purpose=''; document.getElementById('studyPurpose').value=''; state.chips={}; state.facIncludeUnknown=false;
+  state.cat=''; state.sort='score'; state.purpose=''; document.getElementById('studyPurpose').value=''; state.chips=state.chips.free?{free:true}:{}; state.facIncludeUnknown=false;
   document.getElementById('cat').value='';
   document.getElementById('sort').value='score';
   document.querySelectorAll('#rankf button').forEach(b=>{
