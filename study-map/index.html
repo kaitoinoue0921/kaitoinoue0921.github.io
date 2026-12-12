@@ -5983,10 +5983,14 @@ const CLOUD={
 };
 
 const cloudCfg=()=>{
-  try{ const j=JSON.parse(localStorage.getItem(CKEY)||'null'); if(j&&j.url&&j.key) return j; }catch(e){}
+  try{ const j=JSON.parse(localStorage.getItem(CKEY)||'null'); if(j?.disabled===true)return null; if(j&&j.url&&j.key) return j; }catch(e){}
   return (CLOUD.url&&CLOUD.key)?CLOUD:null;
 };
 
+function withDeadline(p,ms,label){
+  let timer;
+  return Promise.race([Promise.resolve(p),new Promise((_,reject)=>{timer=setTimeout(()=>reject(new Error(label+'の応答がタイムアウトしました')),ms);})]).finally(()=>clearTimeout(timer));
+}
 function loadScript(src){
   return new Promise((res,rej)=>{
     const s=document.createElement('script'); s.src=src;
@@ -6028,9 +6032,9 @@ const DB={
   async init(){
     const cfg=cloudCfg(); if(!cfg||!cfg.url||!cfg.key) return 'local';
     try{
-      if(!window.supabase) await loadScript('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2');
+      if(!window.supabase) await withDeadline(loadScript('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2'),5000,'共有DBライブラリ');
       this.sb=window.supabase.createClient(cfg.url,cfg.key);
-      const {error}=await this.sb.from('spots').select('id',{count:'exact',head:true});
+      const {error}=await withDeadline(this.sb.from('spots').select('id',{count:'exact',head:true}),6000,'共有DB接続');
       if(error) throw error;
       this.mode='cloud'; return 'cloud';
     }catch(e){ this.err=e.message||String(e); this.mode='local'; return 'local'; }
@@ -6040,7 +6044,7 @@ const DB={
     for(let from=0; ; from+=page){
       let q=this.sb.from(table).select('*').range(from,from+page-1);
       if(orderCol) q=q.order(orderCol,{ascending:true});
-      const r=await q;
+      const r=await withDeadline(q,6500,'施設・口コミの取得');
       if(r.error) throw r.error;
       const rows=r.data||[];
       out.push(...rows);
@@ -6055,7 +6059,7 @@ const DB={
       this.fetchAll('reviews','created_at')
     ]);
     this.weekdayAvailable=rvRows.some(r=>Object.prototype.hasOwnProperty.call(r,'visit_weekday'));
-    if(!rvRows.length){try{const q=await this.sb.from('reviews').select('visit_weekday').limit(1);this.weekdayAvailable=!q.error;}catch{}}
+    if(!rvRows.length){try{const q=await withDeadline(this.sb.from('reviews').select('visit_weekday').limit(1),2500,'曜日設定');this.weekdayAvailable=!q.error;}catch{}}
     const by={}; rvRows.forEach(r=>{ (by[r.spot_id]??=[]).push(rowToReview(r)); });
     return spRows.map(r=>rowToSpot(r,by[r.id]||[]));
   },
@@ -6117,7 +6121,7 @@ const DB={
 function renderDbStat(){
   const el=document.getElementById('dbstat');
   if(DB.mode==='cloud'){ el.className='cloud'; el.textContent='☁ 共有DB'; el.title='共有データベースに接続中。書き込みは全員に反映されます'; }
-  else { el.className=''; el.textContent='端末内に保存'; el.title='この端末のブラウザ内にのみ保存されます。クリックで共有DBの設定'+(DB.err?`（接続エラー: ${DB.err}）`:''); }
+  else { el.className=''; el.textContent=DB.err?'共有DB接続失敗・端末内表示':'端末内に保存'; el.title='この端末のブラウザ内にのみ保存されます。クリックで共有DBの設定'+(DB.err?`（接続エラー: ${DB.err}）`:''); }
 }
 
 /* ---------- 状態 ---------- */
@@ -6615,7 +6619,7 @@ let wifiRankingError=false;
 async function refreshWifiRankings(){
   if(DB.mode!=='cloud') return;
   try{
-    const {data,error}=await DB.sb.rpc('wifi_speed_ranking');
+    const {data,error}=await withDeadline(DB.sb.rpc('wifi_speed_ranking'),4000,'Wi-Fiランキング');
     if(error) throw error;
     wifiRankings.clear();
     for(const r of data||[]) if(Number(r.median_mbps)>0) wifiRankings.set(r.spot_id,r);
@@ -7507,7 +7511,7 @@ document.addEventListener('keydown',e=>{
 
 /* ---------- 共有DB(Supabase)の設定 ---------- */
 function openCloudForm(){
-  const cfg=cloudCfg()||{url:'',key:''};
+  const cfg=cloudCfg()||CLOUD||{url:'',key:''};
   openModal(`<h2>共有データベースに接続</h2>
     <p class="lead">Supabase のプロジェクトURLと <b>anon public</b> キーを入れると、
     スポットと口コミが全員で共有されます。未設定ならこの端末内にだけ保存されます。<br>
@@ -7522,7 +7526,7 @@ function openCloudForm(){
     <button class="btn ghost" id="scancel">キャンセル</button>`);
   const sh=document.getElementById('sheet');
   sh.querySelector('#scancel').onclick=closeModal;
-  sh.querySelector('#soff').onclick=()=>{ localStorage.removeItem(CKEY); location.reload(); };
+  sh.querySelector('#soff').onclick=()=>{ localStorage.setItem(CKEY,JSON.stringify({disabled:true})); location.reload(); };
   sh.querySelector('#ssave').onclick=()=>{
     const url=sh.querySelector('#su').value.trim().replace(/\/+$/,'');
     const key=sh.querySelector('#sk').value.trim();
@@ -7634,19 +7638,34 @@ async function fetchGooglePlace(sp){
 
 /* ---------- 起動 ---------- */
 (async function boot(){
-  await DB.init();
-  try{ SPOTS=await DB.list(); }
-  catch(e){ DB.mode='local'; DB.err=e.message||String(e); SPOTS=loadLocal(); }
-  if(DB.mode==='cloud'&&!SPOTS.length){
-    toast('共有DBは空です。右上「☁ 共有DBの設定」からサンプルを投入できます');
-  }
-  await refreshWifiRankings();
+  const status=document.getElementById('dbstat'), list=document.getElementById('list');
+  status.textContent='共有DBを確認中…';
+  list.innerHTML='<div class="empty" role="status">施設データを読み込んでいます…<br>接続できない場合は端末内データを表示します。</div>';
+  try{
+    await DB.init();
+    SPOTS=await withDeadline(DB.list(),10000,'共有データ');
+    if(DB.mode==='cloud'&&!SPOTS.length)toast('共有DBは空です。接続先と施設データを確認してください');
+  }catch(e){DB.mode='local';DB.err=e.message||String(e);SPOTS=loadLocal();}
   renderDbStat();
   applyURLParams();
   fillRegion();
-  bootMap();
+  // 地図ライブラリやタイル取得に失敗しても、施設一覧を使える状態にする。
+  render();
+  try{bootMap();}catch(e){
+    MapA=null;render();
+    document.getElementById('map').textContent='地図の読み込みに失敗しました。施設一覧は利用できます。';
+    if(state.initSpot){const target=SPOTS.find(x=>x.id===state.initSpot.id);state.initSpot=null;if(target)selectSpot(target.id,false);}
+  }
   syncPageMeta();
-})();
+  if(DB.err)toast('共有DBに接続できませんでした。端末内データを表示しています。設定から再接続できます。');
+  // ランキングの補助データは画面表示の前提にしない。
+  if(DB.mode==='cloud')refreshWifiRankings().then(()=>render()).catch(()=>{});
+})().catch(e=>{
+  const list=document.getElementById('list');
+  list.textContent='読み込みに失敗しました。ページの再読み込みをお試しください。';
+  document.getElementById('dbstat').textContent='読み込みエラー';
+  console.error('study-map boot',e);
+});
 </script>
 <!-- 応援ダイアログ。⚙ メニューの「♡ 作者を応援する」から開く。
      文面と金額は /support/support.js の設定ブロックで管理している。 -->
