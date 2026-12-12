@@ -654,10 +654,9 @@ button{cursor:pointer}
     <div class="mapui" id="toolbar" hidden>
       <button id="btnExport">⬇ データ書き出し（JSON）</button>
       <button data-ksup-open="study-map" data-skin="dark">♡ 作者を応援する</button>
-      <div style="border-top:1px solid var(--line);margin:3px 4px;padding-top:4px;font-size:9.5px;color:var(--tx3);padding-left:11px">詳細・運営設定</div>
+      <div style="border-top:1px solid var(--line);margin:3px 4px;padding-top:4px;font-size:9.5px;color:var(--tx3);padding-left:11px">詳細設定</div>
       <button id="btnCloud">☁ 共有DBの接続状況</button>
       <button id="btnPlaces">📍 Google情報の設定</button>
-      <button id="btnAdmin">🔒 管理者モード</button>
     </div>
     <div class="mapui" id="banner"></div>
     <button class="mapui" id="addbtn">＋ スポットを追加</button>
@@ -1045,13 +1044,7 @@ function formatDist(km){
    ストア — 共有DB(Supabase)のみ。
    ========================================================= */
 
-/* 管理者モード（運営本人が雑な投稿を消すためだけの機能）。
-   ソースが全部公開されているサイトなので、これは「本物の認証」ではなく
-   来訪者が誤ってボタンを押さないための合言葉程度のもの。
-   本気で守りたいなら Supabase 側の reviews_delete / spots_delete ポリシーを
-   絞る必要がある（今は誰でもDELETEできるプロトタイプ設定）。
-   合言葉は自分の好きな文字列に書き換えてよい。 */
-const ADMIN_PASS='oyama-mamoru', ADMINKEY='tsm.admin';
+/* 管理者の削除・基本情報編集は Supabase Dashboard の認証済み運営者だけが実施する。 */
 let SPOTS=[];
 const DB_CACHE_KEY='study-map.shared-read-cache.v1', DB_CACHE_MAX_AGE=86400000;
 function readDbCache(){
@@ -1177,13 +1170,6 @@ const DB={
       const up=await q.select('facilities').maybeSingle();if(up.error)throw up.error;
       if(up.data){sp.facilities=up.data.facilities;saveDbCache();return;}
     }throw Error('他の利用者が更新しました。もう一度お試しください。');
-  },
-  /* 管理者モードから、雑な・荒らしっぽい口コミ・報告を消すためのもの。 */
-  async deleteReview(sp,rv){
-    if(this.mode!=='cloud')throw Error('共有DBに接続してから操作してください');
-    const del=await this.sb.from('reviews').delete().eq('id',rv.id);
-    if(del.error) throw del.error;
-    sp.reviews=sp.reviews.filter(r=>r.id!==rv.id);saveDbCache();
   },
 };
 
@@ -1850,16 +1836,6 @@ function selectSpot(id,focus=true,shareAction=null,fromPin=false){
       }
     };
   });
-  document.querySelectorAll('.rev-del').forEach(db=>{
-    db.onclick=async()=>{
-      const rv=sp.reviews.find(r=>r.id===db.dataset.rid); if(!rv) return;
-      if(!confirm('この投稿を削除します。よろしいですか？（元に戻せません）')) return;
-      db.disabled=true; db.textContent='削除中…';
-      try{ await DB.deleteReview(sp,rv); }
-      catch(err){ db.disabled=false; db.textContent='✕ 削除'; toast('削除できませんでした: '+(err.message||err)); return; }
-      selectSpot(sp.id,false); toast('削除しました');
-    };
-  });
   syncPageMeta();
   if(fromPin){
     if(MapA) MapA.highlight(id);
@@ -1897,8 +1873,7 @@ function detailHTML(sp){
   const ax=AXES.map(x=>`<div class="ax"><label>${x.label}</label>
       <span class="bar"><i style="width:${a[x.k]/5*100}%;background:${RCOL[rk]}"></i></span>
       <b>${a[x.k].toFixed(1)}</b></div>`).join('');
-  const admin=isAdmin()&&DB.mode==='cloud';
-  const delBtn=rid=>admin?`<button type="button" class="rev-del" data-rid="${rid}" title="この投稿を削除（管理者モード）">✕ 削除</button>`:'';
+  const delBtn=()=>'';
   const revs= sp.reviews.length ? sp.reviews.slice().reverse().map(rv=>{
     const v=rv.visit?`　訪問: ${exactWeekday(rv.visit.weekday)!==null?WEEKDAYS[rv.visit.weekday]+'曜':DAYS.find(d=>d.k===rv.visit.day)?.label||''} ${SLOT_LABEL[rv.visit.slot]||''}時 / ${LEVELS[rv.visit.level]?.t||''}`:'';
     if(rv.cantStudy){
@@ -2538,24 +2513,8 @@ document.getElementById('btnExport').onclick=()=>{
   a.href=URL.createObjectURL(new Blob([JSON.stringify(SPOTS,null,2)],{type:'application/json'}));
   a.download='study-spots.json'; a.click(); toast('JSONを書き出しました');
 };
-/* ---------- 管理者モード（雑な口コミを消す） ---------- */
-const isAdmin=()=>localStorage.getItem(ADMINKEY)==='1';
-function renderAdminBtn(){
-  document.getElementById('btnAdmin').textContent=isAdmin()?'🔓 管理者モードを終了':'🔒 管理者モード';
-}
-document.getElementById('btnAdmin').onclick=()=>{
-  if(isAdmin()){
-    localStorage.removeItem(ADMINKEY); renderAdminBtn(); toast('管理者モードを終了しました');
-    if(state.sel) selectSpot(state.sel,false);
-    return;
-  }
-  const p=prompt('合言葉を入力してください');
-  if(p===null) return;
-  if(p!==ADMIN_PASS){ toast('違います'); return; }
-  localStorage.setItem(ADMINKEY,'1'); renderAdminBtn(); toast('管理者モードにしました（口コミに削除ボタンが出ます）');
-  if(state.sel) selectSpot(state.sel,false);
-};
-renderAdminBtn();
+// Remove obsolete browser-only administration flag; it grants no authority.
+try{localStorage.removeItem('tsm.admin');}catch{}
 document.addEventListener('keydown',e=>{
   if(e.key==='Escape'){ closeModal(); setTools(false); if(state.adding) setAdding(false); }
 });
