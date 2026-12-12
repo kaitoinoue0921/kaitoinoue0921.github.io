@@ -571,6 +571,7 @@ button{cursor:pointer}
     <div class="list-views" role="group" aria-label="表示する一覧">
       <button type="button" class="back" id="mapReturn" aria-label="地図に戻る">↑ 地図</button>
       <button type="button" class="back" id="allView" aria-pressed="true">一覧</button>
+      <button type="button" class="back" id="wifiRankView" aria-pressed="false">Wi-Fi速度</button>
       <button type="button" class="back" id="favoriteView" aria-pressed="false">★ お気に入り</button>
       <button type="button" class="back" id="filterToggle" aria-expanded="false" aria-controls="spotFilters">絞り込み ▾</button>
     </div>
@@ -600,6 +601,7 @@ button{cursor:pointer}
           <option value="rank">ランク順</option>
           <option value="late">遅くまで開いている順</option>
           <option value="rev">口コミ数順</option>
+          <option value="wifi">Wi-Fi速度順</option>
           <option value="name">名前順</option>
         </select>
       </div>
@@ -6291,6 +6293,7 @@ function filtered(){
     if(state.chips.now && !freeNow(sp)) return false;
     return true;
   });
+  if(state.sort==='wifi') return out.sort(wifiCompare);
   if(state.sort==='dist' && state.near){
     out.sort((x,y)=>{
       const dx=spotDistKm(x)??1e9, dy=spotDistKm(y)??1e9;
@@ -6450,7 +6453,8 @@ function syncPageMeta(){
 function render(){
   const rows=filtered();
   document.getElementById('allView').textContent=compactLayout.matches?'一覧':'スポット一覧';
-  document.getElementById('allView').setAttribute('aria-pressed',String(!state.favoriteView));
+  document.getElementById('allView').setAttribute('aria-pressed',String(!state.favoriteView&&state.sort!=='wifi'));
+  document.getElementById('wifiRankView').setAttribute('aria-pressed',String(!state.favoriteView&&state.sort==='wifi'));
   document.getElementById('favoriteView').setAttribute('aria-pressed',String(state.favoriteView));
   document.getElementById('spotFilters').hidden=state.favoriteView;
   const toggle=document.getElementById('filterToggle');
@@ -6478,7 +6482,8 @@ function render(){
       ${(state.chips.power||state.chips.wifi)?'※ 電源・Wi-Fiの「未確認も含める」を試すか、絞り込みを緩めてみてください。<br>':''}
       ${(state.chips.highSchool||state.chips.noReservation)?'自習の利用条件を公式情報で確認できたスポットを表示しています。<br>':''}
       右下の「＋ スポットを追加」から新しい場所を登録することもできます。`;
-  list.innerHTML= rows.length ? rows.map(sp=>{
+  list.innerHTML= rows.length ? rows.map((sp,i)=>{
+    const ws=wifiStats(sp);
     const sc=score100(sp),rk=rankOfSpot(sp),a=avgAxes(sp),bs=bestSlot(sp),ost=openStatus(sp);
     const dist=spotDistKm(sp);
     const tags=[];
@@ -6492,7 +6497,8 @@ function render(){
       const v=facOf(sp,f.k);
       if(v===1||(v===undefined&&a[f.k]>=4)) tags.push(`<span class="tg">${f.label}</span>`);
     });
-    const score = rk===UNRATED
+    if(ws) tags.push(`<span class="tg">下り ${speedText(ws.mbps)}・${ws.count}件</span>`);
+    const score = state.sort==='wifi' ? (ws?`<strong>${speedText(ws.mbps)}</strong><span>測定${ws.count}件${ws.count<3?'（参考値）':''}・${esc(ws.day||'')}</span>`:'<span class="cnew">未測定</span>') : rk===UNRATED
       ? `<span class="cnew">まだ評価がありません — 最初の1人になりませんか？</span>`
       : rk===BLOCKED
       ? `<span class="cnew cblock">⚠ ここでは勉強できなかった、との報告があります</span>`
@@ -6501,7 +6507,7 @@ function render(){
          <span>口コミ${sp.reviews.length}</span>`;
     const favoriteMark=favorites.has(favoriteId(sp))?'<span class="favorite-mark" aria-label="お気に入り">★</span>':'';
     return `<div class="card ${state.sel===sp.id?'sel':''}" data-id="${esc(sp.id)}" role="button" tabindex="0" aria-label="${esc(sp.name)}の詳細">
-      <div class="badge ${rk===UNRATED?'un':rk}">${rk===UNRATED?'未<br>評価':rk}</div>
+      <div class="badge ${state.sort==='wifi'?'un':rk===UNRATED?'un':rk}">${state.sort==='wifi'?(ws?i+1:'—'):rk===UNRATED?'未<br>評価':rk}</div>
       <div class="cbody">
         <div class="cname">${favoriteMark}${esc(sp.name)}</div>
         <div class="cmeta">${esc((state.pref&&!state.favoriteView?'':(sp.pref||'')+' ')+sp.city)}・${esc(sp.category)}</div>
@@ -6510,6 +6516,7 @@ function render(){
       </div></div>`;
   }).join('') : `<div class="empty">${empty}</div>`;
 
+  if(state.sort==='wifi'&&!state.favoriteView){const note=document.createElement('p');note.className='hint';note.style.padding='0 10px';note.textContent=DB.mode==='cloud'?(wifiRankingError?'共有ランキングの取得に失敗しました。再読み込みしてください。':'共有測定・直近90日間の下り中央値。3件未満は参考値。現地Wi-Fiとの接続は投稿者の申告です。'):'この端末の直近90日間の測定履歴によるランキング（施設ごと最大10件）';list.prepend(note);}
   list.querySelectorAll('.card').forEach(card=>{
     card.onclick=()=>selectSpot(card.dataset.id);
     card.onkeydown=e=>{
@@ -6527,6 +6534,29 @@ function render(){
   }
 }
 
+const wifiRankings=new Map();
+let wifiRankingError=false;
+async function refreshWifiRankings(){
+  if(DB.mode!=='cloud') return;
+  try{
+    const {data,error}=await DB.sb.rpc('wifi_speed_ranking');
+    if(error) throw error;
+    wifiRankings.clear();
+    for(const r of data||[]) if(Number(r.median_mbps)>0) wifiRankings.set(r.spot_id,r);
+    wifiRankingError=false;
+  }catch(e){wifiRankingError=true;}
+}
+function wifiStats(sp){
+  if(DB.mode==='cloud'){
+    const r=wifiRankings.get(sp.id);
+    return r?{mbps:Number(r.median_mbps),count:Number(r.sample_count),day:r.last_day}:null;
+  }
+  const rows=speedHistory(sp.id).filter(r=>r.at>=Date.now()-90*86400000);
+  if(!rows.length)return null;
+  const a=rows.map(r=>r.mbps).sort((x,y)=>x-y),m=Math.floor(a.length/2);
+  return {mbps:a.length%2?a[m]:(a[m-1]+a[m])/2,count:a.length,day:new Date(Math.max(...rows.map(r=>r.at))).toLocaleDateString('ja-JP')};
+}
+function wifiCompare(x,y){return (wifiStats(y)?.mbps||0)-(wifiStats(x)?.mbps||0)|| (wifiStats(y)?.count||0)-(wifiStats(x)?.count||0)||x.name.localeCompare(y.name,'ja');}
 let lastQuickFacAt=0;
 let speedRequest=null;
 function stopSpeedTest(){
@@ -6603,6 +6633,10 @@ async function measureSpeed(id){
     }
     output.textContent='保存しました';
     showSpeedHistory(id);
+    render();
+    if(DB.mode==='cloud'&&mbps>=0.01&&mbps<=10000&&confirm('現地の施設Wi-Fiに接続して測定しましたか？\nOKで施設ID・下り速度・測定日を匿名で共有ランキングに投稿します。キャンセルしても端末内の履歴は残ります。')){
+      try{const {error}=await DB.sb.from('wifi_speed_reports').insert({spot_id:id,mbps:Math.round(mbps*100)/100});if(error)throw error;await refreshWifiRankings();render();toast('Wi-Fi速度を共有しました');}catch(e){toast('共有に失敗しました。端末内には保存済みです');}
+    }
   }catch{
     if(speedRequest!==controller) return;
     output.textContent=controller.signal.aborted?'時間切れです。再測定してください。':'接続を確認して、もう一度お試しください。';
@@ -6766,7 +6800,7 @@ function detailHTML(sp){
     <output id="speedResult" aria-live="polite"></output>
   </div>
   <div id="speedHistory"></div>
-  <p id="speedNote" class="speed-note">現地のWi-Fiに接続して測定してください。今の回線の下り速度の目安です。通信量は最大約2MB。場所ごとに直近10件をこのブラウザだけに保存します。</p>
+  <p id="speedNote" class="speed-note">現地のWi-Fiに接続して測定してください。今の回線の下り速度の目安です。通信量は最大約2MB。場所ごとに直近10件をこのブラウザに保存します。測定後に匿名共有を選択するとランキングに反映されます。</p>
 
   <div class="scorebox">
     <div class="sbtop">
@@ -7189,7 +7223,8 @@ function requestNearMe(){
   },{enableHighAccuracy:true,timeout:8000});
 }
 document.getElementById('btnNear').onclick=requestNearMe;
-document.getElementById('allView').onclick=()=>showFavoriteView(false);
+document.getElementById('allView').onclick=()=>{if(state.sort==='wifi'){state.sort='score';document.getElementById('sort').value='score';backToList();}showFavoriteView(false);};
+document.getElementById('wifiRankView').onclick=async()=>{state.favoriteView=false;state.sort='wifi';document.getElementById('sort').value='wifi';backToList();await refreshWifiRankings();render();};
 document.getElementById('favoriteView').onclick=()=>showFavoriteView(true);
 document.getElementById('favoriteSpot').onclick=()=>{
   const sp=SPOTS.find(x=>x.id===state.sel); if(!sp) return;
@@ -7516,6 +7551,7 @@ async function fetchGooglePlace(sp){
   if(DB.mode==='cloud'&&!SPOTS.length){
     toast('共有DBは空です。右上「☁ 共有DBの設定」からサンプルを投入できます');
   }
+  await refreshWifiRankings();
   renderDbStat();
   applyURLParams();
   fillRegion();
