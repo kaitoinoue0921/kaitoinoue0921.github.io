@@ -158,7 +158,13 @@ button{cursor:pointer}
 .badge.un{background:transparent;border:1px dashed var(--line);color:var(--tx3);font-size:10px;font-family:inherit;font-weight:600;letter-spacing:.02em;line-height:1.3}
 .badge.Z{background:var(--blocked);border:1px solid var(--busy);color:#fff}
 .cbody{min-width:0;flex:1}
-.cname{font-size:13.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cname{font-size:13.5px;font-weight:600;display:flex;align-items:baseline;gap:5px;min-width:0}
+.cname-text{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fee-label{display:inline-block;flex:0 0 auto;font-size:10px;font-weight:600;line-height:1.5;padding:1px 5px;border:1px solid var(--line);border-radius:4px;color:var(--tx2);vertical-align:middle;white-space:nowrap}
+.fee-label.fee-paid{color:#d69b45;border-color:#ad7e39}.fee-label.fee-free{color:var(--accent)}.fee-label.fee-conditional{color:#d69b45}
+#feeToggle{white-space:nowrap;min-height:32px}
+#feeToggle[aria-pressed="false"]{border-color:var(--accent);color:var(--accent)}
+@media(max-width:700px){.cname-text{white-space:normal;overflow-wrap:anywhere}#feeToggle{min-height:40px}}
 .favorite-mark{color:var(--s);margin-right:5px}
 .cmeta{font-size:11px;color:var(--tx3);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cscore{font-size:11.5px;color:var(--tx2);margin-top:5px;display:flex;align-items:center;gap:6px}
@@ -561,7 +567,7 @@ button{cursor:pointer}
     <div class="logo">📚</div>
     <div>
       <h1>スタディスポットMAP</h1>
-      <div class="tag">無料で勉強できる場所を、みんなでランク付け</div>
+      <div class="tag">勉強できる場所を、みんなでランク付け</div>
     </div>
   </div>
   <div class="region">
@@ -649,7 +655,7 @@ button{cursor:pointer}
       </div>
     </div>
 
-    <div id="listhead"><span id="count"></span><button type="button" class="back" id="compareOpen">比較 (0/3)</button></div>
+    <div id="listhead"><span id="count"></span><button type="button" class="back" id="feeToggle" aria-pressed="true" aria-label="有料・購入必要・料金未確認の施設を含める">有料も含む</button><button type="button" class="back" id="compareOpen">比較 (0/3)</button></div>
     <div id="facbar"></div>
     <div id="list"></div>
 
@@ -842,7 +848,7 @@ function miniPopupHTML(sp,rank,sc){
     : `<span class="mp-badge" style="background:${RCOL[rank]}">${rank}</span><span class="mp-score">${sc}点</span>`;
   const facs = ALLFACS.filter(f=>f.k!=='aircon'||facOf(sp,f.k)===1).map(f=>`<span class="mp-chip">${f.k==='aircon'?f.label:facilityDot(sp,f.k)+f.label+' '+facilityLabel(sp,f.k)+evidenceTag(sp,f.k)}</span>`).join('');
   return `<div class="mp">
-    <div class="mp-name">${esc(sp.name)}</div>
+    <div class="mp-name">${esc(sp.name)} ${feeLabel(sp)}</div>
     <div class="mp-meta">${esc(sp.city||'')}・${esc(sp.category||'')}</div>
     <div class="mp-row">${scoreHtml}${statusHtml?' '+statusHtml:''}</div>
     ${h?`<div class="mp-row mp-hours">${esc(h)}</div>`:''}
@@ -1386,7 +1392,33 @@ function matchesTerms(sp,terms){
 }
 const compareIds=new Set();
 const PURPOSE_LABEL={pc:'PC作業',exam:'試験勉強',night:'夜間学習',free:'完全無料',long:'長時間学習'};
-function trulyFree(sp){return /^無料(?:\s*$|[（(：:])/.test((sp.fee||'').trim())&&!/有料|条件|購入|注文|別途|一部/.test(sp.fee||'');}
+function feeClass(sp){
+  const fee=String(sp.fee||'').trim().normalize('NFKC');
+  if(!fee||/^(不明|未確認|要確認|[-—])$/.test(fee))return 'unknown';
+  if(/^無料/.test(fee)){
+    if(/未確認|不明|要確認/.test(fee))return 'unknown';
+    if(/有料|購入|注文|別途|一部|条件/.test(fee))return 'conditional';
+    return 'free';
+  }
+  if(/購入|注文|有料|[0-9]+\s*円|¥\s*[0-9]+|入館料|利用料/.test(fee))return 'paid';
+  if(/無料/.test(fee))return 'conditional';
+  return 'unknown';
+}
+function trulyFree(sp){return feeClass(sp)==='free';}
+function feeLabel(sp){const k=feeClass(sp),label={free:'無料',paid:'有料・購入',conditional:'条件付き',unknown:'料金未確認'}[k];return '<span class="fee-label fee-'+k+'" title="'+esc(sp.fee||'料金未確認')+'">'+label+'</span>';}
+function syncFeeFilter(){
+  const b=document.getElementById('feeToggle'),include=!state.chips.free;
+  b.setAttribute('aria-pressed',String(include));
+  b.textContent=include?'有料も含む':'無料のみ';
+  const chip=document.querySelector('#spotFilters .chip[data-f="free"]');
+  if(chip){chip.dataset.on=include?'0':'1';chip.setAttribute('aria-pressed',String(!include));}
+}
+document.getElementById('feeToggle').onclick=()=>{
+  state.chips.free=!state.chips.free;
+  if(state.purpose==='free'&&!state.chips.free){state.purpose='';document.getElementById('studyPurpose').value='';}
+  syncFeeFilter();render();
+  if(!document.getElementById('searchsuggest').hidden)renderSuggest();
+};
 function purposeScore(sp,p){
   if(!rated(sp)||spotResearch(sp)?.selfStudy===false) return null;
   const a=avgAxes(sp);
@@ -1446,7 +1478,7 @@ function filtered(){
   const matchesQuery=sp=>matchesTerms(sp,terms);
   if(state.favoriteView){
     const byKey=new Map(SPOTS.map(sp=>[favoriteId(sp),sp]));
-    return [...favorites].reverse().map(key=>byKey.get(key)).filter(sp=>sp&&matchesQuery(sp));
+    return [...favorites].reverse().map(key=>byKey.get(key)).filter(sp=>sp&&matchesQuery(sp)&&(!state.chips.free||trulyFree(sp)));
   }
   let out=SPOTS.filter(sp=>{
     if(state.pref && (sp.pref||'栃木県')!==state.pref) return false;
@@ -1517,6 +1549,7 @@ function searchCandidates(q){
   const exact=[],starts=[],contains=[];
   for(const sp of SPOTS){
     if(state.favoriteView && !favorites.has(favoriteId(sp))) continue;
+    if(state.chips.free&&!trulyFree(sp))continue;
     if(!matchesTerms(sp,terms)) continue;
     const name=normalizeSearch(sp.name);
     if(name===terms.join('')) exact.push(sp);
@@ -1547,7 +1580,7 @@ function renderSuggest(){
     const rk=rankOfSpot(sp);
     return `<button type="button" class="sgitem" data-id="${esc(sp.id)}">
       <span class="sgbadge ${rk===UNRATED?'un':rk}">${rk===UNRATED?'未':rk}</span>
-      <span class="sgtext"><b>${esc(sp.name)}</b><small>${esc(sp.pref||'')} ${esc(sp.city)}・${esc(sp.category)}</small></span>
+      <span class="sgtext"><b>${esc(sp.name)} ${feeLabel(sp)}</b><small>${esc(sp.pref||'')} ${esc(sp.city)}・${esc(sp.category)}</small></span>
     </button>`;
   }).join('');
   box.hidden=false; box.scrollTop=0; fitSuggestions();
@@ -1643,6 +1676,7 @@ function syncPageMeta(){
 }
 /* ---------- 描画 ---------- */
 function render(){
+  syncFeeFilter();
   syncCompare();
   if(DB.mode!=='cloud'&&DB.mode!=='cache'){const list=document.getElementById('list');list.innerHTML=DB.mode==='connecting'?'<div class="empty" role="status">共有DBから施設情報を取得中…</div>':'<div class="empty" role="alert">共有DBに接続できませんでした。<br>通信環境を確認して再接続してください。<br><button type="button" class="back" id="retryDb">再接続</button></div>';const retry=document.getElementById('retryDb');if(retry)retry.onclick=()=>recoverSharedDb(true);return;}
   const rows=filtered();
@@ -1708,7 +1742,7 @@ function render(){
     return `<div class="card ${state.sel===sp.id?'sel':''}" data-id="${esc(sp.id)}" role="button" tabindex="0" aria-label="${esc(sp.name)}の詳細">
       <div class="badge ${state.sort==='wifi'?'un':rk===UNRATED?'un':rk}">${state.sort==='wifi'?(ws?i+1:'—'):rk===UNRATED?'未<br>評価':rk}</div>
       <div class="cbody">
-        <div class="cname">${favoriteMark}${esc(sp.name)}</div>
+        <div class="cname"><span class="cname-text">${favoriteMark}${esc(sp.name)}</span>${feeLabel(sp)}</div>
         <div class="cmeta">${esc((state.pref&&!state.favoriteView?'':(sp.pref||'')+' ')+sp.city)}・${esc(sp.category)}</div>
         <div class="cscore">${score}</div>
         <div class="ctags">${tags.join('')}</div>
@@ -2021,7 +2055,7 @@ function detailHTML(sp){
   return `
   <div class="dtitle">
     <div class="badge ${rk===UNRATED?'un':rk}" style="width:44px;height:44px;flex:0 0 44px;font-size:${rk===UNRATED?'11px':'20px'}">${rk===UNRATED?'未<br>評価':rk}</div>
-    <div><h2>${esc(sp.name)}</h2>
+    <div><h2>${esc(sp.name)} ${feeLabel(sp)}</h2>
       <div class="sub">${esc(sp.pref||'')} ${esc(sp.city)}・${esc(sp.category)}${dist!=null?'・現在地から'+formatDist(dist):''}</div></div>
   </div>
 
