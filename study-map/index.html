@@ -794,8 +794,8 @@ function powerState(sp){const v=facOf(sp,'power');return powerOptions.find(o=>o.
 function conflictingReport(sp,k){const f=sp.facilities||{},r=f[k+'_report'];return r&&((r.value===0||r.value===1)&&r.value!==f[k]||r.status==='partial'||r.status==='observed');}
 function facilityLabel(sp,k){if(conflictingReport(sp,k))return k==='power'?'現地報告あり・要確認':'情報相違・要確認';if(k==='power')return powerOptions.find(o=>o.status===powerState(sp))?.label||'利用不可（詳細不明）';const v=facOf(sp,k);return v===1?'あり':v===0?'なし':'不明';}
 function powerPatch(status){const o=powerOptions.find(x=>x.status===status);if(!o)throw Error('不正な電源状態');return {power:o.value,power_status:status,power_checked_at:new Date().toISOString(),power_method:status==='unknown'?'unconfirmed':'onsite_report',power_source:null,power_detail:status==='unknown'?'利用条件を再確認する必要あり。':'利用者による現地報告（未検証）。'};}
-function facilityEvidence(sp,k){
-  if(conflictingReport(sp,k))return {label:'現地報告・要確認',cls:'onsite'};
+function facilityEvidence(sp,k,canonical=false){
+  if(!canonical&&conflictingReport(sp,k))return {label:'現地報告・要確認',cls:'onsite'};
   const v=facOf(sp,k), f=sp.facilities||{}, m=f[k+'_method'];
   if(v!==0&&v!==1)return {label:'未確認',cls:'unconfirmed'};
   if(m==='official'&&f[k+'_source'])return {label:'公式確認',cls:'official'};
@@ -817,7 +817,7 @@ function facilityDot(sp,k){
 function facilityPinDots(sp){return '<span class="pin-facs">'+facilityDot(sp,'power')+facilityDot(sp,'wifi')+'</span>';}
 function wifiPatch(value){return {wifi:value,wifi_method:'onsite_report',wifi_checked_at:new Date().toISOString(),wifi_source:null,wifi_detail:'利用者による現地報告（未検証）。'};}
 function evidenceTag(sp,k){const e=facilityEvidence(sp,k);return '<span class="ev '+e.cls+'">'+esc(e.label)+'</span>';}
-function evidenceDetail(sp,k){const f=sp.facilities||{},e=facilityEvidence(sp,k),src=f[k+'_source'],url=typeof src==='string'&&(/^(https?:)/i.test(src)&&src.includes('://'))?src:null;return '<p class="hint">'+(k==='power'?'電源':'Wi-Fi')+'：'+evidenceTag(sp,k)+(f[k+'_checked_at']?' ／ '+esc(String(f[k+'_checked_at']).slice(0,10)):'')+(f[k+'_detail']?'<br>'+esc(f[k+'_detail']):'')+(url?'<br><a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">確認元を開く</a>':'')+'</p>';}
+function evidenceDetail(sp,k){const f=sp.facilities||{},e=facilityEvidence(sp,k,true),src=f[k+'_source'],url=typeof src==='string'&&(/^(https?:)/i.test(src)&&src.includes('://'))?src:null;return '<p class="hint">'+(k==='power'?'電源':'Wi-Fi')+'：<span class="ev '+e.cls+'">'+esc(e.label)+'</span>'+(f[k+'_checked_at']?' ／ '+esc(String(f[k+'_checked_at']).slice(0,10)):'')+(f[k+'_detail']?'<br>'+esc(f[k+'_detail']):'')+(url?'<br><a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">確認元を開く</a>':'')+'</p>';}
 const RCOL={S:'var(--s)',A:'var(--a)',B:'var(--b)',C:'var(--c)','?':'var(--un)',Z:'var(--blocked)'};
 const CATEGORIES=['図書館','公民館・生涯学習センター','コミュニティセンター','市民活動センター',
   '自習室','カフェ','ファミレス','フードコート','温泉・入浴施設','道の駅',
