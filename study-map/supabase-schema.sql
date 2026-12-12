@@ -191,3 +191,7 @@ create policy messages_insert on public.messages
 --   -- 1人1スポット1件までに制限する場合
 --   create unique index reviews_one_per_user on public.reviews (spot_id, author);
 -- ---------------------------------------------------------
+
+-- Optional exact weekday: 0=Sunday ... 6=Saturday. Existing wd/we data stays intact.
+alter table public.reviews add column if not exists visit_weekday smallint check (visit_weekday between 0 and 6);
+notify pgrst, 'reload schema';
