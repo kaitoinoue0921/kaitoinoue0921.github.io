@@ -518,6 +518,7 @@ button{cursor:pointer}
 }
 .near-dot{width:14px;height:14px;border-radius:50%;background:#4d9de0;
   border:2.5px solid #fff;box-shadow:0 0 0 5px rgba(77,157,224,.3)}
+.compare-table th,.compare-table td{padding:8px 5px;min-width:90px;vertical-align:top;overflow-wrap:anywhere;text-align:left}.compare-table th:first-child{min-width:95px}.heat .cell small{font-size:9px;white-space:nowrap}#studyPurpose{min-width:0}#compareSpot[aria-pressed="true"]{border-color:var(--accent);color:var(--accent)}
 </style>
 <script type="application/ld+json">
 {
@@ -577,6 +578,9 @@ button{cursor:pointer}
     </div>
     <div class="side-main">
     <div class="controls" id="spotFilters">
+      <div class="row"><select id="studyPurpose" aria-label="勉強スタイル別ランキング">
+        <option value="">総合評価</option><option value="pc">PC作業</option><option value="exam">試験勉強</option><option value="night">夜間学習</option><option value="free">完全無料</option><option value="long">長時間学習</option>
+        </select><button type="button" class="back" id="saveStudyFilters">条件を保存</button><button type="button" class="back" id="loadStudyFilters">復元</button></div>
       <div class="rankfilter" id="rankf">
         <button data-r="S" data-on="1">S</button>
         <button data-r="A" data-on="1">A</button>
@@ -606,8 +610,8 @@ button{cursor:pointer}
         </select>
       </div>
       <div class="chips" id="chips">
-        <button class="chip now" data-f="now">🕐 いま空いてる</button>
-        <button class="chip" data-f="open">いま開いてる</button>
+        <button class="chip now" data-f="now">🕐 過去の傾向：空き</button>
+        <button class="chip" data-f="open">営業時間内</button>
         <button class="chip" data-f="power">⚡ 電源</button>
         <button class="chip" data-f="wifi">📶 Wi-Fi</button>
         <button class="chip" data-f="quiet">静か</button>
@@ -627,7 +631,7 @@ button{cursor:pointer}
       </div>
     </div>
 
-    <div id="listhead"><span id="count"></span><span>ピンや施設名で詳細表示</span></div>
+    <div id="listhead"><span id="count"></span><button type="button" class="back" id="compareOpen">比較 (0/3)</button></div>
     <div id="facbar"></div>
     <div id="list"></div>
 
@@ -635,6 +639,7 @@ button{cursor:pointer}
       <div class="dhead">
         <button class="back" id="back">← 一覧</button>
         <button type="button" class="back" id="favoriteSpot" aria-label="お気に入り" aria-pressed="false">☆ お気に入り</button>
+        <button type="button" class="back" id="compareSpot">比較に追加</button>
         <button type="button" class="back" id="shareSpot" title="このスポットのURLをコピー">🔗 URLコピー</button>
       </div>
       <div class="dbody" id="dbody"></div>
@@ -6250,6 +6255,63 @@ function matchesTerms(sp,terms){
   const text=normalizeSearch([sp.name,sp.pref||'栃木県',sp.city,sp.address,sp.category].join(' '));
   return terms.every(term=>text.includes(term));
 }
+const compareIds=new Set();
+const PURPOSE_LABEL={pc:'PC作業',exam:'試験勉強',night:'夜間学習',free:'完全無料',long:'長時間学習'};
+function trulyFree(sp){return /^無料(?:\s*$|[（(：:])/.test((sp.fee||'').trim())&&!/有料|条件|購入|注文|別途|一部/.test(sp.fee||'');}
+function purposeScore(sp,p){
+  if(!rated(sp)||spotResearch(sp)?.selfStudy===false) return null;
+  const a=avgAxes(sp);
+  if(p==='pc'){if(facOf(sp,'wifi')!==1||facOf(sp,'power')!==1)return null;return Math.round((a.seat*.4+a.quiet*.25+a.privacy*.2+a.aircon*.15)*20);}
+  if(p==='exam')return Math.round((a.quiet*.45+a.privacy*.35+a.seat*.2)*20);
+  if(p==='night'){const c=closeHour(sp);return c>=19&&!['closed_today','unavailable'].includes(openStatus(sp))?Math.round(Math.min(c,24)/24*50+score100(sp)/2):null;}
+  if(p==='free')return trulyFree(sp)?score100(sp):null;
+  if(p==='long')return Math.round((a.seat*.35+a.aircon*.3+a.refresh*.25+a.quiet*.1)*20);
+  return score100(sp);
+}
+function cityKey(c){return ({'下都賀郡野木町':'野木町','那須郡那須町':'那須町','塩谷郡高根沢町':'高根沢町'})[c]||c;}
+function syncCompare(){
+  const b=document.getElementById('compareOpen');b.textContent='比較 ('+compareIds.size+'/3)';
+  const d=document.getElementById('compareSpot');d.textContent=compareIds.has(state.sel)?'比較から外す':'比較に追加';d.setAttribute('aria-pressed',String(compareIds.has(state.sel)));
+}
+function toggleCompare(id){
+  if(compareIds.has(id))compareIds.delete(id);
+  else if(compareIds.size>=3){toast('比較は最大3施設です');return;}
+  else compareIds.add(id);
+  syncCompare();render();
+}
+function openComparison(){
+  const spots=[...compareIds].map(id=>SPOTS.find(sp=>sp.id===id)).filter(Boolean);
+  if(!spots.length){toast('施設詳細の「比較に追加」で選択してください');return;}
+  const fac=(sp,k)=>({1:'あり',0:'なし'})[facOf(sp,k)]||'不明';
+  const rows=[
+    ['総合評価',sp=>rated(sp)?score100(sp)+'点'+(ratedReviews(sp).length<3?'（参考）':''):'未評価'],
+    ['評価件数',sp=>ratedReviews(sp).length+'件'],
+    ['営業時間（本日）',sp=>hoursFor(sp)||'不明'],
+    ['自習可否',sp=>spotResearch(sp)?.selfStudy===true?'公式確認済み':spotResearch(sp)?.selfStudy===false?'不可':'未確認'],
+    ['利用条件',sp=>accessLabels(spotResearch(sp)).join('・')||'不明'],
+    ['料金',sp=>sp.fee||'不明'],['電源',sp=>fac(sp,'power')],['Wi-Fi',sp=>fac(sp,'wifi')],
+    ['下り中央値',sp=>{const w=wifiStats(sp);return w?speedText(w.mbps)+'（'+w.count+'件）':'未測定';}],
+    ['直線距離',sp=>{const d=spotDistKm(sp);return d==null?'不明':formatDist(d);}],
+    ...AXES.map(a=>[a.label,sp=>rated(sp)?avgAxes(sp)[a.k].toFixed(1)+'/5':'未評価']),
+    ['駐車場・飲食',sp=>[spotResearch(sp)?.parking,spotResearch(sp)?.food].filter(x=>typeof x==='string').join('・')||'未確認']
+  ];
+  openModal('<h2>施設比較</h2><p class="hint">最大3件。未確認は「なし」と区別します。営業時間は自習可能時間とは限りません。</p><div style="overflow:auto"><table class="heat compare-table"><thead><tr><th>項目</th>'+spots.map(sp=>'<th>'+esc(sp.name)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(([label,fn])=>'<tr><th>'+esc(label)+'</th>'+spots.map(sp=>'<td>'+esc(fn(sp))+'</td>').join('')+'</tr>').join('')+'</tbody></table></div><button type="button" class="back" id="clearComparison">選択を解除</button>');
+  document.getElementById('clearComparison').onclick=()=>{compareIds.clear();closeModal();syncCompare();render();};
+}
+document.getElementById('compareOpen').onclick=openComparison;
+document.getElementById('compareSpot').onclick=()=>{if(state.sel)toggleCompare(state.sel);};
+document.getElementById('studyPurpose').onchange=e=>{state.purpose=e.target.value;state.sort='score';document.getElementById('sort').value='score';render();};
+document.getElementById('saveStudyFilters').onclick=()=>{
+  try{localStorage.setItem('study-map.filters.v1',JSON.stringify({cat:state.cat,sort:state.sort,chips:state.chips,ranks:state.ranks,purpose:state.purpose||''}));toast('検索条件を保存しました');}catch{toast('保存できませんでした');}
+};
+document.getElementById('loadStudyFilters').onclick=()=>{
+  try{const v=JSON.parse(localStorage.getItem('study-map.filters.v1')||'null');if(!v){toast('保存した条件がありません');return;}
+    state.cat=v.cat||'';state.sort=v.sort==='dist'&&!state.near?'score':v.sort||'score';state.purpose=PURPOSE_LABEL[v.purpose]?v.purpose:'';state.chips=v.chips||{};state.ranks={...state.ranks,...v.ranks};
+    for(const [id,val] of [['cat',state.cat],['sort',state.sort],['studyPurpose',state.purpose]])document.getElementById(id).value=val;
+    document.querySelectorAll('#rankf button').forEach(b=>b.dataset.on=state.ranks[b.dataset.r]?'1':'0');
+    document.querySelectorAll('#spotFilters .chip').forEach(b=>{b.dataset.on=state.chips[b.dataset.f]?'1':'0';b.setAttribute('aria-pressed',String(!!state.chips[b.dataset.f]));});render();
+  }catch{toast('条件を復元できませんでした');}
+};
 function filtered(){
   const terms=searchTerms(state.q);
   const matchesQuery=sp=>matchesTerms(sp,terms);
@@ -6259,7 +6321,7 @@ function filtered(){
   }
   let out=SPOTS.filter(sp=>{
     if(state.pref && (sp.pref||'栃木県')!==state.pref) return false;
-    if(state.city && sp.city!==state.city) return false;
+    if(state.city && cityKey(sp.city)!==cityKey(state.city)) return false;
     if(!state.ranks[rankOfSpot(sp)]) return false;
     if(state.cat && !catMatches(sp.category,state.cat)) return false;
     if(!matchesQuery(sp)) return false;
@@ -6288,12 +6350,13 @@ function filtered(){
     if(state.chips.privacy && a.privacy<3.5) return false;
     if(state.chips.refresh && a.refresh<3.5) return false;
     if(state.chips.quiet && a.quiet<4) return false;
-    if(state.chips.free && !/無料/.test(sp.fee||'')) return false;
+    if(state.chips.free && !trulyFree(sp)) return false;
     if(state.chips.open && isOpenNow(sp)!==true) return false;
     if(state.chips.now && !freeNow(sp)) return false;
     return true;
   });
   if(state.sort==='wifi') return out.sort(wifiCompare);
+  if(state.purpose) return out.filter(sp=>purposeScore(sp,state.purpose)!=null).sort((a,b)=>purposeScore(b,state.purpose)-purposeScore(a,state.purpose)||ratedReviews(b).length-ratedReviews(a).length||a.name.localeCompare(b.name,'ja'));
   if(state.sort==='dist' && state.near){
     out.sort((x,y)=>{
       const dx=spotDistKm(x)??1e9, dy=spotDistKm(y)??1e9;
@@ -6383,7 +6446,7 @@ function fillRegion(){
   const counts={}; SPOTS.forEach(sp=>{const p=sp.pref||'栃木県';counts[p]=(counts[p]||0)+1;});
   pf.innerHTML=`<option value="">全国</option>`+
     PREFS.map(p=>`<option value="${p}" ${p===state.pref?'selected':''}>${p}${!compactLayout.matches&&counts[p]?` (${counts[p]})`:''}</option>`).join('');
-  const cs=[...new Set(SPOTS.filter(sp=>!state.pref||(sp.pref||'栃木県')===state.pref).map(sp=>sp.city))].sort();
+  const cs=[...new Set(SPOTS.filter(sp=>!state.pref||(sp.pref||'栃木県')===state.pref).map(sp=>cityKey(sp.city)))].sort();
   const cy=document.getElementById('city');
   cy.innerHTML=`<option value="">${compactLayout.matches?'市区町村':'すべての市町村'}</option>`+
     cs.map(c=>`<option value="${c}" ${c===state.city?'selected':''}>${c}</option>`).join('');
@@ -6451,6 +6514,7 @@ function syncPageMeta(){
 }
 /* ---------- 描画 ---------- */
 function render(){
+  syncCompare();
   const rows=filtered();
   document.getElementById('allView').textContent=compactLayout.matches?'一覧':'スポット一覧';
   document.getElementById('allView').setAttribute('aria-pressed',String(!state.favoriteView&&state.sort!=='wifi'));
@@ -6459,7 +6523,7 @@ function render(){
   document.getElementById('spotFilters').hidden=state.favoriteView;
   const toggle=document.getElementById('filterToggle');
   toggle.hidden=state.favoriteView;
-  const filteredList=state.cat||state.sort!=='score'||Object.values(state.chips).some(Boolean)||Object.values(state.ranks).some(v=>!v);
+  const filteredList=state.purpose||state.cat||state.sort!=='score'||Object.values(state.chips).some(Boolean)||Object.values(state.ranks).some(v=>!v);
   toggle.textContent=(filteredList?'絞り込み中':'絞り込み')+(toggle.getAttribute('aria-expanded')==='true'?' ▴':' ▾');
   document.getElementById('applyFilters').textContent=rows.length+'件の結果を見る';
   document.getElementById('count').textContent=`${rows.length} 件`;
@@ -6492,7 +6556,11 @@ function render(){
     else if(ost==='closed_today') tags.push(`<span class="tg warn">本日休館</span>`);
     else if(ost==='unavailable') tags.push(`<span class="tg warn">本日利用不可</span>`);
     else if(ost==='outside') tags.push(`<span class="tg">${esc(hoursFor(sp)||'')}</span>`);
-    if(bs) tags.push(`<span class="tg time">${bs.day}${bs.slot}時が空き</span>`);
+    if(bs) tags.push(`<span class="tg time">過去：${bs.day}${bs.slot}時に空き報告</span>`);
+    if(spotResearch(sp)?.selfStudy===false) tags.push('<span class="tg warn">自習不可（公式情報）</span>');
+    else if(spotResearch(sp)?.selfStudy!==true)tags.push('<span class="tg">自習条件未確認</span>');
+    if(compareIds.has(sp.id))tags.push('<span class="tg free">比較中</span>');
+    if(state.purpose&&state.sort!=='wifi'&&purposeScore(sp,state.purpose)!=null)tags.push(`<span class="tg">${PURPOSE_LABEL[state.purpose]} ${purposeScore(sp,state.purpose)}点</span>`);
     ALLFACS.forEach(f=>{
       const v=facOf(sp,f.k);
       if(v===1||(v===undefined&&a[f.k]>=4)) tags.push(`<span class="tg">${f.label}</span>`);
@@ -6504,7 +6572,7 @@ function render(){
       ? `<span class="cnew cblock">⚠ ここでは勉強できなかった、との報告があります</span>`
       : `<span style="min-width:3em;white-space:nowrap">${sc}点</span>
          <span class="bar"><i style="width:${sc}%;background:${RCOL[rk]}"></i></span>
-         <span>口コミ${sp.reviews.length}</span>`;
+         <span>評価${ratedReviews(sp).length}件${ratedReviews(sp).length<3?'（参考）':''}</span>`;
     const favoriteMark=favorites.has(favoriteId(sp))?'<span class="favorite-mark" aria-label="お気に入り">★</span>':'';
     return `<div class="card ${state.sel===sp.id?'sel':''}" data-id="${esc(sp.id)}" role="button" tabindex="0" aria-label="${esc(sp.name)}の詳細">
       <div class="badge ${state.sort==='wifi'?'un':rk===UNRATED?'un':rk}">${state.sort==='wifi'?(ws?i+1:'—'):rk===UNRATED?'未<br>評価':rk}</div>
@@ -6516,7 +6584,8 @@ function render(){
       </div></div>`;
   }).join('') : `<div class="empty">${empty}</div>`;
 
-  if(state.sort==='wifi'&&!state.favoriteView){const note=document.createElement('p');note.className='hint';note.style.padding='0 10px';note.textContent=DB.mode==='cloud'?(wifiRankingError?'共有ランキングの取得に失敗しました。再読み込みしてください。':'共有測定・直近90日間の下り中央値。3件未満は参考値。現地Wi-Fiとの接続は投稿者の申告です。'):'この端末の直近90日間の測定履歴によるランキング（施設ごと最大10件）';list.prepend(note);}
+  if(state.purpose&&state.sort!=='wifi'&&!state.favoriteView){const note=document.createElement('p');note.className='hint';note.style.padding='0 10px';note.textContent=PURPOSE_LABEL[state.purpose]+'向けの参考ランキング。未評価・条件不明の施設は用途によって除外されます。';list.prepend(note);}
+  if(state.sort==='wifi'&&!state.favoriteView){const note=document.createElement('p');note.className='hint';note.style.padding='0 10px';note.textContent=DB.mode==='cloud'?(wifiRankingError?'共有ランキングの取得に失敗しました。再読み込みしてください。':'共有測定・直近90日間の下り中央値。3件以上を優先し、3件未満は参考値。現地Wi-Fiとの接続は投稿者の申告です。'):'この端末の直近90日間の測定履歴によるランキング（施設ごと最大10件）';list.prepend(note);}
   list.querySelectorAll('.card').forEach(card=>{
     card.onclick=()=>selectSpot(card.dataset.id);
     card.onkeydown=e=>{
@@ -6556,7 +6625,7 @@ function wifiStats(sp){
   const a=rows.map(r=>r.mbps).sort((x,y)=>x-y),m=Math.floor(a.length/2);
   return {mbps:a.length%2?a[m]:(a[m-1]+a[m])/2,count:a.length,day:new Date(Math.max(...rows.map(r=>r.at))).toLocaleDateString('ja-JP')};
 }
-function wifiCompare(x,y){return (wifiStats(y)?.mbps||0)-(wifiStats(x)?.mbps||0)|| (wifiStats(y)?.count||0)-(wifiStats(x)?.count||0)||x.name.localeCompare(y.name,'ja');}
+function wifiCompare(x,y){const a=wifiStats(x),b=wifiStats(y);return Number((b?.count||0)>=3)-Number((a?.count||0)>=3)||(b?.mbps||0)-(a?.mbps||0)||(b?.count||0)-(a?.count||0)||x.name.localeCompare(y.name,'ja');}
 let lastQuickFacAt=0;
 let speedRequest=null;
 function stopSpeedTest(){
@@ -6578,7 +6647,10 @@ function showSpeedHistory(id){
   box.replaceChildren();
   if(!rows.length) return;
   const when=r=>new Date(r.at).toLocaleString('ja-JP',{year:'numeric',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'});
-  box.innerHTML=`<details><summary>最新 <strong>${speedText(rows[0].mbps)}</strong>　${when(rows[0])}<br>このブラウザの履歴（${rows.length}件）</summary>
+  const recent=rows.filter(r=>r.at>=Date.now()-90*86400000), vals=recent.map(r=>r.mbps).sort((a,b)=>a-b), mid=Math.floor(vals.length/2);
+  const med=vals.length?(vals.length%2?vals[mid]:(vals[mid-1]+vals[mid])/2):null;
+  const stats=med==null?'直近90日間の測定なし':`直近90日間（${vals.length}件${vals.length<3?'・参考値':''}）<br>中央値 ${speedText(med)} / 平均 ${speedText(vals.reduce((a,b)=>a+b,0)/vals.length)} / 最低 ${speedText(vals[0])}`;
+  box.innerHTML=`<p class="hint">${stats}</p><details><summary>最新 <strong>${speedText(rows[0].mbps)}</strong>　${when(rows[0])}<br>このブラウザの履歴（${rows.length}件）</summary>
     <ol>${rows.map(r=>`<li>${when(r)}<strong>${speedText(r.mbps)}</strong></li>`).join('')}</ol>
     <button type="button" class="back">この場所の測定履歴を削除</button></details>`;
   box.querySelector('button').onclick=()=>{
@@ -6599,6 +6671,8 @@ async function measureSpeed(id){
     output.textContent='測定を中止しました';
     return;
   }
+  const network=navigator.connection||navigator.mozConnection||navigator.webkitConnection;
+  if(network?.type==='cellular'&&!confirm('モバイル回線に接続中の可能性があります。端末内のみの測定を続けますか？'))return;
   const controller=new AbortController();
   speedRequest=controller;
   const timeout=setTimeout(()=>controller.abort(),20000);
@@ -6634,7 +6708,7 @@ async function measureSpeed(id){
     output.textContent='保存しました';
     showSpeedHistory(id);
     render();
-    if(DB.mode==='cloud'&&mbps>=0.01&&mbps<=10000&&confirm('現地の施設Wi-Fiに接続して測定しましたか？\nOKで施設ID・下り速度・測定日を匿名で共有ランキングに投稿します。キャンセルしても端末内の履歴は残ります。')){
+    if(DB.mode==='cloud'&&network?.type!=='cellular'&&mbps>=0.01&&mbps<=10000&&confirm('現地の施設Wi-Fiに接続して測定しましたか？\nOKで施設ID・下り速度・測定日を匿名で共有ランキングに投稿します。キャンセルしても端末内の履歴は残ります。')){
       try{const {error}=await DB.sb.from('wifi_speed_reports').insert({spot_id:id,mbps:Math.round(mbps*100)/100});if(error)throw error;await refreshWifiRankings();render();toast('Wi-Fi速度を共有しました');}catch(e){toast('共有に失敗しました。端末内には保存済みです');}
     }
   }catch{
@@ -6658,6 +6732,7 @@ function selectSpot(id,focus=true,shareAction=null,fromPin=false){
   document.getElementById('dbody').innerHTML=detailHTML(sp);
   document.getElementById('speedButton').onclick=()=>measureSpeed(sp.id);
   showSpeedHistory(sp.id);
+  syncCompare();
   if(window.KComments){
     const wrap=document.createElement('div'); wrap.style.padding='0 16px 24px';
     wrap.innerHTML='<p class="hint" style="margin:8px 0 -18px">※ 5軸評価・混雑報告は上の「評価・口コミを書く」から。質問やちょっとした情報交換は下のコメント欄へどうぞ。</p>';
@@ -6722,9 +6797,9 @@ function heatHTML(sp){
   const body=DAYS.map(d=>`<tr><td class="d">${d.label}</td>`+
     g[d.k].map((c,i)=>{
       const isNow=n&&n.day===d.k&&n.slot===i?' now':'';
-      if(!c.n) return `<td class="cell nodata${isNow}">–</td>`;
+      if(!c.n) return `<td class="cell nodata${isNow}" title="報告なし">–</td>`;
       const a=c.t/c.n, lv=a>=2.5?3:a>=1.7?2:1;
-      return `<td class="cell${isNow}" style="background:${LEVELS[lv].c}">${LEVELS[lv].t}</td>`;
+      return `<td class="cell${isNow}" style="background:${LEVELS[lv].c}">${LEVELS[lv].t}<br><small>${c.n}件${c.n<3?"・参考":""}</small></td>`;
     }).join('')+`</tr>`).join('');
   return `<table class="heat">${head}${body}</table>
     <div class="heatleg">
@@ -6814,7 +6889,7 @@ function detailHTML(sp){
              <div style="font-size:10.5px;color:var(--tx3);margin-top:5px">口コミ ${sp.reviews.length}件</div>`}
       </div>
       <div style="flex:1;font-size:11.5px;color:var(--tx2);line-height:1.8">
-        本日 ${esc(hoursFor(sp)||'—')}
+        本日の施設営業時間 ${esc(hoursFor(sp)||'—')}
         ${openBadge}
         <br><span style="color:var(--tx3)">休館: ${esc(sp.closed||'—')}</span>
       </div>
@@ -6829,11 +6904,13 @@ function detailHTML(sp){
   <div class="sect">
     <h3>基本情報</h3>
     <div class="kv"><span>住所</span><span>${esc(sp.address||'—')}</span></div>
-    <div class="kv"><span>平日</span><span>${esc(sp.hoursWd||'—')}</span></div>
-    <div class="kv"><span>土日祝</span><span>${esc(sp.hoursWe||'—')}</span></div>
+    <div class="kv"><span>施設営業時間（平日）</span><span>${esc(sp.hoursWd||'—')}</span></div>
+    <div class="kv"><span>施設営業時間（土日祝）</span><span>${esc(sp.hoursWe||'—')}</span></div>
     <div class="kv"><span>休館日</span><span>${esc(sp.closed||'—')}</span></div>
     <div class="kv"><span>料金</span><span>${esc(sp.fee||'—')}</span></div>
-    ${access.length?`<div class="kv"><span>自習の利用条件</span><span>${access.join('・')}</span></div>`:''}
+    ${`<div class="kv"><span>自習の利用条件</span><span>${esc(research?.selfStudy===false?'利用不可':research?.selfStudy===true?['公式確認済み',...access].join('・'):'未確認（公式案内・施設に確認）')}</span></div>`}
+    <div class="kv"><span>自習可能時間</span><span>${esc(research?.studyHours||'未確認・施設営業時間と異なる場合あり')}</span></div>
+    <div class="kv"><span>情報の出典・確認日</span><span>${url?'公式案内リンクあり':'公式案内未登録'}・${esc(research?.checkedAt||'確認日未記録')}</span></div>
     <div class="kv" style="border:none"><span>メモ</span><span>${esc(sp.note||'—')}</span></div>
     ${url?`<a class="btn ghost" style="text-decoration:none;margin-top:12px" target="_blank" rel="noopener noreferrer"
        href="${esc(url)}">施設の公式案内を開く</a>`:''}
@@ -6857,7 +6934,7 @@ function detailHTML(sp){
   <div class="sect">
     <h3 id="facilityReport" tabindex="-1">設備（確認できている事実）</h3>
     <div class="facs">
-      ${FACS.map(f=>{
+      ${ALLFACS.map(f=>{
         const v=facOf(sp,f.k);
         const st=v===1?'y':v===0?'n':'u';
         const mk=v===1?'あり':v===0?'なし':'不明';
@@ -6869,13 +6946,13 @@ function detailHTML(sp){
       ${quickFacRows}
     </div>
     <button type="button" class="back detail-share" data-share-action="facilities">設備報告用リンクをコピー</button>
-    <p class="hint">「不明」は未確認の項目です。5軸評価とは別に、確認できた事実を載せています。</p>
+    <p class="hint">「不明」は未確認です。設備は登録情報・利用者報告に基づき、最終確認日が未記録の場合があります。</p>
   </div>
 
   <div class="sect">
     <h3>時間帯ごとの空き状況</h3>
     ${heatHTML(sp)}
-    <p class="hint">口コミ投稿時の「行った時間帯と混み具合」から集計しています。</p>
+    <p class="hint">過去の口コミから集計した参考情報です。現在の空席数ではありません。曜日別の実測は未集計です。</p>
   </div>
 
   <p class="hint">${footNote}</p>`;
@@ -7310,7 +7387,7 @@ document.addEventListener('click',e=>{
 document.getElementById('cat').onchange=e=>{ state.cat=e.target.value; render(); };
 document.getElementById('sort').onchange=e=>{
   if(e.target.value==='dist'&&!state.near){ requestNearMe(); return; }
-  state.sort=e.target.value; render();
+  state.sort=e.target.value; if(state.sort!=='score'){state.purpose='';document.getElementById('studyPurpose').value='';} render();
 };
 document.getElementById('rankf').onclick=e=>{
   const b=e.target.closest('button'); if(!b) return;
@@ -7331,7 +7408,7 @@ document.getElementById('applyFilters').onclick=()=>{
   if(MapA) MapA.fit(filtered());
 };
 document.getElementById('resetFilters').onclick=()=>{
-  state.cat=''; state.sort='score'; state.chips={}; state.facIncludeUnknown=false;
+  state.cat=''; state.sort='score'; state.purpose=''; document.getElementById('studyPurpose').value=''; state.chips={}; state.facIncludeUnknown=false;
   document.getElementById('cat').value='';
   document.getElementById('sort').value='score';
   document.querySelectorAll('#rankf button').forEach(b=>{
