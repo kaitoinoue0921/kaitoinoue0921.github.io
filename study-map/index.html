@@ -1810,7 +1810,7 @@ async function timedSpeedPhase(direction,controller,onProgress){
     if(controller.signal.aborted)throw Error('aborted');
     const now=performance.now();
     if(first!==null&&now-first>=SPEED_TEST_MS)break;
-    if(first===null&&now-started>=SPEED_WARMUP_MS){first=now;bucketStart=now;}
+    if(first===null&&(now-started>=SPEED_WARMUP_MS||bytes>=2000000)){first=now;bucketStart=now;}
     const url=direction==='down'?'./speed-test.bin':SPEED_UPLOAD_URL;
     const options={cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',signal:controller.signal};
     if(direction==='up'){options.method='POST';options.body=payload;options.headers={'Content-Type':'application/octet-stream'};}
@@ -2036,7 +2036,7 @@ function detailHTML(sp){
     <output id="speedResult" aria-live="polite"></output>
   </div>
   <div id="speedHistory"></div>
-  <p id="speedNote" class="speed-note">現地Wi-Fiに接続してください。下りは約2秒の準備後、最大10秒の連続測定（通信量上限30MB・高速回線では短縮）。上りは受信サーバー配備後に対応予定です。直近10件を端末に保存し、条件を満たした測定のみ匿名共有できます。</p>
+  <p id="speedNote" class="speed-note">現地Wi-Fiに接続してください。下りは準備通信（最大2秒を目標・最大2MB）後、10秒を目標に連続測定（通信量上限30MB・高速回線では短縮）。上りは受信サーバー配備後に対応予定です。直近10件を端末に保存し、条件を満たした測定のみ匿名共有できます。</p>
 
   <div class="scorebox">
     <div class="sbtop">
