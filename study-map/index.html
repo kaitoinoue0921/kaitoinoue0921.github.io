@@ -764,6 +764,10 @@ const FACS=[{k:'aircon',label:'空調'}];
 /* 一覧カードや地図ポップアップの簡易バッジには、上部バッジ分も含めて全部出す */
 const ALLFACS=[...TOPFACS,...FACS];
 const facOf=(sp,k)=>sp.facilities?sp.facilities[k]:undefined;
+const powerOptions=[{status:'available',value:1,label:'利用可'},{status:'prohibited',value:0,label:'利用禁止'},{status:'absent',value:0,label:'設備なし'},{status:'unknown',value:null,label:'未確認'}];
+function powerState(sp){const v=facOf(sp,'power');return powerOptions.find(o=>o.status===sp.facilities?.power_status&&(o.value===v||(o.value===null&&v==null)))?.status|| (v===1?'available':v===0?'unavailable':'unknown');}
+function facilityLabel(sp,k){if(k==='power')return powerOptions.find(o=>o.status===powerState(sp))?.label||'利用不可（詳細不明）';const v=facOf(sp,k);return v===1?'あり':v===0?'なし':'不明';}
+function powerPatch(status){const o=powerOptions.find(x=>x.status===status);if(!o)throw Error('不正な電源状態');return {power:o.value,power_status:status,power_checked_at:new Date().toISOString(),power_method:status==='unknown'?'unconfirmed':'onsite_report',power_source:null,power_detail:status==='unknown'?'利用条件を再確認する必要あり。':'利用者による現地報告（未検証）。'};}
 const RCOL={S:'var(--s)',A:'var(--a)',B:'var(--b)',C:'var(--c)','?':'var(--un)',Z:'var(--blocked)'};
 const CATEGORIES=['図書館','公民館・生涯学習センター','コミュニティセンター','市民活動センター',
   '自習室','カフェ','ファミレス','フードコート','温泉・入浴施設','道の駅',
@@ -1348,7 +1352,7 @@ function toggleCompare(id){
 function openComparison(){
   const spots=[...compareIds].map(id=>SPOTS.find(sp=>sp.id===id)).filter(Boolean);
   if(!spots.length){toast('施設詳細の「比較に追加」で選択してください');return;}
-  const fac=(sp,k)=>({1:'あり',0:'なし'})[facOf(sp,k)]||'不明';
+  const fac=(sp,k)=>facilityLabel(sp,k);
   const rows=[
     ['総合評価',sp=>rated(sp)?score100(sp)+'点'+(ratedReviews(sp).length<3?'（参考）':''):'未評価'],
     ['評価件数',sp=>ratedReviews(sp).length+'件'],
@@ -1819,14 +1823,15 @@ function selectSpot(id,focus=true,shareAction=null,fromPin=false){
     btn.onclick=async()=>{
       const now=Date.now();
       if(now-lastQuickFacAt<3000){ toast('少し間を空けてから押してください'); return; }
-      const k=btn.dataset.fk, val=+btn.dataset.fv;
-      if(facOf(sp,k)===val){ toast('すでに同じ状態が記録されています'); return; }
+      const k=btn.dataset.fk, val=+btn.dataset.fv, powerStatus=btn.dataset.powerStatus;
+      if(k!=='power'&&facOf(sp,k)===val){ toast('すでに同じ状態が記録されています'); return; }
       const label=ALLFACS.find(f=>f.k===k)?.label||k;
-      const txt=val===1?'あり':'なし';
+      const txt=k==='power'?powerOptions.find(o=>o.status===powerStatus)?.label:val===1?'あり':'なし';
+      if(!txt)return;
       if(!confirm(`「${sp.name}」の${label}を「${txt}」として共有しますか？`)) return;
       btn.disabled=true;
       try{
-        await DB.updateFacilities(sp,{[k]:val});
+        await DB.updateFacilities(sp,k==='power'?powerPatch(powerStatus):{[k]:val});
         lastQuickFacAt=Date.now();
         selectSpot(sp.id,false);
         toast(`${label}を「${txt}」に更新しました`);
@@ -1891,7 +1896,7 @@ function detailHTML(sp){
     : `<div class="info" style="color:var(--tx3)">まだ口コミがありません。最初の一人になりませんか？</div>`;
 
   const topfacs = TOPFACS.map(f=>{
-    const v=facOf(sp,f.k), st=v===1?'y':v===0?'n':'u', mk=v===1?'あり':v===0?'なし':'不明';
+    const v=facOf(sp,f.k), st=v===1?'y':v===0?'n':'u', mk=facilityLabel(sp,f.k);
     return `<span class="fac ${st}">${f.icon} ${f.label} ${mk}</span>`;
   }).join('');
 
@@ -1902,6 +1907,7 @@ function detailHTML(sp){
 
   const quickFacRows = ALLFACS.map(f=>{
     const v=facOf(sp,f.k);
+    if(f.k==='power')return `<div class="fac-quick-row"><span>電源</span>${powerOptions.map(o=>`<button type="button" class="fac-qbtn ${powerState(sp)===o.status?'cur':''}" data-fk="power" data-power-status="${o.status}">${o.label}</button>`).join('')}</div>`;
     return `<div class="fac-quick-row"><span>${f.label}</span>
       <button type="button" class="fac-qbtn ${v===1?'cur':''}" data-fk="${f.k}" data-fv="1">あり</button>
       <button type="button" class="fac-qbtn ${v===0?'cur':''}" data-fk="${f.k}" data-fv="0">なし</button>
@@ -1989,13 +1995,15 @@ function detailHTML(sp){
       ${ALLFACS.map(f=>{
         const v=facOf(sp,f.k);
         const st=v===1?'y':v===0?'n':'u';
-        const mk=v===1?'あり':v===0?'なし':'不明';
+        const mk=facilityLabel(sp,f.k);
         return `<span class="fac ${st}">${f.label} ${mk}</span>`;
       }).join('')}
     </div>
     <div class="fac-quick">
       <div>現地で確認できた設備があれば、ワンタップで教えてください（匿名で更新できます）</div>
       ${quickFacRows}
+      <p class="hint">電源は利用許可まで確認して報告してください。同じ状態でも再確認日を更新できます。</p>
+      ${sp.facilities?.power_checked_at?`<p class="hint">電源確認：${esc(String(sp.facilities.power_checked_at).slice(0,10))} ／ ${esc(({web:'Web調査（現地未確認）',onsite_report:'現地利用者報告（未検証）',unconfirmed:'未確認'})[sp.facilities.power_method]||'確認方法不明')}<br>${esc(sp.facilities.power_detail||'')}<br>${esc(sp.facilities.power_source||'')}</p>`:''}
     </div>
     <button type="button" class="back detail-share" data-share-action="facilities">設備報告用リンクをコピー</button>
     <p class="hint">「不明」は未確認です。設備は登録情報・利用者報告に基づき、最終確認日が未記録の場合があります。</p>
@@ -2059,14 +2067,14 @@ function factsBlock(sel){
   const opts=[{v:'1',t:'あり'},{v:'0',t:'なし'},{v:'',t:'不明のまま'}];
   return `<div class="grp">電源・Wi-Fiは実際どうでしたか？（わかれば教えてください）</div>
     <div style="font-size:11px;color:var(--tx3);margin-bottom:4px">電源</div>
-    ${segHTML('f_power',opts,'')}
+    ${segHTML('f_power',[{v:'available',t:'利用可'},{v:'prohibited',t:'利用禁止'},{v:'absent',t:'設備なし'},{v:'',t:'不明のまま'}],'')}
     <div style="height:5px"></div>
     <div style="font-size:11px;color:var(--tx3);margin-bottom:4px">Wi-Fi</div>
     ${segHTML('f_wifi',opts,'')}`;
 }
 function factsPatch(sel){
   const p={};
-  if(sel.f_power!=='') p.power=+sel.f_power;
+  if(sel.f_power!=='') Object.assign(p,powerPatch(sel.f_power));
   if(sel.f_wifi!=='') p.wifi=+sel.f_wifi;
   return p;
 }
