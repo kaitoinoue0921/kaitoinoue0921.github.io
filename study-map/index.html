@@ -319,6 +319,10 @@ button{cursor:pointer}
 .pin.un b{color:#c3ccd5}
 .pin.Z{background:var(--blocked);border-color:var(--busy)}
 .pin.Z b{color:#fff}
+.pin.both-confirmed::after{content:'✓';position:absolute;right:-6px;top:-6px;width:15px;height:15px;border-radius:50%;display:grid;place-items:center;background:#146c43;color:#fff;border:1px solid #fff;font-size:11px;font-weight:800;transform:rotate(45deg)}
+.ev{display:inline-block;font-size:10px;font-weight:600;margin-left:4px;padding:1px 4px;border-radius:4px;border:1px solid currentColor;white-space:nowrap}
+.ev.official{color:#65d9a2}.ev.onsite{color:#80baff}.ev.web{color:#e4ba69}.ev.unconfirmed{color:var(--tx3)}
+.tg.both-confirmed{color:#65d9a2;border:1px solid #397e60}
 .pin.act{outline:3px solid rgba(255,255,255,.85);outline-offset:1px}
 .leaflet-tooltip.tip{
   background:rgba(23,27,31,.96);border:1px solid var(--line);color:var(--tx);
@@ -768,6 +772,18 @@ const powerOptions=[{status:'available',value:1,label:'利用可'},{status:'proh
 function powerState(sp){const v=facOf(sp,'power');return powerOptions.find(o=>o.status===sp.facilities?.power_status&&(o.value===v||(o.value===null&&v==null)))?.status|| (v===1?'available':v===0?'unavailable':'unknown');}
 function facilityLabel(sp,k){if(k==='power')return powerOptions.find(o=>o.status===powerState(sp))?.label||'利用不可（詳細不明）';const v=facOf(sp,k);return v===1?'あり':v===0?'なし':'不明';}
 function powerPatch(status){const o=powerOptions.find(x=>x.status===status);if(!o)throw Error('不正な電源状態');return {power:o.value,power_status:status,power_checked_at:new Date().toISOString(),power_method:status==='unknown'?'unconfirmed':'onsite_report',power_source:null,power_detail:status==='unknown'?'利用条件を再確認する必要あり。':'利用者による現地報告（未検証）。'};}
+function facilityEvidence(sp,k){
+  const v=facOf(sp,k), f=sp.facilities||{}, m=f[k+'_method'];
+  if(v!==0&&v!==1)return {label:'未確認',cls:'unconfirmed'};
+  if(m==='official'&&f[k+'_source'])return {label:'公式確認',cls:'official'};
+  if(m==='onsite_report')return {label:'現地報告',cls:'onsite'};
+  if(m==='web'||m==='third_party')return {label:'Web情報・要確認',cls:'web'};
+  return {label:'根拠未登録',cls:'unconfirmed'};
+}
+function bothOfficial(sp){return ['power','wifi'].every(k=>facOf(sp,k)===1&&facilityEvidence(sp,k).cls==='official');}
+function wifiPatch(value){return {wifi:value,wifi_method:'onsite_report',wifi_checked_at:new Date().toISOString(),wifi_source:null,wifi_detail:'利用者による現地報告（未検証）。'};}
+function evidenceTag(sp,k){const e=facilityEvidence(sp,k);return '<span class="ev '+e.cls+'">'+esc(e.label)+'</span>';}
+function evidenceDetail(sp,k){const f=sp.facilities||{},e=facilityEvidence(sp,k),src=f[k+'_source'],url=typeof src==='string'&&/^https?:\\/\\//i.test(src)?src:null;return '<p class="hint">'+(k==='power'?'電源':'Wi-Fi')+'：'+evidenceTag(sp,k)+(f[k+'_checked_at']?' ／ '+esc(String(f[k+'_checked_at']).slice(0,10)):'')+(f[k+'_detail']?'<br>'+esc(f[k+'_detail']):'')+(url?'<br><a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">確認元を開く</a>':'')+'</p>';}
 const RCOL={S:'var(--s)',A:'var(--a)',B:'var(--b)',C:'var(--c)','?':'var(--un)',Z:'var(--blocked)'};
 const CATEGORIES=['図書館','公民館・生涯学習センター','コミュニティセンター','市民活動センター',
   '自習室','カフェ','ファミレス','フードコート','温泉・入浴施設','道の駅',
@@ -790,7 +806,7 @@ function miniPopupHTML(sp,rank,sc){
   const scoreHtml = rank===UNRATED ? `<span class="mp-unrated">未評価</span>`
     : rank===BLOCKED ? `<span class="mp-badge" style="background:${RCOL[rank]}">${rank}</span><span class="mp-unrated">勉強できなかった、との報告あり</span>`
     : `<span class="mp-badge" style="background:${RCOL[rank]}">${rank}</span><span class="mp-score">${sc}点</span>`;
-  const facs = ALLFACS.filter(f=>facOf(sp,f.k)===1).map(f=>`<span class="mp-chip">${f.label}</span>`).join('');
+  const facs = ALLFACS.filter(f=>facOf(sp,f.k)===1).map(f=>`<span class="mp-chip">${f.label}${f.k==='aircon'?'':evidenceTag(sp,f.k)}</span>`).join('');
   return `<div class="mp">
     <div class="mp-name">${esc(sp.name)}</div>
     <div class="mp-meta">${esc(sp.city||'')}・${esc(sp.category||'')}</div>
@@ -1240,7 +1256,7 @@ function LeafletAdapter(){
     clear(){ layer.clearLayers(); byId.clear(); },
     add(sp,rank,sc,onClick){
       const cls=rank===UNRATED?'un':rank, mark=rank===UNRATED?'未':rank;
-      const icon=L.divIcon({html:`<div class="pin ${cls}" data-id="${sp.id}"><b>${mark}</b></div>`,
+      const icon=L.divIcon({html:`<div class="pin ${cls}${bothOfficial(sp)?' both-confirmed':''}" data-id="${sp.id}"><b>${mark}</b></div>`,
         className:'',iconSize:[26,26],iconAnchor:[13,26]});
       const m=L.marker([sp.lat,sp.lng],{icon});
       const rankLabel=rank===UNRATED?'未評価':rank===BLOCKED?'勉強できなかった、との報告あり':sc+'点';
@@ -1632,9 +1648,11 @@ function render(){
     else if(spotResearch(sp)?.selfStudy!==true)tags.push('<span class="tg">自習条件未確認</span>');
     if(compareIds.has(sp.id))tags.push('<span class="tg free">比較中</span>');
     if(state.purpose&&state.sort!=='wifi'&&purposeScore(sp,state.purpose)!=null)tags.push(`<span class="tg">${PURPOSE_LABEL[state.purpose]} ${purposeScore(sp,state.purpose)}点</span>`);
+    if(bothOfficial(sp))tags.push('<span class="tg both-confirmed">✓ 電源・Wi-Fi 公式確認</span>');
     ALLFACS.forEach(f=>{
       const v=facOf(sp,f.k);
-      if(v===1||(v===undefined&&a[f.k]>=4)) tags.push(`<span class="tg">${f.label}</span>`);
+      if(f.k==='aircon'){if(v===1||(v===undefined&&a[f.k]>=4))tags.push('<span class="tg">空調</span>');return;}
+      tags.push(`<span class="tg">${f.label} ${facilityLabel(sp,f.k)}${evidenceTag(sp,f.k)}</span>`);
     });
     if(ws) tags.push(`<span class="tg">下り ${speedText(ws.mbps)}・${ws.count}件</span>`);
     const score = state.sort==='wifi' ? (ws?`<strong>${speedText(ws.mbps)}</strong><span>測定${ws.count}件${ws.count<3?'（参考値）':''}・${esc(ws.day||'')}</span>`:'<span class="cnew">未測定</span>') : rk===UNRATED
@@ -1824,14 +1842,14 @@ function selectSpot(id,focus=true,shareAction=null,fromPin=false){
       const now=Date.now();
       if(now-lastQuickFacAt<3000){ toast('少し間を空けてから押してください'); return; }
       const k=btn.dataset.fk, val=+btn.dataset.fv, powerStatus=btn.dataset.powerStatus;
-      if(k!=='power'&&facOf(sp,k)===val){ toast('すでに同じ状態が記録されています'); return; }
+      if(k!=='power'&&k!=='wifi'&&facOf(sp,k)===val){ toast('すでに同じ状態が記録されています'); return; }
       const label=ALLFACS.find(f=>f.k===k)?.label||k;
       const txt=k==='power'?powerOptions.find(o=>o.status===powerStatus)?.label:val===1?'あり':'なし';
       if(!txt)return;
       if(!confirm(`「${sp.name}」の${label}を「${txt}」として共有しますか？`)) return;
       btn.disabled=true;
       try{
-        await DB.updateFacilities(sp,k==='power'?powerPatch(powerStatus):{[k]:val});
+        await DB.updateFacilities(sp,k==='power'?powerPatch(powerStatus):k==='wifi'?wifiPatch(val):{[k]:val});
         lastQuickFacAt=Date.now();
         selectSpot(sp.id,false);
         toast(`${label}を「${txt}」に更新しました`);
@@ -1897,7 +1915,7 @@ function detailHTML(sp){
 
   const topfacs = TOPFACS.map(f=>{
     const v=facOf(sp,f.k), st=v===1?'y':v===0?'n':'u', mk=facilityLabel(sp,f.k);
-    return `<span class="fac ${st}">${f.icon} ${f.label} ${mk}</span>`;
+    return `<span class="fac ${st}">${f.icon} ${f.label} ${mk}${evidenceTag(sp,f.k)}</span>`;
   }).join('');
 
   const openBadge = ost==='open'?'<span class="openstat o">開館中</span>'
@@ -1996,17 +2014,17 @@ function detailHTML(sp){
         const v=facOf(sp,f.k);
         const st=v===1?'y':v===0?'n':'u';
         const mk=facilityLabel(sp,f.k);
-        return `<span class="fac ${st}">${f.label} ${mk}</span>`;
+        return `<span class="fac ${st}">${f.label} ${mk}${f.k==='aircon'?'':evidenceTag(sp,f.k)}</span>`;
       }).join('')}
     </div>
     <div class="fac-quick">
       <div>現地で確認できた設備があれば、ワンタップで教えてください（匿名で更新できます）</div>
       ${quickFacRows}
       <p class="hint">電源は利用許可まで確認して報告してください。同じ状態でも再確認日を更新できます。</p>
-      ${sp.facilities?.power_checked_at?`<p class="hint">電源確認：${esc(String(sp.facilities.power_checked_at).slice(0,10))} ／ ${esc(({web:'Web調査（現地未確認）',onsite_report:'現地利用者報告（未検証）',unconfirmed:'未確認'})[sp.facilities.power_method]||'確認方法不明')}<br>${esc(sp.facilities.power_detail||'')}<br>${esc(sp.facilities.power_source||'')}</p>`:''}
+      ${['power','wifi'].map(k=>evidenceDetail(sp,k)).join('')}
     </div>
     <button type="button" class="back detail-share" data-share-action="facilities">設備報告用リンクをコピー</button>
-    <p class="hint">「不明」は未確認です。設備は登録情報・利用者報告に基づき、最終確認日が未記録の場合があります。</p>
+    <p class="hint">公式確認＝運営者・自治体の案内。現地報告＝利用者の申告（未検証）。Web情報・要確認＝利用条件等の再確認が必要。根拠未登録＝設備情報はあるが出典未記録。地図の✓は電源・Wi-Fi両方の公式確認済みを示します。</p>
   </div>
 
   <div class="sect">
@@ -2075,7 +2093,7 @@ function factsBlock(sel){
 function factsPatch(sel){
   const p={};
   if(sel.f_power!=='') Object.assign(p,powerPatch(sel.f_power));
-  if(sel.f_wifi!=='') p.wifi=+sel.f_wifi;
+  if(sel.f_wifi!=='') Object.assign(p,wifiPatch(+sel.f_wifi));
   return p;
 }
 
