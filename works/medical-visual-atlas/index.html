@@ -49,4 +49,5 @@ if(window.matchMedia("(max-width: 760px)").matches){document.getElementById("the
 const mode=document.getElementById("study-mode"), grid=document.querySelector(".atlas-grid");
 mode.addEventListener("click",()=>{const active=mode.getAttribute("aria-pressed")!=="true";mode.setAttribute("aria-pressed",String(active));grid.classList.toggle("focus-mode",active);mode.textContent=active?"一覧表示に戻す":"集中表示（1列）";});
 search.addEventListener("input",update);cat.addEventListener("change",update);update();
-</script></body></html>
+</script><script src="/shared/medical-error-capture.js" defer></script>
+</body></html>
