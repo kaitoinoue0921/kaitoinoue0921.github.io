@@ -162,9 +162,9 @@ button{cursor:pointer}
 .cname-text{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .fee-label{display:inline-block;flex:0 0 auto;font-size:10px;font-weight:600;line-height:1.5;padding:1px 5px;border:1px solid var(--line);border-radius:4px;color:var(--tx2);vertical-align:middle;white-space:nowrap}
 .fee-label.fee-paid{color:#d69b45;border-color:#ad7e39}.fee-label.fee-free{color:var(--accent)}.fee-label.fee-conditional{color:#d69b45}
-#feeToggle{white-space:nowrap;min-height:32px}
+#feeToggle{font-size:10.5px;padding:4px 9px;border-radius:999px;white-space:nowrap;min-height:28px;border:1px solid var(--line);background:var(--panel2);color:var(--tx2);cursor:pointer}
 #feeToggle[aria-pressed="false"]{border-color:var(--accent);color:var(--accent)}
-@media(max-width:700px){.cname-text{white-space:normal;overflow-wrap:anywhere}#feeToggle{min-height:40px}}
+@media(max-width:700px){.cname-text{white-space:normal;overflow-wrap:anywhere}}
 .favorite-mark{color:var(--s);margin-right:5px}
 .cmeta{font-size:11px;color:var(--tx3);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cscore{font-size:11.5px;color:var(--tx2);margin-top:5px;display:flex;align-items:center;gap:6px}
@@ -583,6 +583,7 @@ button{cursor:pointer}
   <div id="topcount"></div>
   <button type="button" class="back" id="siteToggle" aria-label="サイトメニュー" aria-controls="siteLinks" aria-expanded="false">☰</button>
   <div id="siteLinks">
+  <button type="button" class="back" id="feeToggle" aria-pressed="true" aria-label="有料・購入必要・料金未確認の施設を含める">有料も含む</button>
   <button id="topabout" title="このサイトを作った理由">💡 サイト紹介</button>
   <button id="topthanks" title="口コミ・報告を書いてくれた人への感謝">🙏 協力者</button>
   <button id="topsupport" data-ksup-open="study-map" data-skin="dark"
@@ -655,7 +656,7 @@ button{cursor:pointer}
       </div>
     </div>
 
-    <div id="listhead"><span id="count"></span><button type="button" class="back" id="feeToggle" aria-pressed="true" aria-label="有料・購入必要・料金未確認の施設を含める">有料も含む</button><button type="button" class="back" id="compareOpen">比較 (0/3)</button></div>
+    <div id="listhead"><span id="count"></span><button type="button" class="back" id="compareOpen">比較 (0/3)</button></div>
     <div id="facbar"></div>
     <div id="list"></div>
 
