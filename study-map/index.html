@@ -1053,6 +1053,16 @@ function formatDist(km){
    合言葉は自分の好きな文字列に書き換えてよい。 */
 const ADMIN_PASS='oyama-mamoru', ADMINKEY='tsm.admin';
 let SPOTS=[];
+const DB_CACHE_KEY='study-map.shared-read-cache.v1', DB_CACHE_MAX_AGE=86400000;
+function readDbCache(){
+  try{const v=JSON.parse(localStorage.getItem(DB_CACHE_KEY)||'null');
+    if(v&&Number.isFinite(v.at)&&v.at<=Date.now()&&Date.now()-v.at<=DB_CACHE_MAX_AGE&&Array.isArray(v.spots)&&v.spots.every(x=>x&&typeof x.id==='string'&&Array.isArray(x.reviews)))return v;
+    localStorage.removeItem(DB_CACHE_KEY);
+  }catch{}return null;
+}
+// Only confirmed shared data; never read this cache as a write source.
+function saveDbCache(){if(DB.mode!=='cloud'||!DB.lastSync)return;try{localStorage.setItem(DB_CACHE_KEY,JSON.stringify({at:DB.lastSync,spots:SPOTS}));}catch{}}
+function dbSyncLabel(){return DB.lastSync?new Date(DB.lastSync).toLocaleString('ja-JP',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'}):'未取得';}
 const CLOUD={
   url:'https://dlodldpdrlvpweqvwidp.supabase.co',
   key:'sb_publishable_mtrFLgfGGTqvVrennVD3Tw_jVPEKhbD'
@@ -1099,7 +1109,15 @@ function reviewToRow(spotId,rv){
 }
 
 const DB={
-  mode:'connecting', sb:null, err:'', weekdayAvailable:false,
+  mode:'connecting', sb:null, err:'', weekdayAvailable:false,lastSync:0,
+  async insertOnce(table,row){
+    const r=await this.sb.from(table).insert(row).select().single();
+    if(!r.error)return r.data;
+    if(r.error.code!=='23505')throw r.error;
+    const q=await this.sb.from(table).select('*').eq('id',row.id).single();
+    if(q.error||!q.data||Object.keys(row).some(k=>k!=='facilities'&&JSON.stringify(q.data[k])!==JSON.stringify(row[k])))throw r.error;
+    return q.data;
+  },
   async init(){
     const cfg=CLOUD; this.mode='connecting';this.err='';
     try{
@@ -1134,22 +1152,16 @@ const DB={
   },
   async addSpot(sp){
     if(this.mode!=='cloud')throw Error('共有DBに接続してから操作してください');
-    const ins=await this.sb.from('spots').insert(spotToRow(sp)).select().single();
-    if(ins.error) throw ins.error;
+    const ins=await this.insertOnce('spots',{id:sp.id,...spotToRow(sp)});
     const rv=sp.reviews[0];
-    if(rv){
-      const r2=await this.sb.from('reviews').insert(reviewToRow(ins.data.id,rv)).select().single();
-      if(r2.error) throw r2.error;
-      rv.id=r2.data.id;
-    }
-    sp.id=ins.data.id; SPOTS.push(sp); return sp;
+    if(rv){try{const r2=await this.insertOnce('reviews',{id:rv.id,...reviewToRow(ins.id,rv)});rv.id=r2.id;}catch(e){throw Error('施設は登録済みです。初回評価の確認に失敗しました。同じ画面で再試行してください: '+(e.message||e));}}
+    sp.id=ins.id;if(!SPOTS.some(x=>x.id===sp.id))SPOTS.push(sp);saveDbCache();return sp;
   },
   async addReview(sp,rv){
     if(this.mode!=='cloud')throw Error('共有DBに接続してから操作してください');
     if(!this.weekdayAvailable&&rv.visit)rv.visit.weekday=null;
-    const r=await this.sb.from('reviews').insert(reviewToRow(sp.id,rv)).select().single();
-    if(r.error) throw r.error;
-    rv.id=r.data.id; sp.reviews.push(rv); return rv;
+    const r=await this.insertOnce('reviews',{id:rv.id,...reviewToRow(sp.id,rv)});
+    rv.id=r.id;if(!sp.reviews.some(x=>x.id===rv.id))sp.reviews.push(rv);saveDbCache();return rv;
   },
   /* 電源・Wi-Fiは5段階評価から外して「事実」（facilities）に一本化したので、
      口コミ・報告・スポット登録のどのタイミングでも、わかった人がここを更新できる
@@ -1157,24 +1169,28 @@ const DB={
      後から報告した人の情報で上書きする単純な仕組み（多数決などはしない）。 */
   async updateFacilities(sp,patch){
     if(this.mode!=='cloud')throw Error('共有DBに接続してから操作してください');
-    const merged={...(sp.facilities||{}),...patch};
-    const up=await this.sb.from('spots').update({facilities:merged}).eq('id',sp.id);
-    if(up.error) throw up.error;
-    sp.facilities=merged;
+    for(let attempt=0;attempt<3;attempt++){
+      const current=await this.sb.from('spots').select('facilities').eq('id',sp.id).single();if(current.error)throw current.error;
+      const previous=current.data.facilities,merged={...(previous||{}),...patch};
+      let q=this.sb.from('spots').update({facilities:merged}).eq('id',sp.id);
+      q=previous===null?q.is('facilities',null):q.eq('facilities',JSON.stringify(previous));
+      const up=await q.select('facilities').maybeSingle();if(up.error)throw up.error;
+      if(up.data){sp.facilities=up.data.facilities;saveDbCache();return;}
+    }throw Error('他の利用者が更新しました。もう一度お試しください。');
   },
   /* 管理者モードから、雑な・荒らしっぽい口コミ・報告を消すためのもの。 */
   async deleteReview(sp,rv){
     if(this.mode!=='cloud')throw Error('共有DBに接続してから操作してください');
     const del=await this.sb.from('reviews').delete().eq('id',rv.id);
     if(del.error) throw del.error;
-    sp.reviews=sp.reviews.filter(r=>r.id!==rv.id);
+    sp.reviews=sp.reviews.filter(r=>r.id!==rv.id);saveDbCache();
   },
 };
 
 function renderDbStat(){
   const el=document.getElementById('dbstat');
-  if(DB.mode==='cloud'){ el.className='cloud'; el.textContent='☁ 共有DB'; el.title='共有データベースに接続中。書き込みは全員に反映されます'; }
-  else {el.className='';el.textContent=DB.mode==='connecting'?'共有DB接続中…':'共有DB未接続・再接続';el.title=DB.err||'共有DBに接続します';}
+  if(DB.mode==='cloud'){ el.className='cloud'; el.textContent='☁ 共有DB'; el.title='最終取得 '+dbSyncLabel()+'。書き込みは全員に反映されます'; }
+  else {el.className='';el.textContent=DB.mode==='cache'?'共有DB未接続・閲覧のみ':DB.mode==='connecting'?'共有DB接続中…':'共有DB未接続・再接続';el.title=DB.mode==='cache'?'最終取得 '+dbSyncLabel()+'・投稿不可':DB.err||'共有DBに接続します';}
 }
 
 /* ---------- 状態 ---------- */
@@ -1290,7 +1306,7 @@ function initAdapter(a){
       fillRegion(); render();
       const rows=filtered(); MapA.fit(rows);
       selectSpot(target.id,true,action);
-      if(action==='review'){
+      if(action==='review'&&DB.mode==='cloud'){
         openReviewForm(target);
         const title=document.querySelector('#sheet h2');
         title.tabIndex=-1;
@@ -1579,7 +1595,7 @@ function syncPageMeta(){
 /* ---------- 描画 ---------- */
 function render(){
   syncCompare();
-  if(DB.mode!=='cloud'){const list=document.getElementById('list');list.innerHTML=DB.mode==='connecting'?'<div class="empty" role="status">共有DBから施設情報を取得中…</div>':'<div class="empty" role="alert">共有DBに接続できませんでした。<br>通信環境を確認して再接続してください。<br><button type="button" class="back" id="retryDb">再接続</button></div>';const retry=document.getElementById('retryDb');if(retry)retry.onclick=()=>location.reload();return;}
+  if(DB.mode!=='cloud'&&DB.mode!=='cache'){const list=document.getElementById('list');list.innerHTML=DB.mode==='connecting'?'<div class="empty" role="status">共有DBから施設情報を取得中…</div>':'<div class="empty" role="alert">共有DBに接続できませんでした。<br>通信環境を確認して再接続してください。<br><button type="button" class="back" id="retryDb">再接続</button></div>';const retry=document.getElementById('retryDb');if(retry)retry.onclick=()=>location.reload();return;}
   const rows=filtered();
   document.getElementById('allView').textContent=compactLayout.matches?'一覧':'スポット一覧';
   document.getElementById('allView').setAttribute('aria-pressed',String(!state.favoriteView&&state.sort!=='wifi'));
@@ -1649,6 +1665,7 @@ function render(){
       </div></div>`;
   }).join('') : `<div class="empty">${empty}</div>`;
 
+  if(DB.mode==='cache'){const notice=document.createElement('p');notice.className='hint';notice.style.padding='8px 10px';notice.setAttribute('role','status');notice.textContent='共有DB未接続：'+dbSyncLabel()+'取得時点の情報です。最新情報ではなく、投稿はできません。';list.prepend(notice);}
   if(state.purpose&&state.sort!=='wifi'&&!state.favoriteView){const note=document.createElement('p');note.className='hint';note.style.padding='0 10px';note.textContent=PURPOSE_LABEL[state.purpose]+'向けの参考ランキング。未評価・条件不明の施設は用途によって除外されます。';list.prepend(note);}
   if(state.sort==='wifi'&&!state.favoriteView){const note=document.createElement('p');note.className='hint';note.style.padding='0 10px';note.textContent=DB.mode==='cloud'?(wifiRankingError?'共有ランキングの取得に失敗しました。再読み込みしてください。':'共有測定・直近90日間の下り中央値。3件以上を優先し、3件未満は参考値。現地Wi-Fiとの接続は投稿者の申告です。'):'共有DB未接続';list.prepend(note);}
   list.querySelectorAll('.card').forEach(card=>{
@@ -1790,6 +1807,7 @@ function selectSpot(id,focus=true,shareAction=null,fromPin=false){
   renderFavoriteButton(sp);
   if(MapA && focus) MapA.focus(sp);
   document.getElementById('dbody').innerHTML=detailHTML(sp);
+  if(DB.mode==='cache'){const notice=document.createElement('p');notice.className='hint';notice.style.padding='8px 16px';notice.textContent='閲覧のみ：'+dbSyncLabel()+'取得時点の情報';document.getElementById('dbody').prepend(notice);document.getElementById('dbody').querySelectorAll('#addRev,#addFlag,.fac-qbtn,.rev-del').forEach(b=>b.disabled=true);}
   document.getElementById('speedButton').onclick=()=>measureSpeed(sp.id);
   showSpeedHistory(sp.id);
   syncCompare();
@@ -2097,20 +2115,20 @@ function openReviewForm(sp){
   const sh=document.getElementById('sheet');
   wireStars(sh,vals); wireSeg(sh,sel);
   sh.querySelector('#rcancel').onclick=closeModal;
+  const reviewId=crypto.randomUUID();
   sh.querySelector('#rsave').onclick=async(e)=>{
     const btn=e.currentTarget; btn.disabled=true; btn.textContent='保存中…';
-    const rv={id:rid(),user:sh.querySelector('#ru').value.trim()||'名無し',
+    const rv={id:reviewId,user:sh.querySelector('#ru').value.trim()||'名無し',
       axes:{...vals},comment:sh.querySelector('#rc').value.trim(),
       visit:{day:sel.weekday!==''&&['0','6'].includes(sel.weekday)?'we':sel.day,slot:+sel.slot,level:+sel.level,weekday:sel.weekday===''?null:exactWeekday(Number(sel.weekday))},
       date:new Date().toISOString().slice(0,7)};
     try{
       await DB.addReview(sp,rv);
-      const patch=factsPatch(sel);
-      if(Object.keys(patch).length) await DB.updateFacilities(sp,patch);
-    }
-    catch(err){ btn.disabled=false; btn.textContent='投稿する'; toast('保存できませんでした: '+(err.message||err)); return; }
-    closeModal(); selectSpot(sp.id,false);
-    toast('口コミを投稿しました（全員に公開）');
+    }catch(err){btn.disabled=false;btn.textContent='再試行';toast('投稿の確認に失敗しました。同じ画面で再試行してください: '+(err.message||err));return;}
+    const patch=factsPatch(sel);let facilityFailed=false;
+    try{if(Object.keys(patch).length)await DB.updateFacilities(sp,patch);}catch{facilityFailed=true;}
+    closeModal();selectSpot(sp.id,false);
+    toast(facilityFailed?'口コミは保存済みです。設備情報のみ再報告してください。':'口コミを投稿しました（全員に公開）');
   };
 }
 
@@ -2133,11 +2151,12 @@ function openFlagForm(sp){
   const sh=document.getElementById('sheet');
   wireSeg(sh,sel);
   sh.querySelector('#fcancel').onclick=closeModal;
+  const flagId=crypto.randomUUID();
   sh.querySelector('#fsave').onclick=async(e)=>{
     const comment=sh.querySelector('#fc').value.trim();
     if(!comment){ toast('理由・コメントを入力してください'); return; }
     const btn=e.currentTarget; btn.disabled=true; btn.textContent='保存中…';
-    const rv={id:rid(),user:sh.querySelector('#fu').value.trim()||'名無し',
+    const rv={id:flagId,user:sh.querySelector('#fu').value.trim()||'名無し',
       axes:null,cantStudy:true,comment,
       visit:{day:sel.weekday!==''&&['0','6'].includes(sel.weekday)?'we':sel.day,slot:+sel.slot,level:+sel.level,weekday:sel.weekday===''?null:exactWeekday(Number(sel.weekday))},
       date:new Date().toISOString().slice(0,7)};
@@ -2217,13 +2236,14 @@ function openAddForm(lat,lng){
     },()=>toast('現在地を取得できませんでした'),{enableHighAccuracy:true,timeout:8000});
   };
   sh.querySelector('#acancel').onclick=closeModal;
+  const spotId=crypto.randomUUID(),initialReviewId=crypto.randomUUID();
   sh.querySelector('#asave').onclick=async(e)=>{
     const name=sh.querySelector('#n').value.trim();
     if(!name){ toast('施設名を入力してください'); return; }
     const btn=e.currentTarget; btn.disabled=true; btn.textContent='保存中…';
     const note=sh.querySelector('#no').value.trim();
     const user=sh.querySelector('#au').value.trim()||'名無し';
-    const sp={id:'u-'+rid(),name,
+    const sp={id:spotId,name,
       pref:sh.querySelector('#pf').value,
       city:sh.querySelector('#ci').value.trim()||'—',
       category:sh.querySelector('#ca').value,
@@ -2233,7 +2253,7 @@ function openAddForm(lat,lng){
       closed:sh.querySelector('#cl').value.trim(),
       fee:sh.querySelector('#fe').value.trim(),note,
       facilities:factsPatch(sel),
-      reviews:[{id:rid(),user,axes:{...vals},comment:note||'（登録時の評価）',
+      reviews:[{id:initialReviewId,user,axes:{...vals},comment:note||'（登録時の評価）',
         visit:{day:sel.weekday!==''&&['0','6'].includes(sel.weekday)?'we':sel.day,slot:+sel.slot,level:+sel.level,weekday:sel.weekday===''?null:exactWeekday(Number(sel.weekday))},
         date:new Date().toISOString().slice(0,7)}]};
     try{ await DB.addSpot(sp); }
@@ -2542,7 +2562,7 @@ document.addEventListener('keydown',e=>{
 
 /* ---------- 共有DB(Supabase)の設定 ---------- */
 function openCloudForm(){
-  openModal(`<h2>共有データベース</h2><p class="lead">${DB.mode==='cloud'?'接続済み。施設・口コミ・設備はすべて共有DBで管理します。':'未接続です。通信環境を確認して再接続してください。'}</p>${DB.err?'<p class="hint">'+esc(DB.err)+'</p>':''}<button type="button" class="btn" id="retryCloud">再接続・更新</button><button type="button" class="btn ghost" id="closeCloud">閉じる</button>`);
+  openModal(`<h2>共有データベース</h2><p class="lead">${DB.mode==='cloud'?'接続済み。施設・口コミ・設備はすべて共有DBで管理します。最終取得：'+dbSyncLabel():DB.mode==='cache'?'未接続・閲覧のみ。最終取得：'+dbSyncLabel()+'。再接続するまで投稿できません。':'未接続です。通信環境を確認して再接続してください。'}</p>${DB.err?'<p class="hint">'+esc(DB.err)+'</p>':''}<button type="button" class="btn" id="retryCloud">再接続・更新</button><button type="button" class="btn ghost" id="closeCloud">閉じる</button>`);
   document.getElementById('retryCloud').onclick=()=>location.reload();
   document.getElementById('closeCloud').onclick=closeModal;
 }
@@ -2647,12 +2667,11 @@ async function fetchGooglePlace(sp){
   try{
     await DB.init();
     SPOTS=await withDeadline(DB.list(),10000,'共有データ');
-    DB.mode='cloud';
+    DB.mode='cloud';DB.lastSync=Date.now();saveDbCache();
   }catch(e){
-    DB.mode='error';DB.err=e.message||String(e);SPOTS=[];
-    renderDbStat();render();
-    document.getElementById('map').textContent='共有DB未接続';
-    return;
+    DB.err=e.message||String(e);const cached=readDbCache();
+    if(cached){SPOTS=cached.spots;DB.lastSync=cached.at;DB.mode='cache';}
+    else{DB.mode='error';SPOTS=[];renderDbStat();render();document.getElementById('map').textContent='共有DB未接続';return;}
   }
   renderDbStat();applyURLParams();fillRegion();render();
   try{bootMap();}catch(e){
@@ -2661,7 +2680,7 @@ async function fetchGooglePlace(sp){
     if(state.initSpot){const target=SPOTS.find(x=>x.id===state.initSpot.id);state.initSpot=null;if(target)selectSpot(target.id,false);}
   }
   syncPageMeta();
-  refreshWifiRankings().then(()=>render()).catch(()=>{});
+  if(DB.mode==='cloud')refreshWifiRankings().then(()=>render()).catch(()=>{});
 })().catch(e=>{
   DB.mode='error';DB.err=e.message||String(e);
   renderDbStat();render();console.error('study-map boot',e);
