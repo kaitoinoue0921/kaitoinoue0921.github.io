@@ -1112,18 +1112,18 @@ const DB={
     return q.data;
   },
   async init(){
-    const cfg=CLOUD; this.mode='connecting';this.err='';
+    const cfg=CLOUD;this.err='';
     try{
       if(!window.supabase) await withDeadline(loadScript('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2'),5000,'共有DBライブラリ');
       this.sb=window.supabase.createClient(cfg.url,cfg.key);
       return;
-    }catch(e){ this.err=e.message||String(e); this.mode='error'; throw e; }
+    }catch(e){ this.err=e.message||String(e);throw e; }
   },
   async fetchAll(table, orderCol){
     const out=[]; const page=1000;
     for(let from=0; ; from+=page){
       let q=this.sb.from(table).select('*').range(from,from+page-1);
-      if(orderCol) q=q.order(orderCol,{ascending:true});
+      if(orderCol) q=q.order(orderCol,{ascending:true}).order('id',{ascending:true});
       const r=await withDeadline(q,6500,'施設・口コミの取得');
       if(r.error) throw r.error;
       const rows=r.data||[];
@@ -1581,7 +1581,7 @@ function syncPageMeta(){
 /* ---------- 描画 ---------- */
 function render(){
   syncCompare();
-  if(DB.mode!=='cloud'&&DB.mode!=='cache'){const list=document.getElementById('list');list.innerHTML=DB.mode==='connecting'?'<div class="empty" role="status">共有DBから施設情報を取得中…</div>':'<div class="empty" role="alert">共有DBに接続できませんでした。<br>通信環境を確認して再接続してください。<br><button type="button" class="back" id="retryDb">再接続</button></div>';const retry=document.getElementById('retryDb');if(retry)retry.onclick=()=>location.reload();return;}
+  if(DB.mode!=='cloud'&&DB.mode!=='cache'){const list=document.getElementById('list');list.innerHTML=DB.mode==='connecting'?'<div class="empty" role="status">共有DBから施設情報を取得中…</div>':'<div class="empty" role="alert">共有DBに接続できませんでした。<br>通信環境を確認して再接続してください。<br><button type="button" class="back" id="retryDb">再接続</button></div>';const retry=document.getElementById('retryDb');if(retry)retry.onclick=()=>recoverSharedDb(true);return;}
   const rows=filtered();
   document.getElementById('allView').textContent=compactLayout.matches?'一覧':'スポット一覧';
   document.getElementById('allView').setAttribute('aria-pressed',String(!state.favoriteView&&state.sort!=='wifi'));
@@ -2522,7 +2522,7 @@ document.addEventListener('keydown',e=>{
 /* ---------- 共有DB(Supabase)の設定 ---------- */
 function openCloudForm(){
   openModal(`<h2>共有データベース</h2><p class="lead">${DB.mode==='cloud'?'接続済み。施設・口コミ・設備はすべて共有DBで管理します。最終取得：'+dbSyncLabel():DB.mode==='cache'?'未接続・閲覧のみ。最終取得：'+dbSyncLabel()+'。再接続するまで投稿できません。':'未接続です。通信環境を確認して再接続してください。'}</p>${DB.err?'<p class="hint">'+esc(DB.err)+'</p>':''}<button type="button" class="btn" id="retryCloud">再接続・更新</button><button type="button" class="btn ghost" id="closeCloud">閉じる</button>`);
-  document.getElementById('retryCloud').onclick=()=>location.reload();
+  document.getElementById('retryCloud').onclick=()=>{closeModal();if(DB.mode==='cloud')location.reload();else recoverSharedDb(true);};
   document.getElementById('closeCloud').onclick=closeModal;
 }
 document.getElementById('btnCloud').onclick=openCloudForm;
@@ -2620,6 +2620,47 @@ async function fetchGooglePlace(sp){
   }
 }
 
+/* ---------- 自動再接続 ---------- */
+let dbRetryTimer=null,dbRetryAttempt=0,dbRecovering=false;
+function scheduleDbRetry(){
+  clearTimeout(dbRetryTimer);
+  if(DB.mode==='cloud')return;
+  const delay=Math.min(60000,15000*Math.pow(2,Math.min(dbRetryAttempt,2)));
+  dbRetryTimer=setTimeout(()=>recoverSharedDb(),delay);
+}
+async function recoverSharedDb(manual=false){
+  if(DB.mode==='cloud'||DB.mode==='connecting'||dbRecovering)return;
+  if(navigator.onLine===false||document.getElementById('modal').classList.contains('on')||speedRequest||(!manual&&document.hidden)){scheduleDbRetry();return;}
+  dbRecovering=true;clearTimeout(dbRetryTimer);
+  const oldMode=DB.mode;
+  if(manual)toast('共有DBに再接続しています…');
+  try{
+    await DB.init();
+    const next=await withDeadline(DB.list(),10000,'共有データ');
+    // If connectivity changed again before the complete read, leave the previous snapshot intact.
+    if(navigator.onLine===false)throw Error('オフライン');
+    SPOTS=next;DB.mode='cloud';DB.lastSync=Date.now();DB.err='';dbRetryAttempt=0;saveDbCache();
+    if(oldMode==='error')applyURLParams();
+    renderDbStat();fillRegion();render();
+    if(!MapA){
+      try{document.getElementById('map').textContent='';bootMap();}catch{MapA=null;document.getElementById('map').textContent='地図の読み込みに失敗しました。施設一覧は利用できます。';}
+    }else if(state.sel&&SPOTS.some(x=>x.id===state.sel)){selectSpot(state.sel,false);}
+    else if(state.sel){document.getElementById('back').click();}
+    syncPageMeta();refreshWifiRankings().then(()=>render()).catch(()=>{});
+    toast('共有DBに再接続しました');
+  }catch(e){
+    DB.err=e.message||String(e);DB.mode=oldMode==='cache'?'cache':'error';dbRetryAttempt++;
+    renderDbStat();render();scheduleDbRetry();
+  }finally{dbRecovering=false;}
+}
+window.addEventListener('online',()=>recoverSharedDb());
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&DB.mode!=='cloud'&&DB.mode!=='connecting')recoverSharedDb();});
+window.addEventListener('offline',()=>{
+  if(DB.mode!=='cloud')return;
+  saveDbCache();DB.mode='cache';DB.err='オフライン';renderDbStat();render();
+  if(state.sel&&!document.getElementById('modal').classList.contains('on')&&!speedRequest)selectSpot(state.sel,false);
+  scheduleDbRetry();
+});
 /* ---------- 起動 ---------- */
 (async function boot(){
   renderDbStat();fillRegion();render();
@@ -2630,7 +2671,7 @@ async function fetchGooglePlace(sp){
   }catch(e){
     DB.err=e.message||String(e);const cached=readDbCache();
     if(cached){SPOTS=cached.spots;DB.lastSync=cached.at;DB.mode='cache';}
-    else{DB.mode='error';SPOTS=[];renderDbStat();render();document.getElementById('map').textContent='共有DB未接続';return;}
+    else{DB.mode='error';SPOTS=[];renderDbStat();render();document.getElementById('map').textContent='共有DB未接続';scheduleDbRetry();return;}
   }
   renderDbStat();applyURLParams();fillRegion();render();
   try{bootMap();}catch(e){
@@ -2639,10 +2680,10 @@ async function fetchGooglePlace(sp){
     if(state.initSpot){const target=SPOTS.find(x=>x.id===state.initSpot.id);state.initSpot=null;if(target)selectSpot(target.id,false);}
   }
   syncPageMeta();
-  if(DB.mode==='cloud')refreshWifiRankings().then(()=>render()).catch(()=>{});
+  if(DB.mode==='cloud')refreshWifiRankings().then(()=>render()).catch(()=>{});else scheduleDbRetry();
 })().catch(e=>{
   DB.mode='error';DB.err=e.message||String(e);
-  renderDbStat();render();console.error('study-map boot',e);
+  renderDbStat();render();scheduleDbRetry();console.error('study-map boot',e);
 });
 </script>
 <!-- 応援ダイアログ。⚙ メニューの「♡ 作者を応援する」から開く。
