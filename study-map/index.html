@@ -791,9 +791,11 @@ const ALLFACS=[...TOPFACS,...FACS];
 const facOf=(sp,k)=>sp.facilities?sp.facilities[k]:undefined;
 const powerOptions=[{status:'available',value:1,label:'利用可'},{status:'prohibited',value:0,label:'利用禁止'},{status:'absent',value:0,label:'設備なし'},{status:'unknown',value:null,label:'未確認'}];
 function powerState(sp){const v=facOf(sp,'power');return powerOptions.find(o=>o.status===sp.facilities?.power_status&&(o.value===v||(o.value===null&&v==null)))?.status|| (v===1?'available':v===0?'unavailable':'unknown');}
-function facilityLabel(sp,k){if(k==='power')return powerOptions.find(o=>o.status===powerState(sp))?.label||'利用不可（詳細不明）';const v=facOf(sp,k);return v===1?'あり':v===0?'なし':'不明';}
+function conflictingReport(sp,k){const f=sp.facilities||{},r=f[k+'_report'];return r&&((r.value===0||r.value===1)&&r.value!==f[k]||r.status==='partial'||r.status==='observed');}
+function facilityLabel(sp,k){if(conflictingReport(sp,k))return k==='power'?'現地報告あり・要確認':'情報相違・要確認';if(k==='power')return powerOptions.find(o=>o.status===powerState(sp))?.label||'利用不可（詳細不明）';const v=facOf(sp,k);return v===1?'あり':v===0?'なし':'不明';}
 function powerPatch(status){const o=powerOptions.find(x=>x.status===status);if(!o)throw Error('不正な電源状態');return {power:o.value,power_status:status,power_checked_at:new Date().toISOString(),power_method:status==='unknown'?'unconfirmed':'onsite_report',power_source:null,power_detail:status==='unknown'?'利用条件を再確認する必要あり。':'利用者による現地報告（未検証）。'};}
 function facilityEvidence(sp,k){
+  if(conflictingReport(sp,k))return {label:'現地報告・要確認',cls:'onsite'};
   const v=facOf(sp,k), f=sp.facilities||{}, m=f[k+'_method'];
   if(v!==0&&v!==1)return {label:'未確認',cls:'unconfirmed'};
   if(m==='official'&&f[k+'_source'])return {label:'公式確認',cls:'official'};
@@ -802,6 +804,7 @@ function facilityEvidence(sp,k){
   return {label:'根拠未登録',cls:'unconfirmed'};
 }
 function facilityColor(sp,k){
+  if(conflictingReport(sp,k))return 'yellow';
   const v=facOf(sp,k);
   if(v===0)return 'red';
   if(v===1)return facilityEvidence(sp,k).cls==='official'?'green':'yellow';
@@ -1215,7 +1218,16 @@ const DB={
     if(this.mode!=='cloud')throw Error('共有DBに接続してから操作してください');
     for(let attempt=0;attempt<3;attempt++){
       const current=await this.sb.from('spots').select('facilities').eq('id',sp.id).single();if(current.error)throw current.error;
-      const previous=current.data.facilities,merged={...(previous||{}),...patch};
+      const previous=current.data.facilities, safePatch={...patch};
+      // Preserve canonical official evidence when accepting anonymous observations.
+      for(const k of ['power','wifi']){
+        if(!Object.prototype.hasOwnProperty.call(safePatch,k))continue;
+        if(previous?.[k+'_method']==='official'&&previous?.[k+'_source']){
+          safePatch[k+'_report']={value:safePatch[k],status:k==='power'?safePatch.power_status:(safePatch[k]===1?'available':'absent'),detail:safePatch[k+'_detail'],checked_at:safePatch[k+'_checked_at']};
+          for(const field of [k,k+'_status',k+'_method',k+'_source',k+'_detail',k+'_checked_at'])delete safePatch[field];
+        }else if(previous?.[k+'_report'])safePatch[k+'_report']=null;
+      }
+      const merged={...(previous||{}),...safePatch};
       let q=this.sb.from('spots').update({facilities:merged}).eq('id',sp.id);
       q=previous===null?q.is('facilities',null):q.eq('facilities',JSON.stringify(previous));
       const up=await q.select('facilities').maybeSingle();if(up.error)throw up.error;
@@ -1865,6 +1877,7 @@ function selectSpot(id,focus=true,shareAction=null,fromPin=false){
   document.getElementById('dbody').querySelectorAll('[data-share-action]').forEach(button=>{
     button.onclick=()=>copySpotLink(sp,button.dataset.shareAction);
   });
+  const editFac=document.getElementById('editFacilities');if(editFac)editFac.onclick=()=>openFacilityDetailsForm(sp);
   const fb=document.getElementById('addFlag'); if(fb) fb.onclick=()=>openFlagForm(sp);
   const gb=document.getElementById('btnGplace'); if(gb) gb.onclick=()=>fetchGooglePlace(sp);
   document.querySelectorAll('.fac-qbtn').forEach(btn=>{
@@ -1882,7 +1895,7 @@ function selectSpot(id,focus=true,shareAction=null,fromPin=false){
         await DB.updateFacilities(sp,k==='power'?powerPatch(powerStatus):k==='wifi'?wifiPatch(val):{[k]:val});
         lastQuickFacAt=Date.now();
         selectSpot(sp.id,false);
-        toast(`${label}を「${txt}」に更新しました`);
+        toast(`${label}の「${txt}」を現地報告として保存しました`);
       }catch(err){
         btn.disabled=false;
         toast('更新できませんでした: '+(err.message||err));
@@ -1898,6 +1911,36 @@ function selectSpot(id,focus=true,shareAction=null,fromPin=false){
   }else render();
 }
 
+function facilityReportsHTML(sp){
+  const f=sp.facilities||{}, labels={available:'利用可',partial:'一部の席のみ',observed:'通電確認・許可未確認',prohibited:'利用禁止',absent:'設備なし',unknown:'未確認'};
+  return ['power','wifi','usage'].map(k=>{
+    const r=f[k+'_report'];if(!r||typeof r!=='object')return '';
+    const label={power:'電源',wifi:'Wi-Fi',usage:'利用条件'}[k];
+    return '<p class="hint"><b>'+label+'の現地報告（未検証）</b> '+esc(labels[r.status]||'')+(r.checked_at?' ／ '+esc(String(r.checked_at).slice(0,10)):'')+(r.detail?'<br>'+esc(r.detail):'')+'</p>';
+  }).join('');
+}
+function openFacilityDetailsForm(sp){
+  if(DB.mode!=='cloud'){toast('共有DBへ接続してから操作してください');return;}
+  openModal(`<h2>${esc(sp.name)}</h2><p class="lead">公式情報は残したまま、現地で確認した内容を共有します。</p>
+    <div class="field"><label for="facKind">訂正する項目</label><select id="facKind"><option value="power">電源</option><option value="wifi">Wi-Fi</option><option value="usage">机・椅子、自習条件、営業時間、料金など</option></select></div>
+    <div class="field"><label for="facStatus">確認内容</label><select id="facStatus"></select></div>
+    <div class="field"><label for="facMemo">場所・利用条件・補足（必須）</label><textarea id="facMemo" maxlength="500" rows="4" placeholder="例：2階のPC用デスクで通電確認。利用許可は未確認。"></textarea></div>
+    <p class="hint">利用許可が不明なら「通電確認・許可未確認」を選択してください。現地報告は公式確認とは区別されます。</p>
+    <button type="button" class="back" id="facSave">共有DBに報告する</button>`);
+  const sh=document.getElementById('sheet'),kind=sh.querySelector('#facKind'),status=sh.querySelector('#facStatus'),save=sh.querySelector('#facSave');
+  const opts={power:[['available','利用可（許可確認済み）'],['partial','一部の席のみ利用可（許可確認済み）'],['observed','通電確認・許可未確認'],['prohibited','利用禁止'],['absent','設備なし'],['unknown','未確認']],wifi:[['available','あり'],['absent','なし'],['unknown','未確認']],usage:[['unknown','利用条件の補足']]};
+  const sync=()=>{status.innerHTML=opts[kind.value].map(([v,t])=>'<option value="'+v+'">'+t+'</option>').join('');};
+  kind.onchange=sync;sync();
+  save.onclick=async()=>{
+    const k=kind.value,st=status.value,detail=sh.querySelector('#facMemo').value.trim();
+    if(!detail||detail.length>500){toast('具体的な確認内容を500文字以内で入力してください');return;}
+    if(!opts[k]?.some(o=>o[0]===st))return;
+    const val=st==='available'||st==='partial'||st==='observed'?1:st==='absent'||st==='prohibited'?0:null;
+    save.disabled=true;
+    try{await DB.updateFacilities(sp,{[k+'_report']:{value:val,status:st,detail,checked_at:new Date().toISOString()}});closeModal();selectSpot(sp.id,false);toast('現地報告を共有DBに保存しました');}
+    catch(err){save.disabled=false;toast('保存できませんでした: '+(err.message||err));}
+  };
+}
 function heatHTML(sp){
   const g=heatData(sp),n=nowCell();
   const head=`<tr><th></th>${SLOT_LABEL.map(l=>`<th>${l}</th>`).join('')}</tr>`;
@@ -2050,6 +2093,8 @@ function detailHTML(sp){
     <div class="fac-quick">
       <div>現地で確認できた設備があれば、ワンタップで教えてください（匿名で更新できます）</div>
       ${quickFacRows}
+      <button type="button" class="back detail-share" id="editFacilities">設備・利用条件の詳細を報告／訂正</button>
+      ${facilityReportsHTML(sp)}
       <p class="hint">電源は利用許可まで確認して報告してください。同じ状態でも再確認日を更新できます。</p>
       ${['power','wifi'].map(k=>evidenceDetail(sp,k)).join('')}
     </div>
