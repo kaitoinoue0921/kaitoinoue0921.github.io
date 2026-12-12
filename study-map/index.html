@@ -5966,6 +5966,7 @@ const KEY='tsm.spots.v8', CKEY='tsm.supabase';
    合言葉は自分の好きな文字列に書き換えてよい。 */
 const ADMIN_PASS='oyama-mamoru', ADMINKEY='tsm.admin';
 let SPOTS=[];
+let snapshotDate='';
 
 function loadLocal(){
   try{ const j=localStorage.getItem(KEY); if(j){ const d=JSON.parse(j); if(Array.isArray(d)&&d.length) return d; } }catch(e){}
@@ -5990,6 +5991,13 @@ const cloudCfg=()=>{
 function withDeadline(p,ms,label){
   let timer;
   return Promise.race([Promise.resolve(p),new Promise((_,reject)=>{timer=setTimeout(()=>reject(new Error(label+'の応答がタイムアウトしました')),ms);})]).finally(()=>clearTimeout(timer));
+}
+async function loadPublicSnapshot(){
+  const response=await withDeadline(fetch('./public-snapshot.json',{cache:'no-cache',credentials:'omit'}),5000,'施設の予備データ');
+  if(!response.ok)throw Error('予備データ取得失敗');
+  const data=await withDeadline(response.json(),3000,'予備データ解析');
+  if(!Array.isArray(data.spots)||!data.spots.length||!data.spots.every(sp=>typeof sp.id==='string'&&typeof sp.name==='string'&&Array.isArray(sp.reviews)))throw Error('予備データが不正です');
+  snapshotDate=data.asOf||'日付不明';return data.spots;
 }
 function loadScript(src){
   return new Promise((res,rej)=>{
@@ -6064,6 +6072,7 @@ const DB={
     return spRows.map(r=>rowToSpot(r,by[r.id]||[]));
   },
   async addSpot(sp){
+    if(this.mode==='snapshot')throw Error('共有DB未接続のため閲覧専用です。再接続後に操作してください');
     if(this.mode==='local'){ SPOTS.push(sp); saveLocal(); return sp; }
     const ins=await this.sb.from('spots').insert(spotToRow(sp)).select().single();
     if(ins.error) throw ins.error;
@@ -6076,6 +6085,7 @@ const DB={
     sp.id=ins.data.id; SPOTS.push(sp); return sp;
   },
   async addReview(sp,rv){
+    if(this.mode==='snapshot')throw Error('共有DB未接続のため閲覧専用です。再接続後に操作してください');
     if(this.mode==='local'){ sp.reviews.push(rv); saveLocal(); return rv; }
     if(!this.weekdayAvailable&&rv.visit)rv.visit.weekday=null;
     const r=await this.sb.from('reviews').insert(reviewToRow(sp.id,rv)).select().single();
@@ -6087,6 +6097,7 @@ const DB={
      ようにしておく。patch は {power:1} のように「確認できた項目だけ」を渡す。
      後から報告した人の情報で上書きする単純な仕組み（多数決などはしない）。 */
   async updateFacilities(sp,patch){
+    if(this.mode==='snapshot')throw Error('共有DB未接続のため閲覧専用です。再接続後に操作してください');
     const merged={...(sp.facilities||{}),...patch};
     if(this.mode==='local'){ sp.facilities=merged; saveLocal(); return; }
     const up=await this.sb.from('spots').update({facilities:merged}).eq('id',sp.id);
@@ -6095,6 +6106,7 @@ const DB={
   },
   /* 管理者モードから、雑な・荒らしっぽい口コミ・報告を消すためのもの。 */
   async deleteReview(sp,rv){
+    if(this.mode==='snapshot')throw Error('共有DB未接続のため閲覧専用です。再接続後に操作してください');
     if(this.mode==='local'){ sp.reviews=sp.reviews.filter(r=>r.id!==rv.id); saveLocal(); return; }
     const del=await this.sb.from('reviews').delete().eq('id',rv.id);
     if(del.error) throw del.error;
@@ -6121,6 +6133,7 @@ const DB={
 function renderDbStat(){
   const el=document.getElementById('dbstat');
   if(DB.mode==='cloud'){ el.className='cloud'; el.textContent='☁ 共有DB'; el.title='共有データベースに接続中。書き込みは全員に反映されます'; }
+  else if(DB.mode==='snapshot'){el.className='';el.textContent='共有DB未接続・閲覧専用';el.title='予備データ '+snapshotDate+'。クリックして再接続（'+DB.err+'）';}
   else { el.className=''; el.textContent=DB.err?'共有DB接続失敗・端末内表示':'端末内に保存'; el.title='この端末のブラウザ内にのみ保存されます。クリックで共有DBの設定'+(DB.err?`（接続エラー: ${DB.err}）`:''); }
 }
 
@@ -6597,6 +6610,7 @@ function render(){
 
   if(state.purpose&&state.sort!=='wifi'&&!state.favoriteView){const note=document.createElement('p');note.className='hint';note.style.padding='0 10px';note.textContent=PURPOSE_LABEL[state.purpose]+'向けの参考ランキング。未評価・条件不明の施設は用途によって除外されます。';list.prepend(note);}
   if(state.sort==='wifi'&&!state.favoriteView){const note=document.createElement('p');note.className='hint';note.style.padding='0 10px';note.textContent=DB.mode==='cloud'?(wifiRankingError?'共有ランキングの取得に失敗しました。再読み込みしてください。':'共有測定・直近90日間の下り中央値。3件以上を優先し、3件未満は参考値。現地Wi-Fiとの接続は投稿者の申告です。'):'この端末の直近90日間の測定履歴によるランキング（施設ごと最大10件）';list.prepend(note);}
+  if(DB.mode==='snapshot'){const notice=document.createElement('p');notice.className='hint';notice.style.padding='0 10px';notice.textContent='共有DB未接続：'+snapshotDate+'時点の施設情報（閲覧専用）。再接続は右上のDB設定から。';list.prepend(notice);}
   list.querySelectorAll('.card').forEach(card=>{
     card.onclick=()=>selectSpot(card.dataset.id);
     card.onkeydown=e=>{
@@ -6744,7 +6758,7 @@ function selectSpot(id,focus=true,shareAction=null,fromPin=false){
   document.getElementById('speedButton').onclick=()=>measureSpeed(sp.id);
   showSpeedHistory(sp.id);
   syncCompare();
-  if(window.KComments){
+  if(window.KComments&&DB.mode!=='snapshot'){
     const wrap=document.createElement('div'); wrap.style.padding='0 16px 24px';
     wrap.innerHTML='<p class="hint" style="margin:8px 0 -18px">※ 5軸評価・混雑報告は上の「評価・口コミを書く」から。質問やちょっとした情報交換は下のコメント欄へどうぞ。</p>';
     const cm=document.createElement('div');
@@ -6830,7 +6844,7 @@ function detailHTML(sp){
   const ax=AXES.map(x=>`<div class="ax"><label>${x.label}</label>
       <span class="bar"><i style="width:${a[x.k]/5*100}%;background:${RCOL[rk]}"></i></span>
       <b>${a[x.k].toFixed(1)}</b></div>`).join('');
-  const admin=isAdmin();
+  const admin=isAdmin()&&DB.mode!=='snapshot';
   const delBtn=rid=>admin?`<button type="button" class="rev-del" data-rid="${rid}" title="この投稿を削除（管理者モード）">✕ 削除</button>`:'';
   const revs= sp.reviews.length ? sp.reviews.slice().reverse().map(rv=>{
     const v=rv.visit?`　訪問: ${exactWeekday(rv.visit.weekday)!==null?WEEKDAYS[rv.visit.weekday]+'曜':DAYS.find(d=>d.k===rv.visit.day)?.label||''} ${SLOT_LABEL[rv.visit.slot]||''}時 / ${LEVELS[rv.visit.level]?.t||''}`:'';
@@ -6868,9 +6882,10 @@ function detailHTML(sp){
 
   const footNote = DB.mode==='cloud'
     ? '※ 基本情報は各施設の公式情報等をもとに登録しています。投稿された口コミ・設備報告は共有データベースに保存されます。'
-    : '※ 共有DBに接続されていないため、現在このブラウザ内にのみ保存されます。';
+    : DB.mode==='snapshot'?'※ '+esc(snapshotDate)+'時点の共有施設データ（閲覧専用）。口コミ本文・投稿者名は省略。共有DB再接続後に投稿できます。':'※ 共有DBに接続されていないため、現在このブラウザ内にのみ保存されます。';
 
   return `
+  ${DB.mode==='snapshot'?'<p class="hint">共有DBに接続できないため予備データを表示中（'+esc(snapshotDate)+'）。口コミ・設備変更は再接続後に行ってください。</p>':''}
   <div class="dtitle">
     <div class="badge ${rk===UNRATED?'un':rk}" style="width:44px;height:44px;flex:0 0 44px;font-size:${rk===UNRATED?'11px':'20px'}">${rk===UNRATED?'未<br>評価':rk}</div>
     <div><h2>${esc(sp.name)}</h2>
@@ -7034,6 +7049,7 @@ function factsPatch(sel){
 
 /* ---------- 口コミ投稿 ---------- */
 function openReviewForm(sp){
+  if(DB.mode==='snapshot'){toast('現在は閲覧専用です。共有DBへ再接続してください');return;}
   const vals={}; AXES.forEach(x=>vals[x.k]=3);
   const n=nowCell()||{day:'wd',slot:2};
   const sel={day:n.day,slot:String(n.slot),level:'3'};
@@ -7071,6 +7087,7 @@ function openReviewForm(sp){
    星評価をつけるほどの情報がない（閉まっていた・貸室で自習不可だった等）
    ときのための、星なしの軽い投稿。スコア計算には入れない。 */
 function openFlagForm(sp){
+  if(DB.mode==='snapshot'){toast('現在は閲覧専用です。共有DBへ再接続してください');return;}
   const n=nowCell()||{day:'wd',slot:2};
   const sel={day:n.day,slot:String(n.slot),level:'3'};
   openModal(`<h2>${esc(sp.name)}</h2>
@@ -7198,6 +7215,7 @@ function openAddForm(lat,lng){
 }
 
 function setAdding(on){
+  if(on&&DB.mode==='snapshot'){toast('現在は閲覧専用です。共有DBへ再接続してください');return;}
   state.adding=on;
   const b=document.getElementById('addbtn');
   b.classList.toggle('arm',on);
@@ -7469,6 +7487,7 @@ document.getElementById('btnExport').onclick=()=>{
   a.download='study-spots.json'; a.click(); toast('JSONを書き出しました');
 };
 document.getElementById('btnImport').onclick=()=>{
+  if(DB.mode==='snapshot'){toast('閲覧専用データには読み込めません');return;}
   const i=document.createElement('input'); i.type='file'; i.accept='.json';
   i.onchange=()=>{ const f=i.files[0]; if(!f) return;
     const fr=new FileReader();
@@ -7481,6 +7500,7 @@ document.getElementById('btnImport').onclick=()=>{
   i.click();
 };
 document.getElementById('btnReset').onclick=()=>{
+  if(DB.mode==='snapshot'){toast('閲覧専用データはリセットできません');return;}
   if(DB.mode==='cloud'){ toast('共有DB接続中は使えません（消すならSupabase側で操作してください）'); return; }
   if(!confirm('この端末に登録したスポットと口コミをすべて消して、サンプルデータに戻します。よろしいですか？')) return;
   localStorage.removeItem(KEY); SPOTS=loadLocal(); state.pref='栃木県'; state.city='';
@@ -7521,11 +7541,13 @@ function openCloudForm(){
     <p class="hint">anonキーは公開前提の鍵なのでブラウザに置いて問題ありませんが、
     テーブルのRLS（行レベルセキュリティ）は必ず設定してください。schema.sqlに雛形が入っています。</p>
     <button class="btn" id="ssave">接続する</button>
+    <button class="btn ghost" id="sdefault">標準の共有DB設定で再接続</button>
     ${DB.mode==='cloud'?`<button class="btn ghost" id="sseed">初期データ ${SEED.length}件を共有DBに投入する</button>`:''}
     <button class="btn ghost" id="soff">接続を解除（端末内保存に戻す）</button>
     <button class="btn ghost" id="scancel">キャンセル</button>`);
   const sh=document.getElementById('sheet');
   sh.querySelector('#scancel').onclick=closeModal;
+  sh.querySelector('#sdefault').onclick=()=>{localStorage.removeItem(CKEY);location.reload();};
   sh.querySelector('#soff').onclick=()=>{ localStorage.setItem(CKEY,JSON.stringify({disabled:true})); location.reload(); };
   sh.querySelector('#ssave').onclick=()=>{
     const url=sh.querySelector('#su').value.trim().replace(/\/+$/,'');
@@ -7646,6 +7668,9 @@ async function fetchGooglePlace(sp){
     SPOTS=await withDeadline(DB.list(),10000,'共有データ');
     if(DB.mode==='cloud'&&!SPOTS.length)toast('共有DBは空です。接続先と施設データを確認してください');
   }catch(e){DB.mode='local';DB.err=e.message||String(e);SPOTS=loadLocal();}
+  if(DB.err&&DB.mode==='local'&&cloudCfg()?.url?.replace(/\/+$/,'')===CLOUD.url){
+    try{SPOTS=await loadPublicSnapshot();DB.mode='snapshot';}catch(e){DB.err+=' / '+(e.message||String(e));}
+  }
   renderDbStat();
   applyURLParams();
   fillRegion();
@@ -7657,7 +7682,7 @@ async function fetchGooglePlace(sp){
     if(state.initSpot){const target=SPOTS.find(x=>x.id===state.initSpot.id);state.initSpot=null;if(target)selectSpot(target.id,false);}
   }
   syncPageMeta();
-  if(DB.err)toast('共有DBに接続できませんでした。端末内データを表示しています。設定から再接続できます。');
+  if(DB.err)toast(DB.mode==='snapshot'?'共有DB接続失敗。施設の予備データを表示しています（閲覧専用）。':'共有DBに接続できませんでした。端末内データを表示しています。設定から再接続できます。');
   // ランキングの補助データは画面表示の前提にしない。
   if(DB.mode==='cloud')refreshWifiRankings().then(()=>render()).catch(()=>{});
 })().catch(e=>{
