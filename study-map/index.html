@@ -585,6 +585,13 @@ button{cursor:pointer}
     overflow-wrap:anywhere;border-radius:7px;overflow:visible
   }
 }
+
+.site-label-compact{display:none}
+@media(max-width:900px){
+  .site-label-wide{display:none}
+  .site-label-compact{display:inline}
+  #siteLinks button,#siteLinks #dbstat{min-height:44px}
+}
 </style>
 <script type="application/ld+json">
 {
@@ -625,11 +632,11 @@ button{cursor:pointer}
   <div id="topcount"></div>
   <button type="button" class="back" id="siteToggle" aria-label="サイトメニュー" aria-controls="siteLinks" aria-expanded="false">☰</button>
   <div id="siteLinks">
-  <button type="button" class="back" id="feeToggle" aria-pressed="true" aria-label="有料・購入必要・料金未確認の施設を含める">有料も含む</button>
-  <button id="topabout" title="このサイトを作った理由">💡 サイト紹介</button>
+  <button type="button" class="back" id="feeToggle" aria-pressed="true" aria-label="有料・購入必要・料金未確認の施設を含める"><span class="site-label-wide">有料も含む</span><span class="site-label-compact">有料含む</span></button>
+  <button id="topabout" title="このサイトを作った理由"><span class="site-label-wide">💡 サイト紹介</span><span class="site-label-compact">紹介</span></button>
   <button id="topthanks" title="口コミ・報告を書いてくれた人への感謝">🙏 協力者</button>
   <button id="topsupport" data-ksup-open="study-map" data-skin="dark"
-          title="応援・感想・気になる点を送る">♡ 応援・感想</button>
+          title="応援・感想・気になる点を送る"><span class="site-label-wide">♡ 応援・感想</span><span class="site-label-compact">応援</span></button>
   <button type="button" id="dbstat" title="データの保存先">…</button>
   </div>
 </div>
@@ -1451,7 +1458,10 @@ function feeLabel(sp){const k=feeClass(sp),label={free:'無料',paid:'有料・�
 function syncFeeFilter(){
   const b=document.getElementById('feeToggle'),include=!state.chips.free;
   b.setAttribute('aria-pressed',String(include));
-  b.textContent=include?'有料も含む':'無料のみ';
+  const wide=b.querySelector('.site-label-wide'),compact=b.querySelector('.site-label-compact');
+  if(wide)wide.textContent=include?'有料も含む':'無料のみ';
+  if(compact)compact.textContent=include?'有料含む':'無料のみ';
+  if(!wide&&!compact)b.textContent=include?'有料も含む':'無料のみ';
 }
 document.getElementById('feeToggle').onclick=()=>{
   state.chips.free=!state.chips.free;
