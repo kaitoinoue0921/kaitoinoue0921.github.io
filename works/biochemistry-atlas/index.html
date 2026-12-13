@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="物質の構造と代謝経路をつなげて学ぶ生化学アトラス"><title>Biochemistry Atlas R005</title><style>
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="物質の構造と代謝経路をつなげて学ぶ生化学アトラス"><title>Biochemistry Atlas R006</title><style>
 :root{color-scheme:dark;--bg:#0f172a;--ink:#f8fafc;--mut:#a0aec0;--card:#1e293b;--line:#334155;--acc:#38bdf8;--c:#7dd3fc;--n:#c4b5fd;--fat:#fcd34d;--g:#6ee7b7}*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,sans-serif}main{max-width:1160px;margin:auto;padding:12px}h1{font-size:clamp(22px,4vw,30px);margin:0}h2{font-size:17px;margin:0 0 8px}h3{font-size:14px;margin:0 0 6px}small,.mut{color:var(--mut);font-size:12px}button,a{font:inherit;color:inherit}button,.link{min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--card);padding:7px;cursor:pointer}button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--acc);outline-offset:2px}button[aria-pressed=true]{border-color:var(--acc);background:#0c2a42}a{color:var(--acc)}.tabs{display:flex;overflow:auto;gap:5px;position:sticky;top:0;background:var(--bg);padding:8px 0;z-index:3}.tabs button{white-space:nowrap;flex:1;font-size:13px}.panel{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px;margin:8px 0}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.module{display:flex;flex-direction:column;gap:4px;text-align:left;text-decoration:none;padding:10px;min-height:76px}.module strong{font-size:15px}.module small{font-size:11px}.map{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;text-align:center;max-width:850px;margin:auto}.map button{width:100%;background:#111d30}.map .wide{grid-column:1/-1}.map .mid{grid-column:2}.map .arr{color:var(--mut);font-size:18px;line-height:1.2;padding:3px}.map .co{border-color:#38bdf8}.map .nit{border-color:#c4b5fd}.map .lip{border-color:#fcd34d}.map .nuc{border-color:#6ee7b7}.lanes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:8px}.lane{border:1px solid var(--line);border-radius:9px;padding:8px;display:flex;flex-direction:column;align-items:stretch;background:#172338}.mol{display:block;width:100%;background:#0f172a;text-align:center;padding:7px}.chem{display:block;color:#dbeafe;font:600 clamp(12px,2vw,17px)/1.5 ui-monospace,monospace;overflow-wrap:anywhere}.mol b,.mol small{display:block}.arrow{font-size:20px;text-align:center;line-height:1.2;padding:4px;color:var(--mut)}.arrow small{display:block}.enzyme{display:none}.show-enzymes .enzyme{display:block}.detail{position:sticky;bottom:0;z-index:2;background:#13263b;border-left:3px solid var(--acc);padding:8px;border-radius:6px;min-height:48px;margin:8px 0}.titleline{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.titleline button{font-size:12px}.outlink{display:block;text-align:center;padding:12px;background:#0c2a42;border:1px solid #3475a2;border-radius:8px;text-decoration:none;font-weight:700}.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px}.note{border-top:1px solid var(--line);padding-top:7px;margin-top:8px;font-size:12px;color:var(--mut)}summary{cursor:pointer;padding:7px 0;color:var(--acc)}[hidden]{display:none!important}footer{padding:8px 0;font-size:11px;color:var(--mut)}@media(max-width:600px){main{padding:7px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.module{padding:7px}.module strong{font-size:13px}.map button{font-size:12px;padding:4px}.map .arr{font-size:15px}.lanes{grid-template-columns:1fr}.panel{padding:7px}.detail{font-size:12px}}
 
 .jak-module{display:grid;gap:12px}.jak-intro{padding:12px;border:1px solid #36516e;border-radius:10px;background:linear-gradient(120deg,#132b45,#1e293b)}.jak-intro h3{font-size:17px}.jak-intro p{margin:4px 0;color:#cbd5e1;font-size:13px}
@@ -19,7 +19,44 @@
 
 .topic-context-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:9px 0}.context-card{border:1px solid #3a526e;border-radius:8px;background:#142238;padding:9px;min-width:0}.context-label{display:inline-block;font-size:10px;color:#9cc9ec;border:1px solid #45617e;border-radius:5px;padding:2px 6px;margin-bottom:5px}.context-card b{display:block;font-size:12px;line-height:1.4}.context-card p{font-size:11px;line-height:1.5;color:#cbd5e1;margin:5px 0 0}
 @media(max-width:850px){.topic-context-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.topic-context-grid{grid-template-columns:1fr}.context-card{padding:8px}}
-</style></head><body><main><header class="atlas-header"><div><h1>Biochemistry Atlas</h1><small>生化学の全体像 → 分子 → 反応・シグナル伝達 / R005・教育用</small></div><div class="atlas-search" role="search"><label for="atlas-search">アトラス全体を検索</label><div class="search-control"><input id="atlas-search" type="search" autocomplete="off" placeholder="物質・酵素・疾患・薬剤を検索（例：ピルビン酸、PFK-1、OTC欠損）" aria-controls="search-results" aria-autocomplete="list"><button type="button" id="clear-search" aria-label="検索を消去">消去</button></div><div id="search-results" class="search-results" role="listbox" aria-label="検索結果" hidden></div><small class="search-help">「/」で検索欄へ移動、Enterで先頭候補を開く</small></div></header><nav class="tabs" aria-label="学習分野" id="tabs"></nav>
+
+.gla-module{display:grid;gap:10px}
+.gla-intro{padding:12px;border:1px solid #36516e;border-radius:10px;background:#132b45}
+.gla-intro h3{font-size:16px;margin:0 0 5px}
+.gla-intro p{font-size:12px;color:#d5e2ef;margin:0;line-height:1.55}
+.gla-section{border:1px solid var(--line);border-radius:10px;padding:10px;background:#172338}
+.gla-section h3{font-size:14px;margin:0 0 8px}
+.gla-section-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.gla-section-head small{font-size:10px}
+.gla-reaction-grid{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1.2fr) auto minmax(0,1fr);align-items:stretch;gap:7px}
+.gla-card{border:1px solid #405674;border-radius:8px;background:#101c2e;padding:9px;min-width:0}
+.gla-card .gla-label{display:inline-block;font-size:10px;color:#9cc9ec;border:1px solid #45617e;border-radius:5px;padding:2px 6px;margin-bottom:5px}
+.gla-card b{display:block;font-size:14px;margin-bottom:4px}
+.gla-card p{font-size:11px;color:#cbd5e1;line-height:1.45;margin:5px 0 0}
+.gla-chem{display:block;color:#e2e8f0;font:600 12px/1.45 ui-monospace,monospace;overflow-wrap:anywhere}
+.gla-arrow{align-self:center;color:#7dd3fc;font-size:19px;font-weight:800}
+.gla-cycle-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.gla-cycle-card{border:1px solid #405674;border-radius:8px;background:#101c2e;padding:9px}
+.gla-cycle-card b{display:block;font-size:13px;color:#bfdbfe}
+.gla-cycle-card p{font-size:11px;color:#cbd5e1;line-height:1.45;margin:5px 0 0}
+.gla-cycle-card small{display:block;font-size:10px;color:#fcd34d;margin-top:5px}
+.gla-function-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.gla-function{border:1px solid #405674;border-radius:8px;background:#101c2e;padding:9px}
+.gla-function b{display:block;font-size:12px;margin-bottom:4px}
+.gla-function p{font-size:11px;color:#cbd5e1;line-height:1.45;margin:0}
+.gla-flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.gla-flow .gla-card{position:relative}
+.gla-flow .gla-card b{font-size:12px}
+.gla-flow .gla-card p{font-size:11px}
+.gla-table{overflow-x:auto}
+.gla-table table{width:100%;border-collapse:collapse;font-size:11px;line-height:1.5}
+.gla-table th,.gla-table td{border:1px solid #405674;padding:7px;text-align:left;vertical-align:top}
+.gla-table th{background:#20364e;color:#dbeafe}
+.gla-note{border-left:3px solid #d6a34a;background:#332b1b;padding:8px 10px;border-radius:5px;color:#fef3c7;font-size:11px;line-height:1.5;margin-top:8px}
+.gla-sources{font-size:11px;color:var(--mut);display:flex;gap:8px;flex-wrap:wrap}
+.gla-sources a{font-size:11px}
+@media(max-width:700px){.gla-reaction-grid{grid-template-columns:1fr}.gla-arrow{justify-self:center;transform:rotate(90deg);line-height:1}.gla-cycle-grid,.gla-function-grid,.gla-flow{grid-template-columns:1fr}.gla-section{padding:8px}.gla-card{padding:8px}}
+</style></head><body><main><header class="atlas-header"><div><h1>Biochemistry Atlas</h1><small>生化学の全体像 → 分子 → 反応・シグナル伝達 / R006・教育用</small></div><div class="atlas-search" role="search"><label for="atlas-search">アトラス全体を検索</label><div class="search-control"><input id="atlas-search" type="search" autocomplete="off" placeholder="物質・酵素・疾患・薬剤を検索（例：ピルビン酸、PFK-1、OTC欠損）" aria-controls="search-results" aria-autocomplete="list"><button type="button" id="clear-search" aria-label="検索を消去">消去</button></div><div id="search-results" class="search-results" role="listbox" aria-label="検索結果" hidden></div><small class="search-help">「/」で検索欄へ移動、Enterで先頭候補を開く</small></div></header><nav class="tabs" aria-label="学習分野" id="tabs"></nav>
 <section id="overview"><div class="panel"><h2>代謝の全体地図</h2><div class="legend"><span style="color:var(--c)">糖・エネルギー</span><span style="color:var(--fat)">脂質</span><span style="color:var(--n)">アミノ酸・窒素</span><span style="color:var(--g)">核酸</span></div>
 <div class="metabolic-map" aria-label="主要代謝経路のつながり">
 <section class="map-track map-central"><div class="map-track-head"><b>糖・エネルギー代謝</b><small>グルコースの炭素骨格がATP産生へ進む</small></div><div class="map-horizontal"><button class="map-node co" data-go="sugar">グルコース<small>6炭素</small></button><span class="map-arrow">解糖系 →</span><button class="map-node co" data-m="pyr">ピルビン酸<small>3炭素</small></button><span class="map-arrow">PDH →</span><button class="map-node co" data-m="acetyl">アセチルCoA<small>2炭素</small></button><span class="map-arrow">→</span><button class="map-node co" data-go="energy">クエン酸回路<small>TCA回路</small></button></div><div class="map-foot">NADH・FADH₂などの還元型補酵素 → 電子伝達系 → 酸化的リン酸化 → ATP</div></section>
@@ -83,7 +120,8 @@ lipid:{title:'脂質代謝',desc:'β酸化・脂肪酸合成・ケトン体',sub
 amino:{title:'アミノ酸代謝',desc:'アミノ基転移・炭素骨格',sub:'アミノ基を集め、残った炭素骨格を利用する。',lanes:[['共通骨格とアラニン',['aa','ala','pyr'],['側鎖RがCH₃ならアラニン（分類）','ALT：αKGとグルタミン酸が対になる']],['グルタミン酸と窒素',['gln','glu','akg'],['グルタミナーゼ：NH₃放出','グルタミン酸脱水素酵素：NH₃放出（可逆）']],['アスパラギン酸とTCA',['asp','oaa'],['AST：αKGとグルタミン酸が対になる']]],note:'ALT/ASTはピリドキサールリン酸（ビタミンB6）依存。ロイシン・リシンは純ケト原性。',clinical:'高アンモニア血症では窒素処理とグルタミン代謝が重要。'},
 urea:{title:'尿素回路',desc:'窒素を尿素として排泄',sub:'肝臓。ミトコンドリアで開始し、細胞質で完結。',lanes:[['ミトコンドリア',['nh3','cp','citr'],['CPS-I：HCO₃⁻＋2ATP、NAGで活性化','OTC：＋オルニチン']],['細胞質',['citr','argsucc','arg','urea'],['ASS1：＋アスパラギン酸、ATP→AMP','ASL：フマル酸放出','アルギナーゼ：尿素＋オルニチン']],['回路の再生',['arg','orn','citr'],['アルギナーゼ：尿素放出','OTC：カルバモイルリン酸と結合']]],note:'尿素の窒素2個はアンモニアとアスパラギン酸、炭素は炭酸水素イオン由来。',clinical:'OTC欠損：高アンモニア血症＋尿中オロト酸増加。UMPS欠損による遺伝性オロト酸尿症との鑑別。'},
 nucleotide:{title:'ヌクレオチド代謝',desc:'プリン・ピリミジンの構造',sub:'プリンは糖の上に環を作り、ピリミジンは環を先に作る。',lanes:[['プリン',['r5p','prpp','imp'],['PRPP synthetase','多段階の環形成']],['ピリミジン',['oro','ump'],['＋PRPP、OMPを経由']]],note:'詳細版で塩基・糖・リン酸の化学構造式、尿酸分解、DNA合成と薬剤を学ぶ。',clinical:'HGPRT欠損、ADA欠損、UMPS欠損、アロプリノール、5-FUなどは詳細版へ。',deep:'../nucleotide-metabolism/'},
-jak:{title:'JAKファミリー・サイトカインシグナル',desc:'JAK1・JAK2・JAK3・TYK2とSTATの連携',sub:'サイトカイン受容体の組み合わせが、どのJAKを使い、どのSTATを活性化するかを決める。',lanes:[],customHtml:true,note:'JAKは受容体に結合する非受容体型チロシンキナーゼ。受容体ごとに使うJAKの組み合わせが異なり、同じJAKでも複数のサイトカインシグナルを共有する。',clinical:'JAK2 V617F：骨髄増殖性腫瘍（PV・ET・PMF）。JAK3機能喪失：T−B＋NK−型SCID。TYK2機能喪失：サイトカイン応答の障害による感染感受性。'}};
+jak:{title:'JAKファミリー・サイトカインシグナル',desc:'JAK1・JAK2・JAK3・TYK2とSTATの連携',sub:'サイトカイン受容体の組み合わせが、どのJAKを使い、どのSTATを活性化するかを決める。',lanes:[],customHtml:true,note:'JAKは受容体に結合する非受容体型チロシンキナーゼ。受容体ごとに使うJAKの組み合わせが異なり、同じJAKでも複数のサイトカインシグナルを共有する。',clinical:'JAK2 V617F：骨髄増殖性腫瘍（PV・ET・PMF）。JAK3機能喪失：T−B＋NK−型SCID。TYK2機能喪失：サイトカイン応答の障害による感染感受性。'},
+protein:{title:'タンパク質修飾：γ-カルボキシル化',desc:'ビタミンK依存性タンパク質・PIVKA-II',sub:'翻訳後修飾：グルタミン酸（Glu）残基のγ位にCO₂を付加し、Glaへ変換する。',lanes:[],customHtml:true,customType:'carboxylation',customLabel:'反応機序図解',note:'GGCXによるGlu→Gla変換は小胞体で起こる。還元型ビタミンKを使って生じるGlaクラスターがCa²⁺を結合し、ビタミンK依存性タンパク質の機能を支える。',clinical:'PIVKA-II（DCP）は低カルボキシル化プロトロンビン。ビタミンK欠乏・ワルファリンで上昇し、HCCでも腫瘍内のビタミンK代謝やGGCX異常などにより上昇しうる。'}};
 
 const MODULE_CONTEXT={
  sugar:[
@@ -121,7 +159,12 @@ const MODULE_CONTEXT={
   ['シグナル調節','SOCS・PTP・PIAS','SOCSはJAK/受容体を抑制し、PTPは脱リン酸化、PIASはSTATの転写活性を抑える。'],
   ['臨床での判断軸','受容体→JAK→STAT→細胞応答','JAK2 V617Fは骨髄増殖性腫瘍、JAK3機能喪失はSCIDと関連する。JAK阻害薬の選択性は絶対ではない。']
  ]
-};
+,
+protein:[
+  ['反応部位','小胞体（ER）','分泌されるビタミンK依存性タンパク質のGlaドメインが、ER内で成熟する際に修飾される。'],
+  ['酵素・補因子','GGCX・CO₂・O₂・Vit K-H₂','GGCXがGlu残基のγ位にカルボキシ基を付加してGlaを作る。ビタミンK-H₂は反応中にエポキシドへ酸化される。'],
+  ['臨床との接続','PIVKA-II（DCP）','カルボキシル化不全のプロトロンビン。Ca²⁺結合・リン脂質膜への局在が低下し、凝固活性が低い。']
+ ]};
 const $=id=>document.getElementById(id), keys=Object.keys(D);
 
 const RELATED_MODULES={
@@ -131,6 +174,8 @@ const RELATED_MODULES={
  amino:[['urea','アミノ基の窒素を尿素として排泄'],['energy','炭素骨格がTCA回路などへ流入'],['sugar','糖原性・ケト原性アミノ酸を比較']],
  urea:[['amino','アミノ基転移・脱アミノ化から接続']],
  nucleotide:[['sugar','ペントースリン酸経路からリボースを供給']]
+,
+ protein:[['amino','グルタミン酸（Glu）残基からGlaへの翻訳後修飾']]
 };
 function renderRelatedModules(id){
  const links=RELATED_MODULES[id]||[];
@@ -142,13 +187,15 @@ const CATEGORY_GROUPS=[
  {id:'nitrogen',title:'アミノ酸・窒素',desc:'アミノ基転移・尿素回路',keys:['amino','urea']},
  {id:'nucleotide',title:'核酸代謝',desc:'プリン・ピリミジン',keys:['nucleotide']},
  {id:'signal',title:'シグナル伝達',desc:'サイトカイン・JAK/STAT',keys:['jak']}
+,
+ {id:'protein-modification',title:'タンパク質修飾',desc:'翻訳後修飾・ビタミンK依存性反応',keys:['protein']}
 ];
 function renderCategoryFilters(){
  $('category-filter').innerHTML=[['all','すべて'],...CATEGORY_GROUPS.map(g=>[g.id,g.title])].map(([id,label])=>'<button type="button" data-category-filter="'+id+'" aria-pressed="'+String(id==='all')+'">'+label+'</button>').join('');
 }
 function renderModules(active='all'){
  const groups=CATEGORY_GROUPS.filter(g=>active==='all'||g.id===active);
- $('modules').innerHTML=groups.map(g=>'<section class="module-group"><div class="module-group-head"><h3>'+g.title+'</h3><small>'+g.desc+'</small></div><div class="module-cards">'+g.keys.map(k=>'<button type="button" class="module" data-go="'+k+'"><strong>'+D[k].title+'</strong><small>'+D[k].desc+'</small><small>'+(D[k].customHtml?'図解・シグナル伝達':D[k].deep?'構造式詳細版あり':'骨格版')+'</small></button>').join('')+'</div></section>').join('');
+ $('modules').innerHTML=groups.map(g=>'<section class="module-group"><div class="module-group-head"><h3>'+g.title+'</h3><small>'+g.desc+'</small></div><div class="module-cards">'+g.keys.map(k=>'<button type="button" class="module" data-go="'+k+'"><strong>'+D[k].title+'</strong><small>'+D[k].desc+'</small><small>'+(D[k].customHtml?(D[k].customLabel||'図解・シグナル伝達'):D[k].deep?'構造式詳細版あり':'骨格版')+'</small></button>').join('')+'</div></section>').join('');
 }
 
 function validate(){for(const [id,t] of Object.entries(D)){if(t.customHtml){if(t.lanes.length)throw Error(id+': custom module must not have lanes');continue}if(!t.lanes.length)throw Error(id);for(const [name,ids,enz] of t.lanes){if(!name||enz.length!==ids.length-1||ids.some(k=>!M[k]))throw Error(id+': invalid lane')}}return {modules:keys.length,molecules:Object.keys(M).length,lanes:keys.reduce((n,k)=>n+D[k].lanes.length,0)}}
@@ -174,6 +221,38 @@ function jakContent(){
  return '<div class="jak-module"><div class="jak-intro"><h3>サイトカイン受容体ごとに、使うJAKの組み合わせが決まる</h3><p>サイトカイン受容体自体にはキナーゼ活性がないため、受容体に結合したJAKが細胞内リン酸化を担う。どのJAK・STATが使われるかで、免疫・炎症・造血などの応答が変わる。</p></div><div class="jak-section"><div class="titleline"><h3>① サイトカイン受容体とJAKの対応</h3><small>JAKで絞り込み可能</small></div><div class="jak-filter"><button type="button" data-jak-filter="all" aria-pressed="true">すべて</button>'+['JAK1','JAK2','JAK3','TYK2'].map(k=>'<button type="button" data-jak-filter="'+k+'" aria-pressed="false">'+k+'</button>').join('')+'</div><div class="jak-group-grid">'+groups+'</div><p class="note">受容体図は二量体・複合体を簡略化した模式図。JAKの関与は代表的な組み合わせであり、受容体サブユニット、細胞種、刺激条件によって複数のJAKが関与する。IL-2やIL-5などは一律の単純な二量体として扱わない。</p></div><div class="jak-section"><h3>② JAKファミリー4種類の役割</h3><div class="jak-role-grid">'+roles+'</div></div><div class="jak-section"><h3>③ JAK/STATシグナル伝達の順序</h3><div class="jak-flow"><div class="jak-step"><b>STEP 1</b><strong>サイトカイン結合</strong><p>リガンドが受容体に結合し、受容体サブユニットの会合・配置変化を起こす。</p></div><div class="jak-step"><b>STEP 2</b><strong>JAK活性化</strong><p>近接したJAK同士がリン酸化し、受容体細胞内領域もリン酸化する。</p></div><div class="jak-step"><b>STEP 3</b><strong>STATの結合</strong><p>STATがSH2ドメインを介して受容体のリン酸化チロシンに結合する。</p></div><div class="jak-step"><b>STEP 4</b><strong>STATリン酸化</strong><p>JAKがSTATをリン酸化し、STATが受容体から離れる。</p></div><div class="jak-step"><b>STEP 5</b><strong>二量体形成・核移行</strong><p>リン酸化STATが二量体を形成し、核内へ移行する。</p></div><div class="jak-step"><b>STEP 6</b><strong>遺伝子発現</strong><p>STAT二量体がDNA上の応答配列に結合し、標的遺伝子の転写を調節する。</p></div></div><details><summary>シグナルを止める仕組み（負のフィードバック）</summary><p class="mut">SOCS/CISはJAKや受容体への結合を抑制し、PTPはリン酸基を除去する。PIASはSTATの転写活性を抑える。これによりサイトカイン刺激が過剰・遷延しないよう調節する。</p></details></div><div class="jak-section"><h3>④ 疾患との接続</h3><div class="jak-clinical-grid"><div class="jak-clinical"><b>JAK2 V617F：骨髄増殖性腫瘍</b><p>JH2偽キナーゼ領域のV617F変異で自己抑制が弱まり、JAK2が恒常的に活性化。真性多血症（PV）、本態性血小板血症（ET）、原発性骨髄線維症（PMF）などで重要。CALR・MPL変異など他のドライバーもある。</p></div><div class="jak-clinical"><b>JAK3機能喪失：SCID</b><p>共通γ鎖サイトカインのシグナルが障害される。典型的にはT−B＋NK−型の重症複合免疫不全症につながる。B細胞は存在しても、IL-4などのヘルプシグナル障害により抗体応答が不十分になりうる。</p></div><div class="jak-clinical"><b>TYK2機能喪失：感染感受性</b><p>IL-12/23やI型IFNなどのシグナルが弱まり、ウイルス・細胞内寄生菌などへの防御に影響する。</p></div></div></div><div class="jak-section"><h3>⑤ JAK阻害薬：標的と薬理</h3><div class="jak-drug-grid">'+drugs+'</div><div class="jak-warning">選択性は絶対的ではなく、測定系・用量・細胞環境で変わる。JAK阻害薬では感染症（帯状疱疹など）、血球減少、脂質変化、血栓・心血管イベント等について薬剤ごとの添付文書と患者背景に応じた評価が必要。</div></div><div class="jak-section"><h3>⑥ 国試で押さえる対応関係</h3><div class="grid"><div class="jak-role"><b class="j2">JAK2</b><p>EPO・TPO・GH／JAK2 V617F → MPN</p></div><div class="jak-role"><b class="j3">JAK3</b><p>共通γ鎖（γc）／機能喪失 → SCID</p></div><div class="jak-role"><b class="tyk">TYK2</b><p>IL-12/23・I型IFN／TYK2阻害薬</p></div></div><p class="note">まず「サイトカイン → 受容体サブユニット → JAKの組み合わせ → STAT → 細胞応答」の順に考える。薬剤名から標的JAKを逆引きできるようにする。</p></div><div class="jak-sources">参考文献：<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7102286/" target="_blank" rel="noopener noreferrer">JAK–STAT signaling review</a><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10850682/" target="_blank" rel="noopener noreferrer">JAK inhibitor selectivity review</a><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3772115/" target="_blank" rel="noopener noreferrer">JAK2 V617F and MPN</a></div></div>';
 }
 
+
+function carboxylationContent(){
+ return [
+  '<div class="gla-module">',
+  '<section class="gla-intro"><h3>Glu → Gla：ビタミンK依存性の翻訳後修飾</h3><p>γ-カルボキシル化は、タンパク質合成後に特定のグルタミン酸（Glu）残基へCO₂を付加する反応。凝固因子がCa²⁺を介してリン脂質膜に結合するための準備になる。</p></section>',
+  '<section class="gla-section"><div class="gla-section-head"><h3>① 反応の本体</h3><small>場所：小胞体（ER）</small></div><div class="gla-reaction-grid">',
+  '<article class="gla-card"><span class="gla-label">基質</span><b>Glu残基</b><span class="gla-chem">–CH₂–CH₂–COO⁻</span><p>側鎖のγ炭素にHが結合している。</p></article><div class="gla-arrow">→</div>',
+  '<article class="gla-card"><span class="gla-label">酵素・補因子</span><b>GGCX</b><span class="gla-chem">CO₂ ＋ O₂ ＋ Vit K-H₂</span><p>γ-glutamyl carboxylaseが還元型ビタミンKの酸化と共役して反応を進める。</p></article><div class="gla-arrow">→</div>',
+  '<article class="gla-card"><span class="gla-label">生成物</span><b>Gla残基</b><span class="gla-chem">–CH₂–CH(COO⁻)–COO⁻</span><p>γ位にカルボキシ基が1つ増え、Ca²⁺を結合できる。</p></article>',
+  '</div><p class="note">Glu＝glutamate、Gla＝γ-carboxyglutamate。これはタンパク質の翻訳後修飾であり、遊離アミノ酸を作る反応ではない。</p></section>',
+  '<section class="gla-section"><h3>② ビタミンKサイクル</h3><div class="gla-cycle-grid">',
+  '<article class="gla-cycle-card"><b>Vit K-H₂（還元型）</b><p>GGCX反応に必要な活性型。Gluのγ-カルボキシル化に使われる。</p><small>GGCX反応中に酸化</small></article>',
+  '<article class="gla-cycle-card"><b>Vit K epoxide</b><p>カルボキシル化反応と同時に生じる酸化型ビタミンK。</p><small>VKORC1が再還元</small></article>',
+  '<article class="gla-cycle-card"><b>Vit K quinone → Vit K-H₂</b><p>VKORC1などの還元系でキノン型を経てKH₂が再生され、次の反応に再利用される。</p><small>Warfarin：VKORC1阻害</small></article>',
+  '</div><div class="gla-note">ワルファリンはGGCXを直接阻害するのではなく、VKORC1を阻害して還元型ビタミンKの再生を妨げる。その結果、γ-カルボキシル化が低下する。</div></section>',
+  '<section class="gla-section"><h3>③ Gla残基が凝固に必要な理由</h3><div class="gla-function-grid">',
+  '<article class="gla-function"><b>Glaクラスター</b><p>複数のGla残基が集まり、Ca²⁺を結合する領域を作る。</p></article>',
+  '<article class="gla-function"><b>Ca²⁺結合</b><p>Ca²⁺依存性の構造変化により、リン脂質膜と相互作用できる。</p></article>',
+  '<article class="gla-function"><b>膜上に局在</b><p>活性化血小板などの表面に凝固因子が集まり、凝固反応が効率よく進む。</p></article>',
+  '</div></section>',
+  '<section class="gla-section"><h3>④ PIVKA-II（DCP）が増える機序</h3><div class="gla-flow">',
+  '<article class="gla-card"><b>ビタミンK欠乏</b><p>GGCXが使うKH₂が不足する。</p></article>',
+  '<article class="gla-card"><b>ワルファリン</b><p>VKORC1阻害でKH₂の再生が低下する。</p></article>',
+  '<article class="gla-card"><b>γ-カルボキシル化不全</b><p>プロトロンビン前駆体のGlu→Gla変換が不十分になる。</p></article>',
+  '<article class="gla-card"><b>PIVKA-II</b><p>低カルボキシル化プロトロンビン。Ca²⁺結合・膜結合・凝固活性が低い。</p></article>',
+  '</div><div class="gla-note">HCCでもPIVKA-IIが上昇しうる。腫瘍内ビタミンK含量の低下やGGCX発現・活性の変化などが関与するが、腫瘍ごとに機序は一様ではない。HCC患者の全身性ビタミンK欠乏を意味するわけではない。</div></section>',
+  '<section class="gla-section"><h3>⑤ ビタミンK依存性タンパク質</h3><div class="gla-table"><table><thead><tr><th>凝固促進</th><th>凝固抑制</th></tr></thead><tbody><tr><td>第II・VII・IX・X因子</td><td>プロテインC・S</td></tr></tbody></table></div><p class="note">国試では「II・VII・IX・X＋プロテインC・S」をセットで覚える。PIVKA-IIは特にプロトロンビン（第II因子）の低カルボキシル化体。</p></section>',
+  '<div class="gla-sources">参考文献：<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9146348/" target="_blank" rel="noopener noreferrer">Vitamin K-dependent protein activation（2022）</a><a href="https://pubmed.ncbi.nlm.nih.gov/7520347/" target="_blank" rel="noopener noreferrer">HCC内のγ-カルボキシル化異常（1994）</a><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11079398/" target="_blank" rel="noopener noreferrer">PIVKA-II generation mechanism review（2024）</a></div>',
+  '</div>'
+ ].join('');
+}
+
 const MOLECULE_SYNONYMS={
  glc:'glucose ブドウ糖',g6p:'G6P glucose-6-phosphate',f6p:'F6P fructose-6-phosphate',fbp:'F1,6BP fructose-1,6-bisphosphate',gap:'GAP glyceraldehyde-3-phosphate',pyr:'pyruvate pyruvic acid',lac:'lactate 乳酸',r5p:'ribose-5-phosphate',prpp:'phosphoribosyl pyrophosphate',acetyl:'acetyl-CoA',oaa:'oxaloacetate',cit:'citrate',iso:'isocitrate',akg:'alpha-ketoglutarate 2-oxoglutarate',sucoa:'succinyl-CoA',succ:'succinate',fum:'fumarate',mal:'malate',pal:'palmitate palmitic acid',acyl:'fatty acyl-CoA',malcoa:'malonyl-CoA',acac:'acetoacetate',bhb:'beta-hydroxybutyrate',ala:'alanine',glu:'glutamate glutamic acid',gln:'glutamine',asp:'aspartate aspartic acid',nh3:'ammonia ammonium',cp:'carbamoyl phosphate',orn:'ornithine',citr:'citrulline',argsucc:'argininosuccinate',arg:'arginine',urea:'尿素 urea',imp:'inosine monophosphate',oro:'orotic acid オロチン酸',ump:'uridine monophosphate'
 };
@@ -191,7 +270,10 @@ const SEARCH_EXTRAS=[
  {type:'疾患',kind:'clinical',title:'JAK2 V617F',desc:'JAK2の恒常的活性化。骨髄増殖性腫瘍（PV・ET・PMF）で重要。',module:'jak',terms:'真性多血症 PV 本態性血小板血症 ET 骨髄線維症 PMF'},
  {type:'疾患',kind:'clinical',title:'JAK3機能喪失・SCID',desc:'共通γ鎖サイトカインシグナル障害。典型例はT−B＋NK−型。',module:'jak',terms:'重症複合免疫不全症 severe combined immunodeficiency'},
  {type:'疾患',kind:'clinical',title:'TYK2機能喪失',desc:'サイトカイン応答の障害による感染感受性。',module:'jak',terms:'TYK2 deficiency 感染症'}
-];
+,
+ {type:'反応機序',kind:'module',title:'γ-カルボキシル化',desc:'GluをGlaへ変えるビタミンK依存性翻訳後修飾',module:'protein',terms:'gamma carboxylation gamma glutamyl carboxylase GGCX vitamin K'},
+ {type:'腫瘍マーカー',kind:'module',title:'PIVKA-II（DCP）',desc:'不完全γ-カルボキシル化プロトロンビン',module:'protein',terms:'PIVKA-II PIVKA II des-gamma-carboxy prothrombin DCP warfarin vitamin K deficiency HCC'},
+ {type:'酵素',kind:'module',title:'GGCX・VKORC1',desc:'γ-カルボキシル化酵素とビタミンK再生',module:'protein',terms:'GGCX VKORC1 gamma glutamyl carboxylase vitamin K epoxide reductase warfarin'}];
 let searchResultsCache=[];
 function buildSearchIndex(){
  const items=[];
@@ -264,7 +346,7 @@ function card(k){let m=M[k];return '<button type="button" class="mol" data-m="'+
 function button(k){return '<button type="button" data-go="'+k+'" aria-pressed="false">'+(k==='overview'?'全体地図':D[k].title)+'</button>'}
 $('tabs').innerHTML=['overview',...keys].map(button).join('');
 renderCategoryFilters();renderModules('all');
-function show(k){if(k!=='overview'&&!D[k])k='overview';$('overview').hidden=k!=='overview';$('topic').hidden=k==='overview';$('detail').textContent='分子名を押すと、物質の正体を確認できます。';document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.go===k)));if(k==='overview')return;let t=D[k];$('topic-title').textContent=t.title;$('topic-sub').textContent=t.sub;$('topic-context').innerHTML=(MODULE_CONTEXT[k]||[]).map(c=>'<article class="context-card"><span class="context-label">'+escapeSearchHTML(c[0])+'</span><b>'+escapeSearchHTML(c[1])+'</b><p>'+escapeSearchHTML(c[2])+'</p></article>').join('');$('topic-note').textContent=t.note;$('clinical').textContent=t.clinical;$('toggle').hidden=!!t.customHtml;$('toggle').setAttribute('aria-pressed','false');$('toggle').textContent='酵素を表示';$('topic').classList.remove('show-enzymes');$('lanes').innerHTML=t.customHtml?jakContent():t.lanes.map(([name,ids,enz])=>'<div class="lane"><h3>'+name+'</h3>'+ids.map((id,i)=>(i?'<div class="arrow">↓<small class="enzyme">'+enz[i-1]+'</small></div>':'')+card(id)).join('')+'</div>').join('');$('deep').innerHTML=t.deep?'<p><a class="outlink" href="'+t.deep+'">分子構造・代謝経路の詳細版を開く →</a></p>':'';renderRelatedModules(k)}
+function show(k){if(k!=='overview'&&!D[k])k='overview';$('overview').hidden=k!=='overview';$('topic').hidden=k==='overview';$('detail').textContent='分子名を押すと、物質の正体を確認できます。';document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.go===k)));if(k==='overview')return;let t=D[k];$('topic-title').textContent=t.title;$('topic-sub').textContent=t.sub;$('topic-context').innerHTML=(MODULE_CONTEXT[k]||[]).map(c=>'<article class="context-card"><span class="context-label">'+escapeSearchHTML(c[0])+'</span><b>'+escapeSearchHTML(c[1])+'</b><p>'+escapeSearchHTML(c[2])+'</p></article>').join('');$('topic-note').textContent=t.note;$('clinical').textContent=t.clinical;$('toggle').hidden=!!t.customHtml;$('toggle').setAttribute('aria-pressed','false');$('toggle').textContent='酵素を表示';$('topic').classList.remove('show-enzymes');$('lanes').innerHTML=t.customType==='carboxylation'?carboxylationContent():t.customHtml?jakContent():t.lanes.map(([name,ids,enz])=>'<div class="lane"><h3>'+name+'</h3>'+ids.map((id,i)=>(i?'<div class="arrow">↓<small class="enzyme">'+enz[i-1]+'</small></div>':'')+card(id)).join('')+'</div>').join('');$('deep').innerHTML=t.deep?'<p><a class="outlink" href="'+t.deep+'">分子構造・代謝経路の詳細版を開く →</a></p>':'';renderRelatedModules(k)}
 document.addEventListener('click',e=>{let b=e.target.closest('button');if(!b)return;if(b.dataset.searchIndex!==undefined){openSearchResult(searchResultsCache[Number(b.dataset.searchIndex)]);return;}if(b.dataset.go){location.hash=b.dataset.go;show(b.dataset.go)}if(b.dataset.m&&M[b.dataset.m]){let m=M[b.dataset.m];$('detail').textContent=m[0]+' ｜ '+m[1]+' ｜ '+m[3]}if(b.dataset.jakFilter){document.querySelectorAll('#lanes [data-jak-filter]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));document.querySelectorAll('#lanes .jak-card').forEach(c=>c.hidden=b.dataset.jakFilter!=='all'&&!c.dataset.jaks.split(',').includes(b.dataset.jakFilter))}if(b.id==='toggle'){let on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',String(on));b.textContent=on?'酵素を隠す':'酵素を表示';$('topic').classList.toggle('show-enzymes',on)}});
 
 $('category-filter').addEventListener('click',e=>{const b=e.target.closest('[data-category-filter]');if(!b)return;const active=b.dataset.categoryFilter;document.querySelectorAll('#category-filter button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));renderModules(active)});
