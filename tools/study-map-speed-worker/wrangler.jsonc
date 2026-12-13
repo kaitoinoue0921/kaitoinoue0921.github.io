@@ -1,0 +1,27 @@
+{
+  "name": "study-map-speed",
+  "main": "index.mjs",
+  "compatibility_date": "2026-12-13",
+  "workers_dev": true,
+  "observability": {
+    "enabled": false
+  },
+  "ratelimits": [
+    {
+      "name": "CLIENT_LIMIT",
+      "namespace_id": "2606121301",
+      "simple": {
+        "limit": 90,
+        "period": 60
+      }
+    },
+    {
+      "name": "TOTAL_LIMIT",
+      "namespace_id": "2606121302",
+      "simple": {
+        "limit": 1200,
+        "period": 60
+      }
+    }
+  ]
+}
