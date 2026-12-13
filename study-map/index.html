@@ -1859,10 +1859,11 @@ function showSpeedHistory(id){
   const recent=rows.filter(r=>r.at>=Date.now()-90*86400000), vals=recent.map(r=>r.mbps).sort((a,b)=>a-b), mid=Math.floor(vals.length/2);
   const med=vals.length?(vals.length%2?vals[mid]:(vals[mid-1]+vals[mid])/2):null;
   const latest=rows[0],d=latest.down,u=latest.up;
+  const latency=r=>r.rtt&&Number.isFinite(r.rtt.median)&&Number.isFinite(r.rtt.jitter)?`HTTP応答 ${r.rtt.median.toFixed(0)} ms ／ Jitter ${r.rtt.jitter.toFixed(1)} ms（${r.rtt.target==='worker'?'受信サーバー':'GitHub Pages'}・${r.rtt.count}/5回）`:'';
   const metric=(x)=>x&&Number.isFinite(x.mbps)&&Number.isFinite(x.elapsed)?'平均 '+speedText(x.mbps)+' ／ 実測 '+(x.elapsed/1000).toFixed(1)+'秒'+(x.limited?'（通信量上限）':'')+(Number.isFinite(x.min)&&Number.isFinite(x.max)?' ／ 最低 '+speedText(x.min)+'・最高 '+speedText(x.max):''):'';
   const stats=med==null?'直近90日間の測定なし':`直近90日間・旧測定方式を含む（${vals.length}件${vals.length<3?'・参考値':''}）<br>中央値 ${speedText(med)} / 平均 ${speedText(vals.reduce((a,b)=>a+b,0)/vals.length)} / 最低 ${speedText(vals[0])}`;
-  box.innerHTML=`${metric(d)?`<p class="hint">最新測定（時間ベース）<br>下り ${metric(d)}<br>${metric(u)?`上り ${metric(u)}`:"上り 未測定"}</p>`:""}<p class="hint">${stats}</p><details><summary>最新 <strong>${speedText(rows[0].mbps)}</strong>　${when(rows[0])}<br>このブラウザの履歴（${rows.length}件）</summary>
-    <ol>${rows.map(r=>`<li>${when(r)}<strong>${speedText(r.mbps)}</strong></li>`).join('')}</ol>
+  box.innerHTML=`${metric(d)?`<p class="hint">最新測定（時間ベース）<br>下り ${metric(d)}<br>${metric(u)?`上り ${metric(u)}`:"上り 未測定"}${latency(latest)?`<br>${latency(latest)}`:""}</p>`:""}<p class="hint">${stats}</p><details><summary>最新 <strong>${speedText(rows[0].mbps)}</strong>　${when(rows[0])}<br>このブラウザの履歴（${rows.length}件）</summary>
+    <ol>${rows.map(r=>`<li>${when(r)}<strong>下り ${speedText(r.mbps)}${r.up&&Number.isFinite(r.up.mbps)?` ／ 上り ${speedText(r.up.mbps)}`:""}${latency(r)?`<br>${latency(r)}`:""}</strong></li>`).join('')}</ol>
     <button type="button" class="back">この場所の測定履歴を削除</button></details>`;
   box.querySelector('button').onclick=()=>{
     if(!confirm('このブラウザに保存した、この場所の測定履歴をすべて削除しますか？')) return;
@@ -1875,7 +1876,32 @@ function showSpeedHistory(id){
 }
 const SPEED_TEST_MS=10000,SPEED_WARMUP_MS=2000,SPEED_CAP_BYTES=30000000,SPEED_FILE_BYTES=1000000;
 // The upload URL is deliberately unset until a bounded, tested receiver is deployed.
-const SPEED_UPLOAD_URL='';
+const SPEED_UPLOAD_URL=''; // Enable only after verified HTTPS receiver deployment.
+async function measureHttpLatency(controller,onProgress){
+  const worker=Boolean(SPEED_UPLOAD_URL);
+  const target=worker?new URL('/ping',SPEED_UPLOAD_URL).href:'./speed-test.bin';
+  const samples=[];
+  for(let i=0;i<6;i++){
+    if(controller.signal.aborted)throw Error('aborted');
+    onProgress(i);
+    const probe=new AbortController();
+    const cancel=()=>probe.abort();
+    controller.signal.addEventListener('abort',cancel,{once:true});
+    const timeout=setTimeout(cancel,2500);
+    try{
+      const start=performance.now();
+      const res=await fetch(target+'?latency='+Date.now()+'-'+i,{method:worker?'GET':'HEAD',cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',signal:probe.signal});
+      if(!res.ok)throw Error('HTTP response');
+      if(worker){const body=await res.json();if(body.ok!==true)throw Error('invalid response');}
+      if(i>0)samples.push(performance.now()-start);
+    }catch(e){if(controller.signal.aborted)throw e;}
+    finally{clearTimeout(timeout);controller.signal.removeEventListener('abort',cancel);}
+  }
+  // Five post-warmup samples; no jitter across missing probes.
+  if(samples.length!==5)return null;
+  const jitter=samples.slice(1).reduce((sum,v,i)=>sum+Math.abs(v-samples[i]),0)/(samples.length-1);
+  return {median:speedMedian(samples),jitter,count:samples.length,target:worker?'worker':'pages'};
+}
 function speedMedian(values){const v=[...values].sort((a,b)=>a-b),n=v.length;return n?(n%2?v[n>>1]:(v[n/2-1]+v[n/2])/2):null;}
 function summarizeSpeed(bytes,elapsed,samples){
   if(!(bytes>0&&elapsed>0))throw Error('no samples');
@@ -1896,7 +1922,7 @@ async function timedSpeedPhase(direction,controller,onProgress){
     const url=direction==='down'?'./speed-test.bin':SPEED_UPLOAD_URL;
     const options={cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',signal:controller.signal};
     if(direction==='up'){options.method='POST';options.body=payload;options.headers={'Content-Type':'application/octet-stream'};}
-    const response=await fetch(url+(url.includes('?')?'&':'?')+'t='+Date.now()+'-'+bytes,options);
+    const response=await fetch(direction==='up'?url:url+(url.includes('?')?'&':'?')+'t='+Date.now()+'-'+bytes,options);
     if(!response.ok)throw Error('response');
     if(direction==='down'){const data=await response.arrayBuffer();if(data.byteLength!==SPEED_FILE_BYTES)throw Error('size');}
     else {const result=await response.json();if(result.bytes!==SPEED_FILE_BYTES)throw Error('upload acknowledgement');}
@@ -1918,16 +1944,17 @@ async function measureSpeed(id){
   if(network?.type==='cellular'){if(!confirm('モバイル回線の可能性があります。最大'+(SPEED_UPLOAD_URL?'60':'30')+'MBの通信を続けますか？'))return;}
   else if(!confirm('Wi-Fi速度を測ります。通信量は最大'+(SPEED_UPLOAD_URL?'60':'30')+'MBです。開始しますか？'))return;
   const controller=new AbortController();speedRequest=controller;
-  const timeout=setTimeout(()=>controller.abort(),50000);
+  const timeout=setTimeout(()=>controller.abort(),65000);
   label.textContent='測定を中止';output.textContent='準備中…';
   const progress=(direction,stage,bytes)=>{if(speedRequest===controller)output.textContent=(direction==='down'?'下り':'上り')+' '+stage+' ／ '+(bytes/1000000).toFixed(0)+'MB';};
   try{
+    const rtt=await measureHttpLatency(controller,i=>{if(speedRequest===controller)output.textContent='HTTP応答測定 '+Math.min(i,5)+'/5';});
     const down=await timedSpeedPhase('down',controller,progress);
     let up=null,upFailed=false;
     if(SPEED_UPLOAD_URL){try{up=await timedSpeedPhase('up',controller,progress);}catch(e){if(controller.signal.aborted)throw e;upFailed=true;}}
     if(speedRequest!==controller||controller.signal.aborted)return;
-    const mbps=down.mbps,record={at:Date.now(),mbps,method:'timed-v2',down,up};
-    const result='下り平均 '+speedText(mbps)+(up?' ／ 上り平均 '+speedText(up.mbps):upFailed?' ／ 上り測定失敗':' ／ 上りは未対応');
+    const mbps=down.mbps,record={at:Date.now(),mbps,method:'timed-v3',down,up,rtt};
+    const result='下り平均 '+speedText(mbps)+(up?' ／ 上り平均 '+speedText(up.mbps):upFailed?' ／ 上り測定失敗':' ／ 上りは未対応')+(rtt?' ／ HTTP応答 '+rtt.median.toFixed(0)+' ms ／ Jitter '+rtt.jitter.toFixed(1)+' ms':' ／ HTTP応答未測定');
     try{localStorage.setItem(speedKey(id),JSON.stringify([record,...speedHistory(id)].slice(0,10)));}
     catch{output.textContent=result+'（保存できませんでした）';return;}
     output.textContent=result;showSpeedHistory(id);render();
@@ -2118,7 +2145,7 @@ function detailHTML(sp){
     <output id="speedResult" aria-live="polite"></output>
   </div>
   <div id="speedHistory"></div>
-  <p id="speedNote" class="speed-note">現地Wi-Fiに接続してください。下りは準備通信（最大2秒を目標・最大2MB）後、10秒を目標に連続測定（通信量上限30MB・高速回線では短縮）。上りは受信サーバー配備後に対応予定です。直近10件を端末に保存し、条件を満たした測定のみ匿名共有できます。</p>
+  <p id="speedNote" class="speed-note">現地Wi-Fiに接続してください。下りは準備通信（最大2秒を目標・最大2MB）後、10秒を目標に連続測定（通信量上限30MB・高速回線では短縮）。${SPEED_UPLOAD_URL?'上りも同じ時間・容量上限で測定します。':'上りは受信サーバー配備後に有効になります。'} HTTP応答は準備1回＋5回の中央値、Jitterは連続する応答時間の差の平均です（ICMP PingではなくHTTP往復時間の参考値）。直近10件を端末に保存し、条件を満たした下り測定のみ匿名共有できます。</p>
 
   <div class="scorebox">
     <div class="sbtop">
