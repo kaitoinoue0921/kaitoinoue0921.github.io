@@ -1,0 +1,425 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="description" content="物質の構造と代謝経路をつなげて学ぶ生化学アトラス"><title>Biochemistry Atlas UI Prototype R002</title><style>
+:root{color-scheme:dark;--bg:#0f172a;--ink:#f8fafc;--mut:#a0aec0;--card:#1e293b;--line:#334155;--acc:#38bdf8;--c:#7dd3fc;--n:#c4b5fd;--fat:#fcd34d;--g:#6ee7b7}*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,sans-serif}main{max-width:1160px;margin:auto;padding:12px}h1{font-size:clamp(22px,4vw,30px);margin:0}h2{font-size:17px;margin:0 0 8px}h3{font-size:14px;margin:0 0 6px}small,.mut{color:var(--mut);font-size:12px}button,a{font:inherit;color:inherit}button,.link{min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--card);padding:7px;cursor:pointer}button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--acc);outline-offset:2px}button[aria-pressed=true]{border-color:var(--acc);background:#0c2a42}a{color:var(--acc)}.tabs{display:flex;overflow:auto;gap:5px;position:sticky;top:0;background:var(--bg);padding:8px 0;z-index:3}.tabs button{white-space:nowrap;flex:1;font-size:13px}.panel{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px;margin:8px 0}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.module{display:flex;flex-direction:column;gap:4px;text-align:left;text-decoration:none;padding:10px;min-height:76px}.module strong{font-size:15px}.module small{font-size:11px}.map{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;text-align:center;max-width:850px;margin:auto}.map button{width:100%;background:#111d30}.map .wide{grid-column:1/-1}.map .mid{grid-column:2}.map .arr{color:var(--mut);font-size:18px;line-height:1.2;padding:3px}.map .co{border-color:#38bdf8}.map .nit{border-color:#c4b5fd}.map .lip{border-color:#fcd34d}.map .nuc{border-color:#6ee7b7}.lanes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:8px}.lane{border:1px solid var(--line);border-radius:9px;padding:8px;display:flex;flex-direction:column;align-items:stretch;background:#172338}.mol{display:block;width:100%;background:#0f172a;text-align:center;padding:7px}.chem{display:block;color:#dbeafe;font:600 clamp(12px,2vw,17px)/1.5 ui-monospace,monospace;overflow-wrap:anywhere}.mol b,.mol small{display:block}.arrow{font-size:20px;text-align:center;line-height:1.2;padding:4px;color:var(--mut)}.arrow small{display:block}.enzyme{display:none}.show-enzymes .enzyme{display:block}.detail{position:sticky;bottom:0;z-index:2;background:#13263b;border-left:3px solid var(--acc);padding:8px;border-radius:6px;min-height:48px;margin:8px 0}.titleline{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.titleline button{font-size:12px}.outlink{display:block;text-align:center;padding:12px;background:#0c2a42;border:1px solid #3475a2;border-radius:8px;text-decoration:none;font-weight:700}.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px}.note{border-top:1px solid var(--line);padding-top:7px;margin-top:8px;font-size:12px;color:var(--mut)}summary{cursor:pointer;padding:7px 0;color:var(--acc)}[hidden]{display:none!important}footer{padding:8px 0;font-size:11px;color:var(--mut)}@media(max-width:600px){main{padding:7px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.module{padding:7px}.module strong{font-size:13px}.map button{font-size:12px;padding:4px}.map .arr{font-size:15px}.lanes{grid-template-columns:1fr}.panel{padding:7px}.detail{font-size:12px}}
+
+.jak-module{display:grid;gap:12px}.jak-intro{padding:12px;border:1px solid #36516e;border-radius:10px;background:linear-gradient(120deg,#132b45,#1e293b)}.jak-intro h3{font-size:17px}.jak-intro p{margin:4px 0;color:#cbd5e1;font-size:13px}
+.jak-group-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.jak-card{border:1px solid var(--line);border-radius:10px;padding:9px;background:#142238;display:flex;flex-direction:column;gap:6px}.jak-card h3{font-size:14px;margin:0}.jak-ligands{min-height:34px;color:#cbd5e1;font-size:12px;line-height:1.4}.jak-receptor{position:relative;height:78px;margin:2px 0}.jak-receptor:before{content:'';position:absolute;left:0;right:0;top:36px;height:12px;background:repeating-linear-gradient(90deg,#b6c8d7 0 5px,#45627a 5px 8px,#b6c8d7 8px 13px);border-top:1px solid #94a3b8;border-bottom:1px solid #94a3b8;opacity:.75}.jak-receptor:after{content:'細胞膜';position:absolute;right:3px;top:49px;color:#94a3b8;font-size:9px}.jak-chain{position:absolute;top:7px;height:65px;width:13px;border:2px solid #0b1220;border-radius:10px;background:var(--tone);z-index:1}.jak-chain:before{content:'';position:absolute;top:-5px;left:-9px;width:27px;height:18px;border:4px solid var(--tone);border-bottom:0;border-radius:18px 18px 0 0}.jak-chain.a{left:34%}.jak-chain.b{left:64%;background:var(--tone2)}.jak-chain.b:before{border-color:var(--tone2)}.jak-pair{display:flex;justify-content:center;gap:5px;flex-wrap:wrap}.jak-pair span{font-size:11px;font-weight:800;padding:3px 8px;border-radius:99px;border:1px solid #5b7897;background:#20364e}.jak-pair .j1{color:#fde68a;border-color:#b88b35}.jak-pair .j2{color:#93c5fd;border-color:#4c8dc4}.jak-pair .j3{color:#f9a8d4;border-color:#c35b91}.jak-pair .tyk{color:#86efac;border-color:#529b70}.jak-stat{font-size:11px;color:#c4b5fd}.jak-function{font-size:12px;line-height:1.4;color:#e2e8f0;border-top:1px solid #334155;padding-top:6px;flex:1}.jak-card details{border-top:1px solid #334155;padding-top:3px}.jak-card summary{font-size:11px}.jak-card details p{font-size:11px;color:#cbd5e1;margin:4px 0;line-height:1.5}
+.jak-filter{display:flex;gap:5px;flex-wrap:wrap}.jak-filter button{font-size:11px;min-height:34px;padding:4px 9px}.jak-filter button[aria-pressed=true]{border-color:#7dd3fc;background:#123451}
+.jak-section{border:1px solid var(--line);border-radius:10px;padding:11px;background:#172338}.jak-section h3{font-size:15px;margin:0 0 8px}.jak-role-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}.jak-role{border:1px solid #405674;border-radius:8px;padding:8px;background:#101c2e}.jak-role b{display:inline-block;padding:2px 9px;border-radius:99px;margin-bottom:5px}.jak-role p{font-size:12px;line-height:1.45;margin:0;color:#dbeafe}.jak-role .j1{background:#57451b;color:#fde68a}.jak-role .j2{background:#173e5c;color:#93c5fd}.jak-role .j3{background:#55213d;color:#f9a8d4}.jak-role .tyk{background:#17452c;color:#86efac}
+.jak-flow{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;align-items:stretch}.jak-step{border:1px solid #405674;border-radius:8px;padding:8px;background:#101c2e;position:relative}.jak-step b{display:block;color:#7dd3fc;font-size:12px}.jak-step strong{display:block;font-size:12px;margin:4px 0}.jak-step p{font-size:11px;color:#cbd5e1;line-height:1.4;margin:0}.jak-step:not(:last-child):after{content:'→';position:absolute;right:-10px;top:38%;z-index:2;color:#7dd3fc;font-weight:800}
+.jak-clinical-grid,.jak-drug-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.jak-clinical,.jak-drug{border:1px solid #405674;border-radius:8px;padding:9px;background:#101c2e}.jak-clinical b,.jak-drug b{display:block;font-size:13px;margin-bottom:4px}.jak-clinical p,.jak-drug p{font-size:11px;color:#cbd5e1;line-height:1.45;margin:0}.jak-drug small{display:block;color:#7dd3fc;margin:4px 0;font-size:11px}.jak-warning{border-left:3px solid #fbbf24;background:#332b1b;padding:9px;border-radius:5px;color:#fef3c7;font-size:12px;line-height:1.5}.jak-sources{font-size:11px;color:var(--mut)}.jak-sources a{margin-right:10px}
+@media(max-width:900px){.jak-group-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.jak-role-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.jak-flow{grid-template-columns:repeat(3,minmax(0,1fr))}.jak-step:nth-child(3):after{display:none}}
+@media(max-width:600px){.jak-group-grid,.jak-clinical-grid,.jak-drug-grid{grid-template-columns:1fr}.jak-role-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.jak-flow{grid-template-columns:1fr}.jak-step:not(:last-child):after{content:'↓';right:50%;top:auto;bottom:-14px}.jak-step:nth-child(3):after{display:block}.jak-step:last-child:after{display:none}.jak-card{padding:10px}}
+
+.atlas-header{display:grid;grid-template-columns:minmax(210px,.8fr) minmax(320px,1.2fr);gap:14px;align-items:end;margin:0 0 5px;position:relative;z-index:4}.atlas-search{position:relative;min-width:0}.atlas-search>label{display:block;font-size:12px;color:var(--mut);margin-bottom:4px}.search-control{display:flex;gap:5px}.search-control input{width:100%;min-width:0;min-height:44px;border:1px solid #52657d;border-radius:8px;background:#101c2e;color:var(--ink);padding:9px 11px;font:inherit}.search-control input::placeholder{color:#91a1b6}.search-control button{min-width:54px;white-space:nowrap;font-size:12px}.search-help{display:block;margin-top:3px}.search-results{position:absolute;top:calc(100% + 5px);left:0;right:0;max-height:min(58vh,460px);overflow:auto;background:#0b1627;border:1px solid #52708f;border-radius:9px;box-shadow:0 12px 28px #0008;padding:5px;z-index:8}.search-result{display:grid;grid-template-columns:58px minmax(0,1fr);gap:8px;width:100%;min-height:52px;text-align:left;border:0;border-bottom:1px solid #26384d;border-radius:5px;background:transparent;padding:7px}.search-result:last-child{border-bottom:0}.search-result:hover,.search-result:focus-visible{background:#1d3550}.search-result .search-type{font-size:10px;color:#9cc9ec;border:1px solid #45617e;border-radius:5px;padding:3px 4px;align-self:start;text-align:center}.search-result b,.search-result small{display:block}.search-result b{font-size:13px}.search-result small{font-size:11px;color:#aebed0;line-height:1.4;margin-top:2px}.search-empty{padding:12px;color:var(--mut);font-size:12px}.category-filter{display:flex;gap:5px;flex-wrap:wrap;margin:5px 0 9px}.category-filter button{min-height:34px;font-size:11px;padding:4px 9px}.category-filter button[aria-pressed=true]{border-color:var(--acc);background:#0c2a42}.module-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.module-group{border:1px solid var(--line);border-radius:9px;padding:9px;background:#172338}.module-group-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:7px}.module-group-head h3{font-size:13px;margin:0}.module-group-head small{font-size:10px}.module-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:6px}.module-cards .module{min-height:70px;padding:8px}.module-cards .module strong{font-size:13px}.module-cards .module small{font-size:10px}.search-focus{outline:2px solid #fbbf24!important;outline-offset:2px;box-shadow:0 0 0 4px #fbbf2430}.enzyme.search-focus{display:block!important;background:#493d1d;color:#fff1b8;border-radius:4px;padding:2px 4px}
+@media(max-width:700px){.atlas-header{grid-template-columns:1fr;gap:7px}.module-groups{grid-template-columns:1fr}.module-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.search-results{max-height:52vh}}
+@media(max-width:390px){.module-cards{grid-template-columns:1fr}.search-control input{font-size:13px}}
+
+.metabolic-map{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.map-track{border:1px solid var(--line);border-radius:10px;padding:10px;background:#142238;display:flex;flex-direction:column;gap:6px}.map-central,.map-signal{grid-column:1/-1}.map-track-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;border-bottom:1px solid #334b65;padding-bottom:6px}.map-track-head b{font-size:13px}.map-track-head small{font-size:10px}.map-horizontal{display:grid;grid-template-columns:minmax(90px,1fr) auto minmax(90px,1fr) auto minmax(90px,1fr) auto minmax(90px,1fr);align-items:center;gap:5px}.map-node{width:100%;min-height:56px;background:#101c2e;text-align:center;display:flex;flex-direction:column;justify-content:center;gap:2px;padding:7px;font-size:13px;font-weight:700}.map-node small{font-size:10px;font-weight:400;line-height:1.35}.map-node.co{border-color:#38bdf8}.map-node.lip{border-color:#fcd34d}.map-node.nit{border-color:#c4b5fd}.map-node.nuc{border-color:#6ee7b7}.map-arrow{font-size:11px;color:#a9bfd3;text-align:center;line-height:1.35}.map-split{display:grid;grid-template-columns:1fr 1fr;gap:7px}.map-foot{font-size:11px;color:#cbd5e1;background:#0f1b2d;border-radius:6px;padding:7px;text-align:center}.map-signal .signal-node{background:#172c45;border-color:#4f7fa7}.related-modules{border-top:1px solid var(--line);margin-top:12px;padding-top:10px}.related-modules h3{font-size:13px;margin:0 0 7px}.related-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:6px}.related-link{min-height:52px;text-align:left;display:flex;flex-direction:column;gap:3px}.related-link b{font-size:12px}.related-link small{font-size:10px;color:var(--mut);line-height:1.35}
+@media(max-width:850px){.map-horizontal{grid-template-columns:1fr;gap:3px}.map-horizontal .map-arrow{padding:1px}.map-horizontal .map-arrow:after{content:'↓'}}@media(max-width:600px){.metabolic-map{grid-template-columns:1fr}.map-central,.map-signal{grid-column:auto}.map-split{grid-template-columns:1fr}.map-track{padding:8px}}
+
+.topic-context-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:9px 0}.context-card{border:1px solid #3a526e;border-radius:8px;background:#142238;padding:9px;min-width:0}.context-label{display:inline-block;font-size:10px;color:#9cc9ec;border:1px solid #45617e;border-radius:5px;padding:2px 6px;margin-bottom:5px}.context-card b{display:block;font-size:12px;line-height:1.4}.context-card p{font-size:11px;line-height:1.5;color:#cbd5e1;margin:5px 0 0}
+@media(max-width:850px){.topic-context-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.topic-context-grid{grid-template-columns:1fr}.context-card{padding:8px}}
+
+.gla-module{display:grid;gap:10px}
+.gla-intro{padding:12px;border:1px solid #36516e;border-radius:10px;background:#132b45}
+.gla-intro h3{font-size:16px;margin:0 0 5px}
+.gla-intro p{font-size:12px;color:#d5e2ef;margin:0;line-height:1.55}
+.gla-section{border:1px solid var(--line);border-radius:10px;padding:10px;background:#172338}
+.gla-section h3{font-size:14px;margin:0 0 8px}
+.gla-section-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.gla-section-head small{font-size:10px}
+.gla-reaction-grid{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1.2fr) auto minmax(0,1fr);align-items:stretch;gap:7px}
+.gla-card{border:1px solid #405674;border-radius:8px;background:#101c2e;padding:9px;min-width:0}
+.gla-card .gla-label{display:inline-block;font-size:10px;color:#9cc9ec;border:1px solid #45617e;border-radius:5px;padding:2px 6px;margin-bottom:5px}
+.gla-card b{display:block;font-size:14px;margin-bottom:4px}
+.gla-card p{font-size:11px;color:#cbd5e1;line-height:1.45;margin:5px 0 0}
+.gla-chem{display:block;color:#e2e8f0;font:600 12px/1.45 ui-monospace,monospace;overflow-wrap:anywhere}
+.gla-arrow{align-self:center;color:#7dd3fc;font-size:19px;font-weight:800}
+.gla-cycle-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.gla-cycle-card{border:1px solid #405674;border-radius:8px;background:#101c2e;padding:9px}
+.gla-cycle-card b{display:block;font-size:13px;color:#bfdbfe}
+.gla-cycle-card p{font-size:11px;color:#cbd5e1;line-height:1.45;margin:5px 0 0}
+.gla-cycle-card small{display:block;font-size:10px;color:#fcd34d;margin-top:5px}
+.gla-function-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.gla-function{border:1px solid #405674;border-radius:8px;background:#101c2e;padding:9px}
+.gla-function b{display:block;font-size:12px;margin-bottom:4px}
+.gla-function p{font-size:11px;color:#cbd5e1;line-height:1.45;margin:0}
+.gla-flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.gla-flow .gla-card{position:relative}
+.gla-flow .gla-card b{font-size:12px}
+.gla-flow .gla-card p{font-size:11px}
+.gla-table{overflow-x:auto}
+.gla-table table{width:100%;border-collapse:collapse;font-size:11px;line-height:1.5}
+.gla-table th,.gla-table td{border:1px solid #405674;padding:7px;text-align:left;vertical-align:top}
+.gla-table th{background:#20364e;color:#dbeafe}
+.gla-note{border-left:3px solid #d6a34a;background:#332b1b;padding:8px 10px;border-radius:5px;color:#fef3c7;font-size:11px;line-height:1.5;margin-top:8px}
+.gla-sources{font-size:11px;color:var(--mut);display:flex;gap:8px;flex-wrap:wrap}
+.gla-sources a{font-size:11px}
+@media(max-width:700px){.gla-reaction-grid{grid-template-columns:1fr}.gla-arrow{justify-self:center;transform:rotate(90deg);line-height:1}.gla-cycle-grid,.gla-function-grid,.gla-flow{grid-template-columns:1fr}.gla-section{padding:8px}.gla-card{padding:8px}}
+
+/* BA-003/004: textbook shell prototype R002 */
+html{scroll-padding-top:100px}
+body{font:15.5px/1.68 system-ui,sans-serif}
+.atlas-shell{max-width:1440px;margin:auto;padding:12px 16px;display:grid;grid-template-columns:224px minmax(0,1fr) 214px;column-gap:18px;row-gap:10px;align-items:start}
+.atlas-header{grid-column:1/-1;grid-row:1;position:sticky;top:0;background:var(--bg);padding:8px 0 10px;margin:0;border-bottom:1px solid var(--line);align-items:center;z-index:12}
+.atlas-brand{display:flex;align-items:center;gap:10px;min-width:0}
+.atlas-brand h1{font-size:22px;line-height:1.25}
+.atlas-brand small{display:block;margin-top:3px}
+.atlas-nav-toggle{display:none;min-width:42px;min-height:42px;padding:6px}
+.tabs{grid-column:1;grid-row:2;position:sticky;top:90px;align-self:start;display:flex;flex-direction:column;align-items:stretch;gap:4px;max-height:calc(100vh - 104px);overflow:auto;padding:0 10px 14px 0;margin:0;border-right:1px solid var(--line);background:var(--bg);scrollbar-width:thin}
+.tabs button{flex:0 0 auto;width:100%;min-height:38px;text-align:left;white-space:normal;font-size:13px;padding:7px 9px;border-color:transparent;background:transparent}
+.tabs button:hover{background:var(--card)}
+.tabs button[aria-pressed=true]{background:#0c2a42;border-color:var(--acc);box-shadow:inset 2px 0 var(--acc)}
+.nav-group{margin:7px 0 5px}
+.nav-group-title{font-size:11px;color:var(--mut);padding:5px 9px 3px;font-weight:700}
+#overview,#topic{grid-column:2;grid-row:2;min-width:0}
+#detail{grid-column:2;grid-row:3;position:static;bottom:auto;margin:0}
+.atlas-right-rail{grid-column:3;grid-row:2/4;position:sticky;top:90px;align-self:start;max-height:calc(100vh - 104px);overflow:auto;border-left:1px solid var(--line);padding:2px 0 12px 12px;scrollbar-width:thin}
+.atlas-right-rail .rail-card{margin:0 0 18px}
+.atlas-right-rail .rail-card>b{display:block;font-size:12px;margin-bottom:8px}
+.atlas-right-rail nav{display:grid;gap:3px}
+.atlas-right-rail nav a{display:block;font-size:12px;color:var(--mut);padding:5px 7px;border-radius:6px}
+.atlas-right-rail nav a:hover{background:var(--card);color:var(--ink);text-decoration:none}
+.atlas-right-rail .mut{font-size:11px;line-height:1.5}
+footer{grid-column:1/-1;grid-row:4;border-top:1px solid var(--line);margin-top:6px;padding-top:12px}
+.atlas-skip{position:absolute;left:10px;top:-60px;z-index:40;background:var(--card);padding:8px 12px;border-radius:7px}
+.atlas-skip:focus{top:8px}
+.atlas-nav-overlay{display:none}
+@media(max-width:1100px){
+ .atlas-shell{grid-template-columns:210px minmax(0,1fr);column-gap:15px}
+ .atlas-right-rail{display:none}
+ #overview,#topic,#detail{grid-column:2}
+ footer{grid-column:1/-1}
+}
+@media(max-width:850px){
+ .atlas-shell{display:block;padding:8px 12px}
+ .atlas-header{position:sticky;top:0;grid-template-columns:minmax(0,1fr);gap:8px;padding:7px 0 9px}
+ .atlas-brand h1{font-size:20px}
+ .atlas-nav-toggle{display:block}
+ .tabs{display:none;position:fixed;z-index:31;left:0;top:0;bottom:0;width:min(300px,86vw);max-height:none;overflow:auto;background:var(--bg);padding:18px 14px;border-right:1px solid var(--line);box-shadow:14px 0 34px #0009}
+ body.atlas-nav-open .tabs{display:flex}
+ .atlas-nav-overlay{position:fixed;inset:0;z-index:30;background:#0009}
+ body.atlas-nav-open .atlas-nav-overlay{display:block}
+ body.atlas-nav-open{overflow:hidden}
+ #overview,#topic,#detail{width:100%;margin-top:10px}
+ #detail{position:static}
+ .atlas-right-rail{display:none}
+ footer{margin-top:18px}
+}
+@media(max-width:600px){
+ .atlas-shell{padding:7px 9px}
+ .atlas-header{gap:6px}
+ .atlas-brand h1{font-size:19px}
+ .atlas-search>label{font-size:11px}
+ .module-groups{grid-template-columns:1fr}
+}
+</style></head><body><a class="atlas-skip" id="atlas-skip" href="#overview">本文へ移動</a><main class="atlas-shell"><header class="atlas-header"><div class="atlas-brand"><button type="button" class="atlas-nav-toggle" id="atlas-nav-toggle" aria-label="分野ナビゲーションを開く" aria-expanded="false">☰</button><div><h1>Biochemistry Atlas</h1><small>医学教科書UI試作 / R002 · 既存教材の全モジュールを使用</small></div></div><div class="atlas-search" role="search"><label for="atlas-search">アトラス全体を検索</label><div class="search-control"><input id="atlas-search" type="search" autocomplete="off" placeholder="物質・酵素・疾患・薬剤を検索（例：ピルビン酸、PFK-1、OTC欠損）" aria-controls="search-results" aria-autocomplete="list"><button type="button" id="clear-search" aria-label="検索を消去">消去</button></div><div id="search-results" class="search-results" role="listbox" aria-label="検索結果" hidden></div><small class="search-help">「/」で検索欄へ移動、Enterで先頭候補を開く</small></div></header><div class="atlas-nav-overlay" id="atlas-nav-overlay" aria-hidden="true"></div><nav class="tabs" aria-label="分野・章ナビゲーション" id="tabs"></nav>
+<section id="overview"><div class="panel"><h2>代謝の全体地図</h2><div class="legend"><span style="color:var(--c)">糖・エネルギー</span><span style="color:var(--fat)">脂質</span><span style="color:var(--n)">アミノ酸・窒素</span><span style="color:var(--g)">核酸</span></div>
+<div class="metabolic-map" aria-label="主要代謝経路のつながり">
+<section class="map-track map-central"><div class="map-track-head"><b>糖・エネルギー代謝</b><small>グルコースの炭素骨格がATP産生へ進む</small></div><div class="map-horizontal"><button class="map-node co" data-go="sugar">グルコース<small>6炭素</small></button><span class="map-arrow">解糖系 →</span><button class="map-node co" data-m="pyr">ピルビン酸<small>3炭素</small></button><span class="map-arrow">PDH →</span><button class="map-node co" data-m="acetyl">アセチルCoA<small>2炭素</small></button><span class="map-arrow">→</span><button class="map-node co" data-go="energy">クエン酸回路<small>TCA回路</small></button></div><div class="map-foot">NADH・FADH₂などの還元型補酵素 → 電子伝達系 → 酸化的リン酸化 → ATP</div></section>
+<section class="map-track"><div class="map-track-head"><b>脂質代謝</b><small>脂肪酸の炭素をエネルギーへ</small></div><button class="map-node lip" data-go="lipid">脂肪酸<small>長い炭素鎖</small></button><div class="map-arrow">↓ β酸化（2炭素ずつ切り出す）</div><button class="map-node lip" data-m="acetyl">アセチルCoA<small>クエン酸回路へ合流</small></button><div class="map-foot">β酸化ではNADH・FADH₂も生じる</div></section>
+<section class="map-track"><div class="map-track-head"><b>アミノ酸・窒素代謝</b><small>炭素骨格と窒素を別々に処理</small></div><button class="map-node nit" data-go="amino">アミノ酸<small>炭素骨格 ＋ アミノ基</small></button><div class="map-arrow">↓ アミノ基転移・脱アミノ化</div><div class="map-split"><button class="map-node nit" data-go="energy">炭素骨格<small>ピルビン酸・アセチルCoA・TCA中間体へ</small></button><button class="map-node nit" data-go="urea">窒素<small>アンモニア → 尿素回路</small></button></div></section>
+<section class="map-track"><div class="map-track-head"><b>核酸合成への分岐</b><small>糖からDNA・RNAの材料を作る</small></div><button class="map-node nuc" data-m="g6p">グルコース6リン酸<small>解糖系との分岐点</small></button><div class="map-arrow">↓ ペントースリン酸経路</div><button class="map-node nuc" data-m="r5p">リボース5リン酸<small>核酸の糖部分</small></button><div class="map-arrow">↓ PRPPを経由</div><button class="map-node nuc" data-go="nucleotide">プリン・ピリミジン<small>ヌクレオチド → DNA・RNA</small></button><div class="map-foot">ペントースリン酸経路ではNADPHも産生する</div></section>
+<section class="map-track map-signal"><div class="map-track-head"><b>代謝とは別系統のシグナル伝達</b><small>細胞外の情報を遺伝子発現へ伝える</small></div><button class="map-node signal-node" data-go="jak">サイトカイン → 受容体 → JAK → STAT → 遺伝子発現</button></section>
+</div></div>
+<div class="panel"><div class="titleline"><h2>学習モジュール</h2><small>分野ごとに整理</small></div><div class="category-filter" id="category-filter" aria-label="カテゴリーで絞り込む"></div><div class="module-groups" id="modules"></div></div></section>
+<section id="topic" hidden><div class="panel"><div class="titleline"><h2 id="topic-title"></h2><button id="toggle" aria-pressed="false">酵素を表示</button></div><div class="mut" id="topic-sub"></div><div id="topic-context" class="topic-context-grid" aria-label="反応部位・調節・臨床の要点"></div><div class="lanes" id="lanes"></div><div class="note" id="topic-note"></div><details><summary>臨床とのつながり</summary><div id="clinical"></div></details><div id="deep"></div><div id="related-modules" class="related-modules"></div></div></section>
+<div class="detail" role="status" aria-live="polite" id="detail">分子名を押すと、物質の正体を確認できます。</div><aside class="atlas-right-rail" id="atlas-right-rail" aria-label="章内ナビゲーション"><div class="rail-card"><b>このページの目次</b><nav id="atlas-toc" aria-label="章内目次"></nav></div><div class="rail-card"><b>関連教材</b><p class="mut">分子・酵素・疾患・薬剤は全体検索から直接開けます。</p><a href="./">全体地図へ戻る →</a></div></aside><footer>縮合構造式（代表的な非解離型または略記）。P＝リン酸基、CoA＝補酵素A、R＝側鎖。立体化学・中間段階は一部省略。矢印は反応の流れで、完全な化学反応式ではありません。<br>参考：<a href="https://reactome.org/content/detail/R-HSA-1430728">Reactome: Human metabolism</a> · <a href="https://openstax.org/books/organic-chemistry/pages/29-summary">OpenStax: Metabolism</a> · <a href="https://pubchem.ncbi.nlm.nih.gov/">PubChem</a></footer></main>
+<script>
+'use strict';
+const M={
+glc:['グルコース','C₆H₁₂O₆','CHO–(CHOH)₄–CH₂OH','6炭素のアルドヘキソース。開鎖型の略式。'],
+g6p:['グルコース6リン酸','C₆H₁₃O₉P','CHO–(CHOH)₄–CH₂–O–P','解糖・グリコーゲン合成・PPPへの分岐点。'],
+f6p:['フルクトース6リン酸','C₆H₁₃O₉P','HOCH₂–C(=O)–(CHOH)₃–CH₂–O–P','ケトヘキソースリン酸。'],
+fbp:['フルクトース1,6ビスリン酸','C₆H₁₄O₁₂P₂','P–O–CH₂–C(=O)–(CHOH)₃–CH₂–O–P','両端にリン酸。3炭素の糖リン酸に分裂する。'],
+gap:['グリセルアルデヒド3リン酸','C₃H₇O₆P','CHO–CHOH–CH₂–O–P','3炭素のアルデヒド糖リン酸。'],
+pyr:['ピルビン酸','C₃H₄O₃','CH₃–C(=O)–COOH','3炭素のαケト酸。乳酸、アラニン、アセチルCoAなどへの分岐点。'],
+lac:['乳酸','C₃H₆O₃','CH₃–CH(OH)–COOH','ピルビン酸のカルボニルが還元されたもの。'],
+r5p:['リボース5リン酸','C₅H₁₁O₈P','CHO–(CHOH)₃–CH₂–O–P','5炭素糖リン酸。核酸合成の出発材料。'],
+prpp:['PRPP','C₅H₁₃O₁₄P₃','リボース(1′-O-PP, 5′-O-P)','活性化リボース。1′位に二リン酸、5′位にリン酸。'],
+glycogen:['グリコーゲン','(C₆H₁₀O₅)ₙ（反復単位）','グルコース — α1→4 / α1→6','グルコースの分岐ポリマー。'],
+acetyl:['アセチルCoA','アセチル基 C2','CH₃–C(=O)–S–CoA','2炭素のアセチル基をチオエステルとして運ぶ。'],
+oaa:['オキサロ酢酸','C₄H₄O₅','HOOC–C(=O)–CH₂–COOH','4炭素のαケトジカルボン酸。'],
+cit:['クエン酸','C₆H₈O₇','HOOC–CH₂–C(OH)(COOH)–CH₂–COOH','6炭素。アセチルCoAとオキサロ酢酸から生成。'],
+iso:['イソクエン酸','C₆H₈O₇','HOOC–CH(OH)–CH(COOH)–CH₂–COOH','クエン酸の異性体。'],
+akg:['αケトグルタル酸','C₅H₆O₅','HOOC–C(=O)–CH₂–CH₂–COOH','5炭素のαケト酸。グルタミン酸と相互変換。'],
+sucoa:['スクシニルCoA','スクシニル基 C4','HOOC–CH₂–CH₂–C(=O)–S–CoA','4炭素のアシルCoA。ヘム合成にも利用。'],
+succ:['コハク酸','C₄H₆O₄','HOOC–CH₂–CH₂–COOH','4炭素。酸化でフマル酸へ。'],
+fum:['フマル酸','C₄H₄O₄','trans-HOOC–CH=CH–COOH','二重結合を持つ4炭素ジカルボン酸。'],
+mal:['リンゴ酸','C₄H₆O₅','HOOC–CH(OH)–CH₂–COOH','フマル酸の水和産物。'],
+pal:['パルミチン酸','C₁₆H₃₂O₂','CH₃–(CH₂)₁₄–COOH','16炭素の飽和脂肪酸。'],
+acyl:['脂肪酸アシルCoA','RCO–SCoA','R–C(=O)–S–CoA','脂肪酸をCoAに結合して活性化した型。'],
+enoyl:['trans-Δ²-エノイルCoA','C=C','R–CH=CH–C(=O)–S–CoA','α・β炭素間に二重結合ができる。'],
+hydroxy:['L-3-ヒドロキシアシルCoA','β-OH','R–CH(OH)–CH₂–C(=O)–S–CoA','β炭素に水酸基。'],
+keto:['3-ケトアシルCoA','β-C=O','R–C(=O)–CH₂–C(=O)–S–CoA','β炭素の水酸基が酸化される。'],
+malcoa:['マロニルCoA','マロニル基 C3','HOOC–CH₂–C(=O)–S–CoA','脂肪酸合成の2炭素供与体（縮合時にCO₂放出）。'],
+acac:['アセト酢酸','C₄H₆O₃','CH₃–C(=O)–CH₂–COOH','ケトン体の一つ。'],
+bhb:['βヒドロキシ酪酸','C₄H₈O₃','CH₃–CH(OH)–CH₂–COOH','アセト酢酸の還元産物。生理学的にケトン体に分類。'],
+aa:['αアミノ酸','共通骨格','H₂N–CH(R)–COOH','α炭素にアミノ基とカルボキシ基。'],
+ala:['アラニン','C₃H₇NO₂','CH₃–CH(NH₂)–COOH','ピルビン酸のアミノ基転移に対応。'],
+glu:['グルタミン酸','C₅H₉NO₄','HOOC–CH(NH₂)–CH₂–CH₂–COOH','アミノ基を集め、αケトグルタル酸と相互変換。'],
+gln:['グルタミン','C₅H₁₀N₂O₃','HOOC–CH(NH₂)–CH₂–CH₂–CONH₂','グルタミン酸の側鎖がアミド化。窒素運搬に重要。'],
+asp:['アスパラギン酸','C₄H₇NO₄','HOOC–CH(NH₂)–CH₂–COOH','オキサロ酢酸のアミノ基転移に対応。尿素の窒素供与体。'],
+nh3:['アンモニア','NH₃ / NH₄⁺','NH₃ ⇌ NH₄⁺','生理的pHでは主にNH₄⁺。過剰な蓄積は有害。'],
+cp:['カルバモイルリン酸','CH₄NO₅P','H₂N–C(=O)–O–P','アンモニアと炭酸水素イオンからCPS-Iが合成。'],
+orn:['オルニチン','C₅H₁₂N₂O₂','HOOC–CH(NH₂)–(CH₂)₃–NH₂','尿素回路で再生されるアミノ酸。'],
+citr:['シトルリン','C₆H₁₃N₃O₃','HOOC–CH(NH₂)–(CH₂)₃–NH–CO–NH₂','オルニチンがカルバモイル基を受け取ったもの。'],
+argsucc:['アルギニノコハク酸','C₁₀H₁₈N₄O₆','シトルリン + Asp − H₂O','縮合の略記。アスパラギン酸由来窒素を取り込む。'],
+arg:['アルギニン','C₆H₁₄N₄O₂','HOOC–CH(NH₂)–(CH₂)₃–NH–C(=NH)–NH₂','グアニジノ基を持つ。加水分解で尿素とオルニチン。'],
+urea:['尿素','CH₄N₂O','H₂N–C(=O)–NH₂','2個の窒素を含む排泄産物。'],
+imp:['IMP','プリンヌクレオチド','ヒポキサンチン–リボース–P','AMPとGMPの共通前駆体。'],
+oro:['オロト酸','C₅H₄N₂O₄','ピリミジン環 + COOH','PRPPと結合しOMPを経てUMPになる。'],
+ump:['UMP','ピリミジンヌクレオチド','ウラシル–リボース–P','UTP、CTPなどの前駆体。']};
+const D={
+sugar:{title:'糖代謝',desc:'解糖・貯蔵・核酸材料',sub:'6炭素 → 3炭素。分岐点はグルコース6リン酸。',lanes:[['解糖系',['glc','g6p','f6p','fbp','gap','pyr','lac'],['ヘキソキナーゼ / グルコキナーゼ','ホスホグルコースイソメラーゼ','PFK-1','アルドラーゼなど（GAPはDHAPからも生成）','多段階：ATP・NADH生成','LDH（可逆）']],['ペントースリン酸経路',['g6p','r5p','prpp'],['多段階：NADPH生成、異性化','PRPP synthetase']],['グリコーゲン貯蔵',['glc','g6p','glycogen'],['リン酸化','G1P・UDPグルコース経由']]],note:'糖新生は乳酸・グリセロール・糖原性アミノ酸などからグルコースを作る。解糖の単純な逆反応ではない。',clinical:'G6PD欠損：NADPH供給低下。ピルビン酸キナーゼ欠損：赤血球ATP産生低下。'},
+energy:{title:'TCA・エネルギー',desc:'炭素骨格とATP産生',sub:'アセチル基の酸化。オキサロ酢酸は再生される。',lanes:[['TCA回路（出発・前半）',['pyr','acetyl','cit','iso','akg','sucoa'],['PDH：CO₂・NADH','クエン酸合成酵素（＋オキサロ酢酸）','アコニターゼ','イソクエン酸脱水素酵素：CO₂・NADH','αKG脱水素酵素：CO₂・NADH']],['TCA回路（後半・再生）',['sucoa','succ','fum','mal','oaa'],['スクシニルCoA合成酵素：GTPまたはATP','コハク酸脱水素酵素：FADH₂相当','フマラーゼ：水和','リンゴ酸脱水素酵素：NADH']]],note:'NADH・FADH₂由来の電子 → 電子伝達系 → H⁺勾配 → ATP合成。O₂は終末電子受容体。',clinical:'ビタミンB1：PDH・αKG脱水素酵素の補酵素。低酸素時は酸化的リン酸化が制限される。'},
+lipid:{title:'脂質代謝',desc:'β酸化・脂肪酸合成・ケトン体',sub:'長鎖脂肪酸から2炭素ずつ切り出す。',lanes:[['β酸化：1サイクル',['pal','acyl','enoyl','hydroxy','keto','acetyl'],['アシルCoA合成酵素','アシルCoA脱水素酵素','エノイルCoAヒドラターゼ','3-ヒドロキシアシルCoA脱水素酵素','チオラーゼ：アセチルCoA＋2炭素短いアシルCoA']],['脂肪酸合成（骨格）',['acetyl','malcoa','pal'],['ACC：ATP・ビオチン・炭酸水素イオン','脂肪酸合成酵素：アセチル基・マロニル基・NADPH']],['ケトン体合成（骨格）',['acetyl','acac','bhb'],['アセトアセチルCoA・HMG-CoA経由','βヒドロキシ酪酸脱水素酵素']]],note:'長鎖脂肪酸のミトコンドリア取り込みはカルニチンシャトル。肝臓はケトン体を産生するが自身では利用できない。',clinical:'MCAD欠損：空腹時の低ケトン性低血糖。糖尿病性ケトアシドーシス：ケトン体過剰。'},
+amino:{title:'アミノ酸代謝',desc:'アミノ基転移・炭素骨格',sub:'アミノ基を集め、残った炭素骨格を利用する。',lanes:[['共通骨格とアラニン',['aa','ala','pyr'],['側鎖RがCH₃ならアラニン（分類）','ALT：αKGとグルタミン酸が対になる']],['グルタミン酸と窒素',['gln','glu','akg'],['グルタミナーゼ：NH₃放出','グルタミン酸脱水素酵素：NH₃放出（可逆）']],['アスパラギン酸とTCA',['asp','oaa'],['AST：αKGとグルタミン酸が対になる']]],note:'ALT/ASTはピリドキサールリン酸（ビタミンB6）依存。ロイシン・リシンは純ケト原性。',clinical:'高アンモニア血症では窒素処理とグルタミン代謝が重要。'},
+urea:{title:'尿素回路',desc:'窒素を尿素として排泄',sub:'肝臓。ミトコンドリアで開始し、細胞質で完結。',lanes:[['ミトコンドリア',['nh3','cp','citr'],['CPS-I：HCO₃⁻＋2ATP、NAGで活性化','OTC：＋オルニチン']],['細胞質',['citr','argsucc','arg','urea'],['ASS1：＋アスパラギン酸、ATP→AMP','ASL：フマル酸放出','アルギナーゼ：尿素＋オルニチン']],['回路の再生',['arg','orn','citr'],['アルギナーゼ：尿素放出','OTC：カルバモイルリン酸と結合']]],note:'尿素の窒素2個はアンモニアとアスパラギン酸、炭素は炭酸水素イオン由来。',clinical:'OTC欠損：高アンモニア血症＋尿中オロト酸増加。UMPS欠損による遺伝性オロト酸尿症との鑑別。'},
+nucleotide:{title:'ヌクレオチド代謝',desc:'プリン・ピリミジンの構造',sub:'プリンは糖の上に環を作り、ピリミジンは環を先に作る。',lanes:[['プリン',['r5p','prpp','imp'],['PRPP synthetase','多段階の環形成']],['ピリミジン',['oro','ump'],['＋PRPP、OMPを経由']]],note:'詳細版で塩基・糖・リン酸の化学構造式、尿酸分解、DNA合成と薬剤を学ぶ。',clinical:'HGPRT欠損、ADA欠損、UMPS欠損、アロプリノール、5-FUなどは詳細版へ。',deep:'../nucleotide-metabolism/'},
+jak:{title:'JAKファミリー・サイトカインシグナル',desc:'JAK1・JAK2・JAK3・TYK2とSTATの連携',sub:'サイトカイン受容体の組み合わせが、どのJAKを使い、どのSTATを活性化するかを決める。',lanes:[],customHtml:true,note:'JAKは受容体に結合する非受容体型チロシンキナーゼ。受容体ごとに使うJAKの組み合わせが異なり、同じJAKでも複数のサイトカインシグナルを共有する。',clinical:'JAK2 V617F：骨髄増殖性腫瘍（PV・ET・PMF）。JAK3機能喪失：T−B＋NK−型SCID。TYK2機能喪失：サイトカイン応答の障害による感染感受性。'},
+protein:{title:'タンパク質修飾：γ-カルボキシル化',desc:'ビタミンK依存性タンパク質・PIVKA-II',sub:'翻訳後修飾：グルタミン酸（Glu）残基のγ位にCO₂を付加し、Glaへ変換する。',lanes:[],customHtml:true,customType:'carboxylation',customLabel:'反応機序図解',note:'GGCXによるGlu→Gla変換は小胞体で起こる。還元型ビタミンKを使って生じるGlaクラスターがCa²⁺を結合し、ビタミンK依存性タンパク質の機能を支える。',clinical:'PIVKA-II（DCP）は低カルボキシル化プロトロンビン。ビタミンK欠乏・ワルファリンで上昇し、HCCでも腫瘍内のビタミンK代謝やGGCX異常などにより上昇しうる。'}};
+
+const MODULE_CONTEXT={
+ sugar:[
+  ['反応部位','主に細胞質','解糖系・ペントースリン酸経路・グリコーゲン代謝が進む。糖新生はミトコンドリア・細胞質・小胞体をまたぐ。'],
+  ['調節の要点','PFK-1が主要な調節点','ATP・クエン酸で抑制され、AMP/ADP・フルクトース2,6-ビスリン酸で促進される。'],
+  ['産生物と臨床','解糖系は正味2 ATP','グルコース1分子から正味2 ATP・2 NADH。ペントースリン酸経路はNADPHとリボース5リン酸を供給し、G6PD欠損では酸化ストレスによる溶血が問題になる。']
+ ],
+ energy:[
+  ['反応部位','主にミトコンドリア','TCA回路の大部分はマトリックス。コハク酸脱水素酵素は内膜にあり、電子伝達系複合体IIとして働く。'],
+  ['調節の要点','PDHと脱水素酵素','PDHはリン酸化で不活性化。TCA回路の流量はATP/NADHで抑制され、ADP/Ca²⁺などで促進される。'],
+  ['1アセチルCoAあたり','3 NADH・1 FADH₂・1 GTP','クエン酸回路で2 CO₂を放出する。電子伝達系では酸素が終末電子受容体となり、酸化的リン酸化でATPを産生する。']
+ ],
+ lipid:[
+  ['反応部位','合成と分解で場所が異なる','β酸化は主にミトコンドリアマトリックス（超長鎖脂肪酸はペルオキシソームで開始）。脂肪酸合成は細胞質、ケトン体合成は肝ミトコンドリアで進む。'],
+  ['調節の要点','マロニルCoAがCPT1を抑制','脂肪酸合成が進むとミトコンドリアへの長鎖脂肪酸取り込みが抑えられる。ACCはクエン酸で活性化され、AMPKによるリン酸化で抑制される。'],
+  ['臨床での判断軸','肝臓はケトン体を作るが利用しない','肝臓はスクシニルCoA:3-オキソ酸CoAトランスフェラーゼ（SCOT）を欠くため、ケトン体をエネルギー源として利用できない。MCAD欠損では低ケトン性低血糖を起こす。']
+ ],
+ amino:[
+  ['反応部位','細胞質とミトコンドリア','ALT/ASTは両区画に存在し、グルタミン酸脱水素酵素はミトコンドリアに存在する。'],
+  ['補酵素','アミノ基転移はビタミンB₆依存','ピリドキサールリン酸がアミノ基を一時的に受け渡す。アミノ基はグルタミン酸に集まりやすい。'],
+  ['臨床での判断軸','窒素と炭素骨格を分ける','窒素はアンモニアとして処理し、炭素骨格は糖新生やTCA回路などへ流入する。']
+ ],
+ urea:[
+  ['反応部位','ミトコンドリア＋細胞質','CPS-I・OTCはミトコンドリア、ASS1・ASL・アルギナーゼは細胞質に存在する。'],
+  ['調節・エネルギー','CPS-IはN-アセチルグルタミン酸で活性化','尿素合成は3 ATPを消費する（高エネルギーリン酸結合は合計4つ）。'],
+  ['臨床での判断軸','尿素の窒素は2か所から','一方はアンモニア、もう一方はアスパラギン酸由来。OTC欠損では高アンモニア血症と尿中オロト酸増加が手掛かり。']
+ ],
+ nucleotide:[
+  ['反応部位','主に細胞質','プリン・ピリミジンのde novo合成は主に細胞質。ジヒドロオロト酸脱水素酵素（DHODH）はミトコンドリア内膜に存在する。'],
+  ['経路の違い','プリン環はPRPP上で組み立てる','ピリミジン環は先に合成し、その後PRPPに結合する。'],
+  ['臨床での判断軸','de novo合成とサルベージ経路','HGPRT欠損、ADA欠損、UMPS欠損を、それぞれ障害される反応と蓄積物質から整理する。']
+ ],
+ jak:[
+  ['反応部位','細胞膜内側から核へ','JAKは受容体の細胞内側に結合する。STATはリン酸化後に二量体化し、核へ移行する。'],
+  ['シグナル調節','SOCS・PTP・PIAS','SOCSはJAK/受容体を抑制し、PTPは脱リン酸化、PIASはSTATの転写活性を抑える。'],
+  ['臨床での判断軸','受容体→JAK→STAT→細胞応答','JAK2 V617Fは骨髄増殖性腫瘍、JAK3機能喪失はSCIDと関連する。JAK阻害薬の選択性は絶対ではない。']
+ ]
+,
+protein:[
+  ['反応部位','小胞体（ER）','分泌されるビタミンK依存性タンパク質のGlaドメインが、ER内で成熟する際に修飾される。'],
+  ['酵素・補因子','GGCX・CO₂・O₂・Vit K-H₂','GGCXがGlu残基のγ位にカルボキシ基を付加してGlaを作る。ビタミンK-H₂は反応中にエポキシドへ酸化される。'],
+  ['臨床との接続','PIVKA-II（DCP）','カルボキシル化不全のプロトロンビン。Ca²⁺結合・リン脂質膜への局在が低下し、凝固活性が低い。']
+ ]};
+const $=id=>document.getElementById(id), keys=Object.keys(D);
+
+const RELATED_MODULES={
+ sugar:[['energy','ピルビン酸からアセチルCoAを経てTCA回路へ'],['nucleotide','ペントースリン酸経路からリボース5リン酸を供給'],['amino','糖とアミノ酸の炭素骨格が合流']],
+ energy:[['sugar','解糖系で生じたピルビン酸が合流'],['lipid','β酸化で生じたアセチルCoAが合流'],['amino','アミノ酸由来の炭素骨格が流入']],
+ lipid:[['energy','β酸化で生じたアセチルCoAを酸化'],['sugar','糖代謝と脂質代謝のエネルギー収支を比較']],
+ amino:[['urea','アミノ基の窒素を尿素として排泄'],['energy','炭素骨格がTCA回路などへ流入'],['sugar','糖原性・ケト原性アミノ酸を比較']],
+ urea:[['amino','アミノ基転移・脱アミノ化から接続']],
+ nucleotide:[['sugar','ペントースリン酸経路からリボースを供給']]
+,
+ protein:[['amino','グルタミン酸（Glu）残基からGlaへの翻訳後修飾']]
+};
+function renderRelatedModules(id){
+ const links=RELATED_MODULES[id]||[];
+ $('related-modules').innerHTML=links.length?'<h3>関連する学習領域</h3><div class="related-list">'+links.map(([key,reason])=>'<button type="button" class="related-link" data-go="'+key+'"><b>'+D[key].title+'</b><small>'+reason+'</small></button>').join('')+'</div>':'';
+}
+const CATEGORY_GROUPS=[
+ {id:'sugar-energy',title:'糖・エネルギー',desc:'解糖・TCA・ATP産生',keys:['sugar','energy']},
+ {id:'lipid',title:'脂質代謝',desc:'β酸化・脂肪酸合成・ケトン体',keys:['lipid']},
+ {id:'nitrogen',title:'アミノ酸・窒素',desc:'アミノ基転移・尿素回路',keys:['amino','urea']},
+ {id:'nucleotide',title:'核酸代謝',desc:'プリン・ピリミジン',keys:['nucleotide']},
+ {id:'signal',title:'シグナル伝達',desc:'サイトカイン・JAK/STAT',keys:['jak']}
+,
+ {id:'protein-modification',title:'タンパク質修飾',desc:'翻訳後修飾・ビタミンK依存性反応',keys:['protein']}
+];
+function renderCategoryFilters(){
+ $('category-filter').innerHTML=[['all','すべて'],...CATEGORY_GROUPS.map(g=>[g.id,g.title])].map(([id,label])=>'<button type="button" data-category-filter="'+id+'" aria-pressed="'+String(id==='all')+'">'+label+'</button>').join('');
+}
+function renderModules(active='all'){
+ const groups=CATEGORY_GROUPS.filter(g=>active==='all'||g.id===active);
+ $('modules').innerHTML=groups.map(g=>'<section class="module-group"><div class="module-group-head"><h3>'+g.title+'</h3><small>'+g.desc+'</small></div><div class="module-cards">'+g.keys.map(k=>'<button type="button" class="module" data-go="'+k+'"><strong>'+D[k].title+'</strong><small>'+D[k].desc+'</small><small>'+(D[k].customHtml?(D[k].customLabel||'図解・シグナル伝達'):D[k].deep?'構造式詳細版あり':'骨格版')+'</small></button>').join('')+'</div></section>').join('');
+}
+
+function validate(){for(const [id,t] of Object.entries(D)){if(t.customHtml){if(t.lanes.length)throw Error(id+': custom module must not have lanes');continue}if(!t.lanes.length)throw Error(id);for(const [name,ids,enz] of t.lanes){if(!name||enz.length!==ids.length-1||ids.some(k=>!M[k]))throw Error(id+': invalid lane')}}return {modules:keys.length,molecules:Object.keys(M).length,lanes:keys.reduce((n,k)=>n+D[k].lanes.length,0)}}
+const stats=validate();
+
+const JAK_GROUPS=[
+ {title:'共通γ鎖（γc）',ligands:'IL-2・IL-4・IL-7・IL-9・IL-15・IL-21',jaks:['JAK1','JAK3'],stat:'主にSTAT5／IL-4はSTAT6、IL-21はSTAT3',effect:'T細胞の増殖・分化、NK細胞、B細胞機能',detail:'γc鎖にはJAK3、サイトカイン固有の受容体鎖にはJAK1が結合する。IL-2受容体はα・β・γcの3鎖からなる。IL-4ではSTAT6、IL-21ではSTAT3の活性化も重要。',tone:'#f59e9b',tone2:'#fbbf24'},
+ {title:'IL-3・IL-5・GM-CSF',ligands:'骨髄系サイトカイン／共通β鎖（βc）',jaks:['JAK2','JAK2'],stat:'主にSTAT5',effect:'骨髄系細胞の分化・増殖、好酸球、炎症応答',detail:'共通β鎖（βc）を含む受容体群。JAK2を中心にシグナルを伝える。IL-5などでは細胞・受容体構成によりJAK1の関与も報告されるため、JAK2だけと断定しない。',tone:'#60a5fa',tone2:'#38bdf8'},
+ {title:'造血・成長因子受容体',ligands:'EPO・TPO・GH・PRL・レプチン（G-CSFもJAK2中心）',jaks:['JAK2','JAK2'],stat:'主にSTAT5／STAT3（受容体依存）',effect:'赤血球・血小板産生、成長、代謝調節',detail:'EPO受容体・TPO受容体・成長ホルモン受容体などはJAK2依存性が高い。各受容体の構造は同一ではないが、JAK2を介して造血・成長シグナルを伝える。',tone:'#38bdf8',tone2:'#60a5fa'},
+ {title:'IL-6ファミリー',ligands:'IL-6・IL-11・LIF・OSM',jaks:['JAK1','JAK2','TYK2'],stat:'主にSTAT3／STAT1',effect:'急性期反応、炎症、免疫細胞の分化',detail:'gp130を含む受容体複合体が中心。JAK1が主要なキナーゼで、JAK2・TYK2も受容体や細胞条件に応じて関与する。IL-6 trans-signalingでは可溶性IL-6受容体も関わる。',tone:'#6ee7b7',tone2:'#fb923c'},
+ {title:'IL-12・IL-23',ligands:'IL-12／IL-23',jaks:['JAK2','TYK2'],stat:'IL-12：STAT4／IL-23：STAT3（＋STAT4）',effect:'Th1・Th17系の分化・維持',detail:'IL-12受容体とIL-23受容体はいずれもJAK2とTYK2を利用する。IL-12はTh1・IFN-γ応答、IL-23はTh17系の維持に重要。',tone:'#c4b5fd',tone2:'#60a5fa'},
+ {title:'IL-10受容体（代表）',ligands:'IL-10',jaks:['JAK1','TYK2'],stat:'主にSTAT3（STAT1も）',effect:'マクロファージなどの炎症抑制',detail:'IL-10R1にJAK1、IL-10R2にTYK2が結合する。IL-10ファミリー全体で受容体構成は一様ではないため、この組み合わせはIL-10受容体の代表例として覚える。',tone:'#2dd4bf',tone2:'#86efac'},
+ {title:'I型インターフェロン',ligands:'IFN-α・IFN-β（IFN-α/β）',jaks:['JAK1','TYK2'],stat:'STAT1＋STAT2 → IRF9（ISGF3）',effect:'抗ウイルス遺伝子の発現、自然免疫',detail:'IFNAR1にTYK2、IFNAR2にJAK1が結合する。STAT1・STAT2とIRF9がISGF3を形成し、ISRE配列に結合して抗ウイルス遺伝子を誘導する。',tone:'#fbbf24',tone2:'#a78bfa'},
+ {title:'II型インターフェロン',ligands:'IFN-γ',jaks:['JAK1','JAK2'],stat:'STAT1ホモ二量体（GAF）',effect:'マクロファージ活性化、細胞性免疫',detail:'IFNGR1にJAK1、IFNGR2にJAK2が結合する。STAT1ホモ二量体が核へ移行し、抗微生物応答・抗原提示などの遺伝子発現を促す。',tone:'#fb923c',tone2:'#60a5fa'}
+];
+const JAK_ROLES=[['JAK1','多くのサイトカイン受容体、I型・II型IFNシグナルに広く関与','j1'],['JAK2','EPO・TPO・成長ホルモンなど造血・成長因子シグナルの中心','j2'],['JAK3','共通γ鎖（γc）受容体に特異的。リンパ球機能に重要','j3'],['TYK2','I型IFN、IL-12/23、IL-10などの受容体シグナルに関与','tyk']];
+const JAK_DRUGS=[['トファシチニブ','JAK1・JAK3を強く阻害（JAK2も阻害）','ATP結合部位に作用する経口JAK阻害薬'],['バリシチニブ','JAK1・JAK2','JAK1/2阻害。造血系シグナルにも影響しうる'],['ウパダシチニブ','JAK1優先','JAK1選択性は相対的。完全な選択性ではない'],['フィルゴチニブ','JAK1優先（JAK2活性にも注意）','酵素系と細胞系の測定条件で選択性の評価が変わる'],['ルキソリチニブ','JAK1・JAK2','骨髄線維症などでJAK-STAT過剰活性を抑制'],['デュークラバシチニブ','TYK2選択的','ATP部位ではなくJH2偽キナーゼ領域に結合するアロステリック阻害']];
+function jakClass(k){return k==='JAK1'?'j1':k==='JAK2'?'j2':k==='JAK3'?'j3':'tyk'}
+function jakContent(){
+ const groups=JAK_GROUPS.map(g=>'<article class="jak-card" data-jaks="'+g.jaks.join(',')+'"><h3>'+g.title+'</h3><div class="jak-ligands">'+g.ligands+'</div><div class="jak-receptor" role="img" aria-label="細胞膜上の受容体複合体の模式図" style="--tone:'+g.tone+';--tone2:'+g.tone2+'"><span class="jak-chain a"></span><span class="jak-chain b"></span></div><div class="jak-pair">'+g.jaks.map(k=>'<span class="'+jakClass(k)+'">'+k+'</span>').join('')+'</div><div class="jak-stat">'+g.stat+'</div><div class="jak-function">'+g.effect+'</div><details><summary>受容体構成・シグナルの詳細</summary><p>'+g.detail+'</p></details></article>').join('');
+ const roles=JAK_ROLES.map(r=>'<div class="jak-role"><b class="'+r[2]+'">'+r[0]+'</b><p>'+r[1]+'</p></div>').join('');
+ const drugs=JAK_DRUGS.map(d=>'<div class="jak-drug"><b>'+d[0]+'</b><small>'+d[1]+'</small><p>'+d[2]+'</p></div>').join('');
+ return '<div class="jak-module"><div class="jak-intro"><h3>サイトカイン受容体ごとに、使うJAKの組み合わせが決まる</h3><p>サイトカイン受容体自体にはキナーゼ活性がないため、受容体に結合したJAKが細胞内リン酸化を担う。どのJAK・STATが使われるかで、免疫・炎症・造血などの応答が変わる。</p></div><div class="jak-section"><div class="titleline"><h3>① サイトカイン受容体とJAKの対応</h3><small>JAKで絞り込み可能</small></div><div class="jak-filter"><button type="button" data-jak-filter="all" aria-pressed="true">すべて</button>'+['JAK1','JAK2','JAK3','TYK2'].map(k=>'<button type="button" data-jak-filter="'+k+'" aria-pressed="false">'+k+'</button>').join('')+'</div><div class="jak-group-grid">'+groups+'</div><p class="note">受容体図は二量体・複合体を簡略化した模式図。JAKの関与は代表的な組み合わせであり、受容体サブユニット、細胞種、刺激条件によって複数のJAKが関与する。IL-2やIL-5などは一律の単純な二量体として扱わない。</p></div><div class="jak-section"><h3>② JAKファミリー4種類の役割</h3><div class="jak-role-grid">'+roles+'</div></div><div class="jak-section"><h3>③ JAK/STATシグナル伝達の順序</h3><div class="jak-flow"><div class="jak-step"><b>STEP 1</b><strong>サイトカイン結合</strong><p>リガンドが受容体に結合し、受容体サブユニットの会合・配置変化を起こす。</p></div><div class="jak-step"><b>STEP 2</b><strong>JAK活性化</strong><p>近接したJAK同士がリン酸化し、受容体細胞内領域もリン酸化する。</p></div><div class="jak-step"><b>STEP 3</b><strong>STATの結合</strong><p>STATがSH2ドメインを介して受容体のリン酸化チロシンに結合する。</p></div><div class="jak-step"><b>STEP 4</b><strong>STATリン酸化</strong><p>JAKがSTATをリン酸化し、STATが受容体から離れる。</p></div><div class="jak-step"><b>STEP 5</b><strong>二量体形成・核移行</strong><p>リン酸化STATが二量体を形成し、核内へ移行する。</p></div><div class="jak-step"><b>STEP 6</b><strong>遺伝子発現</strong><p>STAT二量体がDNA上の応答配列に結合し、標的遺伝子の転写を調節する。</p></div></div><details><summary>シグナルを止める仕組み（負のフィードバック）</summary><p class="mut">SOCS/CISはJAKや受容体への結合を抑制し、PTPはリン酸基を除去する。PIASはSTATの転写活性を抑える。これによりサイトカイン刺激が過剰・遷延しないよう調節する。</p></details></div><div class="jak-section"><h3>④ 疾患との接続</h3><div class="jak-clinical-grid"><div class="jak-clinical"><b>JAK2 V617F：骨髄増殖性腫瘍</b><p>JH2偽キナーゼ領域のV617F変異で自己抑制が弱まり、JAK2が恒常的に活性化。真性多血症（PV）、本態性血小板血症（ET）、原発性骨髄線維症（PMF）などで重要。CALR・MPL変異など他のドライバーもある。</p></div><div class="jak-clinical"><b>JAK3機能喪失：SCID</b><p>共通γ鎖サイトカインのシグナルが障害される。典型的にはT−B＋NK−型の重症複合免疫不全症につながる。B細胞は存在しても、IL-4などのヘルプシグナル障害により抗体応答が不十分になりうる。</p></div><div class="jak-clinical"><b>TYK2機能喪失：感染感受性</b><p>IL-12/23やI型IFNなどのシグナルが弱まり、ウイルス・細胞内寄生菌などへの防御に影響する。</p></div></div></div><div class="jak-section"><h3>⑤ JAK阻害薬：標的と薬理</h3><div class="jak-drug-grid">'+drugs+'</div><div class="jak-warning">選択性は絶対的ではなく、測定系・用量・細胞環境で変わる。JAK阻害薬では感染症（帯状疱疹など）、血球減少、脂質変化、血栓・心血管イベント等について薬剤ごとの添付文書と患者背景に応じた評価が必要。</div></div><div class="jak-section"><h3>⑥ 国試で押さえる対応関係</h3><div class="grid"><div class="jak-role"><b class="j2">JAK2</b><p>EPO・TPO・GH／JAK2 V617F → MPN</p></div><div class="jak-role"><b class="j3">JAK3</b><p>共通γ鎖（γc）／機能喪失 → SCID</p></div><div class="jak-role"><b class="tyk">TYK2</b><p>IL-12/23・I型IFN／TYK2阻害薬</p></div></div><p class="note">まず「サイトカイン → 受容体サブユニット → JAKの組み合わせ → STAT → 細胞応答」の順に考える。薬剤名から標的JAKを逆引きできるようにする。</p></div><div class="jak-sources">参考文献：<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7102286/" target="_blank" rel="noopener noreferrer">JAK–STAT signaling review</a><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10850682/" target="_blank" rel="noopener noreferrer">JAK inhibitor selectivity review</a><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3772115/" target="_blank" rel="noopener noreferrer">JAK2 V617F and MPN</a></div></div>';
+}
+
+
+function carboxylationContent(){
+ return [
+  '<div class="gla-module">',
+  '<section class="gla-intro"><h3>Glu → Gla：ビタミンK依存性の翻訳後修飾</h3><p>γ-カルボキシル化は、タンパク質合成後に特定のグルタミン酸（Glu）残基へCO₂を付加する反応。凝固因子がCa²⁺を介してリン脂質膜に結合するための準備になる。</p></section>',
+  '<section class="gla-section"><div class="gla-section-head"><h3>① 反応の本体</h3><small>場所：小胞体（ER）</small></div><div class="gla-reaction-grid">',
+  '<article class="gla-card"><span class="gla-label">基質</span><b>Glu残基</b><span class="gla-chem">–CH₂–CH₂–COO⁻</span><p>側鎖のγ炭素にHが結合している。</p></article><div class="gla-arrow">→</div>',
+  '<article class="gla-card"><span class="gla-label">酵素・補因子</span><b>GGCX</b><span class="gla-chem">CO₂ ＋ O₂ ＋ Vit K-H₂</span><p>γ-glutamyl carboxylaseが還元型ビタミンKの酸化と共役して反応を進める。</p></article><div class="gla-arrow">→</div>',
+  '<article class="gla-card"><span class="gla-label">生成物</span><b>Gla残基</b><span class="gla-chem">–CH₂–CH(COO⁻)–COO⁻</span><p>γ位にカルボキシ基が1つ増え、Ca²⁺を結合できる。</p></article>',
+  '</div><p class="note">Glu＝glutamate、Gla＝γ-carboxyglutamate。これはタンパク質の翻訳後修飾であり、遊離アミノ酸を作る反応ではない。</p></section>',
+  '<section class="gla-section"><h3>② ビタミンKサイクル</h3><div class="gla-cycle-grid">',
+  '<article class="gla-cycle-card"><b>Vit K-H₂（還元型）</b><p>GGCX反応に必要な活性型。Gluのγ-カルボキシル化に使われる。</p><small>GGCX反応中に酸化</small></article>',
+  '<article class="gla-cycle-card"><b>Vit K epoxide</b><p>カルボキシル化反応と同時に生じる酸化型ビタミンK。</p><small>VKORC1が再還元</small></article>',
+  '<article class="gla-cycle-card"><b>Vit K quinone → Vit K-H₂</b><p>VKORC1などの還元系でキノン型を経てKH₂が再生され、次の反応に再利用される。</p><small>Warfarin：VKORC1阻害</small></article>',
+  '</div><div class="gla-note">ワルファリンはGGCXを直接阻害するのではなく、VKORC1を阻害して還元型ビタミンKの再生を妨げる。その結果、γ-カルボキシル化が低下する。</div></section>',
+  '<section class="gla-section"><h3>③ Gla残基が凝固に必要な理由</h3><div class="gla-function-grid">',
+  '<article class="gla-function"><b>Glaクラスター</b><p>複数のGla残基が集まり、Ca²⁺を結合する領域を作る。</p></article>',
+  '<article class="gla-function"><b>Ca²⁺結合</b><p>Ca²⁺依存性の構造変化により、リン脂質膜と相互作用できる。</p></article>',
+  '<article class="gla-function"><b>膜上に局在</b><p>活性化血小板などの表面に凝固因子が集まり、凝固反応が効率よく進む。</p></article>',
+  '</div></section>',
+  '<section class="gla-section"><h3>④ PIVKA-II（DCP）が増える機序</h3><div class="gla-flow">',
+  '<article class="gla-card"><b>ビタミンK欠乏</b><p>GGCXが使うKH₂が不足する。</p></article>',
+  '<article class="gla-card"><b>ワルファリン</b><p>VKORC1阻害でKH₂の再生が低下する。</p></article>',
+  '<article class="gla-card"><b>γ-カルボキシル化不全</b><p>プロトロンビン前駆体のGlu→Gla変換が不十分になる。</p></article>',
+  '<article class="gla-card"><b>PIVKA-II</b><p>低カルボキシル化プロトロンビン。Ca²⁺結合・膜結合・凝固活性が低い。</p></article>',
+  '</div><div class="gla-note">HCCでもPIVKA-IIが上昇しうる。腫瘍内ビタミンK含量の低下やGGCX発現・活性の変化などが関与するが、腫瘍ごとに機序は一様ではない。HCC患者の全身性ビタミンK欠乏を意味するわけではない。</div></section>',
+  '<section class="gla-section"><h3>⑤ ビタミンK依存性タンパク質</h3><div class="gla-table"><table><thead><tr><th>凝固促進</th><th>凝固抑制</th></tr></thead><tbody><tr><td>第II・VII・IX・X因子</td><td>プロテインC・S</td></tr></tbody></table></div><p class="note">国試では「II・VII・IX・X＋プロテインC・S」をセットで覚える。PIVKA-IIは特にプロトロンビン（第II因子）の低カルボキシル化体。</p></section>',
+  '<div class="gla-sources">参考文献：<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9146348/" target="_blank" rel="noopener noreferrer">Vitamin K-dependent protein activation（2022）</a><a href="https://pubmed.ncbi.nlm.nih.gov/7520347/" target="_blank" rel="noopener noreferrer">HCC内のγ-カルボキシル化異常（1994）</a><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11079398/" target="_blank" rel="noopener noreferrer">PIVKA-II generation mechanism review（2024）</a></div>',
+  '</div>'
+ ].join('');
+}
+
+const MOLECULE_SYNONYMS={
+ glc:'glucose ブドウ糖',g6p:'G6P glucose-6-phosphate',f6p:'F6P fructose-6-phosphate',fbp:'F1,6BP fructose-1,6-bisphosphate',gap:'GAP glyceraldehyde-3-phosphate',pyr:'pyruvate pyruvic acid',lac:'lactate 乳酸',r5p:'ribose-5-phosphate',prpp:'phosphoribosyl pyrophosphate',acetyl:'acetyl-CoA',oaa:'oxaloacetate',cit:'citrate',iso:'isocitrate',akg:'alpha-ketoglutarate 2-oxoglutarate',sucoa:'succinyl-CoA',succ:'succinate',fum:'fumarate',mal:'malate',pal:'palmitate palmitic acid',acyl:'fatty acyl-CoA',malcoa:'malonyl-CoA',acac:'acetoacetate',bhb:'beta-hydroxybutyrate',ala:'alanine',glu:'glutamate glutamic acid',gln:'glutamine',asp:'aspartate aspartic acid',nh3:'ammonia ammonium',cp:'carbamoyl phosphate',orn:'ornithine',citr:'citrulline',argsucc:'argininosuccinate',arg:'arginine',urea:'尿素 urea',imp:'inosine monophosphate',oro:'orotic acid オロチン酸',ump:'uridine monophosphate'
+};
+const SEARCH_EXTRAS=[
+ {type:'疾患',kind:'clinical',title:'G6PD欠損症',desc:'NADPH供給低下。酸化ストレスに対する赤血球の防御が低下する。',module:'sugar',terms:'G6PD deficiency 溶血'},
+ {type:'疾患',kind:'clinical',title:'ピルビン酸キナーゼ欠損症',desc:'赤血球のATP産生低下による溶血性貧血。',module:'sugar',terms:'pyruvate kinase deficiency PK欠損'},
+ {type:'疾患',kind:'clinical',title:'MCAD欠損症',desc:'脂肪酸β酸化障害。空腹時の低ケトン性低血糖。',module:'lipid',terms:'medium-chain acyl-CoA dehydrogenase deficiency'},
+ {type:'疾患',kind:'clinical',title:'糖尿病性ケトアシドーシス',desc:'ケトン体の過剰産生と代謝性アシドーシス。',module:'lipid',terms:'DKA diabetic ketoacidosis'},
+ {type:'疾患',kind:'clinical',title:'OTC欠損症',desc:'高アンモニア血症と尿中オロト酸増加。',module:'urea',terms:'ornithine transcarbamylase deficiency'},
+ {type:'疾患',kind:'clinical',title:'HGPRT欠損症',desc:'プリン再利用経路の障害。詳細はヌクレオチド代謝教材へ。',module:'nucleotide',terms:'Lesch-Nyhan syndrome'},
+ {type:'疾患',kind:'clinical',title:'ADA欠損症',desc:'プリン代謝異常に関連する重症複合免疫不全症。',module:'nucleotide',terms:'adenosine deaminase deficiency SCID'},
+ {type:'疾患',kind:'clinical',title:'UMPS欠損症',desc:'遺伝性オロト酸尿症。',module:'nucleotide',terms:'UMP synthase deficiency hereditary orotic aciduria'},
+ {type:'薬剤',kind:'drug',title:'アロプリノール',desc:'尿酸生成を抑える薬剤。詳細はヌクレオチド代謝教材へ。',module:'nucleotide',terms:'allopurinol'},
+ {type:'薬剤',kind:'drug',title:'5-FU',desc:'ピリミジン代謝と関連する抗腫瘍薬。詳細教材へ。',module:'nucleotide',terms:'フルオロウラシル fluorouracil'},
+ {type:'疾患',kind:'clinical',title:'JAK2 V617F',desc:'JAK2の恒常的活性化。骨髄増殖性腫瘍（PV・ET・PMF）で重要。',module:'jak',terms:'真性多血症 PV 本態性血小板血症 ET 骨髄線維症 PMF'},
+ {type:'疾患',kind:'clinical',title:'JAK3機能喪失・SCID',desc:'共通γ鎖サイトカインシグナル障害。典型例はT−B＋NK−型。',module:'jak',terms:'重症複合免疫不全症 severe combined immunodeficiency'},
+ {type:'疾患',kind:'clinical',title:'TYK2機能喪失',desc:'サイトカイン応答の障害による感染感受性。',module:'jak',terms:'TYK2 deficiency 感染症'}
+,
+ {type:'反応機序',kind:'module',title:'γ-カルボキシル化',desc:'GluをGlaへ変えるビタミンK依存性翻訳後修飾',module:'protein',terms:'gamma carboxylation gamma glutamyl carboxylase GGCX vitamin K'},
+ {type:'腫瘍マーカー',kind:'module',title:'PIVKA-II（DCP）',desc:'不完全γ-カルボキシル化プロトロンビン',module:'protein',terms:'PIVKA-II PIVKA II des-gamma-carboxy prothrombin DCP warfarin vitamin K deficiency HCC'},
+ {type:'酵素',kind:'module',title:'GGCX・VKORC1',desc:'γ-カルボキシル化酵素とビタミンK再生',module:'protein',terms:'GGCX VKORC1 gamma glutamyl carboxylase vitamin K epoxide reductase warfarin'}];
+let searchResultsCache=[];
+function buildSearchIndex(){
+ const items=[];
+ for(const [key,m] of Object.entries(M)){
+  const module=keys.find(k=>D[k].lanes.some(l=>l[1].includes(key)))||'nucleotide';
+  items.push({type:'代謝物質',kind:'molecule',title:m[0],desc:m[1]+' · '+m[3],module,key,terms:key+' '+(MOLECULE_SYNONYMS[key]||'')});
+ }
+ for(const id of keys){
+  const t=D[id];
+  items.push({type:'学習分野',kind:'module',title:t.title,desc:t.desc+' · '+t.sub,module:id,terms:t.note+' '+t.clinical});
+  for(const [laneName,ids,enzymes] of t.lanes){
+   enzymes.forEach(enzyme=>items.push({type:'酵素',kind:'enzyme',title:enzyme,desc:laneName+' ／ '+t.title,module:id,terms:enzyme}));
+  }
+ }
+ for(const [id,cards] of Object.entries(MODULE_CONTEXT)){cards.forEach(c=>items.push({type:'重要ポイント',kind:'context',title:c[1],desc:c[0]+' · '+c[2],module:id,terms:c.join(' ')}))}
+ JAK_GROUPS.forEach(g=>items.push({type:'サイトカイン・受容体',kind:'receptor',title:g.title,desc:g.ligands+' · '+g.jaks.join(' / ')+' · '+g.stat,module:'jak',terms:g.detail+' '+g.effect}));
+ JAK_ROLES.forEach(r=>items.push({type:'JAKファミリー',kind:'module',title:r[0],desc:r[1],module:'jak',terms:r[1]}));
+ JAK_DRUGS.forEach(d=>items.push({type:'薬剤',kind:'drug',title:d[0],desc:d[1]+' · '+d[2],module:'jak',terms:d.join(' ')}));
+ items.push(...SEARCH_EXTRAS);
+ return items.map(item=>({...item,searchText:[item.title,item.desc,item.terms||'',D[item.module]?.title||''].join(' ').normalize('NFKC').toLowerCase()}));
+}
+const SEARCH_INDEX=buildSearchIndex();
+function escapeSearchHTML(value){
+ return String(value).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+}
+function renderSearch(query){
+ const q=query.normalize('NFKC').trim().toLowerCase();
+ const panel=$('search-results');
+ if(!q){searchResultsCache=[];panel.hidden=true;panel.innerHTML='';return}
+ const tokens=q.split(/\s+/).filter(Boolean);
+ searchResultsCache=SEARCH_INDEX.filter(item=>tokens.every(token=>item.searchText.includes(token)));
+ searchResultsCache.sort((a,b)=>{
+  const score=x=>x.title.normalize('NFKC').toLowerCase()===q?4:x.title.normalize('NFKC').toLowerCase().startsWith(q)?3:x.title.normalize('NFKC').toLowerCase().includes(q)?2:1;
+  return score(b)-score(a);
+ });
+ searchResultsCache=searchResultsCache.slice(0,12);
+ panel.hidden=false;
+ panel.innerHTML=searchResultsCache.length?searchResultsCache.map((item,i)=>'<button type="button" class="search-result" role="option" aria-selected="false" data-search-index="'+i+'"><span class="search-type">'+escapeSearchHTML(item.type)+'</span><span><b>'+escapeSearchHTML(item.title)+'</b><small>'+escapeSearchHTML(item.desc)+'</small></span></button>').join(''):'<div class="search-empty">該当する項目がありません。別の物質名・略語・酵素名で検索してください。</div>';
+}
+function openSearchResult(item){
+ if(!item)return;
+ $('search-results').hidden=true;$('atlas-search').value='';searchResultsCache=[];
+ show(item.module);
+ if(item.kind==='molecule'){
+  const node=$('lanes').querySelector('[data-m="'+item.key+'"]');
+  if(node){node.scrollIntoView({behavior:'smooth',block:'center'});node.classList.add('search-focus');node.click();setTimeout(()=>node.classList.remove('search-focus'),1800)}
+ }else if(item.kind==='enzyme'){
+  if($('toggle').getAttribute('aria-pressed')!=='true')$('toggle').click();
+  const node=[...$('lanes').querySelectorAll('.enzyme')].find(el=>el.textContent.includes(item.title));
+  if(node){node.closest('.arrow').scrollIntoView({behavior:'smooth',block:'center'});node.classList.add('search-focus');setTimeout(()=>node.classList.remove('search-focus'),1800)}
+ }else if(item.kind==='receptor'){
+  const node=[...$('lanes').querySelectorAll('.jak-card')].find(el=>el.textContent.includes(item.title));
+  if(node){node.scrollIntoView({behavior:'smooth',block:'center'});node.classList.add('search-focus');setTimeout(()=>node.classList.remove('search-focus'),1800)}
+ }else if(item.kind==='drug'){
+  const node=[...$('lanes').querySelectorAll('.jak-drug')].find(el=>el.textContent.includes(item.title));
+  if(node){node.scrollIntoView({behavior:'smooth',block:'center'});node.classList.add('search-focus');setTimeout(()=>node.classList.remove('search-focus'),1800)}
+  else $('deep').scrollIntoView({behavior:'smooth',block:'center'});
+ }else if(item.kind==='clinical'){
+  const jakNode=[...$('lanes').querySelectorAll('.jak-clinical')].find(el=>el.textContent.includes(item.title.split('：')[0])||item.title.includes(el.querySelector('b')?.textContent.split('：')[0]));
+  if(jakNode){jakNode.scrollIntoView({behavior:'smooth',block:'center'});jakNode.classList.add('search-focus');setTimeout(()=>jakNode.classList.remove('search-focus'),1800)}
+  else{const d=$('topic').querySelector('details');if(d)d.open=true;$('clinical').scrollIntoView({behavior:'smooth',block:'center'})}
+ }else if(item.kind==='context'){
+  const node=[...$('topic-context').querySelectorAll('.context-card')].find(el=>el.textContent.includes(item.title));
+  if(node){node.scrollIntoView({behavior:'smooth',block:'center'});node.classList.add('search-focus');setTimeout(()=>node.classList.remove('search-focus'),1800)}
+ }else if(item.kind==='module'){
+  $('topic-title').scrollIntoView({behavior:'smooth',block:'start'});
+ }
+}
+function card(k){let m=M[k];return '<button type="button" class="mol" data-m="'+k+'"><b>'+m[0]+'</b><span class="chem">'+m[2]+'</span><small>'+m[1]+'</small></button>'}
+function button(k){return '<button type="button" data-go="'+k+'" aria-pressed="false">'+(k==='overview'?'全体地図':D[k].title)+'</button>'}
+$('tabs').innerHTML=button('overview')+CATEGORY_GROUPS.map(g=>'<div class="nav-group"><div class="nav-group-title">'+g.title+'</div>'+g.keys.map(button).join('')+'</div>').join('');
+renderCategoryFilters();renderModules('all');
+function renderAtlasToc(k){
+ const entries=k==='overview'?[['overview','代謝の全体地図'],['modules','学習モジュール']]:[
+  ['topic-title','章の概要'],['topic-context','反応部位・調節・臨床'],['lanes','反応経路・図解'],['topic-note','重要ポイント'],['clinical','臨床とのつながり']
+ ];
+ if(k!=='overview'&&$('deep').innerHTML.trim())entries.push(['deep','詳細教材']);
+ if(k!=='overview'&&$('related-modules').innerHTML.trim())entries.push(['related-modules','関連する学習領域']);
+ $('atlas-toc').innerHTML=entries.map(([id,label])=>'<a href="#'+id+'">'+escapeSearchHTML(label)+'</a>').join('');
+}
+function show(k){document.body.classList.remove('atlas-nav-open');$('atlas-nav-toggle').setAttribute('aria-expanded','false');$('atlas-nav-toggle').setAttribute('aria-label','分野ナビゲーションを開く');$('atlas-skip').setAttribute('href',k==='overview'?'#overview':'#topic-title');if(k!=='overview'&&!D[k])k='overview';$('overview').hidden=k!=='overview';$('topic').hidden=k==='overview';$('detail').textContent='分子名を押すと、物質の正体を確認できます。';document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.go===k)));if(k==='overview'){renderAtlasToc(k);return;}let t=D[k];$('topic-title').textContent=t.title;$('topic-sub').textContent=t.sub;$('topic-context').innerHTML=(MODULE_CONTEXT[k]||[]).map(c=>'<article class="context-card"><span class="context-label">'+escapeSearchHTML(c[0])+'</span><b>'+escapeSearchHTML(c[1])+'</b><p>'+escapeSearchHTML(c[2])+'</p></article>').join('');$('topic-note').textContent=t.note;$('clinical').textContent=t.clinical;$('toggle').hidden=!!t.customHtml;$('toggle').setAttribute('aria-pressed','false');$('toggle').textContent='酵素を表示';$('topic').classList.remove('show-enzymes');$('lanes').innerHTML=t.customType==='carboxylation'?carboxylationContent():t.customHtml?jakContent():t.lanes.map(([name,ids,enz])=>'<div class="lane"><h3>'+name+'</h3>'+ids.map((id,i)=>(i?'<div class="arrow">↓<small class="enzyme">'+enz[i-1]+'</small></div>':'')+card(id)).join('')+'</div>').join('');$('deep').innerHTML=t.deep?'<p><a class="outlink" href="'+t.deep+'">分子構造・代謝経路の詳細版を開く →</a></p>':'';renderRelatedModules(k);renderAtlasToc(k)}
+document.addEventListener('click',e=>{let b=e.target.closest('button');if(!b)return;if(b.dataset.searchIndex!==undefined){openSearchResult(searchResultsCache[Number(b.dataset.searchIndex)]);return;}if(b.dataset.go){location.hash=b.dataset.go;show(b.dataset.go)}if(b.dataset.m&&M[b.dataset.m]){let m=M[b.dataset.m];$('detail').textContent=m[0]+' ｜ '+m[1]+' ｜ '+m[3]}if(b.dataset.jakFilter){document.querySelectorAll('#lanes [data-jak-filter]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));document.querySelectorAll('#lanes .jak-card').forEach(c=>c.hidden=b.dataset.jakFilter!=='all'&&!c.dataset.jaks.split(',').includes(b.dataset.jakFilter))}if(b.id==='toggle'){let on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',String(on));b.textContent=on?'酵素を隠す':'酵素を表示';$('topic').classList.toggle('show-enzymes',on)}});
+
+$('category-filter').addEventListener('click',e=>{const b=e.target.closest('[data-category-filter]');if(!b)return;const active=b.dataset.categoryFilter;document.querySelectorAll('#category-filter button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));renderModules(active)});
+$('atlas-search').addEventListener('input',e=>renderSearch(e.target.value));
+$('atlas-search').addEventListener('keydown',e=>{if(e.key==='Enter'&&searchResultsCache.length){e.preventDefault();openSearchResult(searchResultsCache[0])}if(e.key==='Escape'){e.preventDefault();e.target.value='';renderSearch('')}});
+$('clear-search').addEventListener('click',()=>{$('atlas-search').value='';renderSearch('');$('atlas-search').focus()});
+document.addEventListener('keydown',e=>{if(e.key==='/'&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName||'')){e.preventDefault();$('atlas-search').focus()}});
+$('atlas-nav-toggle').addEventListener('click',()=>{const open=!document.body.classList.contains('atlas-nav-open');document.body.classList.toggle('atlas-nav-open',open);$('atlas-nav-toggle').setAttribute('aria-expanded',String(open));$('atlas-nav-toggle').setAttribute('aria-label',open?'分野ナビゲーションを閉じる':'分野ナビゲーションを開く')});
+$('atlas-nav-overlay').addEventListener('click',()=>{document.body.classList.remove('atlas-nav-open');$('atlas-nav-toggle').setAttribute('aria-expanded','false');$('atlas-nav-toggle').setAttribute('aria-label','分野ナビゲーションを開く')});
+addEventListener('hashchange',()=>show(location.hash.slice(1)||'overview'));show(location.hash.slice(1)||'overview');
+</script></body></html>
