@@ -287,6 +287,61 @@ class BiochemistryAtlasR002BrowserTests(unittest.TestCase):
         self.assertNotIn("atlas-nav-open", self.page.locator("body").get_attribute("class") or "")
         expect(toggle).to_have_attribute("aria-expanded", "false")
 
+    def test_r002_preserves_all_existing_r006_module_content(self):
+        baseline = self.context.new_page()
+        try:
+            response = baseline.goto(
+                BASE_URL + "/works/biochemistry-atlas/",
+                wait_until="load",
+            )
+            self.assertIsNotNone(response)
+            self.assertEqual(response.status, 200, "R006 baseline did not return HTTP 200")
+
+            content_snapshot = """() => {
+                const ids = [
+                    "topic-title",
+                    "topic-sub",
+                    "topic-context",
+                    "lanes",
+                    "topic-note",
+                    "clinical",
+                    "deep",
+                    "related-modules"
+                ];
+                return Object.fromEntries(ids.map(id => {
+                    const element = document.getElementById(id);
+                    return [id, (element?.innerText || "").replace(/\\s+/g, " ").trim()];
+                }));
+            }"""
+
+            for key, expected_title in MODULES.items():
+                baseline.locator(f'#tabs button[data-go="{key}"]').click()
+                self.page.locator(f'#tabs button[data-go="{key}"]').click()
+                expect(baseline.locator("#topic-title")).to_have_text(expected_title)
+                expect(self.page.locator("#topic-title")).to_have_text(expected_title)
+
+                baseline_content = baseline.evaluate(content_snapshot)
+                prototype_content = self.page.evaluate(content_snapshot)
+                self.assertEqual(
+                    prototype_content,
+                    baseline_content,
+                    f"R002 changed or omitted existing R006 teaching content in module: {key}",
+                )
+
+            baseline.locator('#tabs button[data-go="overview"]').click()
+            self.page.locator('#tabs button[data-go="overview"]').click()
+            overview_snapshot = """() => ({
+                map: (document.querySelector("#overview .panel")?.innerText || "").replace(/\\s+/g, " ").trim(),
+                modules: (document.getElementById("modules")?.innerText || "").replace(/\\s+/g, " ").trim()
+            })"""
+            self.assertEqual(
+                self.page.evaluate(overview_snapshot),
+                baseline.evaluate(overview_snapshot),
+                "R002 must preserve the R006 overview map and module directory",
+            )
+        finally:
+            baseline.close()
+
     def test_prototype_is_not_indexed_or_listed_in_the_sitemap(self):
         sitemap = self.page.request.get(BASE_URL + "/sitemap.xml")
         self.assertEqual(sitemap.status, 200)
