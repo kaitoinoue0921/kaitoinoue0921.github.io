@@ -262,11 +262,11 @@ const SEARCH_EXTRAS=[
  {type:'疾患',kind:'clinical',title:'MCAD欠損症',desc:'脂肪酸β酸化障害。空腹時の低ケトン性低血糖。',module:'lipid',terms:'medium-chain acyl-CoA dehydrogenase deficiency'},
  {type:'疾患',kind:'clinical',title:'糖尿病性ケトアシドーシス',desc:'ケトン体の過剰産生と代謝性アシドーシス。',module:'lipid',terms:'DKA diabetic ketoacidosis'},
  {type:'疾患',kind:'clinical',title:'OTC欠損症',desc:'高アンモニア血症と尿中オロト酸増加。',module:'urea',terms:'ornithine transcarbamylase deficiency'},
- {type:'疾患',kind:'clinical',title:'HGPRT欠損症',desc:'プリン再利用経路の障害。詳細はヌクレオチド代謝教材へ。',module:'nucleotide',terms:'Lesch-Nyhan syndrome'},
- {type:'疾患',kind:'clinical',title:'ADA欠損症',desc:'プリン代謝異常に関連する重症複合免疫不全症。',module:'nucleotide',terms:'adenosine deaminase deficiency SCID'},
- {type:'疾患',kind:'clinical',title:'UMPS欠損症',desc:'遺伝性オロト酸尿症。',module:'nucleotide',terms:'UMP synthase deficiency hereditary orotic aciduria'},
- {type:'薬剤',kind:'drug',title:'アロプリノール',desc:'尿酸生成を抑える薬剤。詳細はヌクレオチド代謝教材へ。',module:'nucleotide',terms:'allopurinol'},
- {type:'薬剤',kind:'drug',title:'5-FU',desc:'ピリミジン代謝と関連する抗腫瘍薬。詳細教材へ。',module:'nucleotide',terms:'フルオロウラシル fluorouracil'},
+ {type:'疾患',kind:'clinical',title:'HGPRT欠損症',desc:'プリン再利用経路の障害。詳細はヌクレオチド代謝教材へ。',module:'nucleotide',terms:'Lesch-Nyhan syndrome',href:'../nucleotide-metabolism/?q=HGPRT#clinical'},
+ {type:'疾患',kind:'clinical',title:'ADA欠損症',desc:'プリン代謝異常に関連する重症複合免疫不全症。',module:'nucleotide',terms:'adenosine deaminase deficiency SCID',href:'../nucleotide-metabolism/?q=ADA欠損症#clinical'},
+ {type:'疾患',kind:'clinical',title:'UMPS欠損症',desc:'遺伝性オロト酸尿症。',module:'nucleotide',terms:'UMP synthase deficiency hereditary orotic aciduria',href:'../nucleotide-metabolism/?q=UMPS#clinical'},
+ {type:'薬剤',kind:'drug',title:'アロプリノール',desc:'尿酸生成を抑える薬剤。詳細はヌクレオチド代謝教材へ。',module:'nucleotide',terms:'allopurinol',href:'../nucleotide-metabolism/?q=アロプリノール#clinical'},
+ {type:'薬剤',kind:'drug',title:'5-FU',desc:'ピリミジン代謝と関連する抗腫瘍薬。詳細教材へ。',module:'nucleotide',terms:'フルオロウラシル fluorouracil',href:'../nucleotide-metabolism/?q=5-FU#clinical'},
  {type:'疾患',kind:'clinical',title:'JAK2 V617F',desc:'JAK2の恒常的活性化。骨髄増殖性腫瘍（PV・ET・PMF）で重要。',module:'jak',terms:'真性多血症 PV 本態性血小板血症 ET 骨髄線維症 PMF'},
  {type:'疾患',kind:'clinical',title:'JAK3機能喪失・SCID',desc:'共通γ鎖サイトカインシグナル障害。典型例はT−B＋NK−型。',module:'jak',terms:'重症複合免疫不全症 severe combined immunodeficiency'},
  {type:'疾患',kind:'clinical',title:'TYK2機能喪失',desc:'サイトカイン応答の障害による感染感受性。',module:'jak',terms:'TYK2 deficiency 感染症'}
@@ -316,6 +316,7 @@ function renderSearch(query){
 function openSearchResult(item){
  if(!item)return;
  $('search-results').hidden=true;$('atlas-search').value='';searchResultsCache=[];
+ if(item.href){location.href=item.href;return;}
  show(item.module);
  if(item.kind==='molecule'){
   const node=$('lanes').querySelector('[data-m="'+item.key+'"]');
