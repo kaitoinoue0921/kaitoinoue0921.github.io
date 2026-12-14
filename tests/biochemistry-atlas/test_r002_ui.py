@@ -1,0 +1,260 @@
+#!/usr/bin/env python3
+"""Browser regression tests for the Biochemistry Atlas R002 prototype."""
+
+import os
+import re
+import unittest
+from urllib.parse import parse_qs, urlparse
+
+from playwright.sync_api import expect, sync_playwright
+
+BASE_URL = os.environ.get("BASE_URL", "http://127.0.0.1:8765").rstrip("/")
+ATLAS_URL = BASE_URL + "/works/biochemistry-atlas/ui-prototype-r002.html"
+
+MODULES = {
+    "sugar": "糖代謝",
+    "energy": "TCA・エネルギー",
+    "lipid": "脂質代謝",
+    "amino": "アミノ酸代謝",
+    "urea": "尿素回路",
+    "nucleotide": "ヌクレオチド代謝",
+    "jak": "JAKファミリー・サイトカインシグナル",
+    "protein": "タンパク質修飾：γ-カルボキシル化",
+}
+
+CATEGORIES = {
+    "sugar-energy": {"sugar", "energy"},
+    "lipid": {"lipid"},
+    "nitrogen": {"amino", "urea"},
+    "nucleotide": {"nucleotide"},
+    "signal": {"jak"},
+    "protein-modification": {"protein"},
+}
+
+DEEP_LINKS = [
+    ("HGPRT", "HGPRT欠損症"),
+    ("ADA欠損症", "ADA欠損症"),
+    ("UMPS", "UMPS欠損症"),
+    ("アロプリノール", "アロプリノール"),
+    ("5-FU", "5-FU"),
+]
+
+
+class BiochemistryAtlasR002BrowserTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.playwright = sync_playwright().start()
+        cls.browser = cls.playwright.chromium.launch(headless=True)
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.browser.close()
+        cls.playwright.stop()
+
+    def setUp(self):
+        self.context = self.browser.new_context(
+            viewport={"width": 1440, "height": 1000},
+            device_scale_factor=1,
+        )
+        self.page = self.context.new_page()
+        self.page_errors = []
+        self.page.on("pageerror", lambda error: self.page_errors.append(str(error)))
+        response = self.page.goto(ATLAS_URL, wait_until="load")
+        self.assertIsNotNone(response, "R002 page did not return an HTTP response")
+        self.assertEqual(response.status, 200, "R002 page did not return HTTP 200")
+        expect(self.page.locator("#tabs button[data-go='sugar']")).to_be_visible()
+
+    def tearDown(self):
+        errors = list(self.page_errors)
+        self.context.close()
+        if errors:
+            self.fail("Uncaught browser JavaScript errors: " + " | ".join(errors))
+
+    def test_all_eight_modules_and_synchronized_toc(self):
+        expect(self.page).to_have_title(re.compile("Biochemistry Atlas.*R002"))
+        robots = self.page.locator('meta[name="robots"]').get_attribute("content")
+        self.assertEqual(robots, "noindex,nofollow")
+
+        nav_keys = set(
+            self.page.locator("#tabs button[data-go]").evaluate_all(
+                "(els) => els.map(el => el.dataset.go)"
+            )
+        )
+        self.assertEqual(nav_keys, {"overview", *MODULES.keys()})
+
+        for key, expected_title in MODULES.items():
+            self.page.locator(f'#tabs button[data-go="{key}"]').click()
+            expect(self.page.locator("#topic")).to_be_visible()
+            expect(self.page.locator("#topic-title")).to_have_text(expected_title)
+
+            desktop_links = self.page.locator("#atlas-toc a").evaluate_all(
+                "(els) => els.map(el => [el.getAttribute('href'), el.textContent.trim()])"
+            )
+            mobile_links = self.page.locator("#topic-mobile-atlas-toc a").evaluate_all(
+                "(els) => els.map(el => [el.getAttribute('href'), el.textContent.trim()])"
+            )
+            self.assertGreaterEqual(len(desktop_links), 5, f"{key}: missing chapter TOC")
+            self.assertEqual(desktop_links, mobile_links, f"{key}: desktop/mobile TOC differs")
+
+            broken_targets = self.page.evaluate(
+                """(links) => links
+                    .map(([href]) => href)
+                    .filter(href => !document.getElementById(decodeURIComponent(href.slice(1))))""",
+                desktop_links,
+            )
+            self.assertEqual(broken_targets, [], f"{key}: TOC points to missing sections")
+
+        self.page.locator('#tabs button[data-go="overview"]').click()
+        expect(self.page.locator("#overview")).to_be_visible()
+        overview_desktop = self.page.locator("#atlas-toc a").evaluate_all(
+            "(els) => els.map(el => [el.getAttribute('href'), el.textContent.trim()])"
+        )
+        overview_mobile = self.page.locator("#overview-mobile-atlas-toc a").evaluate_all(
+            "(els) => els.map(el => [el.getAttribute('href'), el.textContent.trim()])"
+        )
+        self.assertEqual(overview_desktop, overview_mobile)
+
+        self.page.locator('#tabs button[data-go="sugar"]').click()
+        self.page.locator("#clinical-details").evaluate("(el) => { el.open = false; }")
+        self.page.locator('#atlas-toc a[href="#clinical-details"]').click()
+        self.assertTrue(
+            self.page.locator("#clinical-details").evaluate("(el) => el.open"),
+            "Clicking the clinical TOC entry must expand its details section",
+        )
+
+    def test_six_category_filters_show_the_expected_modules(self):
+        filter_ids = self.page.locator("#category-filter [data-category-filter]").evaluate_all(
+            "(els) => els.map(el => el.dataset.categoryFilter)"
+        )
+        self.assertEqual(set(filter_ids), {"all", *CATEGORIES.keys()})
+
+        for category, expected_modules in CATEGORIES.items():
+            self.page.locator(
+                f'#category-filter button[data-category-filter="{category}"]'
+            ).click()
+            actual_modules = set(
+                self.page.locator("#modules button.module[data-go]").evaluate_all(
+                    "(els) => els.map(el => el.dataset.go)"
+                )
+            )
+            self.assertEqual(actual_modules, expected_modules, f"{category}: wrong module list")
+
+        self.page.locator('#category-filter button[data-category-filter="all"]').click()
+        all_modules = set(
+            self.page.locator("#modules button.module[data-go]").evaluate_all(
+                "(els) => els.map(el => el.dataset.go)"
+            )
+        )
+        self.assertEqual(all_modules, set(MODULES))
+
+    def test_keyboard_search_opens_the_selected_deep_link(self):
+        search = self.page.locator("#atlas-search")
+        search.fill("HGPRT")
+        options = self.page.locator('#search-results [role="option"]')
+        expect(options.first).to_be_visible()
+        self.assertGreater(options.count(), 0)
+
+        active_before = search.get_attribute("aria-activedescendant")
+        self.assertTrue(active_before, "Combobox must expose its active option")
+        search.press("ArrowDown")
+        search.press("ArrowUp")
+        self.assertEqual(
+            search.get_attribute("aria-activedescendant"),
+            active_before,
+            "ArrowDown then ArrowUp should restore the original active option",
+        )
+        search.press("Enter")
+
+        self.page.wait_for_url(
+            lambda url: "/works/nucleotide-metabolism/" in url
+            and "q=HGPRT" in url
+            and url.endswith("#clinical")
+        )
+        expect(self.page.locator("#clinical")).to_be_visible()
+        expect(
+            self.page.locator("#clinical .disease-card").filter(has_text="HGPRT欠損症")
+        ).to_be_visible()
+
+    def test_all_five_nucleotide_cross_search_links_reach_the_target_card(self):
+        for query, expected_card in DEEP_LINKS:
+            with self.subTest(query=query):
+                self.page.goto(ATLAS_URL, wait_until="load")
+                search = self.page.locator("#atlas-search")
+                search.fill(query)
+                option = self.page.locator('#search-results [role="option"]').first
+                expect(option).to_be_visible()
+                option.click()
+
+                self.page.wait_for_url(
+                    lambda url: "/works/nucleotide-metabolism/" in url
+                    and "q=" in url
+                    and url.endswith("#clinical")
+                )
+                parsed = urlparse(self.page.url)
+                self.assertEqual(parsed.path, "/works/nucleotide-metabolism/")
+                self.assertEqual(parse_qs(parsed.query).get("q"), [query])
+                self.assertEqual(parsed.fragment, "clinical")
+                expect(self.page.locator("#clinical")).to_be_visible()
+                expect(
+                    self.page.locator("#clinical .disease-card").filter(
+                        has_text=expected_card
+                    ).first
+                ).to_be_visible()
+
+    def test_escape_closes_search_and_resets_combobox_state(self):
+        search = self.page.locator("#atlas-search")
+        search.fill("HGPRT")
+        expect(self.page.locator("#search-results")).to_be_visible()
+        search.press("Escape")
+        expect(self.page.locator("#search-results")).to_be_hidden()
+        self.assertEqual(search.get_attribute("aria-expanded"), "false")
+        self.assertIsNone(search.get_attribute("aria-activedescendant"))
+
+    def test_responsive_layout_and_mobile_navigation(self):
+        self.page.set_viewport_size({"width": 1440, "height": 900})
+        expect(self.page.locator("#atlas-right-rail")).to_be_visible()
+        expect(self.page.locator("#overview-mobile-toc")).to_be_hidden()
+
+        self.page.set_viewport_size({"width": 768, "height": 1024})
+        expect(self.page.locator("#overview-mobile-toc")).to_be_visible()
+        expect(self.page.locator("#atlas-right-rail")).to_be_hidden()
+
+        self.page.set_viewport_size({"width": 390, "height": 844})
+        expect(self.page.locator("#atlas-nav-toggle")).to_be_visible()
+        expect(self.page.locator("#overview-mobile-toc")).to_be_visible()
+
+        self.page.locator("#atlas-nav-toggle").click()
+        self.assertIn("atlas-nav-open", self.page.locator("body").get_attribute("class") or "")
+        self.page.locator('#tabs button[data-go="jak"]').click()
+        self.assertNotIn("atlas-nav-open", self.page.locator("body").get_attribute("class") or "")
+        expect(self.page.locator("#topic-title")).to_have_text(
+            "JAKファミリー・サイトカインシグナル"
+        )
+        expect(self.page.locator("#topic-mobile-toc")).to_be_visible()
+
+        self.page.locator("#topic-mobile-toc summary").click()
+        self.page.locator(
+            '#topic-mobile-atlas-toc a[href="#clinical-details"]'
+        ).click()
+        self.assertTrue(
+            self.page.locator("#clinical-details").evaluate("(el) => el.open"),
+            "Mobile chapter TOC must expand the clinical section",
+        )
+
+        dimensions = self.page.evaluate(
+            "() => ({scrollWidth: document.documentElement.scrollWidth, width: window.innerWidth})"
+        )
+        self.assertLessEqual(
+            dimensions["scrollWidth"],
+            dimensions["width"] + 1,
+            f"Horizontal overflow at 390px: {dimensions}",
+        )
+
+    def test_prototype_is_not_indexed_or_listed_in_the_sitemap(self):
+        sitemap = self.page.request.get(BASE_URL + "/sitemap.xml")
+        self.assertEqual(sitemap.status, 200)
+        self.assertNotIn("ui-prototype-r002", sitemap.text())
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)
