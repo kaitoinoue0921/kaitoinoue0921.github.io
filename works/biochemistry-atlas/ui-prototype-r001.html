@@ -162,7 +162,7 @@ details p,details ul{font-size:13px;color:#cbd8e5;margin:0 0 11px}
 <header class="topbar">
  <div class="topbar-inner">
   <button class="mobile-menu" id="navToggle" aria-label="分野ナビゲーションを開く" aria-expanded="false">☰</button>
-  <div class="brand"><span class="brand-mark">B</span><strong>Biochemistry Atlas</strong></div>
+  <div class="brand"><span class="brand-mark">B</span><strong>Biochemistry Atlas</strong><span class="meta">UI試作 R001</span></div>
   <div class="crumb" id="breadcrumb">03 糖・エネルギー代謝 / 糖代謝 / 解糖系</div>
   <div class="search">
    <input id="globalSearch" type="search" placeholder="分子・酵素・疾患・薬剤を検索" autocomplete="off" aria-label="全教材を検索" aria-controls="searchResults" aria-autocomplete="list">
@@ -355,8 +355,7 @@ details p,details ul{font-size:13px;color:#cbd8e5;margin:0 0 11px}
   </div>
   <div class="rail-card">
    <div class="rail-label">関連項目</div>
-   <a class="related-item" href="./#energy">TCA回路<small>アセチルCoAの酸化</small></a>
-   <a class="related-item" href="./#protein">翻訳後修飾<small>γ-カルボキシル化</small></a>
+   <div id="relatedItems"></div>
   </div>
   <div class="rail-card">
    <div class="rail-label">試作の確認点</div>
@@ -368,6 +367,10 @@ details p,details ul{font-size:13px;color:#cbd8e5;margin:0 0 11px}
 const pages={
  sugar:{title:"03 糖・エネルギー代謝 / 糖代謝 / 解糖系",sections:[["sugar-overview","全体像"],["sugar-reactions","反応と酵素"],["sugar-regulation","律速反応と調節"],["sugar-clinical","臨床との接続"],["sugar-related","関連する学習領域"]]},
  nucleotide:{title:"06 核酸・ヘム代謝 / ヌクレオチド代謝",sections:[["nucleotide-overview","塩基の骨格"],["nucleotide-synthesis","新規合成"],["nucleotide-salvage","サルベージ経路"],["nucleotide-clinical","疾患・薬剤"],["nucleotide-related","関連する学習領域"]]}
+};
+const relatedByPage={
+ sugar:[["./#energy","TCA回路","ピルビン酸からアセチルCoAへ"],["./#nucleotide","ヌクレオチド代謝","ペントースリン酸経路からリボース5リン酸を供給"]],
+ nucleotide:[["./#sugar","糖代謝","ペントースリン酸経路からリボース5リン酸を供給"],["../nucleotide-metabolism/","詳細教材","全反応・構造式・疾患・薬剤"]]
 };
 const searchItems=[
  {title:"解糖系",aliases:"glycolysis 糖代謝 glucose",summary:"グルコースからピルビン酸を産生する経路",page:"sugar",target:"sugar-overview"},
@@ -389,9 +392,10 @@ function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":
 function showPage(key,target){
  const page=pages[key];if(!page)return;
  document.querySelectorAll(".page").forEach(el=>el.hidden=el.id!=="page-"+key);
- document.querySelectorAll("[data-page]").forEach(el=>el.setAttribute("aria-current",String(el.dataset.page===key)=== "true"?"page":"false"));
+ document.querySelectorAll("[data-page]").forEach(el=>{if(el.dataset.page===key)el.setAttribute("aria-current","page");else el.removeAttribute("aria-current");});
  $("breadcrumb").textContent=page.title;
  $("chapterToc").innerHTML=page.sections.map(([id,label])=>'<a class="toc-link" href="#'+id+'">'+escapeHtml(label)+'</a>').join("");
+ $("relatedItems").innerHTML=relatedByPage[key].map(([href,title,desc])=>'<a class="related-item" href="'+href+'">'+escapeHtml(title)+'<small>'+escapeHtml(desc)+'</small></a>').join("");
  document.body.classList.remove("nav-open");
  $("navToggle").setAttribute("aria-expanded","false");
  $("navToggle").setAttribute("aria-label","分野ナビゲーションを開く");
@@ -404,13 +408,15 @@ function renderSearch(q){
  const tokens=query.split(/\s+/);
  resultItems=searchItems.filter(item=>tokens.every(t=>(item.title+" "+item.aliases+" "+item.summary).normalize("NFKC").toLowerCase().includes(t))).slice(0,10);
  activeIndex=resultItems.length?0:-1;
- results.innerHTML=resultItems.length?resultItems.map((item,i)=>'<button type="button" class="search-result" role="option" aria-selected="'+(i===activeIndex)+'" data-index="'+i+'"><strong>'+escapeHtml(item.title)+'</strong><small>'+escapeHtml(item.summary)+'</small></button>').join(""):'<div class="search-result"><strong>該当項目がありません</strong><small>別名・略語・酵素名でも検索できます。</small></div>';
+ results.innerHTML=resultItems.length?resultItems.map((item,i)=>'<button type="button" id="search-option-'+i+'" class="search-result" role="option" aria-selected="'+(i===activeIndex)+'" data-index="'+i+'"><strong>'+escapeHtml(item.title)+'</strong><small>'+escapeHtml(item.summary)+'</small></button>').join(""):'<div class="search-result"><strong>該当項目がありません</strong><small>別名・略語・酵素名でも検索できます。</small></div>';
+ if(resultItems.length)search.setAttribute("aria-activedescendant","search-option-0");else search.removeAttribute("aria-activedescendant");
  results.hidden=false;
 }
 function setActive(i){
  if(!resultItems.length)return;
  activeIndex=(i+resultItems.length)%resultItems.length;
  results.querySelectorAll("[data-index]").forEach(el=>el.setAttribute("aria-selected",String(Number(el.dataset.index)===activeIndex)));
+ search.setAttribute("aria-activedescendant","search-option-"+activeIndex);
  results.querySelector('[data-index="'+activeIndex+'"]')?.scrollIntoView({block:"nearest"});
 }
 function openResult(i){
