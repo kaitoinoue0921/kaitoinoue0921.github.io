@@ -441,7 +441,7 @@
 .clinical-filter-panel #clinicalSearchStatus{grid-column:3;grid-row:2;align-self:center;font-size:11px;color:#7dd3fc;white-space:nowrap}
 .clinical-filter-reset{grid-column:4;grid-row:2;min-height:38px;padding:7px 11px;background:#1b2b43;border:1px solid #38516f;border-radius:7px;color:#e2e8f0;font-size:12px}
 .clinical-filter-reset:hover{background:#263b52}
-.disease-card[hidden]{display:none!important}
+.disease-card[hidden]{display:none!important}#clinical .disease-card{scroll-margin-top:88px}
 @media(max-width:700px){
  .clinical-filter-panel{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px}
  .clinical-filter-panel label:first-child{grid-column:1}
@@ -1631,10 +1631,13 @@ clinicalSearchReset.addEventListener('click',function(){
 updateClinicalFilter();
 const initialClinicalQuery=new URLSearchParams(location.search).get('q');
 if(initialClinicalQuery){
+  document.querySelectorAll('main>section').forEach(section=>section.hidden=section.id!=='clinical');
+  document.querySelectorAll('[data-tab]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.tab==='clinical')));
+  document.getElementById('pathwayPanel').hidden=true;
   clinicalSearchInput.value=initialClinicalQuery;
   updateClinicalFilter();
   const targetCard=clinicalCards.find(card=>card.textContent.toLowerCase().includes(initialClinicalQuery.toLowerCase()));
-  if(targetCard)requestAnimationFrame(()=>targetCard.scrollIntoView({block:'start'}));
+  requestAnimationFrame(()=>{(targetCard||document.getElementById('clinical')).scrollIntoView({block:'start'});});
 }
 
 let detail=document.getElementById('detail');document.addEventListener('click',e=>{let b=e.target.closest('button');if(!b)return;if(b.dataset.overviewFocus){focusOverview(b.dataset.overviewFocus);return;}if(b.dataset.tab){document.querySelectorAll('[data-tab]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));document.querySelectorAll('main>section').forEach(x=>x.hidden=x.id!==b.dataset.tab);if(b.dataset.tab!=='overview')closePathway();detail.hidden=true;detail.textContent='構造を選ぶと、原子配置と代謝上の役割を確認できます。'}if(b.dataset.mol){document.querySelectorAll('[data-mol]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));let item=E[b.dataset.mol];detail.hidden=false;detail.textContent=item[0]+' ｜ '+item[4]}});
