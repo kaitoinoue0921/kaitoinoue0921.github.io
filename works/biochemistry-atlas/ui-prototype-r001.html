@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Biochemistry Atlas 共通UIの検証用プロトタイプ。">
+<title>Biochemistry Atlas UI Prototype R001</title>
+<style>
+:root{
+ color-scheme:dark;
+ --bg:#0b1220;--surface:#111c2d;--surface-2:#17263a;--surface-3:#1d3048;
+ --ink:#edf4fb;--muted:#9aadc2;--line:#30445c;--accent:#64c5ef;
+ --sugar:#65c8a4;--lipid:#e8b85e;--nitrogen:#e59b9b;--nucleotide:#a99aec;
+ --warning:#e9c36a;--radius:12px;--content:1420px;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.72 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+button,input{font:inherit}
+button{color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.skip-link{position:absolute;left:12px;top:-60px;z-index:20;background:var(--surface);padding:8px 12px;border-radius:8px}
+.skip-link:focus{top:8px}
+.topbar{position:sticky;top:0;z-index:10;background:rgba(11,18,32,.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.topbar-inner{max-width:var(--content);margin:auto;padding:10px 18px;display:grid;grid-template-columns:auto minmax(170px,1fr) minmax(250px,390px);gap:18px;align-items:center}
+.brand{display:flex;align-items:center;gap:10px;white-space:nowrap}
+.brand-mark{width:30px;height:30px;border:1px solid #47718a;border-radius:9px;display:grid;place-items:center;color:var(--accent);font-weight:800}
+.brand strong{font-size:15px;letter-spacing:.01em}
+.crumb{font-size:12px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.search{position:relative}
+.search input{width:100%;height:40px;border:1px solid var(--line);border-radius:9px;background:var(--surface);color:var(--ink);padding:7px 38px 7px 12px}
+.search input::placeholder{color:#8094aa}
+.search-hint{position:absolute;right:10px;top:8px;color:var(--muted);font-size:12px;pointer-events:none}
+.search-results{position:absolute;top:46px;left:0;right:0;background:var(--surface);border:1px solid var(--line);border-radius:10px;box-shadow:0 12px 32px #0008;max-height:360px;overflow:auto;padding:5px;z-index:30}
+.search-results[hidden]{display:none}
+.search-result{display:block;width:100%;text-align:left;border:0;background:transparent;border-radius:7px;padding:9px 10px}
+.search-result:hover,.search-result[aria-selected=true]{background:var(--surface-3)}
+.search-result strong,.search-result small{display:block}
+.search-result strong{font-size:13px}
+.search-result small{font-size:12px;color:var(--muted);margin-top:2px}
+.mobile-menu{display:none;border:1px solid var(--line);background:var(--surface);border-radius:8px;min-width:40px;height:40px}
+.layout{max-width:var(--content);margin:0 auto;padding:18px;display:grid;grid-template-columns:232px minmax(0,1fr) 218px;gap:18px;align-items:start}
+.sidebar,.right-rail{position:sticky;top:78px;max-height:calc(100vh - 94px);overflow:auto;scrollbar-width:thin}
+.sidebar{border-right:1px solid var(--line);padding:0 12px 18px 0}
+.nav-label,.rail-label{font-size:11px;font-weight:750;letter-spacing:.08em;color:var(--muted);text-transform:uppercase;margin:4px 0 10px}
+.nav-group{margin:0 0 14px}
+.nav-group-title{font-size:12px;color:var(--muted);padding:5px 8px}
+.nav-link{width:100%;display:flex;align-items:center;gap:8px;text-align:left;border:0;background:transparent;border-radius:8px;padding:7px 9px;font-size:13px;line-height:1.4;min-height:36px}
+.nav-link:hover{background:var(--surface)}
+.nav-link[aria-current=page]{background:#16354a;color:#dff5ff;box-shadow:inset 2px 0 var(--accent)}
+.nav-dot{width:7px;height:7px;border-radius:50%;background:var(--muted);flex:0 0 auto}
+.nav-link[aria-current=page] .nav-dot{background:var(--accent)}
+.nav-sub{padding-left:12px}
+main{min-width:0}
+.page[hidden]{display:none}
+.page-head{padding:2px 0 14px;border-bottom:1px solid var(--line);margin-bottom:16px}
+.eyebrow{font-size:11px;color:var(--accent);font-weight:750;letter-spacing:.08em;margin-bottom:5px}
+h1{font-size:26px;line-height:1.35;letter-spacing:-.02em;margin:0 0 7px}
+.lead{color:#c5d3e2;font-size:14px;max-width:760px;margin:0}
+.meta-row{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.meta{font-size:11px;color:#c7d8e7;background:var(--surface-2);border:1px solid var(--line);border-radius:99px;padding:2px 8px}
+.section{margin:0 0 22px;scroll-margin-top:88px}
+.section-head{display:flex;align-items:baseline;gap:10px;margin:0 0 9px}
+.section-head h2{font-size:18px;line-height:1.4;margin:0}
+.section-no{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
+.section p{margin:7px 0 10px}
+.section h3{font-size:14px;margin:14px 0 6px}
+.summary-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
+.summary{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 11px}
+.summary small{display:block;color:var(--muted);font-size:11px;margin-bottom:3px}
+.summary strong{display:block;font-size:14px;line-height:1.4}
+.summary p{font-size:12px;color:#c1d0df;margin:4px 0 0}
+.flow{display:flex;align-items:stretch;gap:6px;flex-wrap:wrap;padding:10px;background:var(--surface);border:1px solid var(--line);border-radius:10px}
+.flow-node{flex:1 1 115px;min-width:105px;text-align:center;border:1px solid #41617a;background:#142b3c;border-radius:8px;padding:9px 7px}
+.flow-node b{display:block;font-size:13px}
+.flow-node small{display:block;color:var(--muted);font-size:11px;margin-top:3px}
+.flow-arrow{align-self:center;color:var(--muted);font-size:18px;padding:0 1px}
+.reaction-list{display:grid;gap:7px}
+.reaction{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) minmax(120px,.75fr);gap:8px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:9px;padding:9px 10px}
+.molecule{font-weight:650;font-size:13px}
+.molecule small{display:block;color:var(--muted);font-size:11px;font-weight:400}
+.reaction-arrow{color:var(--muted);font-size:17px}
+.enzyme{font-size:12px;color:#c3d7e8}
+.enzyme small{display:block;color:var(--muted);font-size:11px}
+.inline-link{font-size:12px;white-space:nowrap}
+.callout{border-left:3px solid var(--accent);background:#12283a;border-radius:0 8px 8px 0;padding:10px 12px;margin:10px 0}
+.callout strong{display:block;font-size:13px;margin-bottom:3px}
+.callout p{font-size:13px;margin:0;color:#d1deea}
+.callout.warning{border-color:var(--warning);background:#302a1b}
+.compare-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.compare-card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px}
+.compare-card h3{margin:0 0 7px;font-size:15px}
+.ring-visual{height:84px;display:flex;align-items:center;justify-content:center;gap:3px;margin:4px auto 8px}
+.ring{width:56px;height:56px;border:2px solid #b8a6f0;border-radius:42% 50% 46% 48%;display:grid;place-items:center;color:#d8d0fb;font-size:11px}
+.ring.six{width:58px;height:58px;border-radius:50%}
+.compare-card p{font-size:13px;margin:4px 0}
+.compare-card small{font-size:11px;color:var(--muted)}
+.data-table{width:100%;border-collapse:collapse;font-size:13px}
+.data-table th,.data-table td{padding:8px 9px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+.data-table th{color:#c7d8e7;font-size:11px;font-weight:700;background:var(--surface-2)}
+.data-table td{background:rgba(17,28,45,.55)}
+.data-table tr:last-child td{border-bottom:0}
+.molecule-chip{display:inline-flex;align-items:center;gap:5px;border:1px solid #4b4770;background:#211f39;color:#ddd7ff;border-radius:7px;padding:4px 7px;font-size:12px;margin:2px}
+.detail-panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:11px 12px;margin-top:10px;min-height:58px}
+.detail-panel strong{font-size:13px}
+.detail-panel p{font-size:12px;color:#c4d3e1;margin:4px 0 0}
+details{background:var(--surface);border:1px solid var(--line);border-radius:9px;padding:0 11px;margin:8px 0}
+summary{cursor:pointer;min-height:42px;display:flex;align-items:center;font-size:13px;font-weight:650}
+details p,details ul{font-size:13px;color:#cbd8e5;margin:0 0 11px}
+.right-rail{padding-left:10px}
+.rail-card{border-left:1px solid var(--line);padding:0 0 16px 12px;margin-bottom:14px}
+.toc-link{display:block;font-size:12px;color:var(--muted);padding:4px 7px;border-radius:6px}
+.toc-link:hover,.toc-link[aria-current=location]{color:var(--ink);background:var(--surface)}
+.related-item{font-size:12px;display:block;padding:7px 8px;background:var(--surface);border:1px solid var(--line);border-radius:8px;margin:6px 0}
+.related-item small{display:block;color:var(--muted);margin-top:2px}
+.prototype-note{font-size:11px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px;margin-top:24px}
+.mobile-overlay{display:none}
+@media(max-width:1199px){
+ .layout{grid-template-columns:220px minmax(0,1fr)}
+ .right-rail{display:none}
+ .topbar-inner{grid-template-columns:auto minmax(0,1fr) minmax(220px,340px)}
+}
+@media(max-width:850px){
+ .topbar-inner{grid-template-columns:auto 1fr auto;gap:9px;padding:8px 12px}
+ .mobile-menu{display:block}
+ .brand strong{font-size:14px}
+ .crumb{display:none}
+ .search{grid-column:1/-1;grid-row:2}
+ .layout{display:block;padding:14px 12px}
+ .sidebar{display:none;position:fixed;z-index:25;top:0;bottom:0;left:0;width:min(300px,86vw);max-height:none;background:var(--bg);border-right:1px solid var(--line);padding:18px;box-shadow:16px 0 38px #0008}
+ body.nav-open .sidebar{display:block}
+ .mobile-overlay{position:fixed;inset:0;background:#0008;z-index:24}
+ body.nav-open .mobile-overlay{display:block}
+}
+@media(max-width:600px){
+ body{font-size:15px}
+ .layout{padding:12px 10px}
+ h1{font-size:22px}
+ .lead{font-size:13px}
+ .section-head h2{font-size:17px}
+ .summary-grid{grid-template-columns:1fr;gap:6px}
+ .summary{padding:8px 10px}
+ .flow{display:grid;grid-template-columns:1fr;gap:4px}
+ .flow-arrow{transform:rotate(90deg);justify-self:center;line-height:1}
+ .flow-node{min-width:0}
+ .reaction{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:5px;padding:8px}
+ .reaction .enzyme{grid-column:1/-1;border-top:1px solid var(--line);padding-top:5px}
+ .reaction .inline-link{grid-column:1/-1}
+ .compare-grid{grid-template-columns:1fr}
+ .data-table{font-size:12px}
+ .data-table th,.data-table td{padding:7px 6px}
+ .page-head{padding-bottom:12px;margin-bottom:14px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main-content">本文へ移動</a>
+<header class="topbar">
+ <div class="topbar-inner">
+  <button class="mobile-menu" id="navToggle" aria-label="分野ナビゲーションを開く" aria-expanded="false">☰</button>
+  <div class="brand"><span class="brand-mark">B</span><strong>Biochemistry Atlas</strong></div>
+  <div class="crumb" id="breadcrumb">03 糖・エネルギー代謝 / 糖代謝 / 解糖系</div>
+  <div class="search">
+   <input id="globalSearch" type="search" placeholder="分子・酵素・疾患・薬剤を検索" autocomplete="off" aria-label="全教材を検索" aria-controls="searchResults" aria-autocomplete="list">
+   <span class="search-hint">/</span>
+   <div class="search-results" id="searchResults" role="listbox" aria-label="検索候補" hidden></div>
+  </div>
+ </div>
+</header>
+<div class="mobile-overlay" id="mobileOverlay" aria-hidden="true"></div>
+<div class="layout">
+ <aside class="sidebar" id="subjectNav" aria-label="分野・章ナビゲーション">
+  <div class="nav-label">教材ナビゲーション</div>
+  <div class="nav-group">
+   <div class="nav-group-title">03 糖・エネルギー代謝</div>
+   <button class="nav-link" data-page="sugar" aria-current="page"><span class="nav-dot"></span>糖代謝・解糖系</button>
+   <a class="nav-link" href="./#energy"><span class="nav-dot"></span>TCA・エネルギー</a>
+  </div>
+  <div class="nav-group">
+   <div class="nav-group-title">04 脂質代謝</div>
+   <a class="nav-link" href="./#lipid"><span class="nav-dot"></span>脂肪酸・ケトン体</a>
+  </div>
+  <div class="nav-group">
+   <div class="nav-group-title">05 アミノ酸・窒素代謝</div>
+   <a class="nav-link" href="./#amino"><span class="nav-dot"></span>アミノ酸代謝</a>
+   <a class="nav-link" href="./#urea"><span class="nav-dot"></span>尿素回路</a>
+  </div>
+  <div class="nav-group">
+   <div class="nav-group-title">06 核酸・ヘム代謝</div>
+   <button class="nav-link" data-page="nucleotide" aria-current="false"><span class="nav-dot"></span>ヌクレオチド代謝</button>
+   <a class="nav-link nav-sub" href="../nucleotide-metabolism/"><span class="nav-dot"></span>構造式・詳細経路</a>
+  </div>
+  <div class="nav-group">
+   <div class="nav-group-title">08 シグナル・分子調節</div>
+   <a class="nav-link" href="./#jak"><span class="nav-dot"></span>JAK / STAT</a>
+   <a class="nav-link" href="./#protein"><span class="nav-dot"></span>γ-カルボキシル化</a>
+  </div>
+  <div class="prototype-note">これは共通UIの検証用ページです。既存教材の本文・URLは変更していません。</div>
+ </aside>
+
+ <main id="main-content">
+  <article class="page" id="page-sugar">
+   <header class="page-head">
+    <div class="eyebrow">03 / 糖・エネルギー代謝</div>
+    <h1>解糖系</h1>
+    <p class="lead">グルコースをピルビン酸へ分解し、ATPとNADHを得る経路。反応の順序、不可逆反応、調節点、臨床的な意味を一つの章で確認する。</p>
+    <div class="meta-row"><span class="meta">細胞質</span><span class="meta">10段階の反応</span><span class="meta">正味 2 ATP</span></div>
+   </header>
+   <section class="section" id="sugar-overview">
+    <div class="section-head"><span class="section-no">01</span><h2>全体像</h2></div>
+    <div class="summary-grid">
+     <div class="summary"><small>目的</small><strong>ATPとNADHの産生</strong><p>酸素の有無にかかわらず進行する。</p></div>
+     <div class="summary"><small>場所</small><strong>細胞質</strong><p>ミトコンドリア外で反応が完結する。</p></div>
+     <div class="summary"><small>収支 / glucose</small><strong>2 ATP + 2 NADH</strong><p>ピルビン酸を2分子生じる。</p></div>
+    </div>
+    <div class="flow" aria-label="解糖系の主要な流れ">
+     <div class="flow-node"><b>Glucose</b><small>6炭糖</small></div><span class="flow-arrow" aria-hidden="true">→</span>
+     <div class="flow-node"><b>Glucose-6-P</b><small>リン酸化</small></div><span class="flow-arrow" aria-hidden="true">→</span>
+     <div class="flow-node"><b>Fructose-1,6-BP</b><small>PFK-1が律速</small></div><span class="flow-arrow" aria-hidden="true">→</span>
+     <div class="flow-node"><b>Pyruvate × 2</b><small>ATP・NADH産生</small></div>
+    </div>
+    <div class="callout"><strong>経路を理解する軸</strong><p>前半でATPを投資し、後半でATPとNADHを回収する。炭素数は6炭糖から3炭糖2分子へ変化する。</p></div>
+   </section>
+
+   <section class="section" id="sugar-reactions">
+    <div class="section-head"><span class="section-no">02</span><h2>反応と酵素</h2></div>
+    <div class="reaction-list">
+     <div class="reaction"><div class="molecule">Glucose<small>グルコース</small></div><span class="reaction-arrow">→</span><div class="molecule">Glucose-6-P<small>グルコース6リン酸</small></div><div class="enzyme">ヘキソキナーゼ / グルコキナーゼ<small>ATPを消費・不可逆</small></div></div>
+     <div class="reaction"><div class="molecule">Fructose-6-P<small>フルクトース6リン酸</small></div><span class="reaction-arrow">→</span><div class="molecule">Fructose-1,6-BP<small>フルクトース1,6-ビスリン酸</small></div><div class="enzyme">PFK-1<small>主要な律速・不可逆反応</small></div></div>
+     <div class="reaction"><div class="molecule">PEP<small>ホスホエノールピルビン酸</small></div><span class="reaction-arrow">→</span><div class="molecule">Pyruvate<small>ピルビン酸</small></div><div class="enzyme">ピルビン酸キナーゼ<small>ATP産生・不可逆</small></div></div>
+    </div>
+    <p class="prototype-note">代表的な調節点を抜粋。全10反応は既存教材の詳細経路で確認する。</p>
+   </section>
+
+   <section class="section" id="sugar-regulation">
+    <div class="section-head"><span class="section-no">03</span><h2>律速反応と調節</h2></div>
+    <h3>PFK-1（ホスホフルクトキナーゼ1）</h3>
+    <table class="data-table">
+     <thead><tr><th>作用</th><th>調節因子</th><th>意味</th></tr></thead>
+     <tbody>
+      <tr><td>促進</td><td>AMP、ADP、フルクトース2,6-ビスリン酸</td><td>エネルギー不足・インスリン優位で解糖系を促す。</td></tr>
+      <tr><td>抑制</td><td>ATP、クエン酸</td><td>エネルギー充足を反映し、解糖系を抑える。</td></tr>
+     </tbody>
+    </table>
+    <details><summary>フルクトース2,6-ビスリン酸の位置づけ</summary><p>PFK-1をアロステリックに活性化し、フルクトース1,6-ビスホスファターゼを抑制する。肝臓ではインスリン・グルカゴンによるPFK-2/FBPase-2の調節が重要。</p></details>
+   </section>
+
+   <section class="section" id="sugar-clinical">
+    <div class="section-head"><span class="section-no">04</span><h2>臨床との接続</h2></div>
+    <div class="callout"><strong>G6PD欠損症</strong><p>ペントースリン酸経路のNADPH産生が低下する。赤血球はミトコンドリアを持たず、還元型グルタチオンの再生が障害されるため、酸化ストレスで溶血しやすい。</p></div>
+    <div class="callout"><strong>ピルビン酸キナーゼ欠損症</strong><p>赤血球の解糖系ATP産生が低下し、膜機能障害から慢性溶血性貧血を生じる。</p></div>
+    <div class="detail-panel" id="sugar-detail" aria-live="polite"><strong>分子・酵素を選択すると、ここに補足が表示される。</strong><p>検索や関連項目から移動できる共通の詳細表示領域。</p></div>
+   </section>
+   <section class="section" id="sugar-related">
+    <div class="section-head"><span class="section-no">05</span><h2>関連する学習領域</h2></div>
+    <a class="related-item" href="./#energy">TCA・エネルギー<small>ピルビン酸はPDHを経てアセチルCoAとなる。</small></a>
+    <a class="related-item" href="./#nucleotide">ヌクレオチド代謝<small>ペントースリン酸経路からリボース5リン酸を供給する。</small></a>
+   </section>
+  </article>
+
+  <article class="page" id="page-nucleotide" hidden>
+   <header class="page-head">
+    <div class="eyebrow">06 / 核酸・ヘム代謝</div>
+    <h1>ヌクレオチド代謝</h1>
+    <p class="lead">プリン・ピリミジンの合成、再利用、分解を理解し、DNA合成・免疫不全・高尿酸血症・抗腫瘍薬へ接続する。</p>
+    <div class="meta-row"><span class="meta">構造式中心</span><span class="meta">合成・再利用・分解</span><span class="meta">臨床・薬理</span></div>
+   </header>
+   <section class="section" id="nucleotide-overview">
+    <div class="section-head"><span class="section-no">01</span><h2>まず塩基の骨格を区別する</h2></div>
+    <div class="compare-grid">
+     <div class="compare-card">
+      <h3>プリン塩基</h3>
+      <div class="ring-visual" aria-label="プリンの二環構造の模式図"><span class="ring">6員環</span><span class="ring">5員環</span></div>
+      <p><strong>二環構造</strong>。アデニン（A）とグアニン（G）。</p><small>環をPRPP上で段階的に組み立てる。</small>
+     </div>
+     <div class="compare-card">
+      <h3>ピリミジン塩基</h3>
+      <div class="ring-visual" aria-label="ピリミジンの一環構造の模式図"><span class="ring six">6員環</span></div>
+      <p><strong>一環構造</strong>。シトシン（C）、ウラシル（U）、チミン（T）。</p><small>環を先に作り、その後PRPPへ結合する。</small>
+     </div>
+    </div>
+    <p class="prototype-note">図は環の数を示す模式表現であり、原子配置・結合位置を示す化学構造式ではない。</p>
+   </section>
+
+   <section class="section" id="nucleotide-synthesis">
+    <div class="section-head"><span class="section-no">02</span><h2>新規合成の違い</h2></div>
+    <table class="data-table">
+     <thead><tr><th>比較軸</th><th>プリン</th><th>ピリミジン</th></tr></thead>
+     <tbody>
+      <tr><td>環の形成</td><td>PRPP上で環を組み立てる。</td><td>環を先に合成する。</td></tr>
+      <tr><td>共通中間体</td><td>IMP</td><td>UMP</td></tr>
+      <tr><td>主要な調節</td><td>グルタミン-PRPPアミドトランスフェラーゼなど</td><td>CAD、CPS IIなど</td></tr>
+      <tr><td>臨床的接続</td><td>HGPRT、ADA、尿酸</td><td>UMPS、オロト酸、5-FU</td></tr>
+     </tbody>
+    </table>
+    <div class="flow" aria-label="プリン新規合成の流れ">
+     <div class="flow-node"><b>Ribose-5-P</b><small>ペントースリン酸経路</small></div><span class="flow-arrow" aria-hidden="true">→</span>
+     <div class="flow-node"><b>PRPP</b><small>活性化リボース</small></div><span class="flow-arrow" aria-hidden="true">→</span>
+     <div class="flow-node"><b>IMP</b><small>AMP・GMPの共通前駆体</small></div>
+    </div>
+    <div class="flow" aria-label="ピリミジン新規合成の流れ">
+     <div class="flow-node"><b>環の合成</b><small>カルバモイルリン酸など</small></div><span class="flow-arrow" aria-hidden="true">→</span>
+     <div class="flow-node"><b>Orotate</b><small>オロト酸</small></div><span class="flow-arrow" aria-hidden="true">→</span>
+     <div class="flow-node"><b>UMP</b><small>ウリジル酸</small></div>
+    </div>
+   </section>
+
+   <section class="section" id="nucleotide-salvage">
+    <div class="section-head"><span class="section-no">03</span><h2>サルベージ経路</h2></div>
+    <p>遊離塩基を再利用し、ヌクレオチドを再合成する。プリンではHGPRTが重要な臨床上の分岐点になる。</p>
+    <div class="reaction-list">
+     <div class="reaction"><div class="molecule">Hypoxanthine<small>ヒポキサンチン</small></div><span class="reaction-arrow">+</span><div class="molecule">PRPP</div><div class="enzyme">HGPRT<small>→ IMP</small></div></div>
+     <div class="reaction"><div class="molecule">Guanine<small>グアニン</small></div><span class="reaction-arrow">+</span><div class="molecule">PRPP</div><div class="enzyme">HGPRT<small>→ GMP</small></div></div>
+    </div>
+    <div class="callout"><strong>HGPRT欠損</strong><p>プリン塩基の再利用が低下し、PRPP増加などを介してde novo合成・尿酸産生が亢進する。完全欠損ではLesch-Nyhan症候群を生じる。</p></div>
+   </section>
+
+   <section class="section" id="nucleotide-clinical">
+    <div class="section-head"><span class="section-no">04</span><h2>疾患・検査・薬剤</h2></div>
+    <table class="data-table">
+     <thead><tr><th>項目</th><th>障害・作用点</th><th>臨床上の要点</th></tr></thead>
+     <tbody>
+      <tr><td>HGPRT欠損</td><td>プリン塩基の再利用</td><td>高尿酸血症、Lesch-Nyhan症候群</td></tr>
+      <tr><td>ADA欠損</td><td>アデノシン代謝</td><td>dATP蓄積を介したリンパ球障害、SCID</td></tr>
+      <tr><td>UMPS欠損</td><td>オロト酸からUMPへの合成</td><td>遺伝性オロト酸尿症、巨赤芽球性貧血</td></tr>
+      <tr><td>アロプリノール</td><td>キサンチンオキシダーゼ阻害</td><td>尿酸産生を抑制</td></tr>
+      <tr><td>5-FU</td><td>チミジル酸合成酵素阻害</td><td>dTMP合成を抑えDNA合成を障害</td></tr>
+      <tr><td>ヒドロキシウレア</td><td>リボヌクレオチド還元酵素阻害</td><td>dNTP供給を低下</td></tr>
+     </tbody>
+    </table>
+    <div class="detail-panel" id="nucleotide-detail" aria-live="polite"><strong>分子・酵素・薬剤を選択すると、ここに補足が表示される。</strong><p>既存のNucleotide Metabolism Lab R037へリンクして詳細な構造式・全反応を確認できる。</p><a class="inline-link" href="../nucleotide-metabolism/">Nucleotide Metabolism Lab R037を開く →</a></div>
+   </section>
+   <section class="section" id="nucleotide-related">
+    <div class="section-head"><span class="section-no">05</span><h2>関連する学習領域</h2></div>
+    <a class="related-item" href="./#sugar">糖代謝<small>ペントースリン酸経路からリボース5リン酸を供給する。</small></a>
+    <a class="related-item" href="../nucleotide-metabolism/">ヌクレオチド詳細教材<small>全反応・構造式・サルベージ・分解・薬剤を確認する。</small></a>
+   </section>
+  </article>
+ </main>
+
+ <aside class="right-rail" aria-label="章内ナビゲーション">
+  <div class="rail-card">
+   <div class="rail-label">この章の目次</div>
+   <nav id="chapterToc">
+    <a class="toc-link" href="#sugar-overview">全体像</a>
+    <a class="toc-link" href="#sugar-reactions">反応と酵素</a>
+    <a class="toc-link" href="#sugar-regulation">律速反応と調節</a>
+    <a class="toc-link" href="#sugar-clinical">臨床との接続</a>
+    <a class="toc-link" href="#sugar-related">関連する学習領域</a>
+   </nav>
+  </div>
+  <div class="rail-card">
+   <div class="rail-label">関連項目</div>
+   <a class="related-item" href="./#energy">TCA回路<small>アセチルCoAの酸化</small></a>
+   <a class="related-item" href="./#protein">翻訳後修飾<small>γ-カルボキシル化</small></a>
+  </div>
+  <div class="rail-card">
+   <div class="rail-label">試作の確認点</div>
+   <div style="font-size:12px;color:var(--muted)">本文の読みやすさ、図の密度、検索遷移、PC/スマホでのナビゲーションを検証する。</div>
+  </div>
+ </aside>
+</div>
+<script>
+const pages={
+ sugar:{title:"03 糖・エネルギー代謝 / 糖代謝 / 解糖系",sections:[["sugar-overview","全体像"],["sugar-reactions","反応と酵素"],["sugar-regulation","律速反応と調節"],["sugar-clinical","臨床との接続"],["sugar-related","関連する学習領域"]]},
+ nucleotide:{title:"06 核酸・ヘム代謝 / ヌクレオチド代謝",sections:[["nucleotide-overview","塩基の骨格"],["nucleotide-synthesis","新規合成"],["nucleotide-salvage","サルベージ経路"],["nucleotide-clinical","疾患・薬剤"],["nucleotide-related","関連する学習領域"]]}
+};
+const searchItems=[
+ {title:"解糖系",aliases:"glycolysis 糖代謝 glucose",summary:"グルコースからピルビン酸を産生する経路",page:"sugar",target:"sugar-overview"},
+ {title:"PFK-1",aliases:"ホスホフルクトキナーゼ1 律速酵素",summary:"解糖系の主要な調節点",page:"sugar",target:"sugar-regulation"},
+ {title:"G6PD欠損症",aliases:"グルコース6リン酸脱水素酵素 溶血",summary:"NADPH低下と酸化ストレス性溶血",page:"sugar",target:"sugar-clinical"},
+ {title:"TCA回路",aliases:"クエン酸回路 citrate cycle",summary:"アセチルCoAを酸化する経路",page:"sugar",target:"sugar-related"},
+ {title:"ヌクレオチド代謝",aliases:"プリン ピリミジン nucleotide",summary:"合成・再利用・分解",page:"nucleotide",target:"nucleotide-overview"},
+ {title:"HGPRT",aliases:"ヒポキサンチン グアニン サルベージ Lesch-Nyhan",summary:"プリン塩基のサルベージ酵素",page:"nucleotide",target:"nucleotide-salvage"},
+ {title:"ADA欠損症",aliases:"アデノシンデアミナーゼ SCID",summary:"dATP蓄積とリンパ球障害",page:"nucleotide",target:"nucleotide-clinical"},
+ {title:"UMPS欠損症",aliases:"オロト酸尿症 UMP",summary:"ピリミジン新規合成の障害",page:"nucleotide",target:"nucleotide-clinical"},
+ {title:"アロプリノール",aliases:"キサンチンオキシダーゼ 尿酸",summary:"尿酸産生を抑制する薬剤",page:"nucleotide",target:"nucleotide-clinical"},
+ {title:"5-FU",aliases:"フルオロウラシル チミジル酸合成酵素",summary:"チミジル酸合成酵素を阻害する",page:"nucleotide",target:"nucleotide-clinical"},
+ {title:"ヒドロキシウレア",aliases:"hydroxyurea RNR リボヌクレオチド還元酵素",summary:"dNTP供給を低下させる",page:"nucleotide",target:"nucleotide-clinical"}
+];
+const $=id=>document.getElementById(id);
+const search=$("globalSearch"),results=$("searchResults");
+let resultItems=[],activeIndex=-1;
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function showPage(key,target){
+ const page=pages[key];if(!page)return;
+ document.querySelectorAll(".page").forEach(el=>el.hidden=el.id!=="page-"+key);
+ document.querySelectorAll("[data-page]").forEach(el=>el.setAttribute("aria-current",String(el.dataset.page===key)=== "true"?"page":"false"));
+ $("breadcrumb").textContent=page.title;
+ $("chapterToc").innerHTML=page.sections.map(([id,label])=>'<a class="toc-link" href="#'+id+'">'+escapeHtml(label)+'</a>').join("");
+ document.body.classList.remove("nav-open");
+ $("navToggle").setAttribute("aria-expanded","false");
+ $("navToggle").setAttribute("aria-label","分野ナビゲーションを開く");
+ if(target){requestAnimationFrame(()=>{const el=$(target);if(el)el.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});});}
+ else window.scrollTo({top:0,behavior:"auto"});
+}
+function renderSearch(q){
+ const query=q.normalize("NFKC").trim().toLowerCase();
+ if(!query){results.hidden=true;results.innerHTML="";resultItems=[];activeIndex=-1;return;}
+ const tokens=query.split(/\s+/);
+ resultItems=searchItems.filter(item=>tokens.every(t=>(item.title+" "+item.aliases+" "+item.summary).normalize("NFKC").toLowerCase().includes(t))).slice(0,10);
+ activeIndex=resultItems.length?0:-1;
+ results.innerHTML=resultItems.length?resultItems.map((item,i)=>'<button type="button" class="search-result" role="option" aria-selected="'+(i===activeIndex)+'" data-index="'+i+'"><strong>'+escapeHtml(item.title)+'</strong><small>'+escapeHtml(item.summary)+'</small></button>').join(""):'<div class="search-result"><strong>該当項目がありません</strong><small>別名・略語・酵素名でも検索できます。</small></div>';
+ results.hidden=false;
+}
+function setActive(i){
+ if(!resultItems.length)return;
+ activeIndex=(i+resultItems.length)%resultItems.length;
+ results.querySelectorAll("[data-index]").forEach(el=>el.setAttribute("aria-selected",String(Number(el.dataset.index)===activeIndex)));
+ results.querySelector('[data-index="'+activeIndex+'"]')?.scrollIntoView({block:"nearest"});
+}
+function openResult(i){
+ const item=resultItems[i];if(!item)return;
+ results.hidden=true;search.value="";showPage(item.page,item.target);
+ const detail=$(item.page==="sugar"?"sugar-detail":"nucleotide-detail");
+ if(detail)detail.innerHTML="<strong>"+escapeHtml(item.title)+"</strong><p>"+escapeHtml(item.summary)+"</p>";
+}
+search.addEventListener("input",e=>renderSearch(e.target.value));
+search.addEventListener("keydown",e=>{
+ if(e.key==="ArrowDown"&&resultItems.length){e.preventDefault();setActive(activeIndex+1);}
+ else if(e.key==="ArrowUp"&&resultItems.length){e.preventDefault();setActive(activeIndex-1);}
+ else if(e.key==="Enter"&&activeIndex>=0){e.preventDefault();openResult(activeIndex);}
+ else if(e.key==="Escape"){results.hidden=true;search.value="";}
+});
+results.addEventListener("click",e=>{const b=e.target.closest("[data-index]");if(b)openResult(Number(b.dataset.index));});
+document.addEventListener("click",e=>{if(!e.target.closest(".search"))results.hidden=true;});
+document.addEventListener("keydown",e=>{
+ if(e.key==="/"&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName||"")){e.preventDefault();search.focus();}
+});
+$("navToggle").addEventListener("click",()=>{
+ const open=!document.body.classList.contains("nav-open");
+ document.body.classList.toggle("nav-open",open);
+ $("navToggle").setAttribute("aria-expanded",String(open));
+ $("navToggle").setAttribute("aria-label",open?"分野ナビゲーションを閉じる":"分野ナビゲーションを開く");
+});
+$("mobileOverlay").addEventListener("click",()=>{document.body.classList.remove("nav-open");$("navToggle").setAttribute("aria-expanded","false");});
+document.querySelectorAll("[data-page]").forEach(el=>el.addEventListener("click",()=>showPage(el.dataset.page)));
+</script>
+</body>
+</html>
