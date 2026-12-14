@@ -223,13 +223,18 @@ class BiochemistryAtlasR002BrowserTests(unittest.TestCase):
         expect(self.page.locator("#atlas-nav-toggle")).to_be_visible()
         expect(self.page.locator("#overview-mobile-toc")).to_be_visible()
 
-        self.page.locator("#atlas-nav-toggle").click()
+        toggle = self.page.locator("#atlas-nav-toggle")
+        expect(toggle).to_have_attribute("aria-controls", "tabs")
+        toggle.click()
         self.assertIn("atlas-nav-open", self.page.locator("body").get_attribute("class") or "")
+        expect(toggle).to_have_attribute("aria-expanded", "true")
         self.page.locator('#tabs button[data-go="jak"]').click()
         self.assertNotIn("atlas-nav-open", self.page.locator("body").get_attribute("class") or "")
+        expect(toggle).to_have_attribute("aria-expanded", "false")
         expect(self.page.locator("#topic-title")).to_have_text(
             "JAKファミリー・サイトカインシグナル"
         )
+        expect(self.page.locator("#topic-title")).to_be_focused()
         expect(self.page.locator("#topic-mobile-toc")).to_be_visible()
 
         self.page.locator("#topic-mobile-toc summary").click()
@@ -249,6 +254,34 @@ class BiochemistryAtlasR002BrowserTests(unittest.TestCase):
             dimensions["width"] + 1,
             f"Horizontal overflow at 390px: {dimensions}",
         )
+
+    def test_mobile_navigation_escape_overlay_and_focus_trap(self):
+        self.page.set_viewport_size({"width": 390, "height": 844})
+        toggle = self.page.locator("#atlas-nav-toggle")
+        first = self.page.locator('#tabs button[data-go="overview"]')
+        last = self.page.locator('#tabs button[data-go="protein"]')
+
+        toggle.click()
+        expect(toggle).to_have_attribute("aria-expanded", "true")
+        expect(first).to_be_focused()
+        self.page.keyboard.press("Shift+Tab")
+        expect(last).to_be_focused()
+        self.page.keyboard.press("Escape")
+        self.assertNotIn("atlas-nav-open", self.page.locator("body").get_attribute("class") or "")
+        expect(toggle).to_have_attribute("aria-expanded", "false")
+        expect(toggle).to_be_focused()
+
+        toggle.click()
+        expect(first).to_be_focused()
+        self.page.locator("#atlas-nav-overlay").click(position={"x": 350, "y": 400})
+        self.assertNotIn("atlas-nav-open", self.page.locator("body").get_attribute("class") or "")
+        expect(toggle).to_have_attribute("aria-expanded", "false")
+        expect(toggle).to_be_focused()
+
+        toggle.click()
+        self.page.set_viewport_size({"width": 1440, "height": 900})
+        self.assertNotIn("atlas-nav-open", self.page.locator("body").get_attribute("class") or "")
+        expect(toggle).to_have_attribute("aria-expanded", "false")
 
     def test_prototype_is_not_indexed_or_listed_in_the_sitemap(self):
         sitemap = self.page.request.get(BASE_URL + "/sitemap.xml")

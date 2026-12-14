@@ -120,8 +120,8 @@ footer{grid-column:1/-1;grid-row:4;border-top:1px solid var(--line);margin-top:6
  .atlas-search>label{font-size:11px}
  .module-groups{grid-template-columns:1fr}
 }
-</style></head><body><a class="atlas-skip" id="atlas-skip" href="#overview">本文へ移動</a><main class="atlas-shell"><header class="atlas-header"><div class="atlas-brand"><button type="button" class="atlas-nav-toggle" id="atlas-nav-toggle" aria-label="分野ナビゲーションを開く" aria-expanded="false">☰</button><div><h1>Biochemistry Atlas</h1><small>医学教科書UI試作 / R002 · 既存教材の全モジュールを使用</small></div></div><div class="atlas-search" role="search"><label for="atlas-search">アトラス全体を検索</label><div class="search-control"><input id="atlas-search" type="search" role="combobox" aria-expanded="false" aria-haspopup="listbox" autocomplete="off" placeholder="物質・酵素・疾患・薬剤を検索（例：ピルビン酸、PFK-1、OTC欠損）" aria-controls="search-results" aria-autocomplete="list"><button type="button" id="clear-search" aria-label="検索を消去">消去</button></div><div id="search-results" class="search-results" role="listbox" aria-label="検索結果" hidden></div><small class="search-help">「/」で検索、↑↓で候補移動、Enterで開く、Escで閉じる</small></div></header><div class="atlas-nav-overlay" id="atlas-nav-overlay" aria-hidden="true"></div><nav class="tabs" aria-label="分野・章ナビゲーション" id="tabs"></nav>
-<section id="overview"><details class="mobile-toc" id="overview-mobile-toc"><summary>このページの目次</summary><nav id="overview-mobile-atlas-toc" aria-label="ページ内目次"></nav></details><div class="panel"><h2>代謝の全体地図</h2><div class="legend"><span style="color:var(--c)">糖・エネルギー</span><span style="color:var(--fat)">脂質</span><span style="color:var(--n)">アミノ酸・窒素</span><span style="color:var(--g)">核酸</span></div>
+</style></head><body><a class="atlas-skip" id="atlas-skip" href="#overview">本文へ移動</a><main class="atlas-shell"><header class="atlas-header"><div class="atlas-brand"><button type="button" class="atlas-nav-toggle" id="atlas-nav-toggle" aria-label="分野ナビゲーションを開く" aria-controls="tabs" aria-expanded="false">☰</button><div><h1>Biochemistry Atlas</h1><small>医学教科書UI試作 / R002 · 既存教材の全モジュールを使用</small></div></div><div class="atlas-search" role="search"><label for="atlas-search">アトラス全体を検索</label><div class="search-control"><input id="atlas-search" type="search" role="combobox" aria-expanded="false" aria-haspopup="listbox" autocomplete="off" placeholder="物質・酵素・疾患・薬剤を検索（例：ピルビン酸、PFK-1、OTC欠損）" aria-controls="search-results" aria-autocomplete="list"><button type="button" id="clear-search" aria-label="検索を消去">消去</button></div><div id="search-results" class="search-results" role="listbox" aria-label="検索結果" hidden></div><small class="search-help">「/」で検索、↑↓で候補移動、Enterで開く、Escで閉じる</small></div></header><div class="atlas-nav-overlay" id="atlas-nav-overlay" aria-hidden="true"></div><nav class="tabs" aria-label="分野・章ナビゲーション" id="tabs"></nav>
+<section id="overview" tabindex="-1"><details class="mobile-toc" id="overview-mobile-toc"><summary>このページの目次</summary><nav id="overview-mobile-atlas-toc" aria-label="ページ内目次"></nav></details><div class="panel"><h2>代謝の全体地図</h2><div class="legend"><span style="color:var(--c)">糖・エネルギー</span><span style="color:var(--fat)">脂質</span><span style="color:var(--n)">アミノ酸・窒素</span><span style="color:var(--g)">核酸</span></div>
 <div class="metabolic-map" aria-label="主要代謝経路のつながり">
 <section class="map-track map-central"><div class="map-track-head"><b>糖・エネルギー代謝</b><small>グルコースの炭素骨格がATP産生へ進む</small></div><div class="map-horizontal"><button class="map-node co" data-go="sugar">グルコース<small>6炭素</small></button><span class="map-arrow">解糖系 →</span><button class="map-node co" data-m="pyr">ピルビン酸<small>3炭素</small></button><span class="map-arrow">PDH →</span><button class="map-node co" data-m="acetyl">アセチルCoA<small>2炭素</small></button><span class="map-arrow">→</span><button class="map-node co" data-go="energy">クエン酸回路<small>TCA回路</small></button></div><div class="map-foot">NADH・FADH₂などの還元型補酵素 → 電子伝達系 → 酸化的リン酸化 → ATP</div></section>
 <section class="map-track"><div class="map-track-head"><b>脂質代謝</b><small>脂肪酸の炭素をエネルギーへ</small></div><button class="map-node lip" data-go="lipid">脂肪酸<small>長い炭素鎖</small></button><div class="map-arrow">↓ β酸化（2炭素ずつ切り出す）</div><button class="map-node lip" data-m="acetyl">アセチルCoA<small>クエン酸回路へ合流</small></button><div class="map-foot">β酸化ではNADH・FADH₂も生じる</div></section>
@@ -130,7 +130,7 @@ footer{grid-column:1/-1;grid-row:4;border-top:1px solid var(--line);margin-top:6
 <section class="map-track map-signal"><div class="map-track-head"><b>代謝とは別系統のシグナル伝達</b><small>細胞外の情報を遺伝子発現へ伝える</small></div><button class="map-node signal-node" data-go="jak">サイトカイン → 受容体 → JAK → STAT → 遺伝子発現</button></section>
 </div></div>
 <div class="panel"><div class="titleline"><h2>学習モジュール</h2><small>分野ごとに整理</small></div><div class="category-filter" id="category-filter" aria-label="カテゴリーで絞り込む"></div><div class="module-groups" id="modules"></div></div></section>
-<section id="topic" hidden><div class="panel"><details class="mobile-toc" id="topic-mobile-toc"><summary>このページの目次</summary><nav id="topic-mobile-atlas-toc" aria-label="章内目次"></nav></details><div class="titleline"><h2 id="topic-title"></h2><button id="toggle" aria-pressed="false">酵素を表示</button></div><div class="mut" id="topic-sub"></div><div id="topic-context" class="topic-context-grid" aria-label="反応部位・調節・臨床の要点"></div><div class="lanes" id="lanes"></div><div class="note" id="topic-note"></div><details id="clinical-details"><summary>臨床とのつながり</summary><div id="clinical"></div></details><div id="deep"></div><div id="related-modules" class="related-modules"></div></div></section>
+<section id="topic" hidden><div class="panel"><details class="mobile-toc" id="topic-mobile-toc"><summary>このページの目次</summary><nav id="topic-mobile-atlas-toc" aria-label="章内目次"></nav></details><div class="titleline"><h2 id="topic-title" tabindex="-1"></h2><button id="toggle" aria-pressed="false">酵素を表示</button></div><div class="mut" id="topic-sub"></div><div id="topic-context" class="topic-context-grid" aria-label="反応部位・調節・臨床の要点"></div><div class="lanes" id="lanes"></div><div class="note" id="topic-note"></div><details id="clinical-details"><summary>臨床とのつながり</summary><div id="clinical"></div></details><div id="deep"></div><div id="related-modules" class="related-modules"></div></div></section>
 <div class="detail" role="status" aria-live="polite" id="detail">分子名を押すと、物質の正体を確認できます。</div><aside class="atlas-right-rail" id="atlas-right-rail" aria-label="章内ナビゲーション"><div class="rail-card"><b>このページの目次</b><nav id="atlas-toc" aria-label="章内目次"></nav></div><div class="rail-card"><b>関連教材</b><p class="mut">分子・酵素・疾患・薬剤は全体検索から直接開けます。</p><a href="./">全体地図へ戻る →</a></div></aside><footer>縮合構造式（代表的な非解離型または略記）。P＝リン酸基、CoA＝補酵素A、R＝側鎖。立体化学・中間段階は一部省略。矢印は反応の流れで、完全な化学反応式ではありません。<br>参考：<a href="https://reactome.org/content/detail/R-HSA-1430728">Reactome: Human metabolism</a> · <a href="https://openstax.org/books/organic-chemistry/pages/29-summary">OpenStax: Metabolism</a> · <a href="https://pubchem.ncbi.nlm.nih.gov/">PubChem</a></footer></main>
 <script>
 'use strict';
@@ -436,7 +436,43 @@ function renderAtlasToc(k){
  $('atlas-toc').innerHTML=markup;
  $(k==='overview'?'overview-mobile-atlas-toc':'topic-mobile-atlas-toc').innerHTML=markup;
 }
-function show(k){document.body.classList.remove('atlas-nav-open');$('atlas-nav-toggle').setAttribute('aria-expanded','false');$('atlas-nav-toggle').setAttribute('aria-label','分野ナビゲーションを開く');$('atlas-skip').setAttribute('href',k==='overview'?'#overview':'#topic-title');if(k!=='overview'&&!D[k])k='overview';$('overview').hidden=k!=='overview';$('topic').hidden=k==='overview';$('detail').textContent='分子名を押すと、物質の正体を確認できます。';document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.go===k)));if(k==='overview'){renderAtlasToc(k);return;}let t=D[k];$('topic-title').textContent=t.title;$('topic-sub').textContent=t.sub;$('topic-context').innerHTML=(MODULE_CONTEXT[k]||[]).map(c=>'<article class="context-card"><span class="context-label">'+escapeSearchHTML(c[0])+'</span><b>'+escapeSearchHTML(c[1])+'</b><p>'+escapeSearchHTML(c[2])+'</p></article>').join('');$('topic-note').textContent=t.note;$('clinical').textContent=t.clinical;$('toggle').hidden=!!t.customHtml;$('toggle').setAttribute('aria-pressed','false');$('toggle').textContent='酵素を表示';$('topic').classList.remove('show-enzymes');$('lanes').innerHTML=t.customType==='carboxylation'?carboxylationContent():t.customHtml?jakContent():t.lanes.map(([name,ids,enz])=>'<div class="lane"><h3>'+name+'</h3>'+ids.map((id,i)=>(i?'<div class="arrow">↓<small class="enzyme">'+enz[i-1]+'</small></div>':'')+card(id)).join('')+'</div>').join('');$('deep').innerHTML=t.deep?'<p><a class="outlink" href="'+t.deep+'">分子構造・代謝経路の詳細版を開く →</a></p>':'';renderRelatedModules(k);renderAtlasToc(k)}
+function closeAtlasNav(restoreFocus=true){
+ const wasOpen=document.body.classList.contains('atlas-nav-open');
+ document.body.classList.remove('atlas-nav-open');
+ $('atlas-nav-toggle').setAttribute('aria-expanded','false');
+ $('atlas-nav-toggle').setAttribute('aria-label','分野ナビゲーションを開く');
+ if(restoreFocus&&wasOpen)$('atlas-nav-toggle').focus({preventScroll:true});
+}
+function show(k){
+ const navWasOpen=document.body.classList.contains('atlas-nav-open');
+ closeAtlasNav(false);
+ if(k!=='overview'&&!D[k])k='overview';
+ $('atlas-skip').setAttribute('href',k==='overview'?'#overview':'#topic-title');
+ $('overview').hidden=k!=='overview';
+ $('topic').hidden=k==='overview';
+ $('detail').textContent='分子名を押すと、物質の正体を確認できます。';
+ document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.go===k)));
+ if(k==='overview'){
+  renderAtlasToc(k);
+  if(navWasOpen)$('overview').focus({preventScroll:true});
+  return;
+ }
+ let topic=D[k];
+ $('topic-title').textContent=topic.title;
+ $('topic-sub').textContent=topic.sub;
+ $('topic-context').innerHTML=(MODULE_CONTEXT[k]||[]).map(c=>'<article class="context-card"><span class="context-label">'+escapeSearchHTML(c[0])+'</span><b>'+escapeSearchHTML(c[1])+'</b><p>'+escapeSearchHTML(c[2])+'</p></article>').join('');
+ $('topic-note').textContent=topic.note;
+ $('clinical').textContent=topic.clinical;
+ $('toggle').hidden=!!topic.customHtml;
+ $('toggle').setAttribute('aria-pressed','false');
+ $('toggle').textContent='酵素を表示';
+ $('topic').classList.remove('show-enzymes');
+ $('lanes').innerHTML=topic.customType==='carboxylation'?carboxylationContent():topic.customHtml?jakContent():topic.lanes.map(([name,ids,enz])=>'<div class="lane"><h3>'+name+'</h3>'+ids.map((id,i)=>(i?'<div class="arrow">↓<small class="enzyme">'+enz[i-1]+'</small></div>':'')+card(id)).join('')+'</div>').join('');
+ $('deep').innerHTML=topic.deep?'<p><a class="outlink" href="'+topic.deep+'">分子構造・代謝経路の詳細版を開く →</a></p>':'';
+ renderRelatedModules(k);
+ renderAtlasToc(k);
+ if(navWasOpen)$('topic-title').focus({preventScroll:true});
+}
 document.addEventListener('click',e=>{let b=e.target.closest('button');if(!b)return;if(b.dataset.searchIndex!==undefined){openSearchResult(searchResultsCache[Number(b.dataset.searchIndex)]);return;}if(b.dataset.go){location.hash=b.dataset.go;show(b.dataset.go)}if(b.dataset.m&&M[b.dataset.m]){let m=M[b.dataset.m];$('detail').textContent=m[0]+' ｜ '+m[1]+' ｜ '+m[3]}if(b.dataset.jakFilter){document.querySelectorAll('#lanes [data-jak-filter]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));document.querySelectorAll('#lanes .jak-card').forEach(c=>c.hidden=b.dataset.jakFilter!=='all'&&!c.dataset.jaks.split(',').includes(b.dataset.jakFilter))}if(b.id==='toggle'){let on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',String(on));b.textContent=on?'酵素を隠す':'酵素を表示';$('topic').classList.toggle('show-enzymes',on)}});
 
 $('category-filter').addEventListener('click',e=>{const b=e.target.closest('[data-category-filter]');if(!b)return;const active=b.dataset.categoryFilter;document.querySelectorAll('#category-filter button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));renderModules(active)});
@@ -454,8 +490,28 @@ document.addEventListener('click',e=>{
  }
  if(e.target.closest('a[href="#clinical-details"]'))$('clinical-details').open=true;
 });
-document.addEventListener('keydown',e=>{if(e.key==='/'&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName||'')){e.preventDefault();$('atlas-search').focus()}});
-$('atlas-nav-toggle').addEventListener('click',()=>{const open=!document.body.classList.contains('atlas-nav-open');document.body.classList.toggle('atlas-nav-open',open);$('atlas-nav-toggle').setAttribute('aria-expanded',String(open));$('atlas-nav-toggle').setAttribute('aria-label',open?'分野ナビゲーションを閉じる':'分野ナビゲーションを開く')});
-$('atlas-nav-overlay').addEventListener('click',()=>{document.body.classList.remove('atlas-nav-open');$('atlas-nav-toggle').setAttribute('aria-expanded','false');$('atlas-nav-toggle').setAttribute('aria-label','分野ナビゲーションを開く')});
+document.addEventListener('keydown',e=>{
+ if(document.body.classList.contains('atlas-nav-open')){
+  const navItems=[...$('tabs').querySelectorAll('button:not([disabled]),a[href]')].filter(el=>!el.hidden);
+  const first=navItems[0],last=navItems[navItems.length-1];
+  if(e.key==='Escape'){e.preventDefault();closeAtlasNav(true);return;}
+  if(e.key==='Tab'&&first&&last){
+   if(e.shiftKey&&(document.activeElement===first||!$('tabs').contains(document.activeElement))){e.preventDefault();last.focus();}
+   else if(!e.shiftKey&&(document.activeElement===last||!$('tabs').contains(document.activeElement))){e.preventDefault();first.focus();}
+   return;
+  }
+ }
+ if(e.key==='/'&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName||'')){e.preventDefault();$('atlas-search').focus();}
+});
+$('atlas-nav-toggle').addEventListener('click',()=>{
+ const open=!document.body.classList.contains('atlas-nav-open');
+ if(!open){closeAtlasNav(true);return;}
+ document.body.classList.add('atlas-nav-open');
+ $('atlas-nav-toggle').setAttribute('aria-expanded','true');
+ $('atlas-nav-toggle').setAttribute('aria-label','分野ナビゲーションを閉じる');
+ $('tabs').querySelector('button[data-go]')?.focus({preventScroll:true});
+});
+$('atlas-nav-overlay').addEventListener('click',()=>closeAtlasNav(true));
+addEventListener('resize',()=>{if(window.innerWidth>850)closeAtlasNav(false);});
 addEventListener('hashchange',()=>show(location.hash.slice(1)||'overview'));show(location.hash.slice(1)||'overview');
 </script></body></html>
