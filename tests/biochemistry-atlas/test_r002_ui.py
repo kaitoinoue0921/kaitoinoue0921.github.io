@@ -280,6 +280,10 @@ class BiochemistryAtlasR002BrowserTests(unittest.TestCase):
 
         toggle.click()
         self.page.set_viewport_size({"width": 1440, "height": 900})
+        self.page.wait_for_function(
+            "!document.body.classList.contains('atlas-nav-open')",
+            timeout=3000,
+        )
         self.assertNotIn("atlas-nav-open", self.page.locator("body").get_attribute("class") or "")
         expect(toggle).to_have_attribute("aria-expanded", "false")
 
