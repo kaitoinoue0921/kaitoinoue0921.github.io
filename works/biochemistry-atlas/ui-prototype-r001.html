@@ -404,7 +404,7 @@ function showPage(key,target){
 }
 function renderSearch(q){
  const query=q.normalize("NFKC").trim().toLowerCase();
- if(!query){results.hidden=true;results.innerHTML="";resultItems=[];activeIndex=-1;return;}
+ if(!query){results.hidden=true;results.innerHTML="";resultItems=[];activeIndex=-1;search.removeAttribute("aria-activedescendant");return;}
  const tokens=query.split(/\s+/);
  resultItems=searchItems.filter(item=>tokens.every(t=>(item.title+" "+item.aliases+" "+item.summary).normalize("NFKC").toLowerCase().includes(t))).slice(0,10);
  activeIndex=resultItems.length?0:-1;
@@ -421,7 +421,7 @@ function setActive(i){
 }
 function openResult(i){
  const item=resultItems[i];if(!item)return;
- results.hidden=true;search.value="";showPage(item.page,item.target);
+ results.hidden=true;search.value="";search.removeAttribute("aria-activedescendant");showPage(item.page,item.target);
  const detail=$(item.page==="sugar"?"sugar-detail":"nucleotide-detail");
  if(detail)detail.innerHTML="<strong>"+escapeHtml(item.title)+"</strong><p>"+escapeHtml(item.summary)+"</p>";
 }
@@ -433,7 +433,7 @@ search.addEventListener("keydown",e=>{
  else if(e.key==="Escape"){results.hidden=true;search.value="";}
 });
 results.addEventListener("click",e=>{const b=e.target.closest("[data-index]");if(b)openResult(Number(b.dataset.index));});
-document.addEventListener("click",e=>{if(!e.target.closest(".search"))results.hidden=true;});
+document.addEventListener("click",e=>{if(!e.target.closest(".search")){results.hidden=true;search.removeAttribute("aria-activedescendant");}});
 document.addEventListener("keydown",e=>{
  if(e.key==="/"&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName||"")){e.preventDefault();search.focus();}
 });
