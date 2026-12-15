@@ -403,7 +403,7 @@ class BiochemistryAtlasR002BrowserTests(unittest.TestCase):
                 expect(page.locator("#topic-title")).to_have_text(title)
                 target = page.locator(f'#lanes button[data-m="{molecule}"]').first
                 expect(target).to_be_visible()
-                expect(target).to_have_class(re.compile(r"\\bsearch-focus\\b"))
+                expect(target).to_have_class(re.compile(r"\bsearch-focus\b"))
                 expect(page.locator("#detail")).to_contain_text(label)
                 expect(page.locator("#detail")).to_contain_text("構造:")
                 self.assertEqual(urlparse(page.url).fragment, module)
