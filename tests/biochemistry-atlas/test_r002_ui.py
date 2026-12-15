@@ -342,6 +342,86 @@ class BiochemistryAtlasR002BrowserTests(unittest.TestCase):
         finally:
             baseline.close()
 
+    def test_r006_module_navigation_scrolls_and_browser_history_stays_in_sync(self):
+        page = self.context.new_page()
+        page.on("pageerror", lambda error: self.page_errors.append(str(error)))
+        response = page.goto(BASE_URL + "/works/biochemistry-atlas/", wait_until="load")
+        self.assertIsNotNone(response)
+        self.assertEqual(response.status, 200, "Live R006 Atlas did not return HTTP 200")
+
+        # Start near the bottom so the test verifies a real jump, not a no-op at the top.
+        page.evaluate("window.scrollTo(0, document.body.scrollHeight)")
+        page.locator('#modules button.module[data-go="sugar"]').click()
+        expect(page.locator("#topic")).to_be_visible()
+        expect(page.locator("#topic-title")).to_have_text("糖代謝")
+        page.wait_for_function(
+            "(() => { const r = document.getElementById('topic-title').getBoundingClientRect(); return r.top >= 0 && r.top < 140; })()"
+        )
+        self.assertEqual(urlparse(page.url).fragment, "sugar")
+
+        page.locator('#tabs button[data-go="lipid"]').click()
+        expect(page.locator("#topic-title")).to_have_text("脂質代謝")
+        self.assertEqual(urlparse(page.url).fragment, "lipid")
+
+        page.go_back(wait_until="commit")
+        expect(page.locator("#topic-title")).to_have_text("糖代謝")
+        page.wait_for_function(
+            "(() => { const r = document.getElementById('topic-title').getBoundingClientRect(); return r.top >= 0 && r.top < 140; })()"
+        )
+        self.assertEqual(urlparse(page.url).fragment, "sugar")
+        page.close()
+
+    def test_r006_overview_molecule_nodes_open_their_module_and_highlight_the_target(self):
+        page = self.context.new_page()
+        page.on("pageerror", lambda error: self.page_errors.append(str(error)))
+        response = page.goto(BASE_URL + "/works/biochemistry-atlas/", wait_until="load")
+        self.assertIsNotNone(response)
+        self.assertEqual(response.status, 200)
+
+        cases = [
+            ("pyr", "energy", "TCA・エネルギー", "ピルビン酸"),
+            ("acetyl", "lipid", "脂質代謝", "アセチルCoA"),
+            ("g6p", "sugar", "糖代謝", "グルコース6リン酸"),
+            ("r5p", "nucleotide", "ヌクレオチド代謝", "リボース5リン酸"),
+        ]
+        for molecule, module, title, label in cases:
+            with self.subTest(molecule=molecule, module=module):
+                page.goto(BASE_URL + "/works/biochemistry-atlas/", wait_until="load")
+                node = page.locator(
+                    f'#overview button[data-m="{molecule}"][data-module="{module}"]'
+                )
+                expect(node).to_be_visible()
+                node.click()
+
+                expect(page.locator("#topic-title")).to_have_text(title)
+                target = page.locator(f'#lanes button[data-m="{molecule}"]').first
+                expect(target).to_be_visible()
+                page.wait_for_function(
+                    "(selector) => document.querySelector(selector)?.classList.contains('search-focus')",
+                    f'#lanes button[data-m="{molecule}"]',
+                )
+                expect(page.locator("#detail")).to_contain_text(label)
+                expect(page.locator("#detail")).to_contain_text("構造:")
+                self.assertEqual(urlparse(page.url).fragment, module)
+        page.close()
+
+    def test_r006_molecule_cards_show_formula_structure_without_leaving_the_module(self):
+        page = self.context.new_page()
+        page.on("pageerror", lambda error: self.page_errors.append(str(error)))
+        response = page.goto(BASE_URL + "/works/biochemistry-atlas/", wait_until="load")
+        self.assertIsNotNone(response)
+        self.assertEqual(response.status, 200)
+
+        page.locator('#tabs button[data-go="energy"]').click()
+        expect(page.locator("#topic-title")).to_have_text("TCA・エネルギー")
+        page.locator('#lanes button[data-m="pyr"]').first.click()
+        expect(page.locator("#detail")).to_contain_text("ピルビン酸")
+        expect(page.locator("#detail")).to_contain_text("C₃H₄O₃")
+        expect(page.locator("#detail")).to_contain_text("CH₃–C(=O)–COOH")
+        self.assertEqual(urlparse(page.url).fragment, "energy")
+        expect(page.locator("#topic-title")).to_have_text("TCA・エネルギー")
+        page.close()
+
     def test_prototype_is_not_indexed_or_listed_in_the_sitemap(self):
         sitemap = self.page.request.get(BASE_URL + "/sitemap.xml")
         self.assertEqual(sitemap.status, 200)
