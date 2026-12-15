@@ -18,6 +18,7 @@ MODULES = {
     "amino": "アミノ酸代謝",
     "urea": "尿素回路",
     "nucleotide": "ヌクレオチド代謝",
+    "gpcr": "Gタンパク質共役受容体（GPCR）",
     "jak": "JAKファミリー・サイトカインシグナル",
     "protein": "タンパク質修飾：γ-カルボキシル化",
 }
@@ -27,7 +28,7 @@ CATEGORIES = {
     "lipid": {"lipid"},
     "nitrogen": {"amino", "urea"},
     "nucleotide": {"nucleotide"},
-    "signal": {"jak"},
+    "signal": {"gpcr", "jak"},
     "protein-modification": {"protein"},
 }
 
