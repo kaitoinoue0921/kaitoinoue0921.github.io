@@ -332,7 +332,7 @@ const JAK_ROLES=[['JAK1','多くのサイトカイン受容体、I型・II型IFN
 const JAK_DRUGS=[['トファシチニブ','JAK1・JAK3を強く阻害（JAK2も阻害）','ATP結合部位に作用する経口JAK阻害薬'],['バリシチニブ','JAK1・JAK2','JAK1/2阻害。造血系シグナルにも影響しうる'],['ウパダシチニブ','JAK1優先','JAK1選択性は相対的。完全な選択性ではない'],['フィルゴチニブ','JAK1優先（JAK2活性にも注意）','酵素系と細胞系の測定条件で選択性の評価が変わる'],['ルキソリチニブ','JAK1・JAK2','骨髄線維症などでJAK-STAT過剰活性を抑制'],['デュークラバシチニブ','TYK2選択的','ATP部位ではなくJH2偽キナーゼ領域に結合するアロステリック阻害']];
 function jakClass(k){return k==='JAK1'?'j1':k==='JAK2'?'j2':k==='JAK3'?'j3':'tyk'}
 function signalOverviewDiagram(){
- return \`<section class="signal-overview" aria-label="JAK、TNF、NLRP3の3経路の比較">
+ return `<section class="signal-overview" aria-label="JAK、TNF、NLRP3の3経路の比較">
   <h3>炎症・サイトカインシグナル：まず3経路の違いを把握する</h3>
   <div class="signal-lanes">
    <article class="signal-lane jak"><h4>JAK / STAT：遺伝子発現を変える</h4><div class="signal-path">
@@ -358,7 +358,7 @@ function signalOverviewDiagram(){
    </div><p>転写因子経路ではなく、前駆体タンパク質を切断する細胞質内複合体。</p></article>
   </div>
   <p class="note">覚え分け：JAK/STAT＝転写、TNFR＝NF-κB・MAPKと細胞死の分岐、NLRP3＝caspase-1によるIL-1β/IL-18・GSDMDの切断。</p>
- </section>\`;
+ </section>`;
 }
 
 function jakContent(){
@@ -446,7 +446,7 @@ function jakContent(){
 
 
 function inflammasomeContent(){
- return \`<section class="jak-section" id="inflammasome-section">
+ return `<section class="jak-section" id="inflammasome-section">
   <div class="titleline"><h3>⑧ インフラマソーム（NLRP3）</h3><small>自然免疫の炎症性プラットフォーム</small></div>
   <div class="jak-intro">
    <h3>炎症性サイトカインを「作る」だけでなく「成熟させる」仕組み</h3>
@@ -553,7 +553,7 @@ function inflammasomeContent(){
    <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9531906/" target="_blank" rel="noopener noreferrer">EULAR/ACR recommendations for CAPS and IL-1-mediated disease（2022）</a>
    <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7884371/" target="_blank" rel="noopener noreferrer">Therapeutic regulation of the NLRP3 inflammasome（2021）</a>
   </div>
- </section>\`;
+ </section>`;
 }
 
 function gpcrContent(){
