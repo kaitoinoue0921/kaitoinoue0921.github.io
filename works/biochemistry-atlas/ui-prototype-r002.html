@@ -344,11 +344,11 @@ function signalOverviewDiagram(){
    </div><p>代表：急性期反応、造血、免疫細胞の分化。</p></article>
    <article class="signal-lane tnf"><h4>TNFR：炎症・生存・細胞死を分岐</h4><div class="signal-path">
     <span class="signal-node">TNF-α</span><span class="signal-down">↓</span>
-    <span class="signal-node">TNFR1 / TNFR2</span><span class="signal-down">↓</span>
+    <span class="signal-node">TNFR1（中心）</span><span class="signal-down">↓</span>
     <span class="signal-node">TRADD・TRAF2・RIPK1</span><span class="signal-down">↓</span>
     <span class="signal-node">IKK / NF-κB ＋ MAPK / AP-1</span><span class="signal-down">↓</span>
     <span class="signal-node">炎症・細胞生存／条件により細胞死</span>
-   </div><p>代表：炎症性遺伝子発現、肉芽腫維持、細胞死の制御。</p></article>
+   </div><p>代表：炎症性遺伝子発現、肉芽腫維持、細胞死の制御。TNFR2の下流はTNFR1と同一ではない。</p></article>
    <article class="signal-lane nlrp3"><h4>NLRP3：炎症性サイトカインを成熟させる</h4><div class="signal-path">
     <span class="signal-node">PAMP / DAMP・細胞ストレス</span><span class="signal-down">↓</span>
     <span class="signal-node">NLRP3 ＋ ASC ＋ pro-caspase-1</span><span class="signal-down">↓</span>
@@ -450,7 +450,7 @@ function inflammasomeContent(){
   <div class="titleline"><h3>⑧ インフラマソーム（NLRP3）</h3><small>自然免疫の炎症性プラットフォーム</small></div>
   <div class="jak-intro">
    <h3>炎症性サイトカインを「作る」だけでなく「成熟させる」仕組み</h3>
-   <p>インフラマソームは、病原体や細胞障害に伴う細胞内の変化を感知して組み立てられる多タンパク質複合体。ここでは代表的なNLRP3を扱う（AIM2・NLRC4など別のセンサーもある）。NLRP3はセンサー、ASCはアダプター、caspase-1はエフェクター酵素として働く。活性化したcaspase-1がpro-IL-1β・pro-IL-18とgasdermin D（GSDMD）を切断し、炎症性サイトカイン放出とpyroptosis（パイロトーシス）につなげる。</p>
+   <p>インフラマソームは、病原体や細胞障害に伴う細胞内の変化を感知して組み立てられる多タンパク質複合体。ここでは代表的なNLRP3を扱う。AIM2は細胞質二本鎖DNA、NLRC4は細菌鞭毛・III型分泌装置関連分子を感知する別系統。NLRP3はセンサー、ASCはアダプター、caspase-1はエフェクター酵素として働く。活性化したcaspase-1がpro-IL-1β・pro-IL-18とgasdermin D（GSDMD）を切断し、炎症性サイトカイン放出とpyroptosis（パイロトーシス）につなげる。</p>
   </div>
   <div class="jak-section">
    <h3>① NLRP3活性化は「2つのシグナル」で考える</h3>
@@ -669,6 +669,8 @@ const SEARCH_EXTRAS=[
  {type:'サイトカイン',kind:'inflammasome',title:'IL-18',desc:'caspase-1で成熟し、NK細胞・Th1細胞などのIFN-γ産生を促す。',module:'jak',terms:'IL18 IL-18 interleukin 18 インターロイキン18'},
  {type:'疾患',kind:'inflammasome',title:'痛風（MSU結晶）',desc:'尿酸一ナトリウム結晶 → NLRP3 → caspase-1 → IL-1β。',module:'jak',terms:'gout monosodium urate MSU crystal 尿酸結晶 痛風発作'},
  {type:'疾患',kind:'inflammasome',title:'CAPS（クリオピリン関連周期熱症候群）',desc:'NLRP3機能獲得変異によるIL-1β過剰産生。',module:'jak',terms:'CAPS cryopyrin-associated periodic syndrome NLRP3 gain of function Muckle Wells FCAS NOMID'},
+ {type:'センサー',kind:'inflammasome',title:'AIM2インフラマソーム',desc:'細胞質二本鎖DNAを感知するインフラマソームセンサー。',module:'jak',terms:'AIM2 absent in melanoma 2 cytosolic double stranded DNA インフラマソーム'},
+ {type:'センサー',kind:'inflammasome',title:'NLRC4インフラマソーム',desc:'細菌鞭毛・III型分泌装置関連分子を感知するセンサー。',module:'jak',terms:'NLRC4 IPAF flagellin type III secretion system インフラマソーム'},
  {type:'薬剤',kind:'inflammasome',title:'抗IL-1薬・コルヒチン',desc:'IL-1経路を遮断する薬剤と、微小管を介して炎症を抑える薬剤。',module:'jak',terms:'anakinra canakinumab rilonacept colchicine アナキンラ カナキヌマブ リロナセプト コルヒチン'}];
 let searchResultsCache=[],activeSearchIndex=-1;
 function buildSearchIndex(){
