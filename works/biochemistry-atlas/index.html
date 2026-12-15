@@ -120,7 +120,7 @@ lipid:{title:'脂質代謝',desc:'β酸化・脂肪酸合成・ケトン体',sub
 amino:{title:'アミノ酸代謝',desc:'アミノ基転移・炭素骨格',sub:'アミノ基を集め、残った炭素骨格を利用する。',lanes:[['共通骨格とアラニン',['aa','ala','pyr'],['側鎖RがCH₃ならアラニン（分類）','ALT：αKGとグルタミン酸が対になる']],['グルタミン酸と窒素',['gln','glu','akg'],['グルタミナーゼ：NH₃放出','グルタミン酸脱水素酵素：NH₃放出（可逆）']],['アスパラギン酸とTCA',['asp','oaa'],['AST：αKGとグルタミン酸が対になる']]],note:'ALT/ASTはピリドキサールリン酸（ビタミンB6）依存。ロイシン・リシンは純ケト原性。',clinical:'高アンモニア血症では窒素処理とグルタミン代謝が重要。'},
 urea:{title:'尿素回路',desc:'窒素を尿素として排泄',sub:'肝臓。ミトコンドリアで開始し、細胞質で完結。',lanes:[['ミトコンドリア',['nh3','cp','citr'],['CPS-I：HCO₃⁻＋2ATP、NAGで活性化','OTC：＋オルニチン']],['細胞質',['citr','argsucc','arg','urea'],['ASS1：＋アスパラギン酸、ATP→AMP','ASL：フマル酸放出','アルギナーゼ：尿素＋オルニチン']],['回路の再生',['arg','orn','citr'],['アルギナーゼ：尿素放出','OTC：カルバモイルリン酸と結合']]],note:'尿素の窒素2個はアンモニアとアスパラギン酸、炭素は炭酸水素イオン由来。',clinical:'OTC欠損：高アンモニア血症＋尿中オロト酸増加。UMPS欠損による遺伝性オロト酸尿症との鑑別。'},
 nucleotide:{title:'ヌクレオチド代謝',desc:'プリン・ピリミジンの構造',sub:'プリンは糖の上に環を作り、ピリミジンは環を先に作る。',lanes:[['プリン',['r5p','prpp','imp'],['PRPP synthetase','多段階の環形成']],['ピリミジン',['oro','ump'],['＋PRPP、OMPを経由']]],note:'詳細版で塩基・糖・リン酸の化学構造式、尿酸分解、DNA合成と薬剤を学ぶ。',clinical:'HGPRT欠損、ADA欠損、UMPS欠損、アロプリノール、5-FUなどは詳細版へ。',deep:'../nucleotide-metabolism/'},
-jak:{title:'JAKファミリー・サイトカインシグナル',desc:'JAK1・JAK2・JAK3・TYK2とSTATの連携',sub:'サイトカイン受容体の組み合わせが、どのJAKを使い、どのSTATを活性化するかを決める。',lanes:[],customHtml:true,note:'JAKは受容体に結合する非受容体型チロシンキナーゼ。受容体ごとに使うJAKの組み合わせが異なり、同じJAKでも複数のサイトカインシグナルを共有する。',clinical:'JAK2 V617F：骨髄増殖性腫瘍（PV・ET・PMF）。JAK3機能喪失：T−B＋NK−型SCID。TYK2機能喪失：サイトカイン応答の障害による感染感受性。'},
+jak:{title:'JAKファミリー・サイトカインシグナル',desc:'JAK/STATとTNFR/NF-κBの比較',sub:'サイトカインごとに受容体と細胞内経路が異なる。IL-6などはJAK/STAT、TNF-αはTNFRからNF-κB・MAPKへ伝える。',lanes:[],customHtml:true,note:'JAKは受容体に結合する非受容体型チロシンキナーゼ。一方、TNF-α受容体はTRADD・TRAF・RIPK1などのアダプター分子を介してNF-κB・MAPKを活性化し、JAKを直接使わない。',clinical:'JAK2 V617F：骨髄増殖性腫瘍（PV・ET・PMF）。JAK3機能喪失：T−B＋NK−型SCID。TNF-αはTNFR1/2からNF-κB・MAPKを活性化し、炎症・細胞生存・条件依存的な細胞死を調節する。抗TNF製剤では結核・B型肝炎の再活性化に注意。'},
 protein:{title:'タンパク質修飾：γ-カルボキシル化',desc:'ビタミンK依存性タンパク質・PIVKA-II',sub:'翻訳後修飾：グルタミン酸（Glu）残基のγ位にCO₂を付加し、Glaへ変換する。',lanes:[],customHtml:true,customType:'carboxylation',customLabel:'反応機序図解',note:'GGCXによるGlu→Gla変換は小胞体で起こる。還元型ビタミンKを使って生じるGlaクラスターがCa²⁺を結合し、ビタミンK依存性タンパク質の機能を支える。',clinical:'PIVKA-II（DCP）は低カルボキシル化プロトロンビン。ビタミンK欠乏・ワルファリンで上昇し、HCCでも腫瘍内のビタミンK代謝やGGCX異常などにより上昇しうる。'}};
 
 const MODULE_CONTEXT={
@@ -157,7 +157,8 @@ const MODULE_CONTEXT={
  jak:[
   ['反応部位','細胞膜内側から核へ','JAKは受容体の細胞内側に結合する。STATはリン酸化後に二量体化し、核へ移行する。'],
   ['シグナル調節','SOCS・PTP・PIAS','SOCSはJAK/受容体を抑制し、PTPは脱リン酸化、PIASはSTATの転写活性を抑える。'],
-  ['臨床での判断軸','受容体→JAK→STAT→細胞応答','JAK2 V617Fは骨髄増殖性腫瘍、JAK3機能喪失はSCIDと関連する。JAK阻害薬の選択性は絶対ではない。']
+  ['臨床での判断軸','受容体→JAK→STAT→細胞応答','JAK2 V617Fは骨髄増殖性腫瘍、JAK3機能喪失はSCIDと関連する。JAK阻害薬の選択性は絶対ではない。'],
+  ['経路の違い','TNF-αはJAKを使わない','TNFR1/2→TRADD・TRAF・RIPK1→NF-κB/MAPK。IL-6などのJAK/STAT経路と、受容体以降の分子を区別する。']
  ]
 ,
 protein:[
@@ -186,7 +187,7 @@ const CATEGORY_GROUPS=[
  {id:'lipid',title:'脂質代謝',desc:'β酸化・脂肪酸合成・ケトン体',keys:['lipid']},
  {id:'nitrogen',title:'アミノ酸・窒素',desc:'アミノ基転移・尿素回路',keys:['amino','urea']},
  {id:'nucleotide',title:'核酸代謝',desc:'プリン・ピリミジン',keys:['nucleotide']},
- {id:'signal',title:'シグナル伝達',desc:'サイトカイン・JAK/STAT',keys:['jak']}
+ {id:'signal',title:'シグナル伝達',desc:'JAK/STAT・TNFR/NF-κB',keys:['jak']}
 ,
  {id:'protein-modification',title:'タンパク質修飾',desc:'翻訳後修飾・ビタミンK依存性反応',keys:['protein']}
 ];
@@ -218,7 +219,78 @@ function jakContent(){
  const groups=JAK_GROUPS.map(g=>'<article class="jak-card" data-jaks="'+g.jaks.join(',')+'"><h3>'+g.title+'</h3><div class="jak-ligands">'+g.ligands+'</div><div class="jak-receptor" role="img" aria-label="細胞膜上の受容体複合体の模式図" style="--tone:'+g.tone+';--tone2:'+g.tone2+'"><span class="jak-chain a"></span><span class="jak-chain b"></span></div><div class="jak-pair">'+g.jaks.map(k=>'<span class="'+jakClass(k)+'">'+k+'</span>').join('')+'</div><div class="jak-stat">'+g.stat+'</div><div class="jak-function">'+g.effect+'</div><details><summary>受容体構成・シグナルの詳細</summary><p>'+g.detail+'</p></details></article>').join('');
  const roles=JAK_ROLES.map(r=>'<div class="jak-role"><b class="'+r[2]+'">'+r[0]+'</b><p>'+r[1]+'</p></div>').join('');
  const drugs=JAK_DRUGS.map(d=>'<div class="jak-drug"><b>'+d[0]+'</b><small>'+d[1]+'</small><p>'+d[2]+'</p></div>').join('');
- return '<div class="jak-module"><div class="jak-intro"><h3>サイトカイン受容体ごとに、使うJAKの組み合わせが決まる</h3><p>サイトカイン受容体自体にはキナーゼ活性がないため、受容体に結合したJAKが細胞内リン酸化を担う。どのJAK・STATが使われるかで、免疫・炎症・造血などの応答が変わる。</p></div><div class="jak-section"><div class="titleline"><h3>① サイトカイン受容体とJAKの対応</h3><small>JAKで絞り込み可能</small></div><div class="jak-filter"><button type="button" data-jak-filter="all" aria-pressed="true">すべて</button>'+['JAK1','JAK2','JAK3','TYK2'].map(k=>'<button type="button" data-jak-filter="'+k+'" aria-pressed="false">'+k+'</button>').join('')+'</div><div class="jak-group-grid">'+groups+'</div><p class="note">受容体図は二量体・複合体を簡略化した模式図。JAKの関与は代表的な組み合わせであり、受容体サブユニット、細胞種、刺激条件によって複数のJAKが関与する。IL-2やIL-5などは一律の単純な二量体として扱わない。</p></div><div class="jak-section"><h3>② JAKファミリー4種類の役割</h3><div class="jak-role-grid">'+roles+'</div></div><div class="jak-section"><h3>③ JAK/STATシグナル伝達の順序</h3><div class="jak-flow"><div class="jak-step"><b>STEP 1</b><strong>サイトカイン結合</strong><p>リガンドが受容体に結合し、受容体サブユニットの会合・配置変化を起こす。</p></div><div class="jak-step"><b>STEP 2</b><strong>JAK活性化</strong><p>近接したJAK同士がリン酸化し、受容体細胞内領域もリン酸化する。</p></div><div class="jak-step"><b>STEP 3</b><strong>STATの結合</strong><p>STATがSH2ドメインを介して受容体のリン酸化チロシンに結合する。</p></div><div class="jak-step"><b>STEP 4</b><strong>STATリン酸化</strong><p>JAKがSTATをリン酸化し、STATが受容体から離れる。</p></div><div class="jak-step"><b>STEP 5</b><strong>二量体形成・核移行</strong><p>リン酸化STATが二量体を形成し、核内へ移行する。</p></div><div class="jak-step"><b>STEP 6</b><strong>遺伝子発現</strong><p>STAT二量体がDNA上の応答配列に結合し、標的遺伝子の転写を調節する。</p></div></div><details><summary>シグナルを止める仕組み（負のフィードバック）</summary><p class="mut">SOCS/CISはJAKや受容体への結合を抑制し、PTPはリン酸基を除去する。PIASはSTATの転写活性を抑える。これによりサイトカイン刺激が過剰・遷延しないよう調節する。</p></details></div><div class="jak-section"><h3>④ 疾患との接続</h3><div class="jak-clinical-grid"><div class="jak-clinical"><b>JAK2 V617F：骨髄増殖性腫瘍</b><p>JH2偽キナーゼ領域のV617F変異で自己抑制が弱まり、JAK2が恒常的に活性化。真性多血症（PV）、本態性血小板血症（ET）、原発性骨髄線維症（PMF）などで重要。CALR・MPL変異など他のドライバーもある。</p></div><div class="jak-clinical"><b>JAK3機能喪失：SCID</b><p>共通γ鎖サイトカインのシグナルが障害される。典型的にはT−B＋NK−型の重症複合免疫不全症につながる。B細胞は存在しても、IL-4などのヘルプシグナル障害により抗体応答が不十分になりうる。</p></div><div class="jak-clinical"><b>TYK2機能喪失：感染感受性</b><p>IL-12/23やI型IFNなどのシグナルが弱まり、ウイルス・細胞内寄生菌などへの防御に影響する。</p></div></div></div><div class="jak-section"><h3>⑤ JAK阻害薬：標的と薬理</h3><div class="jak-drug-grid">'+drugs+'</div><div class="jak-warning">選択性は絶対的ではなく、測定系・用量・細胞環境で変わる。JAK阻害薬では感染症（帯状疱疹など）、血球減少、脂質変化、血栓・心血管イベント等について薬剤ごとの添付文書と患者背景に応じた評価が必要。</div></div><div class="jak-section"><h3>⑥ 国試で押さえる対応関係</h3><div class="grid"><div class="jak-role"><b class="j2">JAK2</b><p>EPO・TPO・GH／JAK2 V617F → MPN</p></div><div class="jak-role"><b class="j3">JAK3</b><p>共通γ鎖（γc）／機能喪失 → SCID</p></div><div class="jak-role"><b class="tyk">TYK2</b><p>IL-12/23・I型IFN／TYK2阻害薬</p></div></div><p class="note">まず「サイトカイン → 受容体サブユニット → JAKの組み合わせ → STAT → 細胞応答」の順に考える。薬剤名から標的JAKを逆引きできるようにする。</p></div><div class="jak-sources">参考文献：<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7102286/" target="_blank" rel="noopener noreferrer">JAK–STAT signaling review</a><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10850682/" target="_blank" rel="noopener noreferrer">JAK inhibitor selectivity review</a><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3772115/" target="_blank" rel="noopener noreferrer">JAK2 V617F and MPN</a></div></div>';
+ return '<div class="jak-module"><div class="jak-intro"><h3>サイトカイン受容体ごとに、使うJAKの組み合わせが決まる</h3><p>サイトカイン受容体自体にはキナーゼ活性がないため、受容体に結合したJAKが細胞内リン酸化を担う。どのJAK・STATが使われるかで、免疫・炎症・造血などの応答が変わる。</p></div><div class="jak-section"><div class="titleline"><h3>① サイトカイン受容体とJAKの対応</h3><small>JAKで絞り込み可能</small></div><div class="jak-filter"><button type="button" data-jak-filter="all" aria-pressed="true">すべて</button>'+['JAK1','JAK2','JAK3','TYK2'].map(k=>'<button type="button" data-jak-filter="'+k+'" aria-pressed="false">'+k+'</button>').join('')+'</div><div class="jak-group-grid">'+groups+'</div><p class="note">受容体図は二量体・複合体を簡略化した模式図。JAKの関与は代表的な組み合わせであり、受容体サブユニット、細胞種、刺激条件によって複数のJAKが関与する。IL-2やIL-5などは一律の単純な二量体として扱わない。</p></div><div class="jak-section"><h3>② JAKファミリー4種類の役割</h3><div class="jak-role-grid">'+roles+'</div></div><div class="jak-section"><h3>③ JAK/STATシグナル伝達の順序</h3><div class="jak-flow"><div class="jak-step"><b>STEP 1</b><strong>サイトカイン結合</strong><p>リガンドが受容体に結合し、受容体サブユニットの会合・配置変化を起こす。</p></div><div class="jak-step"><b>STEP 2</b><strong>JAK活性化</strong><p>近接したJAK同士がリン酸化し、受容体細胞内領域もリン酸化する。</p></div><div class="jak-step"><b>STEP 3</b><strong>STATの結合</strong><p>STATがSH2ドメインを介して受容体のリン酸化チロシンに結合する。</p></div><div class="jak-step"><b>STEP 4</b><strong>STATリン酸化</strong><p>JAKがSTATをリン酸化し、STATが受容体から離れる。</p></div><div class="jak-step"><b>STEP 5</b><strong>二量体形成・核移行</strong><p>リン酸化STATが二量体を形成し、核内へ移行する。</p></div><div class="jak-step"><b>STEP 6</b><strong>遺伝子発現</strong><p>STAT二量体がDNA上の応答配列に結合し、標的遺伝子の転写を調節する。</p></div></div><details><summary>シグナルを止める仕組み（負のフィードバック）</summary><p class="mut">SOCS/CISはJAKや受容体への結合を抑制し、PTPはリン酸基を除去する。PIASはSTATの転写活性を抑える。これによりサイトカイン刺激が過剰・遷延しないよう調節する。</p></details></div><div class="jak-section"><h3>④ 疾患との接続</h3><div class="jak-clinical-grid"><div class="jak-clinical"><b>JAK2 V617F：骨髄増殖性腫瘍</b><p>JH2偽キナーゼ領域のV617F変異で自己抑制が弱まり、JAK2が恒常的に活性化。真性多血症（PV）、本態性血小板血症（ET）、原発性骨髄線維症（PMF）などで重要。CALR・MPL変異など他のドライバーもある。</p></div><div class="jak-clinical"><b>JAK3機能喪失：SCID</b><p>共通γ鎖サイトカインのシグナルが障害される。典型的にはT−B＋NK−型の重症複合免疫不全症につながる。B細胞は存在しても、IL-4などのヘルプシグナル障害により抗体応答が不十分になりうる。</p></div><div class="jak-clinical"><b>TYK2機能喪失：感染感受性</b><p>IL-12/23やI型IFNなどのシグナルが弱まり、ウイルス・細胞内寄生菌などへの防御に影響する。</p></div></div></div><div class="jak-section"><h3>⑤ JAK阻害薬：標的と薬理</h3><div class="jak-drug-grid">'+drugs+'</div><div class="jak-warning">選択性は絶対的ではなく、測定系・用量・細胞環境で変わる。JAK阻害薬では感染症（帯状疱疹など）、血球減少、脂質変化、血栓・心血管イベント等について薬剤ごとの添付文書と患者背景に応じた評価が必要。</div></div><div class="jak-section"><h3>⑥ 国試で押さえる対応関係</h3><div class="grid"><div class="jak-role"><b class="j2">JAK2</b><p>EPO・TPO・GH／JAK2 V617F → MPN</p></div><div class="jak-role"><b class="j3">JAK3</b><p>共通γ鎖（γc）／機能喪失 → SCID</p></div><div class="jak-role"><b class="tyk">TYK2</b><p>IL-12/23・I型IFN／TYK2阻害薬</p></div></div><p class="note">まず「サイトカイン → 受容体サブユニット → JAKの組み合わせ → STAT → 細胞応答」の順に考える。薬剤名から標的JAKを逆引きできるようにする。</p></div>
+<section class="jak-section" id="tnf-signal">
+ <div class="titleline"><h3>⑦ TNF-αシグナル：JAK/STATとは別経路</h3><small>TNFR1 / TNFR2</small></div>
+ <div class="jak-intro">
+  <h3>TNF-αは炎症性サイトカインだが、JAKを直接使わない</h3>
+  <p>TNF-α（tumor necrosis factor-α）は三量体として産生される。膜結合型TNF-αはADAM17（TACE）により切断され、可溶型にもなる。TNFR1/2に結合すると、アダプター分子を介してNF-κB・MAPKを活性化し、炎症・細胞生存・細胞死を調節する。</p>
+ </div>
+ <div class="jak-section">
+  <h3>① TNF-αと受容体の対応</h3>
+  <div class="jak-clinical-grid">
+   <div class="jak-clinical"><b>TNFR1（p55 / CD120a）</b><p>多くの有核細胞に広く発現。細胞内にdeath domainを持ち、可溶型・膜結合型TNF-αの両方で活性化される。TRADD・RIPK1などを介し、炎症性転写と条件依存的な細胞死の両方に関与する。</p></div>
+   <div class="jak-clinical"><b>TNFR2（p75 / CD120b）</b><p>免疫細胞の一部や血管内皮細胞などに比較的限局して発現。death domainを持たず、膜結合型TNF-αに強く応答する。TRAF1/2・cIAPを介し、NF-κB・MAPK・PI3K-Aktなどを通じて細胞生存・増殖・免疫調節に関与する。</p></div>
+   <div class="jak-clinical"><b>膜結合型と可溶型</b><p>TNF-αは膜結合型のII型膜タンパク質として作られ、ADAM17/TACEにより切断される。TNFR1は両型に応答し、TNFR2は膜結合型でより強く活性化される傾向がある。</p></div>
+  </div>
+  <p class="note">受容体の発現・リガンドの形態・細胞内のユビキチン化状態によって応答は変わる。「TNFR1＝必ず細胞死」「TNFR2＝必ず生存」と単純化しない。</p>
+ </div>
+ <div class="jak-section">
+  <h3>② TNFR1からNF-κBが活性化する流れ（Complex I）</h3>
+  <div class="jak-flow">
+   <div class="jak-step"><b>STEP 1</b><strong>TNF-α結合</strong><p>TNF-α三量体がTNFR1に結合し、受容体複合体が形成される。</p></div>
+   <div class="jak-step"><b>STEP 2</b><strong>アダプター集合</strong><p>TRADD、RIPK1、TRAF2、cIAP1/2、LUBACなどが膜上に集まる。</p></div>
+   <div class="jak-step"><b>STEP 3</b><strong>RIPK1のユビキチン化</strong><p>RIPK1のユビキチン鎖が足場となり、TAK1/TABやIKK複合体を呼び込む。</p></div>
+   <div class="jak-step"><b>STEP 4</b><strong>IKK活性化</strong><p>IKK複合体がIκBαをリン酸化し、IκBαのユビキチン化・分解を促す。</p></div>
+   <div class="jak-step"><b>STEP 5</b><strong>NF-κB核移行</strong><p>抑制因子IκBαから解放されたNF-κB（p50/p65）が核へ移行する。</p></div>
+   <div class="jak-step"><b>STEP 6</b><strong>遺伝子発現</strong><p>炎症性サイトカイン、ケモカイン、接着分子、抗アポトーシス因子などの発現を調節する。</p></div>
+  </div>
+  <p class="note">この膜上の複合体をComplex Iと呼ぶ。RIPK1のユビキチン化は、NF-κB活性化と細胞生存を支える足場として重要。</p>
+ </div>
+ <div class="jak-section">
+  <h3>③ TNFR下流の分岐：MAPK・アポトーシス・ネクロプトーシス</h3>
+  <div class="jak-clinical-grid">
+   <div class="jak-clinical"><b>MAPK → AP-1</b><p>TAK1などを介してJNK・p38・ERKが活性化し、AP-1などの転写因子を調節する。炎症性遺伝子発現、ストレス応答、細胞増殖などに関与する。</p></div>
+   <div class="jak-clinical"><b>アポトーシス</b><p>膜上Complex Iから細胞質側のComplex IIへ移行すると、TRADD・FADD・procaspase-8などが集合する。caspase-8から実行カスパーゼ（caspase-3/7）が活性化し、アポトーシスへ進む。</p></div>
+   <div class="jak-clinical"><b>ネクロプトーシス</b><p>caspase-8の活性が抑えられる条件では、RIPK1・RIPK3・MLKLを介した制御性壊死が起こりうる。細胞膜破綻とDAMPs放出により、炎症が増幅する場合がある。</p></div>
+  </div>
+  <div class="jak-warning">TNF-αの作用は「炎症」だけではない。NF-κBによる生存シグナルが保たれるか、RIPK1のユビキチン化がどう制御されるか、caspase-8が働くかによって、生存・アポトーシス・ネクロプトーシスのどれに傾くかが変わる。</div>
+ </div>
+ <div class="jak-section">
+  <h3>④ 臨床との接続</h3>
+  <div class="jak-clinical-grid">
+   <div class="jak-clinical"><b>炎症・発熱・急性期反応</b><p>マクロファージなどから産生され、内皮活性化、接着分子発現、ケモカイン産生などを促す。IL-6産生も誘導し、肝臓のCRPなど急性期蛋白産生につながる。</p></div>
+   <div class="jak-clinical"><b>敗血症性ショック</b><p>TNF-αが全身性に過剰となると、血管拡張・血管透過性亢進・循環不全や凝固異常に関与しうる。局所炎症と全身性炎症を区別する。</p></div>
+   <div class="jak-clinical"><b>肉芽腫の維持</b><p>TNF-αは結核などの感染防御で肉芽腫の形成・維持に重要。TNFを阻害すると潜在性結核が再活性化しうる。</p></div>
+  </div>
+ </div>
+ <div class="jak-section">
+  <h3>⑤ 抗TNF-α製剤：標的と薬剤の違い</h3>
+  <div class="jak-drug-grid">
+   <div class="jak-drug"><b>インフリキシマブ</b><small>抗TNF-αモノクローナル抗体</small><p>可溶型・膜結合型TNF-αを中和する。関節リウマチ、炎症性腸疾患などで用いる。</p></div>
+   <div class="jak-drug"><b>アダリムマブ・ゴリムマブ</b><small>抗TNF-αモノクローナル抗体</small><p>TNF-αを中和し、炎症性サイトカインシグナルを抑制する。適応疾患は薬剤ごとに異なる。</p></div>
+   <div class="jak-drug"><b>エタネルセプト</b><small>TNFR2-Fc融合タンパク質</small><p>可溶性TNF受容体部分でTNF-αなどを捕捉するデコイ受容体。抗体そのものではない。</p></div>
+   <div class="jak-drug"><b>セルトリズマブ ペゴル</b><small>PEG化Fab'断片</small><p>抗TNF抗体のFab'断片にPEGを結合した製剤。Fc領域を持たない。</p></div>
+  </div>
+  <div class="jak-warning">抗TNF製剤の重要な注意点：開始前に潜在性結核を評価し、必要に応じて治療する。B型肝炎ウイルス再活性化にも注意し、HBs抗原・HBc抗体などを含む事前評価と、患者背景に応じた予防・モニタリングを行う。活動性感染症がある場合は投与開始を避ける。</div>
+ </div>
+ <div class="jak-section">
+  <h3>⑥ 国試での経路比較</h3>
+  <div class="gla-table"><table><thead><tr><th>サイトカイン</th><th>受容体以降の経路</th><th>代表的な転写応答</th></tr></thead><tbody>
+   <tr><td>IL-6</td><td>IL-6R / gp130 → JAK1・JAK2・TYK2 → STAT3</td><td>急性期反応、肝細胞でのCRP産生など</td></tr>
+   <tr><td>TNF-α</td><td>TNFR1/2 → TRADD・TRAF・RIPK1 → IKK / MAPK</td><td>NF-κB・AP-1を介した炎症・生存関連遺伝子発現</td></tr>
+  </tbody></table></div>
+  <p class="note">覚え方：IL-6はJAK/STAT、TNF-αはTNFR→NF-κB/MAPK。TNF-α受容体はJAKを直接結合して活性化する受容体ではない。</p>
+ </div>
+ <div class="jak-sources">参考文献：
+  <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4809675/" target="_blank" rel="noopener noreferrer">TNF biology and pathogenic mechanisms（2016）</a>
+  <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9665039/" target="_blank" rel="noopener noreferrer">Death by TNF: a road to inflammation（2022）</a>
+  <a href="https://academic.oup.com/ecco-jcc/article/20/7/jjag071/8728072" target="_blank" rel="noopener noreferrer">ECCO infections guideline（2026）</a>
+  <a href="https://aasldpubs.onlinelibrary.wiley.com/doi/full/10.1002/hep.29800" target="_blank" rel="noopener noreferrer">AASLD hepatitis B guidance（2018）</a>
+ </div>
+</section>
+
+<div class="jak-sources">参考文献：<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7102286/" target="_blank" rel="noopener noreferrer">JAK–STAT signaling review</a><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10850682/" target="_blank" rel="noopener noreferrer">JAK inhibitor selectivity review</a><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3772115/" target="_blank" rel="noopener noreferrer">JAK2 V617F and MPN</a></div></div>';
 }
 
 
@@ -269,7 +341,12 @@ const SEARCH_EXTRAS=[
  {type:'薬剤',kind:'drug',title:'5-FU',desc:'ピリミジン代謝と関連する抗腫瘍薬。詳細教材へ。',module:'nucleotide',terms:'フルオロウラシル fluorouracil',href:'../nucleotide-metabolism/?q=5-FU#clinical'},
  {type:'疾患',kind:'clinical',title:'JAK2 V617F',desc:'JAK2の恒常的活性化。骨髄増殖性腫瘍（PV・ET・PMF）で重要。',module:'jak',terms:'真性多血症 PV 本態性血小板血症 ET 骨髄線維症 PMF'},
  {type:'疾患',kind:'clinical',title:'JAK3機能喪失・SCID',desc:'共通γ鎖サイトカインシグナル障害。典型例はT−B＋NK−型。',module:'jak',terms:'重症複合免疫不全症 severe combined immunodeficiency'},
- {type:'疾患',kind:'clinical',title:'TYK2機能喪失',desc:'サイトカイン応答の障害による感染感受性。',module:'jak',terms:'TYK2 deficiency 感染症'}
+ {type:'疾患',kind:'clinical',title:'TYK2機能喪失',desc:'サイトカイン応答の障害による感染感受性。',module:'jak',terms:'TYK2 deficiency 感染症'},
+ {type:'サイトカイン',kind:'tnf',title:'TNF-α',desc:'TNFR1/2を介してNF-κB・MAPK・細胞死を調節する炎症性サイトカイン。',module:'jak',terms:'TNF alpha tumor necrosis factor TNFR1 TNFR2 CD120a CD120b NF-kB MAPK TRADD TRAF2 RIPK1 ADAM17 TACE'},
+ {type:'受容体',kind:'tnf',title:'TNFR1',desc:'Death domainを持ち、炎症・生存・細胞死を分岐させる受容体。',module:'jak',terms:'p55 CD120a death domain TRADD RIPK1'},
+ {type:'受容体',kind:'tnf',title:'TNFR2',desc:'TRAF2を介して細胞生存・免疫調節に関与する受容体。',module:'jak',terms:'p75 CD120b TRAF2 noncanonical NF-kB'},
+ {type:'シグナル分子',kind:'tnf',title:'NF-κB',desc:'TNFRシグナルで活性化される炎症・生存関連の転写因子。',module:'jak',terms:'nuclear factor kappa B IKK IκBα'},
+ {type:'薬剤',kind:'tnf',title:'抗TNF製剤',desc:'インフリキシマブ・アダリムマブ・エタネルセプトなど。',module:'jak',terms:'anti TNF infliximab adalimumab etanercept golimumab certolizumab tuberculosis HBV'}
 ,
  {type:'反応機序',kind:'module',title:'γ-カルボキシル化',desc:'GluをGlaへ変えるビタミンK依存性翻訳後修飾',module:'protein',terms:'gamma carboxylation gamma glutamyl carboxylase GGCX vitamin K'},
  {type:'腫瘍マーカー',kind:'module',title:'PIVKA-II（DCP）',desc:'不完全γ-カルボキシル化プロトロンビン',module:'protein',terms:'PIVKA-II PIVKA II des-gamma-carboxy prothrombin DCP warfarin vitamin K deficiency HCC'},
@@ -328,6 +405,9 @@ function openSearchResult(item){
  }else if(item.kind==='receptor'){
   const node=[...$('lanes').querySelectorAll('.jak-card')].find(el=>el.textContent.includes(item.title));
   if(node){node.scrollIntoView({behavior:'smooth',block:'center'});node.classList.add('search-focus');setTimeout(()=>node.classList.remove('search-focus'),1800)}
+ }else if(item.kind==='tnf'){
+  const node=$('tnf-signal');
+  if(node){node.scrollIntoView({behavior:'smooth',block:'start'});node.classList.add('search-focus');setTimeout(()=>node.classList.remove('search-focus'),1800)}
  }else if(item.kind==='drug'){
   const node=[...$('lanes').querySelectorAll('.jak-drug')].find(el=>el.textContent.includes(item.title));
   if(node){node.scrollIntoView({behavior:'smooth',block:'center'});node.classList.add('search-focus');setTimeout(()=>node.classList.remove('search-focus'),1800)}
