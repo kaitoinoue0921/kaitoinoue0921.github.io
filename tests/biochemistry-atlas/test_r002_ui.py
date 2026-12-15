@@ -18,6 +18,7 @@ MODULES = {
     "amino": "アミノ酸代謝",
     "urea": "尿素回路",
     "nucleotide": "ヌクレオチド代謝",
+    "gpcr": "Gタンパク質共役受容体（GPCR）",
     "jak": "JAKファミリー・サイトカインシグナル",
     "protein": "タンパク質修飾：γ-カルボキシル化",
 }
@@ -27,7 +28,7 @@ CATEGORIES = {
     "lipid": {"lipid"},
     "nitrogen": {"amino", "urea"},
     "nucleotide": {"nucleotide"},
-    "signal": {"jak"},
+    "signal": {"gpcr", "jak"},
     "protein-modification": {"protein"},
 }
 
@@ -200,6 +201,40 @@ class BiochemistryAtlasR002BrowserTests(unittest.TestCase):
                         has_text=expected_card
                     ).first
                 ).to_be_visible()
+
+
+    def test_inflammasome_diagrams_and_search_deep_link(self):
+        self.page.locator('#tabs button[data-go="jak"]').click()
+        section = self.page.locator("#inflammasome-section")
+        expect(section).to_be_visible()
+        expect(section).to_contain_text("Signal 1")
+        expect(section).to_contain_text("Signal 2")
+        expect(section).to_contain_text("ASC")
+        expect(section).to_contain_text("caspase-1")
+        expect(section).to_contain_text("GSDMD")
+        expect(section).to_contain_text("caspase-4 / 5")
+        expect(section.locator(".inflammasome-two-signal")).to_be_visible()
+        expect(section.locator(".inflammasome-assembly article")).to_have_count(4)
+        expect(section.locator(".inflammasome-outputs article")).to_have_count(2)
+        expect(self.page.locator(".signal-overview .signal-lane")).to_have_count(3)
+        expect(self.page.locator(".signal-branch-map .signal-branch")).to_have_count(3)
+
+        search = self.page.locator("#atlas-search")
+        search.fill("NLRP3")
+        option = self.page.locator('#search-results [role="option"]').first
+        expect(option).to_be_visible()
+        option.click()
+        expect(section).to_have_class(re.compile(r"\bsearch-focus\b"))
+
+        self.page.set_viewport_size({"width": 390, "height": 844})
+        dimensions = self.page.evaluate(
+            "() => ({scrollWidth: document.documentElement.scrollWidth, width: window.innerWidth})"
+        )
+        self.assertLessEqual(
+            dimensions["scrollWidth"],
+            dimensions["width"] + 1,
+            f"Horizontal overflow at 390px: {dimensions}",
+        )
 
     def test_escape_closes_search_and_resets_combobox_state(self):
         search = self.page.locator("#atlas-search")

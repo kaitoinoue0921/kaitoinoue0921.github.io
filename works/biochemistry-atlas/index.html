@@ -7,6 +7,47 @@
 .jak-section{border:1px solid var(--line);border-radius:10px;padding:11px;background:#172338}.jak-section h3{font-size:15px;margin:0 0 8px}.jak-role-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}.jak-role{border:1px solid #405674;border-radius:8px;padding:8px;background:#101c2e}.jak-role b{display:inline-block;padding:2px 9px;border-radius:99px;margin-bottom:5px}.jak-role p{font-size:12px;line-height:1.45;margin:0;color:#dbeafe}.jak-role .j1{background:#57451b;color:#fde68a}.jak-role .j2{background:#173e5c;color:#93c5fd}.jak-role .j3{background:#55213d;color:#f9a8d4}.jak-role .tyk{background:#17452c;color:#86efac}
 .jak-flow{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;align-items:stretch}.jak-step{border:1px solid #405674;border-radius:8px;padding:8px;background:#101c2e;position:relative}.jak-step b{display:block;color:#7dd3fc;font-size:12px}.jak-step strong{display:block;font-size:12px;margin:4px 0}.jak-step p{font-size:11px;color:#cbd5e1;line-height:1.4;margin:0}.jak-step:not(:last-child):after{content:'→';position:absolute;right:-10px;top:38%;z-index:2;color:#7dd3fc;font-weight:800}
 .jak-clinical-grid,.jak-drug-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.jak-clinical,.jak-drug{border:1px solid #405674;border-radius:8px;padding:9px;background:#101c2e}.jak-clinical b,.jak-drug b{display:block;font-size:13px;margin-bottom:4px}.jak-clinical p,.jak-drug p{font-size:11px;color:#cbd5e1;line-height:1.45;margin:0}.jak-drug small{display:block;color:#7dd3fc;margin:4px 0;font-size:11px}.jak-warning{border-left:3px solid #fbbf24;background:#332b1b;padding:9px;border-radius:5px;color:#fef3c7;font-size:12px;line-height:1.5}.jak-sources{font-size:11px;color:var(--mut)}.jak-sources a{margin-right:10px}
+
+/* Signal-pathway diagrams: compact, responsive, and text-readable */
+.signal-overview{border:1px solid #405674;border-radius:10px;padding:10px;background:#142238;margin:8px 0}
+.signal-overview>h3{font-size:14px;margin:0 0 8px}
+.signal-lanes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.signal-lane{border:1px solid #405674;border-top:3px solid #64748b;border-radius:8px;padding:8px;background:#101c2e}
+.signal-lane.jak{border-top-color:#38bdf8}.signal-lane.tnf{border-top-color:#fbbf24}.signal-lane.nlrp3{border-top-color:#c4b5fd}
+.signal-lane h4{font-size:13px;margin:0 0 6px}
+.signal-lane.jak h4{color:#7dd3fc}.signal-lane.tnf h4{color:#fcd34d}.signal-lane.nlrp3 h4{color:#c4b5fd}
+.signal-lane p{font-size:12px;line-height:1.5;color:#cbd5e1;margin:6px 0 0}
+.signal-overview .signal-path,.inflammasome-section .signal-path{display:grid;gap:3px}
+.signal-overview .signal-node,.inflammasome-section .signal-node{display:block;text-align:center;border:1px solid #405674;border-radius:6px;background:#172b43;padding:5px 6px;font-size:12px;line-height:1.35}
+.signal-overview .signal-down,.inflammasome-section .signal-down{text-align:center;color:#93c5fd;font-weight:800;font-size:13px;line-height:1}
+.signal-branch-map{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:8px 0}
+.signal-branch{border:1px solid #405674;border-radius:8px;padding:8px;background:#101c2e}
+.signal-branch b{display:block;font-size:12px;margin-bottom:5px}
+.signal-branch p{font-size:12px;line-height:1.5;color:#cbd5e1;margin:4px 0 0}
+.signal-branch .signal-node{margin:3px 0}
+.inflammasome-two-signal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.inflammasome-signal{border:1px solid #405674;border-radius:8px;padding:9px;background:#101c2e}
+.inflammasome-signal h4{font-size:13px;margin:0 0 6px}
+.inflammasome-signal.prime{border-top:3px solid #38bdf8}
+.inflammasome-signal.activate{border-top:3px solid #c4b5fd}
+.inflammasome-signal p{font-size:12px;line-height:1.5;color:#cbd5e1;margin:6px 0 0}
+.inflammasome-converge{margin:8px auto;padding:8px;text-align:center;max-width:520px;border:1px solid #8b78bd;border-radius:8px;background:#29213c;color:#ede9fe;font-weight:700;font-size:13px}
+.inflammasome-assembly{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;align-items:stretch}
+.inflammasome-assembly article{border:1px solid #594d79;border-radius:8px;padding:8px;background:#1c1930;text-align:center}
+.inflammasome-assembly b{display:block;font-size:12px;color:#ddd6fe}
+.inflammasome-assembly p{font-size:12px;line-height:1.45;color:#cbd5e1;margin:5px 0 0}
+.inflammasome-outputs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.inflammasome-output{border:1px solid #405674;border-radius:8px;padding:9px;background:#101c2e}
+.inflammasome-output.cytokine{border-top:3px solid #fb923c}
+.inflammasome-output.pore{border-top:3px solid #f472b6}
+.inflammasome-output b{font-size:13px;display:block;margin-bottom:5px}
+.inflammasome-output p{font-size:12px;line-height:1.5;color:#cbd5e1;margin:0}
+.inflammasome-noncanonical{border:1px solid #6b5b8c;border-radius:8px;padding:9px;background:#211b32}
+.inflammasome-noncanonical h4{font-size:13px;color:#ddd6fe;margin:0 0 6px}
+.inflammasome-noncanonical p{font-size:12px;line-height:1.5;color:#e2e8f0;margin:6px 0 0}
+.inflammasome-pearls{border-left:3px solid #fbbf24;background:#332b1b;border-radius:5px;padding:9px;color:#fef3c7;font-size:12px;line-height:1.55}
+@media(max-width:900px){.signal-lanes{grid-template-columns:1fr}.signal-branch-map{grid-template-columns:1fr}.inflammasome-assembly{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.inflammasome-two-signal,.inflammasome-outputs,.inflammasome-assembly{grid-template-columns:1fr}.signal-overview,.inflammasome-signal,.inflammasome-output{padding:8px}}
 @media(max-width:900px){.jak-group-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.jak-role-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.jak-flow{grid-template-columns:repeat(3,minmax(0,1fr))}.jak-step:nth-child(3):after{display:none}}
 @media(max-width:600px){.jak-group-grid,.jak-clinical-grid,.jak-drug-grid{grid-template-columns:1fr}.jak-role-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.jak-flow{grid-template-columns:1fr}.jak-step:not(:last-child):after{content:'↓';right:50%;top:auto;bottom:-14px}.jak-step:nth-child(3):after{display:block}.jak-step:last-child:after{display:none}.jak-card{padding:10px}}
 
@@ -56,6 +97,8 @@
 .gla-sources{font-size:11px;color:var(--mut);display:flex;gap:8px;flex-wrap:wrap}
 .gla-sources a{font-size:11px}
 @media(max-width:700px){.gla-reaction-grid{grid-template-columns:1fr}.gla-arrow{justify-self:center;transform:rotate(90deg);line-height:1}.gla-cycle-grid,.gla-function-grid,.gla-flow{grid-template-columns:1fr}.gla-section{padding:8px}.gla-card{padding:8px}}
+.gpcr-paths{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.gpcr-path h4{margin:0 0 4px;font-size:14px}.gpcr-path.s h4{color:#86efac}.gpcr-path.i h4{color:#7dd3fc}.gpcr-path.q h4{color:#fda4af}.gpcr-path ol{margin:4px 0 0;padding-left:18px;font-size:12px;line-height:1.6}.gpcr-cycle{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);gap:7px;align-items:stretch}
+@media(max-width:700px){.gpcr-paths{grid-template-columns:1fr}.gpcr-cycle{grid-template-columns:1fr}.gpcr-cycle .gla-arrow{justify-self:center;transform:rotate(90deg);line-height:1}}
 </style></head><body><main><header class="atlas-header"><div><h1>Biochemistry Atlas</h1><small>生化学の全体像 → 分子 → 反応・シグナル伝達 / R006・教育用</small></div><div class="atlas-search" role="search"><label for="atlas-search">アトラス全体を検索</label><div class="search-control"><input id="atlas-search" type="search" autocomplete="off" placeholder="物質・酵素・疾患・薬剤を検索（例：ピルビン酸、PFK-1、OTC欠損）" aria-controls="search-results" aria-autocomplete="list"><button type="button" id="clear-search" aria-label="検索を消去">消去</button></div><div id="search-results" class="search-results" role="listbox" aria-label="検索結果" hidden></div><small class="search-help">「/」で検索欄へ移動、Enterで先頭候補を開く</small></div></header><nav class="tabs" aria-label="学習分野" id="tabs"></nav>
 <section id="overview"><div class="panel"><h2>代謝の全体地図</h2><div class="legend"><span style="color:var(--c)">糖・エネルギー</span><span style="color:var(--fat)">脂質</span><span style="color:var(--n)">アミノ酸・窒素</span><span style="color:var(--g)">核酸</span></div>
 <div class="metabolic-map" aria-label="主要代謝経路のつながり">
@@ -63,7 +106,7 @@
 <section class="map-track"><div class="map-track-head"><b>脂質代謝</b><small>脂肪酸の炭素をエネルギーへ</small></div><button class="map-node lip" data-go="lipid">脂肪酸<small>長い炭素鎖</small></button><div class="map-arrow">↓ β酸化（2炭素ずつ切り出す）</div><button class="map-node lip" data-m="acetyl" data-module="lipid">アセチルCoA<small>クエン酸回路へ合流</small></button><div class="map-foot">β酸化ではNADH・FADH₂も生じる</div></section>
 <section class="map-track"><div class="map-track-head"><b>アミノ酸・窒素代謝</b><small>炭素骨格と窒素を別々に処理</small></div><button class="map-node nit" data-go="amino">アミノ酸<small>炭素骨格 ＋ アミノ基</small></button><div class="map-arrow">↓ アミノ基転移・脱アミノ化</div><div class="map-split"><button class="map-node nit" data-go="energy">炭素骨格<small>ピルビン酸・アセチルCoA・TCA中間体へ</small></button><button class="map-node nit" data-go="urea">窒素<small>アンモニア → 尿素回路</small></button></div></section>
 <section class="map-track"><div class="map-track-head"><b>核酸合成への分岐</b><small>糖からDNA・RNAの材料を作る</small></div><button class="map-node nuc" data-m="g6p" data-module="sugar">グルコース6リン酸<small>解糖系との分岐点</small></button><div class="map-arrow">↓ ペントースリン酸経路</div><button class="map-node nuc" data-m="r5p" data-module="nucleotide">リボース5リン酸<small>核酸の糖部分</small></button><div class="map-arrow">↓ PRPPを経由</div><button class="map-node nuc" data-go="nucleotide">プリン・ピリミジン<small>ヌクレオチド → DNA・RNA</small></button><div class="map-foot">ペントースリン酸経路ではNADPHも産生する</div></section>
-<section class="map-track map-signal"><div class="map-track-head"><b>代謝とは別系統のシグナル伝達</b><small>細胞外の情報を遺伝子発現へ伝える</small></div><button class="map-node signal-node" data-go="jak">サイトカイン → 受容体 → JAK → STAT → 遺伝子発現</button></section>
+<section class="map-track map-signal"><div class="map-track-head"><b>代謝とは別系統のシグナル伝達</b><small>細胞外の情報を遺伝子発現へ伝える</small></div><button class="map-node signal-node" data-go="jak">サイトカイン → 受容体 → JAK → STAT → 遺伝子発現</button><button class="map-node signal-node" data-go="gpcr">ホルモン・神経伝達物質 → GPCR → Gs・Gi・Gq → cAMP・Ca²⁺</button><button class="map-node signal-node" data-go="jak">ATP・結晶などの危険シグナル → NLRP3 → caspase-1 → IL-1β</button></section>
 </div></div>
 <div class="panel"><div class="titleline"><h2>学習モジュール</h2><small>分野ごとに整理</small></div><div class="category-filter" id="category-filter" aria-label="カテゴリーで絞り込む"></div><div class="module-groups" id="modules"></div></div></section>
 <section id="topic" hidden><div class="panel"><div class="titleline"><h2 id="topic-title"></h2><button id="toggle" aria-pressed="false">酵素を表示</button></div><div class="mut" id="topic-sub"></div><div id="topic-context" class="topic-context-grid" aria-label="反応部位・調節・臨床の要点"></div><div class="lanes" id="lanes"></div><div class="note" id="topic-note"></div><details><summary>臨床とのつながり</summary><div id="clinical"></div></details><div id="deep"></div><div id="related-modules" class="related-modules"></div></div></section>
@@ -120,8 +163,9 @@ lipid:{title:'脂質代謝',desc:'β酸化・脂肪酸合成・ケトン体',sub
 amino:{title:'アミノ酸代謝',desc:'アミノ基転移・炭素骨格',sub:'アミノ基を集め、残った炭素骨格を利用する。',lanes:[['共通骨格とアラニン',['aa','ala','pyr'],['側鎖RがCH₃ならアラニン（分類）','ALT：αKGとグルタミン酸が対になる']],['グルタミン酸と窒素',['gln','glu','akg'],['グルタミナーゼ：NH₃放出','グルタミン酸脱水素酵素：NH₃放出（可逆）']],['アスパラギン酸とTCA',['asp','oaa'],['AST：αKGとグルタミン酸が対になる']]],note:'ALT/ASTはピリドキサールリン酸（ビタミンB6）依存。ロイシン・リシンは純ケト原性。',clinical:'高アンモニア血症では窒素処理とグルタミン代謝が重要。'},
 urea:{title:'尿素回路',desc:'窒素を尿素として排泄',sub:'肝臓。ミトコンドリアで開始し、細胞質で完結。',lanes:[['ミトコンドリア',['nh3','cp','citr'],['CPS-I：HCO₃⁻＋2ATP、NAGで活性化','OTC：＋オルニチン']],['細胞質',['citr','argsucc','arg','urea'],['ASS1：＋アスパラギン酸、ATP→AMP','ASL：フマル酸放出','アルギナーゼ：尿素＋オルニチン']],['回路の再生',['arg','orn','citr'],['アルギナーゼ：尿素放出','OTC：カルバモイルリン酸と結合']]],note:'尿素の窒素2個はアンモニアとアスパラギン酸、炭素は炭酸水素イオン由来。',clinical:'OTC欠損：高アンモニア血症＋尿中オロト酸増加。UMPS欠損による遺伝性オロト酸尿症との鑑別。'},
 nucleotide:{title:'ヌクレオチド代謝',desc:'プリン・ピリミジンの構造',sub:'プリンは糖の上に環を作り、ピリミジンは環を先に作る。',lanes:[['プリン',['r5p','prpp','imp'],['PRPP synthetase','多段階の環形成']],['ピリミジン',['oro','ump'],['＋PRPP、OMPを経由']]],note:'詳細版で塩基・糖・リン酸の化学構造式、尿酸分解、DNA合成と薬剤を学ぶ。',clinical:'HGPRT欠損、ADA欠損、UMPS欠損、アロプリノール、5-FUなどは詳細版へ。',deep:'../nucleotide-metabolism/'},
-jak:{title:'JAKファミリー・サイトカインシグナル',desc:'JAK/STATとTNFR/NF-κBの比較',sub:'サイトカインごとに受容体と細胞内経路が異なる。IL-6などはJAK/STAT、TNF-αはTNFRからNF-κB・MAPKへ伝える。',lanes:[],customHtml:true,note:'JAKは受容体に結合する非受容体型チロシンキナーゼ。一方、TNF-α受容体はTRADD・TRAF・RIPK1などのアダプター分子を介してNF-κB・MAPKを活性化し、JAKを直接使わない。',clinical:'JAK2 V617F：骨髄増殖性腫瘍（PV・ET・PMF）。JAK3機能喪失：T−B＋NK−型SCID。TNF-αはTNFR1/2からNF-κB・MAPKを活性化し、炎症・細胞生存・条件依存的な細胞死を調節する。抗TNF製剤では結核・B型肝炎の再活性化に注意。'},
-protein:{title:'タンパク質修飾：γ-カルボキシル化',desc:'ビタミンK依存性タンパク質・PIVKA-II',sub:'翻訳後修飾：グルタミン酸（Glu）残基のγ位にCO₂を付加し、Glaへ変換する。',lanes:[],customHtml:true,customType:'carboxylation',customLabel:'反応機序図解',note:'GGCXによるGlu→Gla変換は小胞体で起こる。還元型ビタミンKを使って生じるGlaクラスターがCa²⁺を結合し、ビタミンK依存性タンパク質の機能を支える。',clinical:'PIVKA-II（DCP）は低カルボキシル化プロトロンビン。ビタミンK欠乏・ワルファリンで上昇し、HCCでも腫瘍内のビタミンK代謝やGGCX異常などにより上昇しうる。'}};
+jak:{title:'JAKファミリー・サイトカインシグナル',desc:'JAK/STAT・TNFR/NF-κB・NLRP3の比較',sub:'IL-6はJAK/STAT、TNF-αはTNFR→NF-κB/MAPK、危険シグナルはNLRP3→caspase-1→IL-1β/IL-18へ。',lanes:[],customHtml:true,note:'JAKは受容体に結合する非受容体型チロシンキナーゼ。TNF-αはTNFRからTRADD・TRAF・RIPK1を介してNF-κB/MAPKへ進み、JAKを直接使わない。NLRP3はASC・caspase-1を集め、IL-1β/IL-18とGSDMDを切断する。',clinical:'JAK2 V617F：骨髄増殖性腫瘍（PV・ET・PMF）。JAK3機能喪失：T−B＋NK−型SCID。抗TNF製剤では結核・B型肝炎再活性化に注意。NLRP3機能獲得変異はCAPS、MSU結晶によるNLRP3活性化は痛風発作に関与する。'},
+protein:{title:'タンパク質修飾：γ-カルボキシル化',desc:'ビタミンK依存性タンパク質・PIVKA-II',sub:'翻訳後修飾：グルタミン酸（Glu）残基のγ位にCO₂を付加し、Glaへ変換する。',lanes:[],customHtml:true,customType:'carboxylation',customLabel:'反応機序図解',note:'GGCXによるGlu→Gla変換は小胞体で起こる。還元型ビタミンKを使って生じるGlaクラスターがCa²⁺を結合し、ビタミンK依存性タンパク質の機能を支える。',clinical:'PIVKA-II（DCP）は低カルボキシル化プロトロンビン。ビタミンK欠乏・ワルファリンで上昇し、HCCでも腫瘍内のビタミンK代謝やGGCX異常などにより上昇しうる。'},
+gpcr:{title:'Gタンパク質共役受容体（GPCR）',desc:'Gs・Gi・Gq とセカンドメッセンジャー',sub:'受容体 → Gタンパク質 → 効果器 → セカンドメッセンジャー → キナーゼ。GsとGiはcAMPを上げ下げし、GqはIP₃・DAGでCa²⁺とPKCを動かす。',lanes:[],customHtml:true,customType:'gpcr',customLabel:'経路図解',note:'Gタンパク質はα・β・γの三量体。受容体の刺激でαのGDPがGTPに替わるとONになり、α自身のGTPase活性でGDPに戻るとOFFになる。1つの受容体が多くのGタンパク質を動かし、その先の酵素反応でも信号が増幅される。',clinical:'交感神経のα1（Gq）・α2（Gi）・β（Gs）、ムスカリン受容体のM2（Gi）・M3（Gq）は自律神経薬の作用を理解する土台になる。コレラ毒素はGsをONのまま固定し、百日咳毒素はGiを働かなくする。'}};
 
 const MODULE_CONTEXT={
  sugar:[
@@ -158,13 +202,19 @@ const MODULE_CONTEXT={
   ['反応部位','細胞膜内側から核へ','JAKは受容体の細胞内側に結合する。STATはリン酸化後に二量体化し、核へ移行する。'],
   ['シグナル調節','SOCS・PTP・PIAS','SOCSはJAK/受容体を抑制し、PTPは脱リン酸化、PIASはSTATの転写活性を抑える。'],
   ['臨床での判断軸','受容体→JAK→STAT→細胞応答','JAK2 V617Fは骨髄増殖性腫瘍、JAK3機能喪失はSCIDと関連する。JAK阻害薬の選択性は絶対ではない。'],
-  ['経路の違い','TNF-αはJAKを使わない','TNFR1/2→TRADD・TRAF・RIPK1→NF-κB/MAPK。IL-6などのJAK/STAT経路と、受容体以降の分子を区別する。']
+  ['経路の違い','TNF-αはJAKを使わない','TNFR1/2→TRADD・TRAF・RIPK1→NF-κB/MAPK。IL-6などのJAK/STAT経路と、受容体以降の分子を区別する。'],
+  ['自然免疫・炎症','インフラマソームはサイトカイン成熟の装置','NLRP3がASC・caspase-1を集め、pro-IL-1β/18とGSDMDを切断。IL-1β/18とpyroptosisへつながる。']
  ]
 ,
 protein:[
   ['反応部位','小胞体（ER）','分泌されるビタミンK依存性タンパク質のGlaドメインが、ER内で成熟する際に修飾される。'],
   ['酵素・補因子','GGCX・CO₂・O₂・Vit K-H₂','GGCXがGlu残基のγ位にカルボキシ基を付加してGlaを作る。ビタミンK-H₂は反応中にエポキシドへ酸化される。'],
   ['臨床との接続','PIVKA-II（DCP）','カルボキシル化不全のプロトロンビン。Ca²⁺結合・リン脂質膜への局在が低下し、凝固活性が低い。']
+ ],
+gpcr:[
+  ['反応部位','細胞膜から細胞質へ','受容体は7回膜貫通型。Gタンパク質は膜の内側にあり、アデニル酸シクラーゼやホスホリパーゼCも膜に結合している。'],
+  ['3つの経路','s：cAMP↑／i：cAMP↓／q：Ca²⁺','Gsはアデニル酸シクラーゼを活性化、Giは抑制。Gqはホスホリパーゼ CでPIP₂をIP₃とDAGに分ける。'],
+  ['臨床で使う対応','受容体ごとに使うGタンパク質を対応させる','α1 q・α2 i・β1 s・β2 s、M1 q・M2 i・M3 q。結果が「縮む」ならq、「心臓を強める・cAMPで働く」ならs、「抑える」ならiが多い。']
  ]};
 const $=id=>document.getElementById(id), keys=Object.keys(D);
 const MOLECULE_MODULES={
@@ -224,7 +274,9 @@ const RELATED_MODULES={
  urea:[['amino','アミノ基転移・脱アミノ化から接続']],
  nucleotide:[['sugar','ペントースリン酸経路からリボースを供給']]
 ,
- protein:[['amino','グルタミン酸（Glu）残基からGlaへの翻訳後修飾']]
+ protein:[['amino','グルタミン酸（Glu）残基からGlaへの翻訳後修飾']],
+ gpcr:[['jak','受容体の型の違い：GPCRはGタンパク質、サイトカイン受容体はJAKを使う'],['sugar','肝臓ではcAMP→PKAがグリコーゲン分解を進める']],
+ jak:[['gpcr','もう一つの代表的な受容体：GPCRとセカンドメッセンジャー']]
 };
 function renderRelatedModules(id){
  const links=RELATED_MODULES[id]||[];
@@ -235,7 +287,7 @@ const CATEGORY_GROUPS=[
  {id:'lipid',title:'脂質代謝',desc:'β酸化・脂肪酸合成・ケトン体',keys:['lipid']},
  {id:'nitrogen',title:'アミノ酸・窒素',desc:'アミノ基転移・尿素回路',keys:['amino','urea']},
  {id:'nucleotide',title:'核酸代謝',desc:'プリン・ピリミジン',keys:['nucleotide']},
- {id:'signal',title:'シグナル伝達',desc:'JAK/STAT・TNFR/NF-κB',keys:['jak']}
+ {id:'signal',title:'シグナル伝達',desc:'GPCR・JAK/STAT・TNFR/NF-κB・NLRP3',keys:['gpcr','jak']}
 ,
  {id:'protein-modification',title:'タンパク質修飾',desc:'翻訳後修飾・ビタミンK依存性反応',keys:['protein']}
 ];
@@ -263,11 +315,41 @@ const JAK_GROUPS=[
 const JAK_ROLES=[['JAK1','多くのサイトカイン受容体、I型・II型IFNシグナルに広く関与','j1'],['JAK2','EPO・TPO・成長ホルモンなど造血・成長因子シグナルの中心','j2'],['JAK3','共通γ鎖（γc）受容体に特異的。リンパ球機能に重要','j3'],['TYK2','I型IFN、IL-12/23、IL-10などの受容体シグナルに関与','tyk']];
 const JAK_DRUGS=[['トファシチニブ','JAK1・JAK3を強く阻害（JAK2も阻害）','ATP結合部位に作用する経口JAK阻害薬'],['バリシチニブ','JAK1・JAK2','JAK1/2阻害。造血系シグナルにも影響しうる'],['ウパダシチニブ','JAK1優先','JAK1選択性は相対的。完全な選択性ではない'],['フィルゴチニブ','JAK1優先（JAK2活性にも注意）','酵素系と細胞系の測定条件で選択性の評価が変わる'],['ルキソリチニブ','JAK1・JAK2','骨髄線維症などでJAK-STAT過剰活性を抑制'],['デュークラバシチニブ','TYK2選択的','ATP部位ではなくJH2偽キナーゼ領域に結合するアロステリック阻害']];
 function jakClass(k){return k==='JAK1'?'j1':k==='JAK2'?'j2':k==='JAK3'?'j3':'tyk'}
+function signalOverviewDiagram(){
+ return \`<section class="signal-overview" aria-label="JAK、TNF、NLRP3の3経路の比較">
+  <h3>炎症・サイトカインシグナル：まず3経路の違いを把握する</h3>
+  <div class="signal-lanes">
+   <article class="signal-lane jak"><h4>JAK / STAT：遺伝子発現を変える</h4><div class="signal-path">
+    <span class="signal-node">IL-6などのサイトカイン</span><span class="signal-down">↓</span>
+    <span class="signal-node">サイトカイン受容体（gp130など）</span><span class="signal-down">↓</span>
+    <span class="signal-node">JAK1 / JAK2 / TYK2</span><span class="signal-down">↓</span>
+    <span class="signal-node">STATリン酸化・二量体化</span><span class="signal-down">↓</span>
+    <span class="signal-node">核内転写</span>
+   </div><p>代表：急性期反応、造血、免疫細胞の分化。</p></article>
+   <article class="signal-lane tnf"><h4>TNFR：炎症・生存・細胞死を分岐</h4><div class="signal-path">
+    <span class="signal-node">TNF-α</span><span class="signal-down">↓</span>
+    <span class="signal-node">TNFR1 / TNFR2</span><span class="signal-down">↓</span>
+    <span class="signal-node">TRADD・TRAF2・RIPK1</span><span class="signal-down">↓</span>
+    <span class="signal-node">IKK / NF-κB ＋ MAPK / AP-1</span><span class="signal-down">↓</span>
+    <span class="signal-node">炎症・細胞生存／条件により細胞死</span>
+   </div><p>代表：炎症性遺伝子発現、肉芽腫維持、細胞死の制御。</p></article>
+   <article class="signal-lane nlrp3"><h4>NLRP3：炎症性サイトカインを成熟させる</h4><div class="signal-path">
+    <span class="signal-node">PAMP / DAMP・細胞ストレス</span><span class="signal-down">↓</span>
+    <span class="signal-node">NLRP3 ＋ ASC ＋ pro-caspase-1</span><span class="signal-down">↓</span>
+    <span class="signal-node">活性型 caspase-1</span><span class="signal-down">↓</span>
+    <span class="signal-node">IL-1β / IL-18成熟 ＋ GSDMD切断</span><span class="signal-down">↓</span>
+    <span class="signal-node">炎症性サイトカイン放出・pyroptosis</span>
+   </div><p>転写因子経路ではなく、前駆体タンパク質を切断する細胞質内複合体。</p></article>
+  </div>
+  <p class="note">覚え分け：JAK/STAT＝転写、TNFR＝NF-κB・MAPKと細胞死の分岐、NLRP3＝caspase-1によるIL-1β/IL-18・GSDMDの切断。</p>
+ </section>\`;
+}
+
 function jakContent(){
  const groups=JAK_GROUPS.map(g=>'<article class="jak-card" data-jaks="'+g.jaks.join(',')+'"><h3>'+g.title+'</h3><div class="jak-ligands">'+g.ligands+'</div><div class="jak-receptor" role="img" aria-label="細胞膜上の受容体複合体の模式図" style="--tone:'+g.tone+';--tone2:'+g.tone2+'"><span class="jak-chain a"></span><span class="jak-chain b"></span></div><div class="jak-pair">'+g.jaks.map(k=>'<span class="'+jakClass(k)+'">'+k+'</span>').join('')+'</div><div class="jak-stat">'+g.stat+'</div><div class="jak-function">'+g.effect+'</div><details><summary>受容体構成・シグナルの詳細</summary><p>'+g.detail+'</p></details></article>').join('');
  const roles=JAK_ROLES.map(r=>'<div class="jak-role"><b class="'+r[2]+'">'+r[0]+'</b><p>'+r[1]+'</p></div>').join('');
  const drugs=JAK_DRUGS.map(d=>'<div class="jak-drug"><b>'+d[0]+'</b><small>'+d[1]+'</small><p>'+d[2]+'</p></div>').join('');
- return '<div class="jak-module"><div class="jak-intro"><h3>サイトカイン受容体ごとに、使うJAKの組み合わせが決まる</h3><p>サイトカイン受容体自体にはキナーゼ活性がないため、受容体に結合したJAKが細胞内リン酸化を担う。どのJAK・STATが使われるかで、免疫・炎症・造血などの応答が変わる。</p></div><div class="jak-section"><div class="titleline"><h3>① サイトカイン受容体とJAKの対応</h3><small>JAKで絞り込み可能</small></div><div class="jak-filter"><button type="button" data-jak-filter="all" aria-pressed="true">すべて</button>'+['JAK1','JAK2','JAK3','TYK2'].map(k=>'<button type="button" data-jak-filter="'+k+'" aria-pressed="false">'+k+'</button>').join('')+'</div><div class="jak-group-grid">'+groups+'</div><p class="note">受容体図は二量体・複合体を簡略化した模式図。JAKの関与は代表的な組み合わせであり、受容体サブユニット、細胞種、刺激条件によって複数のJAKが関与する。IL-2やIL-5などは一律の単純な二量体として扱わない。</p></div><div class="jak-section"><h3>② JAKファミリー4種類の役割</h3><div class="jak-role-grid">'+roles+'</div></div><div class="jak-section"><h3>③ JAK/STATシグナル伝達の順序</h3><div class="jak-flow"><div class="jak-step"><b>STEP 1</b><strong>サイトカイン結合</strong><p>リガンドが受容体に結合し、受容体サブユニットの会合・配置変化を起こす。</p></div><div class="jak-step"><b>STEP 2</b><strong>JAK活性化</strong><p>近接したJAK同士がリン酸化し、受容体細胞内領域もリン酸化する。</p></div><div class="jak-step"><b>STEP 3</b><strong>STATの結合</strong><p>STATがSH2ドメインを介して受容体のリン酸化チロシンに結合する。</p></div><div class="jak-step"><b>STEP 4</b><strong>STATリン酸化</strong><p>JAKがSTATをリン酸化し、STATが受容体から離れる。</p></div><div class="jak-step"><b>STEP 5</b><strong>二量体形成・核移行</strong><p>リン酸化STATが二量体を形成し、核内へ移行する。</p></div><div class="jak-step"><b>STEP 6</b><strong>遺伝子発現</strong><p>STAT二量体がDNA上の応答配列に結合し、標的遺伝子の転写を調節する。</p></div></div><details><summary>シグナルを止める仕組み（負のフィードバック）</summary><p class="mut">SOCS/CISはJAKや受容体への結合を抑制し、PTPはリン酸基を除去する。PIASはSTATの転写活性を抑える。これによりサイトカイン刺激が過剰・遷延しないよう調節する。</p></details></div><div class="jak-section"><h3>④ 疾患との接続</h3><div class="jak-clinical-grid"><div class="jak-clinical"><b>JAK2 V617F：骨髄増殖性腫瘍</b><p>JH2偽キナーゼ領域のV617F変異で自己抑制が弱まり、JAK2が恒常的に活性化。真性多血症（PV）、本態性血小板血症（ET）、原発性骨髄線維症（PMF）などで重要。CALR・MPL変異など他のドライバーもある。</p></div><div class="jak-clinical"><b>JAK3機能喪失：SCID</b><p>共通γ鎖サイトカインのシグナルが障害される。典型的にはT−B＋NK−型の重症複合免疫不全症につながる。B細胞は存在しても、IL-4などのヘルプシグナル障害により抗体応答が不十分になりうる。</p></div><div class="jak-clinical"><b>TYK2機能喪失：感染感受性</b><p>IL-12/23やI型IFNなどのシグナルが弱まり、ウイルス・細胞内寄生菌などへの防御に影響する。</p></div></div></div><div class="jak-section"><h3>⑤ JAK阻害薬：標的と薬理</h3><div class="jak-drug-grid">'+drugs+'</div><div class="jak-warning">選択性は絶対的ではなく、測定系・用量・細胞環境で変わる。JAK阻害薬では感染症（帯状疱疹など）、血球減少、脂質変化、血栓・心血管イベント等について薬剤ごとの添付文書と患者背景に応じた評価が必要。</div></div><div class="jak-section"><h3>⑥ 国試で押さえる対応関係</h3><div class="grid"><div class="jak-role"><b class="j2">JAK2</b><p>EPO・TPO・GH／JAK2 V617F → MPN</p></div><div class="jak-role"><b class="j3">JAK3</b><p>共通γ鎖（γc）／機能喪失 → SCID</p></div><div class="jak-role"><b class="tyk">TYK2</b><p>IL-12/23・I型IFN／TYK2阻害薬</p></div></div><p class="note">まず「サイトカイン → 受容体サブユニット → JAKの組み合わせ → STAT → 細胞応答」の順に考える。薬剤名から標的JAKを逆引きできるようにする。</p></div>'+
+ return '<div class="jak-module"><div class="jak-intro"><h3>サイトカイン受容体ごとに、使うJAKの組み合わせが決まる</h3><p>サイトカイン受容体自体にはキナーゼ活性がないため、受容体に結合したJAKが細胞内リン酸化を担う。どのJAK・STATが使われるかで、免疫・炎症・造血などの応答が変わる。</p></div>'+signalOverviewDiagram()+'<div class="jak-section"><div class="titleline"><h3>① サイトカイン受容体とJAKの対応</h3><small>JAKで絞り込み可能</small></div><div class="jak-filter"><button type="button" data-jak-filter="all" aria-pressed="true">すべて</button>'+['JAK1','JAK2','JAK3','TYK2'].map(k=>'<button type="button" data-jak-filter="'+k+'" aria-pressed="false">'+k+'</button>').join('')+'</div><div class="jak-group-grid">'+groups+'</div><p class="note">受容体図は二量体・複合体を簡略化した模式図。JAKの関与は代表的な組み合わせであり、受容体サブユニット、細胞種、刺激条件によって複数のJAKが関与する。IL-2やIL-5などは一律の単純な二量体として扱わない。</p></div><div class="jak-section"><h3>② JAKファミリー4種類の役割</h3><div class="jak-role-grid">'+roles+'</div></div><div class="jak-section"><h3>③ JAK/STATシグナル伝達の順序</h3><div class="jak-flow"><div class="jak-step"><b>STEP 1</b><strong>サイトカイン結合</strong><p>リガンドが受容体に結合し、受容体サブユニットの会合・配置変化を起こす。</p></div><div class="jak-step"><b>STEP 2</b><strong>JAK活性化</strong><p>近接したJAK同士がリン酸化し、受容体細胞内領域もリン酸化する。</p></div><div class="jak-step"><b>STEP 3</b><strong>STATの結合</strong><p>STATがSH2ドメインを介して受容体のリン酸化チロシンに結合する。</p></div><div class="jak-step"><b>STEP 4</b><strong>STATリン酸化</strong><p>JAKがSTATをリン酸化し、STATが受容体から離れる。</p></div><div class="jak-step"><b>STEP 5</b><strong>二量体形成・核移行</strong><p>リン酸化STATが二量体を形成し、核内へ移行する。</p></div><div class="jak-step"><b>STEP 6</b><strong>遺伝子発現</strong><p>STAT二量体がDNA上の応答配列に結合し、標的遺伝子の転写を調節する。</p></div></div><details><summary>シグナルを止める仕組み（負のフィードバック）</summary><p class="mut">SOCS/CISはJAKや受容体への結合を抑制し、PTPはリン酸基を除去する。PIASはSTATの転写活性を抑える。これによりサイトカイン刺激が過剰・遷延しないよう調節する。</p></details></div><div class="jak-section"><h3>④ 疾患との接続</h3><div class="jak-clinical-grid"><div class="jak-clinical"><b>JAK2 V617F：骨髄増殖性腫瘍</b><p>JH2偽キナーゼ領域のV617F変異で自己抑制が弱まり、JAK2が恒常的に活性化。真性多血症（PV）、本態性血小板血症（ET）、原発性骨髄線維症（PMF）などで重要。CALR・MPL変異など他のドライバーもある。</p></div><div class="jak-clinical"><b>JAK3機能喪失：SCID</b><p>共通γ鎖サイトカインのシグナルが障害される。典型的にはT−B＋NK−型の重症複合免疫不全症につながる。B細胞は存在しても、IL-4などのヘルプシグナル障害により抗体応答が不十分になりうる。</p></div><div class="jak-clinical"><b>TYK2機能喪失：感染感受性</b><p>IL-12/23やI型IFNなどのシグナルが弱まり、ウイルス・細胞内寄生菌などへの防御に影響する。</p></div></div></div><div class="jak-section"><h3>⑤ JAK阻害薬：標的と薬理</h3><div class="jak-drug-grid">'+drugs+'</div><div class="jak-warning">選択性は絶対的ではなく、測定系・用量・細胞環境で変わる。JAK阻害薬では感染症（帯状疱疹など）、血球減少、脂質変化、血栓・心血管イベント等について薬剤ごとの添付文書と患者背景に応じた評価が必要。</div></div><div class="jak-section"><h3>⑥ 国試で押さえる対応関係</h3><div class="grid"><div class="jak-role"><b class="j2">JAK2</b><p>EPO・TPO・GH／JAK2 V617F → MPN</p></div><div class="jak-role"><b class="j3">JAK3</b><p>共通γ鎖（γc）／機能喪失 → SCID</p></div><div class="jak-role"><b class="tyk">TYK2</b><p>IL-12/23・I型IFN／TYK2阻害薬</p></div></div><p class="note">まず「サイトカイン → 受容体サブユニット → JAKの組み合わせ → STAT → 細胞応答」の順に考える。薬剤名から標的JAKを逆引きできるようにする。</p></div>'+
 `<section class="jak-section" id="tnf-signal">
  <div class="titleline"><h3>⑦ TNF-αシグナル：JAK/STATとは別経路</h3><small>TNFR1 / TNFR2</small></div>
  <div class="jak-intro">
@@ -294,6 +376,11 @@ function jakContent(){
    <div class="jak-step"><b>STEP 6</b><strong>遺伝子発現</strong><p>炎症性サイトカイン、ケモカイン、接着分子、抗アポトーシス因子などの発現を調節する。</p></div>
   </div>
   <p class="note">この膜上の複合体をComplex Iと呼ぶ。RIPK1のユビキチン化は、NF-κB活性化と細胞生存を支える足場として重要。</p>
+  <div class="signal-branch-map" aria-label="TNFR1下流の分岐">
+   <article class="signal-branch"><b>炎症・生存</b><span class="signal-node">Complex I</span><span class="signal-down">↓</span><span class="signal-node">TAK1 → IKK / NF-κB</span><span class="signal-down">＋</span><span class="signal-node">JNK・p38 / AP-1</span><p>炎症性遺伝子・抗アポトーシス因子の発現。</p></article>
+   <article class="signal-branch"><b>アポトーシス</b><span class="signal-node">Complex II</span><span class="signal-down">↓</span><span class="signal-node">FADD → caspase-8</span><span class="signal-down">↓</span><span class="signal-node">caspase-3 / 7</span><p>実行カスパーゼによる細胞死。</p></article>
+   <article class="signal-branch"><b>ネクロプトーシス</b><span class="signal-node">caspase-8の抑制など</span><span class="signal-down">↓</span><span class="signal-node">RIPK1 → RIPK3</span><span class="signal-down">↓</span><span class="signal-node">MLKL活性化・膜障害</span><p>条件依存的な制御性壊死とDAMP放出。</p></article>
+  </div>
  </div>
  <div class="jak-section">
   <h3>③ TNFR下流の分岐：MAPK・アポトーシス・ネクロプトーシス</h3>
@@ -338,9 +425,166 @@ function jakContent(){
  </div>
 </section>`+
 
-'<div class="jak-sources">参考文献：<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7102286/" target="_blank" rel="noopener noreferrer">JAK–STAT signaling review</a><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10850682/" target="_blank" rel="noopener noreferrer">JAK inhibitor selectivity review</a><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3772115/" target="_blank" rel="noopener noreferrer">JAK2 V617F and MPN</a></div></div>';
+'<div class="jak-sources">参考文献：<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7102286/" target="_blank" rel="noopener noreferrer">JAK–STAT signaling review</a><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10850682/" target="_blank" rel="noopener noreferrer">JAK inhibitor selectivity review</a><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3772115/" target="_blank" rel="noopener noreferrer">JAK2 V617F and MPN</a></div>'+inflammasomeContent()+'</div>';
 }
 
+
+function inflammasomeContent(){
+ return \`<section class="jak-section" id="inflammasome-section">
+  <div class="titleline"><h3>⑧ インフラマソーム（NLRP3）</h3><small>自然免疫の炎症性プラットフォーム</small></div>
+  <div class="jak-intro">
+   <h3>炎症性サイトカインを「作る」だけでなく「成熟させる」仕組み</h3>
+   <p>インフラマソームは、病原体や細胞障害に伴う細胞内の変化を感知して組み立てられる多タンパク質複合体。ここでは代表的なNLRP3を扱う（AIM2・NLRC4など別のセンサーもある）。NLRP3はセンサー、ASCはアダプター、caspase-1はエフェクター酵素として働く。活性化したcaspase-1がpro-IL-1β・pro-IL-18とgasdermin D（GSDMD）を切断し、炎症性サイトカイン放出とpyroptosis（パイロトーシス）につなげる。</p>
+  </div>
+  <div class="jak-section">
+   <h3>① NLRP3活性化は「2つのシグナル」で考える</h3>
+   <div class="inflammasome-two-signal">
+    <article class="inflammasome-signal prime">
+     <h4>Signal 1：Priming（準備・発現誘導）</h4>
+     <div class="signal-path">
+      <span class="signal-node">TLR / IL-1R → MyD88 / IRAK</span><span class="signal-down">＋</span>
+      <span class="signal-node">TNFR → TRADD / TRAF2 / RIPK1</span><span class="signal-down">↓</span>
+      <span class="signal-node">NF-κBの活性化・核移行</span><span class="signal-down">↓</span>
+      <span class="signal-node">NLRP3・pro-IL-1β（＋pro-IL-18など）を準備</span>
+     </div>
+     <p>「材料を作る段階」。TLR/IL-1RはMyD88–IRAK系、TNFRはTRADD/TRAF2/RIPK1系からNF-κBへつながる。入口のアダプターは異なるが、NLRP3やpro-IL-1βの発現を高めてprimingを促す。</p>
+    </article>
+    <article class="inflammasome-signal activate">
+     <h4>Signal 2：Activation（複合体の組み立て）</h4>
+     <div class="signal-path">
+      <span class="signal-node">細胞外ATP → P2X7</span>
+      <span class="signal-node">MSU・CPPD・コレステロール結晶などの粒子</span>
+      <span class="signal-node">リソソーム障害・カテプシン放出</span>
+      <span class="signal-node">ミトコンドリア障害・mtROSなど</span>
+      <span class="signal-down">↓ 細胞内環境の変化（代表：K⁺ efflux）</span>
+      <span class="signal-node">NLRP3活性化</span>
+     </div>
+     <p>「危険を知らせる段階」。ATP-P2X7によるK⁺流出、結晶の貪食に伴うリソソーム障害、ミトコンドリアストレスなどが収束する。すべての刺激がNLRP3へ直接結合するわけではない。</p>
+    </article>
+   </div>
+   <div class="inflammasome-converge">Signal 1（材料の準備）＋ Signal 2（細胞内ストレス） → NLRP3インフラマソーム形成</div>
+   <p class="note">K⁺流出は代表的な収束シグナルだが、刺激や細胞条件によってはK⁺流出に依存しない経路もある。</p>
+  </div>
+  <div class="jak-section">
+   <h3>② 複合体の組み立て：NLRP3 → ASC → caspase-1</h3>
+   <div class="inflammasome-assembly">
+    <article><b>1．NLRP3の会合</b><p>NEK7などと協調し、NLRP3がオリゴマー化する。</p></article>
+    <article><b>2．ASCの集合</b><p>NLRP3のPYDとASCのPYDが結合し、ASC speckを形成する。</p></article>
+    <article><b>3．pro-caspase-1動員</b><p>ASCのCARDとpro-caspase-1のCARDが結合する。</p></article>
+    <article><b>4．caspase-1活性化</b><p>pro-caspase-1が近接して二量体化・活性化する（自己切断を伴うこともある）。</p></article>
+   </div>
+   <p class="note">NLRP3＝センサー、ASC＝アダプター、caspase-1＝切断する酵素。この3者の役割を混同しない。</p>
+  </div>
+  <div class="jak-section">
+   <h3>③ caspase-1の標的：IL-1β / IL-18 と GSDMD</h3>
+   <div class="inflammasome-outputs">
+    <article class="inflammasome-output cytokine">
+     <b>炎症性サイトカインの成熟</b>
+     <p>pro-IL-1β → <strong>IL-1β</strong>：発熱、血管内皮活性化、好中球動員などを促す。<br>pro-IL-18 → <strong>IL-18</strong>：NK細胞・Th1細胞などのIFN-γ産生を促す。</p>
+    </article>
+    <article class="inflammasome-output pore">
+     <b>GSDMD切断 → 膜孔形成</b>
+     <p>pro-GSDMD → GSDMD-N末端断片。膜に孔を作り、IL-1β/IL-18の放出を助ける。孔形成が進むと細胞膜破綻を伴うpyroptosisへ進む。</p>
+    </article>
+   </div>
+   <div class="inflammasome-converge">caspase-1 → IL-1β / IL-18成熟 ＋ GSDMD-N → 膜孔形成 → 炎症増幅・pyroptosis</div>
+  </div>
+  <div class="jak-section">
+   <h3>④ 非古典的インフラマソーム：細胞質LPSを感知する経路</h3>
+   <div class="inflammasome-noncanonical">
+    <h4>ヒト：caspase-4 / caspase-5　｜　マウス：caspase-11</h4>
+    <div class="signal-path">
+     <span class="signal-node">グラム陰性菌由来LPSが細胞質へ入る</span><span class="signal-down">↓</span>
+     <span class="signal-node">caspase-4 / 5（ヒト）・caspase-11（マウス）がLPSを感知</span><span class="signal-down">↓</span>
+     <span class="signal-node">GSDMD切断 → 膜孔形成・K⁺流出</span><span class="signal-down">↓</span>
+     <span class="signal-node">二次的にNLRP3 → caspase-1を活性化</span><span class="signal-down">↓</span>
+     <span class="signal-node">IL-1β / IL-18の成熟・放出</span>
+    </div>
+    <p>重要：caspase-4/5/11はGSDMDを直接切断するが、pro-IL-1β/IL-18を成熟させる主役は二次的に活性化されるcaspase-1。古典的経路との違いを押さえる。</p>
+   </div>
+  </div>
+  <div class="jak-section">
+   <h3>⑤ 疾患との接続</h3>
+   <div class="jak-clinical-grid">
+    <div class="jak-clinical"><b>痛風：MSU結晶</b><p>関節内の尿酸一ナトリウム（MSU）結晶をマクロファージが取り込み、細胞内ストレスを介してNLRP3を活性化。IL-1βが好中球を動員し、急性痛風発作を増幅する。</p></div>
+    <div class="jak-clinical"><b>偽痛風：CPPD結晶</b><p>ピロリン酸カルシウム（CPPD）結晶も自然免疫細胞を刺激し、NLRP3を介する炎症に関与する。</p></div>
+    <div class="jak-clinical"><b>CAPS：NLRP3機能獲得変異</b><p>クリオピリン関連周期熱症候群。NLRP3の機能獲得変異でインフラマソームが過剰に活性化し、IL-1β過剰産生、反復する発熱・蕁麻疹様皮疹・関節症状などを起こす。</p></div>
+   </div>
+  </div>
+  <div class="jak-section">
+   <h3>⑥ 治療との接続：標的はNLRP3そのものとは限らない</h3>
+   <div class="jak-drug-grid">
+    <div class="jak-drug"><b>コルヒチン</b><small>微小管重合を抑制</small><p>好中球の遊走・機能やインフラマソーム形成に関わる過程を抑える。痛風発作の治療・予防に用いるが、NLRP3だけを選択的に阻害する薬ではない。</p></div>
+    <div class="jak-drug"><b>アナキンラ</b><small>IL-1受容体拮抗薬</small><p>IL-1α・IL-1βの受容体シグナルを遮断する。NLRP3複合体やcaspase-1を直接阻害する薬ではない。</p></div>
+    <div class="jak-drug"><b>カナキヌマブ</b><small>抗IL-1βモノクローナル抗体</small><p>成熟IL-1βを中和する。CAPSなどIL-1β依存性炎症で用いられる。</p></div>
+    <div class="jak-drug"><b>リロナセプト</b><small>IL-1トラップ（受容体-Fc融合蛋白）</small><p>IL-1α・IL-1βを捕捉して受容体への結合を妨げる。CAPSなどで用いられる。</p></div>
+   </div>
+   <div class="jak-warning">抗IL-1薬は下流のサイトカイン作用を抑える。NLRP3の組み立て・caspase-1活性そのものを止める薬とは区別する。適応は疾患・薬剤ごとに異なる。</div>
+  </div>
+  <div class="jak-section">
+   <h3>⑦ 国試で押さえる比較</h3>
+   <div class="gla-table"><table><thead><tr><th>経路</th><th>中心分子</th><th>最終的な仕事</th></tr></thead><tbody>
+    <tr><td>IL-6</td><td>JAK → STAT3</td><td>核内転写・急性期反応</td></tr>
+    <tr><td>TNF-α</td><td>TNFR → TRADD / RIPK1 → NF-κB・MAPK</td><td>炎症性遺伝子発現・細胞生存／細胞死</td></tr>
+    <tr><td>NLRP3</td><td>NLRP3 → ASC → caspase-1</td><td>IL-1β / IL-18成熟・GSDMD切断・pyroptosis</td></tr>
+   </tbody></table></div>
+   <div class="inflammasome-pearls"><b>最重要の一連：</b> MSU結晶 → NLRP3 → ASC → caspase-1 → IL-1β → 好中球動員。<br><b>もう一つ：</b> caspase-1 → GSDMD切断 → 膜孔形成 → pyroptosis。<br><b>混同注意：</b> IL-1βの成熟にはcaspase-1、TNF-αやIL-6の産生はこの切断機構を必要としない。</div>
+  </div>
+  <div class="jak-sources">参考文献：
+   <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6161739/" target="_blank" rel="noopener noreferrer">Spotlight on the NLRP3 inflammasome pathway（2018）</a>
+   <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7808250/" target="_blank" rel="noopener noreferrer">An overview of the non-canonical inflammasome（2020）</a>
+   <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11659655/" target="_blank" rel="noopener noreferrer">The pathogenesis of gout（2024）</a>
+   <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9531906/" target="_blank" rel="noopener noreferrer">EULAR/ACR recommendations for CAPS and IL-1-mediated disease（2022）</a>
+   <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7884371/" target="_blank" rel="noopener noreferrer">Therapeutic regulation of the NLRP3 inflammasome（2021）</a>
+  </div>
+ </section>\`;
+}
+
+function gpcrContent(){
+ const row=(r,g,where,eff)=>'<tr><td><b>'+r+'</b></td><td>'+g+'</td><td>'+where+'</td><td>'+eff+'</td></tr>';
+ return [
+  '<div class="gla-module" id="gpcr-module">',
+  '<section class="gla-intro"><h3>受容体 → Gタンパク質 → セカンドメッセンジャー</h3><p>ホルモンや神経伝達物質の多くは、細胞膜のGタンパク質共役受容体（GPCR）に結合する。受容体そのものは酵素ではなく、膜の内側にあるGタンパク質を動かし、その先の酵素がセカンドメッセンジャー（cAMP・IP₃・DAG・Ca²⁺）を増減させる。</p></section>',
+  '<section class="gla-section"><div class="gla-section-head"><h3>① Gタンパク質のON／OFF</h3><small>α・β・γの三量体</small></div><div class="gpcr-cycle">',
+  '<article class="gla-card"><span class="gla-label">休止</span><b>α（GDP）＋βγ</b><p>三量体のまま膜の内側にいる。</p></article><div class="gla-arrow">→</div>',
+  '<article class="gla-card"><span class="gla-label">受容体が活性化</span><b>GDP → GTP</b><p>αのGDPが外れてGTPが入り、α-GTPとβγが離れて効果器を動かす。</p></article><div class="gla-arrow">→</div>',
+  '<article class="gla-card"><span class="gla-label">自然に停止</span><b>GTP → GDP</b><p>α自身のGTPase活性でGTPを分解し、βγと再結合してOFFに戻る。</p></article>',
+  '</div><p class="note">GTPを持っている間だけONになる「タイマー付きのスイッチ」。1つの受容体が多くのGタンパク質を動かすので、信号は増幅される。</p></section>',
+  '<section class="gla-section"><h3>② 3つの経路</h3><div class="gpcr-paths">',
+  '<article class="gla-card gpcr-path s"><h4>Gs（stimulatory）</h4><ol><li>アデニル酸シクラーゼを活性化</li><li>ATP → <b>cAMP↑</b></li><li>プロテインキナーゼA（PKA）を活性化</li><li>標的タンパク質をリン酸化</li></ol></article>',
+  '<article class="gla-card gpcr-path i"><h4>Gi（inhibitory）</h4><ol><li>アデニル酸シクラーゼを抑制</li><li><b>cAMP↓</b></li><li>PKAの働きが弱まる</li><li>βγはK⁺チャネルなどにも働く</li></ol></article>',
+  '<article class="gla-card gpcr-path q"><h4>Gq</h4><ol><li>ホスホリパーゼC（PLC）を活性化</li><li>PIP₂ → <b>IP₃ ＋ DAG</b></li><li>IP₃：小胞体からCa²⁺放出</li><li>DAG：プロテインキナーゼC（PKC）を活性化</li></ol></article>',
+  '</div><p class="note">見分け方：s と i は cAMP を上げるか下げるかの表と裏。q だけ別ルートで Ca²⁺ と PKC を動かす。</p></section>',
+  '<section class="gla-section"><h3>③ 受容体とGタンパク質の対応</h3><div class="gla-table"><table><thead><tr><th>受容体</th><th>G</th><th>主な場所</th><th>主な作用</th></tr></thead><tbody>',
+  row('α1','Gq','血管などの平滑筋','収縮'),
+  row('α2','Gi','神経終末','伝達物質の放出を抑える'),
+  row('β1','Gs','心筋・傍糸球体細胞','心拍数・収縮力↑、レニン分泌'),
+  row('β2','Gs','気管支・血管の平滑筋、肝臓','平滑筋弛緩、グリコーゲン分解'),
+  row('M2','Gi','心臓','心拍数↓'),
+  row('M3','Gq','平滑筋・腺','収縮・分泌'),
+  row('H1 ／ H2','Gq ／ Gs','平滑筋 ／ 胃壁細胞','収縮 ／ 胃酸分泌'),
+  row('V1 ／ V2','Gq ／ Gs','血管平滑筋 ／ 腎集合管','収縮 ／ 水の再吸収'),
+  row('D1 ／ D2','Gs ／ Gi','中枢など','cAMP↑ ／ cAMP↓'),
+  '</tbody></table></div><p class="note">並べて覚える：α1 α2 β1 β2 は「q i s s」、M1 M2 M3 は「q i q」。2番目（α2・M2）はどちらもブレーキ役の i。</p></section>',
+  '<section class="gla-section"><h3>④ 同じcAMPでも臓器で結果が逆になる</h3><div class="gla-function-grid">',
+  '<article class="gla-function"><b>心筋（β1）</b><p>PKAがCa²⁺チャネルなどをリン酸化し、Ca²⁺流入が増えて心拍数・収縮力が上がる。</p></article>',
+  '<article class="gla-function"><b>平滑筋（β2）</b><p>PKAが収縮の仕組みを弱め、気管支や血管がゆるむ。</p></article>',
+  '<article class="gla-function"><b>平滑筋（α1・M3・H1・V1）</b><p>Gq→IP₃→Ca²⁺↑で収縮する。平滑筋は「Ca²⁺で縮み、cAMPでゆるむ」。</p></article>',
+  '</div></section>',
+  '<section class="gla-section"><h3>⑤ 信号の止め方</h3><div class="gla-function-grid">',
+  '<article class="gla-function"><b>GTPase</b><p>Gα自身がGTPを分解してOFFに戻る。</p></article>',
+  '<article class="gla-function"><b>ホスホジエステラーゼ（PDE）</b><p>cAMP・cGMPを分解する。PDE阻害薬はこれらを残して作用を強める（例：シルデナフィルはcGMPを分解するPDEを阻害）。</p></article>',
+  '<article class="gla-function"><b>GRK＋アレスチン</b><p>刺激が続くとGPCRキナーゼが受容体をリン酸化し、アレスチンが結合してGタンパク質と結合できなくなる（脱感作・内在化）。</p></article>',
+  '</div></section>',
+  '<section class="gla-section"><h3>⑥ 毒素で覚える</h3><div class="gla-function-grid">',
+  '<article class="gla-function"><b>コレラ毒素</b><p>GsのαをADPリボシル化し、GTPを分解できなくする。GsがONのまま止まり、腸上皮から大量の水分が失われる。</p></article>',
+  '<article class="gla-function"><b>百日咳毒素</b><p>GiをADPリボシル化し、不活性のまま固定する。アデニル酸シクラーゼへのブレーキがかからなくなる。</p></article>',
+  '<article class="gla-function"><b>覚え方</b><p>コレラは「アクセル踏みっぱなし」、百日咳は「ブレーキが壊れる」。どちらもcAMPが上がる方向。</p></article>',
+  '</div><div class="gla-note">この項目は公開の教科書を参考に作成した初版で、一次資料との照合・独立した医学レビューは未実施。</div></section>',
+  '<div class="gla-sources">参考文献：<a href="https://uw.pressbooks.pub/physiology/?p=241" target="_blank" rel="noopener noreferrer">Introductory Human Physiology — GPCR</a><a href="https://open.lib.umn.edu/pharmacology/chapter/g-protein-coupled-receptors/" target="_blank" rel="noopener noreferrer">Principles of Pharmacology — GPCR</a><a href="https://learning.medicine.wsu.edu/pharmacology/autonomic-nervous-system-receptors/major-receptors" target="_blank" rel="noopener noreferrer">Major Receptors in the ANS</a><a href="https://colorado.pressbooks.pub/neuroscience/?p=682" target="_blank" rel="noopener noreferrer">Metabotropic Receptors</a><a href="https://mcn.science.ru.nl/tutorials/GPCR/toxins.htm" target="_blank" rel="noopener noreferrer">Toxins and G proteins</a></div>',
+  '</div>'
+ ].join('');
+}
 
 function carboxylationContent(){
  return [
@@ -398,7 +642,23 @@ const SEARCH_EXTRAS=[
 ,
  {type:'反応機序',kind:'module',title:'γ-カルボキシル化',desc:'GluをGlaへ変えるビタミンK依存性翻訳後修飾',module:'protein',terms:'gamma carboxylation gamma glutamyl carboxylase GGCX vitamin K'},
  {type:'腫瘍マーカー',kind:'module',title:'PIVKA-II（DCP）',desc:'不完全γ-カルボキシル化プロトロンビン',module:'protein',terms:'PIVKA-II PIVKA II des-gamma-carboxy prothrombin DCP warfarin vitamin K deficiency HCC'},
- {type:'酵素',kind:'module',title:'GGCX・VKORC1',desc:'γ-カルボキシル化酵素とビタミンK再生',module:'protein',terms:'GGCX VKORC1 gamma glutamyl carboxylase vitamin K epoxide reductase warfarin'}];
+ {type:'酵素',kind:'module',title:'GGCX・VKORC1',desc:'γ-カルボキシル化酵素とビタミンK再生',module:'protein',terms:'GGCX VKORC1 gamma glutamyl carboxylase vitamin K epoxide reductase warfarin'},
+ {type:'シグナル分子',kind:'module',title:'Gs・アデニル酸シクラーゼ・cAMP',desc:'Gs→アデニル酸シクラーゼ↑→cAMP↑→PKA',module:'gpcr',terms:'Gs adenylyl cyclase adenylate cyclase アデニル酸シクラーゼ アデニリルシクラーゼ cAMP PKA protein kinase A'},
+ {type:'シグナル分子',kind:'module',title:'Gi',desc:'アデニル酸シクラーゼを抑えcAMP↓',module:'gpcr',terms:'Gi inhibitory G protein cAMP 低下 pertussis 百日咳毒素'},
+ {type:'シグナル分子',kind:'module',title:'Gq・ホスホリパーゼC・IP₃・DAG',desc:'PIP₂→IP₃（Ca²⁺↑）＋DAG（PKC）',module:'gpcr',terms:'Gq phospholipase C PLC IP3 DAG PIP2 PKC protein kinase C カルシウム'},
+ {type:'受容体',kind:'module',title:'α1・α2・β・ムスカリン受容体',desc:'α1 q・α2 i・β s／M1 q・M2 i・M3 q',module:'gpcr',terms:'adrenergic alpha1 alpha2 beta1 beta2 beta3 muscarinic M1 M2 M3 アドレナリン受容体'},
+ {type:'毒素',kind:'module',title:'コレラ毒素・百日咳毒素',desc:'Gsを固定／Giを不活化。どちらもcAMP↑',module:'gpcr',terms:'cholera toxin pertussis toxin ADP-ribosylation ADPリボシル化'},
+ {type:'酵素',kind:'module',title:'ホスホジエステラーゼ（PDE）',desc:'cAMP・cGMPを分解して信号を止める',module:'gpcr',terms:'phosphodiesterase PDE sildenafil シルデナフィル GRK arrestin アレスチン 脱感作'},
+
+ {type:'シグナル複合体',kind:'inflammasome',title:'NLRP3インフラマソーム',desc:'ASC・caspase-1を集め、IL-1β/IL-18とGSDMDを処理する細胞質内複合体。',module:'jak',terms:'NLRP3 inflammasome インフラマソーム NALP3 cryopyrin NEK7'},
+ {type:'アダプター分子',kind:'inflammasome',title:'ASC',desc:'NLRP3とpro-caspase-1をつなぐアダプター（PYCARD）。',module:'jak',terms:'ASC PYCARD apoptosis-associated speck-like protein PYD CARD speck'},
+ {type:'酵素',kind:'inflammasome',title:'caspase-1',desc:'pro-IL-1β・pro-IL-18とGSDMDを切断する炎症性caspase。',module:'jak',terms:'caspase 1 caspase-1 ICE インターロイキン1変換酵素'},
+ {type:'分子',kind:'inflammasome',title:'Gasdermin D（GSDMD）',desc:'切断後のN末端断片が細胞膜に孔を形成し、pyroptosisに関与する。',module:'jak',terms:'GSDMD gasdermin D gasdermin-D パイロトーシス pyroptosis'},
+ {type:'サイトカイン',kind:'inflammasome',title:'IL-1β',desc:'caspase-1で成熟し、発熱・内皮活性化・好中球動員を促す。',module:'jak',terms:'IL1B IL-1 beta interleukin 1β インターロイキン1β'},
+ {type:'サイトカイン',kind:'inflammasome',title:'IL-18',desc:'caspase-1で成熟し、NK細胞・Th1細胞などのIFN-γ産生を促す。',module:'jak',terms:'IL18 IL-18 interleukin 18 インターロイキン18'},
+ {type:'疾患',kind:'inflammasome',title:'痛風（MSU結晶）',desc:'尿酸一ナトリウム結晶 → NLRP3 → caspase-1 → IL-1β。',module:'jak',terms:'gout monosodium urate MSU crystal 尿酸結晶 痛風発作'},
+ {type:'疾患',kind:'inflammasome',title:'CAPS（クリオピリン関連周期熱症候群）',desc:'NLRP3機能獲得変異によるIL-1β過剰産生。',module:'jak',terms:'CAPS cryopyrin-associated periodic syndrome NLRP3 gain of function Muckle Wells FCAS NOMID'},
+ {type:'薬剤',kind:'inflammasome',title:'抗IL-1薬・コルヒチン',desc:'IL-1経路を遮断する薬剤と、微小管を介して炎症を抑える薬剤。',module:'jak',terms:'anakinra canakinumab rilonacept colchicine アナキンラ カナキヌマブ リロナセプト コルヒチン'}];
 let searchResultsCache=[];
 function buildSearchIndex(){
  const items=[];
@@ -456,7 +716,11 @@ function openSearchResult(item){
  }else if(item.kind==='tnf'){
   const node=$('tnf-signal');
   if(node){node.scrollIntoView({behavior:'smooth',block:'start'});node.classList.add('search-focus');setTimeout(()=>node.classList.remove('search-focus'),1800)}
- }else if(item.kind==='drug'){
+ }else if(item.kind==='inflammasome'){
+  const node=$('inflammasome-section');
+  if(node){node.scrollIntoView({behavior:'smooth',block:'start'});node.classList.add('search-focus');setTimeout(()=>node.classList.remove('search-focus'),1800)}
+ }
+ else if(item.kind==='drug'){
   const node=[...$('lanes').querySelectorAll('.jak-drug')].find(el=>el.textContent.includes(item.title));
   if(node){node.scrollIntoView({behavior:'smooth',block:'center'});node.classList.add('search-focus');setTimeout(()=>node.classList.remove('search-focus'),1800)}
   else $('deep').scrollIntoView({behavior:'smooth',block:'center'});
@@ -475,7 +739,7 @@ function card(k){let m=M[k];return '<button type="button" class="mol" data-m="'+
 function button(k){return '<button type="button" data-go="'+k+'" aria-pressed="false">'+(k==='overview'?'全体地図':D[k].title)+'</button>'}
 $('tabs').innerHTML=['overview',...keys].map(button).join('');
 renderCategoryFilters();renderModules('all');
-function show(k){if(k!=='overview'&&!D[k])k='overview';$('overview').hidden=k!=='overview';$('topic').hidden=k==='overview';$('detail').textContent='分子名を押すと、物質の正体を確認できます。';document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.go===k)));if(k==='overview')return;let t=D[k];$('topic-title').textContent=t.title;$('topic-sub').textContent=t.sub;$('topic-context').innerHTML=(MODULE_CONTEXT[k]||[]).map(c=>'<article class="context-card"><span class="context-label">'+escapeSearchHTML(c[0])+'</span><b>'+escapeSearchHTML(c[1])+'</b><p>'+escapeSearchHTML(c[2])+'</p></article>').join('');$('topic-note').textContent=t.note;$('clinical').textContent=t.clinical;$('toggle').hidden=!!t.customHtml;$('toggle').setAttribute('aria-pressed','false');$('toggle').textContent='酵素を表示';$('topic').classList.remove('show-enzymes');$('lanes').innerHTML=t.customType==='carboxylation'?carboxylationContent():t.customHtml?jakContent():t.lanes.map(([name,ids,enz])=>'<div class="lane"><h3>'+name+'</h3>'+ids.map((id,i)=>(i?'<div class="arrow">↓<small class="enzyme">'+enz[i-1]+'</small></div>':'')+card(id)).join('')+'</div>').join('');$('deep').innerHTML=t.deep?'<p><a class="outlink" href="'+t.deep+'">分子構造・代謝経路の詳細版を開く →</a></p>':'';renderRelatedModules(k)}
+function show(k){if(k!=='overview'&&!D[k])k='overview';$('overview').hidden=k!=='overview';$('topic').hidden=k==='overview';$('detail').textContent='分子名を押すと、物質の正体を確認できます。';document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.go===k)));if(k==='overview')return;let t=D[k];$('topic-title').textContent=t.title;$('topic-sub').textContent=t.sub;$('topic-context').innerHTML=(MODULE_CONTEXT[k]||[]).map(c=>'<article class="context-card"><span class="context-label">'+escapeSearchHTML(c[0])+'</span><b>'+escapeSearchHTML(c[1])+'</b><p>'+escapeSearchHTML(c[2])+'</p></article>').join('');$('topic-note').textContent=t.note;$('clinical').textContent=t.clinical;$('toggle').hidden=!!t.customHtml;$('toggle').setAttribute('aria-pressed','false');$('toggle').textContent='酵素を表示';$('topic').classList.remove('show-enzymes');$('lanes').innerHTML=t.customType==='carboxylation'?carboxylationContent():t.customType==='gpcr'?gpcrContent():t.customHtml?jakContent():t.lanes.map(([name,ids,enz])=>'<div class="lane"><h3>'+name+'</h3>'+ids.map((id,i)=>(i?'<div class="arrow">↓<small class="enzyme">'+enz[i-1]+'</small></div>':'')+card(id)).join('')+'</div>').join('');$('deep').innerHTML=t.deep?'<p><a class="outlink" href="'+t.deep+'">分子構造・代謝経路の詳細版を開く →</a></p>':'';renderRelatedModules(k)}
 document.addEventListener('click',e=>{
  const b=e.target.closest('button');
  if(!b)return;
