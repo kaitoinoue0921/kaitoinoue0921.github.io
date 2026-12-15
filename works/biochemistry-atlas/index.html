@@ -17,9 +17,9 @@
 .signal-lane h4{font-size:13px;margin:0 0 6px}
 .signal-lane.jak h4{color:#7dd3fc}.signal-lane.tnf h4{color:#fcd34d}.signal-lane.nlrp3 h4{color:#c4b5fd}
 .signal-lane p{font-size:12px;line-height:1.5;color:#cbd5e1;margin:6px 0 0}
-.signal-path{display:grid;gap:3px}
-.signal-node{display:block;text-align:center;border:1px solid #405674;border-radius:6px;background:#172b43;padding:5px 6px;font-size:12px;line-height:1.35}
-.signal-down{text-align:center;color:#93c5fd;font-weight:800;font-size:13px;line-height:1}
+.signal-overview .signal-path,.inflammasome-section .signal-path{display:grid;gap:3px}
+.signal-overview .signal-node,.inflammasome-section .signal-node{display:block;text-align:center;border:1px solid #405674;border-radius:6px;background:#172b43;padding:5px 6px;font-size:12px;line-height:1.35}
+.signal-overview .signal-down,.inflammasome-section .signal-down{text-align:center;color:#93c5fd;font-weight:800;font-size:13px;line-height:1}
 .signal-branch-map{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:8px 0}
 .signal-branch{border:1px solid #405674;border-radius:8px;padding:8px;background:#101c2e}
 .signal-branch b{display:block;font-size:12px;margin-bottom:5px}
@@ -386,7 +386,7 @@ function inflammasomeContent(){
   <div class="titleline"><h3>⑧ インフラマソーム（NLRP3）</h3><small>自然免疫の炎症性プラットフォーム</small></div>
   <div class="jak-intro">
    <h3>炎症性サイトカインを「作る」だけでなく「成熟させる」仕組み</h3>
-   <p>インフラマソームは、感染や細胞障害を細胞質で感知して組み立てられる多タンパク質複合体。NLRP3はセンサー、ASCはアダプター、caspase-1はエフェクター酵素として働く。活性化したcaspase-1がpro-IL-1β・pro-IL-18とgasdermin D（GSDMD）を切断し、炎症性サイトカイン放出とpyroptosis（パイロトーシス）につなげる。</p>
+   <p>インフラマソームは、病原体や細胞障害に伴う細胞内の変化を感知して組み立てられる多タンパク質複合体。ここでは代表的なNLRP3を扱う（AIM2・NLRC4など別のセンサーもある）。NLRP3はセンサー、ASCはアダプター、caspase-1はエフェクター酵素として働く。活性化したcaspase-1がpro-IL-1β・pro-IL-18とgasdermin D（GSDMD）を切断し、炎症性サイトカイン放出とpyroptosis（パイロトーシス）につなげる。</p>
   </div>
   <div class="jak-section">
    <h3>① NLRP3活性化は「2つのシグナル」で考える</h3>
@@ -394,12 +394,12 @@ function inflammasomeContent(){
     <article class="inflammasome-signal prime">
      <h4>Signal 1：Priming（準備・発現誘導）</h4>
      <div class="signal-path">
-      <span class="signal-node">TLR / TNFR / IL-1R など</span><span class="signal-down">↓</span>
-      <span class="signal-node">MyD88・TRAFなどのアダプター</span><span class="signal-down">↓</span>
+      <span class="signal-node">TLR / IL-1R → MyD88 / IRAK</span><span class="signal-down">＋</span>
+      <span class="signal-node">TNFR → TRADD / TRAF2 / RIPK1</span><span class="signal-down">↓</span>
       <span class="signal-node">NF-κBの活性化・核移行</span><span class="signal-down">↓</span>
       <span class="signal-node">NLRP3・pro-IL-1β（＋pro-IL-18など）を準備</span>
      </div>
-     <p>「材料を作る段階」。TNF-αやTLR刺激などがNF-κBを介してNLRP3やpro-IL-1βの発現を高める。IL-1RはMyD88を介してNF-κBへつながる。</p>
+     <p>「材料を作る段階」。TLR/IL-1RはMyD88–IRAK系、TNFRはTRADD/TRAF2/RIPK1系からNF-κBへつながる。入口のアダプターは異なるが、NLRP3やpro-IL-1βの発現を高めてprimingを促す。</p>
     </article>
     <article class="inflammasome-signal activate">
      <h4>Signal 2：Activation（複合体の組み立て）</h4>
@@ -423,7 +423,7 @@ function inflammasomeContent(){
     <article><b>1．NLRP3の会合</b><p>NEK7などと協調し、NLRP3がオリゴマー化する。</p></article>
     <article><b>2．ASCの集合</b><p>NLRP3のPYDとASCのPYDが結合し、ASC speckを形成する。</p></article>
     <article><b>3．pro-caspase-1動員</b><p>ASCのCARDとpro-caspase-1のCARDが結合する。</p></article>
-    <article><b>4．caspase-1活性化</b><p>近接・自己切断などを経て活性型caspase-1となる。</p></article>
+    <article><b>4．caspase-1活性化</b><p>pro-caspase-1が近接して二量体化・活性化する（自己切断を伴うこともある）。</p></article>
    </div>
    <p class="note">NLRP3＝センサー、ASC＝アダプター、caspase-1＝切断する酵素。この3者の役割を混同しない。</p>
   </div>
