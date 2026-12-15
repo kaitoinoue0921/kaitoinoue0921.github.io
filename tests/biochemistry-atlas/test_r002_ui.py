@@ -212,7 +212,7 @@ class BiochemistryAtlasR002BrowserTests(unittest.TestCase):
         expect(section).to_contain_text("ASC")
         expect(section).to_contain_text("caspase-1")
         expect(section).to_contain_text("GSDMD")
-        expect(section).to_contain_text("caspase-4 / 5")
+        expect(section).to_contain_text("caspase-4 / caspase-5")
         expect(section.locator(".inflammasome-two-signal")).to_be_visible()
         expect(section.locator(".inflammasome-assembly article")).to_have_count(4)
         expect(section.locator(".inflammasome-outputs article")).to_have_count(2)
