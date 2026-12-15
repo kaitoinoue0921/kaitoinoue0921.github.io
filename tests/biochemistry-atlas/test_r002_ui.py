@@ -338,7 +338,10 @@ class BiochemistryAtlasR002BrowserTests(unittest.TestCase):
             self.page.locator('#tabs button[data-go="overview"]').click()
             overview_snapshot = """() => ({
                 map: (document.querySelector("#overview .panel")?.innerText || "").replace(/\\s+/g, " ").trim(),
-                modules: (document.getElementById("modules")?.innerText || "").replace(/\\s+/g, " ").trim()
+                modules: [...document.querySelectorAll("#modules button.module[data-go]")].map(el => [
+                    el.dataset.go,
+                    el.querySelector("strong")?.textContent?.trim() || ""
+                ])
             })"""
             self.assertEqual(
                 self.page.evaluate(overview_snapshot),
