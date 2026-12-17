@@ -3317,4 +3317,19 @@ Q 215.0 46.5, 217.4 46.5
   setTheme(root.dataset.theme==='light'?'light':'dark',false);
   syncMenu();
 })();
+</script><script>
+(function(){
+  var M={'ch-mol':['mole','物質量と濃度'],'ch-solution':['mole','物質量と濃度'],'ch-acidbase':['acid-base','酸と塩基'],'ch-redox':['redox','酸化還元'],'ch-gas':['gas','気体の法則'],'ch-energy':['thermo','熱化学'],'ch-equil':['equil','化学平衡・電離平衡'],'ch-electro':['electro','電池と電気分解']};
+  var el=document.createElement('a');
+  el.style.cssText='position:fixed;right:14px;bottom:14px;z-index:30;padding:9px 14px;border-radius:999px;background:#f4f2ed;color:#09090b;font:600 13px/1.2 system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 10px rgba(0,0,0,.35);display:none';
+  document.body.appendChild(el);
+  function upd(){
+    var m=/[#&]u=([^&]+)/.exec(location.hash),u=m&&decodeURIComponent(m[1]),t=u&&M[u];
+    if(t){el.href='../chem-patterns/'+t[0]+'.html';el.textContent='この単元の解き方パターン：'+t[1]+' →'}
+    else if(!u){el.href='../chem-patterns/';el.textContent='解き方パターン図鑑 →'}
+    else{el.style.display='none';return}
+    el.style.display='block';
+  }
+  window.addEventListener('hashchange',upd);upd();
+})();
 </script></body></html>
