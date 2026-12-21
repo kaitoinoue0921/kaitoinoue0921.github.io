@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>複4 w=f(z) による像（z を w で表して条件に代入）（複素数平面）｜受験数学マップ</title>
+<meta name="description" content="点 z が図形 F（|z − α| = r など）の上を動くとき、w = f(z) が描く図形は、w = f(z) を z = g(w) に解き直して F の条件式に代入すれば w の式として読める。w = az + …">
+<link rel="canonical" href="https://kaitoinoue0921.github.io/todai-math-map/n/mc-c04-image.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="小さな実験室">
+<meta property="og:title" content="複4 w=f(z) による像（z を w で表して条件に代入）（複素数平面）｜受験数学マップ">
+<meta property="og:description" content="点 z が図形 F（|z − α| = r など）の上を動くとき、w = f(z) が描く図形は、w = f(z) を z = g(w) に解き直して F の条件式に代入すれば w の式として読める。w = az + …">
+<meta property="og:url" content="https://kaitoinoue0921.github.io/todai-math-map/n/mc-c04-image.html">
+<meta property="og:image" content="https://kaitoinoue0921.github.io/todai-math-map/ogp.png">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://kaitoinoue0921.github.io/"}, {"@type": "ListItem", "position": 2, "name": "受験数学マップ", "item": "https://kaitoinoue0921.github.io/todai-math-map/"}, {"@type": "ListItem", "position": 3, "name": "ノード一覧", "item": "https://kaitoinoue0921.github.io/todai-math-map/n/"}, {"@type": "ListItem", "position": 4, "name": "複4 w=f(z) による像（z を w で表して条件に代入）", "item": "https://kaitoinoue0921.github.io/todai-math-map/n/mc-c04-image.html"}]}</script>
+</head>
+<body>
+<header class="top"><a href="../">受験数学マップ</a></header>
+<main>
+<nav class="crumbs" aria-label="現在地"><a href="/">トップ</a> › <a href="../">受験数学マップ</a> › <a href="./">ノード一覧</a> › 複4 w=f(z) による像（z を w で表して条件に代入）</nav>
+<h1>複4 w=f(z) による像（z を w で表して条件に代入）</h1>
+<p class="meta">数学C ／ 複素数平面 ／ 東大での重要度 ★★★★☆</p>
+<p><a class="open" href="../app.html">アプリで開く →</a><br><span class="open-note">進み具合を記録できるアプリ版です（ノード単位の直リンクはありません）</span></p>
+<h2>要点</h2>
+<p>点 z が図形 F（|z − α| = r など）の上を動くとき、w = f(z) が描く図形は、w = f(z) を z = g(w) に解き直して F の条件式に代入すれば w の式として読める。w = az + b（a ≠ 0）なら z = (w − b)/a で、|z − α| = r は |w − (aα + b)| = |a|r となり、円は円に移る（中心は f(α)、半径は |a| 倍）。w = 1/z のような分数変換は、円が円か直線に移る。除外点（z ≠ 0 など）があれば、対応する点を像からも除く。</p>
+<h2>こんなときに使う</h2>
+<ul><li>『点 z が |z| = 1 上を動くとき w = (1+i)z + 2 が描く図形』</li><li>『点 z が円 |z − 1| = 1 上を動くとき w = 1/z が描く図形』</li><li>w が z の式で与えられ、z の動く範囲（軌跡・領域）が分かっている</li></ul>
+<h2>手順</h2>
+<ol class="steps"><li>1. w = f(z) を z = g(w) の形に解く（分母が 0 になる値は除外点を確認）</li><li>2. z が満たす式（|z − α| = r など）の z に g(w) を代入する</li><li>3. 絶対値を分母・分子に分けて整理し、w の式（|w − β| = k など）にする</li><li>4. 円・直線・垂直二等分線のどれかを読み取り、除外点があれば除く</li><li>5. 1 点を選んで z → w に実際に代入し、得た図形の上にあるか検算する</li></ol>
+<h2>例題</h2>
+<div class="problem">点 z が |z|=1 上を動くとき、w=(1+i)z+2 が描く図形を求めよ。</div><details><summary>解答</summary><ol class="steps"><li>z=(w−2)/(1+i)。|z|=1 に代入：(|w−2|)/(|1+i|)=1 より |w−2|=√2。</li><li>答え：中心2、半径 √2 の円</li></ol></details>
+<h2>別解・ほかの見方</h2>
+<ul><li>w = az + b は『a 倍の回転・拡大 + 平行移動』なので、円なら中心と半径の変換だけで答えが出る（代入計算を省ける）</li><li>w = 1/z は |z − α| = r の形で |w − …| = … の形にならないことがあるので、いったん |w − 1| = |w| のような等距離の式に直す</li><li>領域（|z| ≦ 1 など）の像は、境界の像を求めて内側か外側かを1点で判定する</li></ul>
+<h2>落とし穴</h2>
+<ul><li>z = (w − b)/a の |a| を右辺に移し忘れて半径を変え損なう</li><li>除外点（z ≠ 0 など）を像から除かない</li><li>z≠0 のような除外点があるときは、像からも対応する点を除く（上の例は z→0 に対応する点がないので除外なし）。</li><li>w = az + b の逆を z = (w − b)/a とせず、右辺の絶対値を割り忘れて半径を変え損なう</li></ul>
+<h2>なぜ大事か</h2>
+<p>z の軌跡が分かっているとき、w の式を z について解き直して z の条件に代入すれば、w の軌跡が出る</p>
+<h2>東大での出方</h2>
+<p>東大・京大では、単位円や直線に w = 1/z や w = (z + 1)/(z − 1) を作用させて像を問う形が出る。『z を w で表して代入』の1行目が書ければ計算は機械的。</p>
+<h2>確認問題</h2>
+<ul><li>点 z が円 |z−1|=1 上（ただし z≠0）を動くとき、w=1/z が描く図形を求めよ。（答：：2点 0, 1 を結ぶ線分の垂直二等分線（実部が 1/2 の直線） （検算：z=2→ w=1/2、z=1+i→ w=(1−i)/2、どちらも実部 1/2））</li></ul>
+<h2>発展</h2>
+<p>1次分数変換 w = (az + b)/(cz + d) は、円と直線を円と直線に移す（広い意味の円を保つ）。複素数平面の幾何を支える基本の性質。</p>
+<h2>前提になるノード</h2>
+<ul class="links"><li><a href="mc-cplx-locus.html">複3 軌跡（|z−α|=|z−β| は垂直二等分線、アポロニウスの円）</a></li></ul>
+<h2>「複素数平面」のノード</h2>
+<ul class="links"><li><a href="mc-cplx-polar.html">複1 極形式とド・モアブル（zⁿ は絶対値 n 乗・偏角 n 倍）</a></li><li><a href="mc-cplx-rot.html">複2 回転と拡大（(w−α)/(z−α) の偏角で角・垂直・共線）</a></li><li><a href="mc-cplx-locus.html">複3 軌跡（|z−α|=|z−β| は垂直二等分線、アポロニウスの円）</a></li><li><a href="mc-cplx-root.html">複5 1のn乗根と正多角形（zⁿ=1 の解、1+z+…+zⁿ⁻¹=0）</a></li><li><span class="cur">複4 w=f(z) による像（z を w で表して条件に代入）</span></li><li><a href="mc-c06-conj.html">複6 共役・実数条件・純虚数条件（|z|² = z·z̄）</a></li><li><a href="mc-c07-unit.html">複7 |z|=1 なら z̄ = 1/z（z + 1/z = 2cosθ）</a></li><li><a href="mc-c08-trigsum.html">複8 三角関数の和を複素数で（1 + z + … + zⁿ⁻¹ = 0 の実部）</a></li></ul>
+<p class="own">解説は自作です。誤りに気づいたら <a href="/contact/">お問い合わせ（/contact/）</a>から教えてください。</p>
+<p class="back"><a href="./">ノード一覧</a> ・ <a href="../">受験数学マップについて</a></p>
+</main>
+<footer class="site-footer">
+  <ul>
+    <li><a href="/works/">作ったもの</a></li>
+    <li><a href="/about/">運営者情報</a></li>
+    <li><a href="/contact/">お問い合わせ</a></li>
+  </ul>
+  <p>運営：個人 ／ 広告とCookieについては<a href="/about/">運営者情報</a>をご覧ください</p>
+</footer>
+<script data-goatcounter="https://kaitoinoue.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>二5 2変数の2次式は平方完成を2回（x について、残りを y について）（2次関数）｜受験数学マップ</title>
+<meta name="description" content="x と y が独立に動く2次式 f(x, y) の最小値は、まず x について平方完成して (x − …)² を作り（y は定数扱い）、残りの y の式をさらに平方完成して、(…)² + (…)² + 定数の形にする。…">
+<link rel="canonical" href="https://kaitoinoue0921.github.io/todai-math-map/n/m2f-q05-twovar.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="小さな実験室">
+<meta property="og:title" content="二5 2変数の2次式は平方完成を2回（x について、残りを y について）（2次関数）｜受験数学マップ">
+<meta property="og:description" content="x と y が独立に動く2次式 f(x, y) の最小値は、まず x について平方完成して (x − …)² を作り（y は定数扱い）、残りの y の式をさらに平方完成して、(…)² + (…)² + 定数の形にする。…">
+<meta property="og:url" content="https://kaitoinoue0921.github.io/todai-math-map/n/m2f-q05-twovar.html">
+<meta property="og:image" content="https://kaitoinoue0921.github.io/todai-math-map/ogp.png">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://kaitoinoue0921.github.io/"}, {"@type": "ListItem", "position": 2, "name": "受験数学マップ", "item": "https://kaitoinoue0921.github.io/todai-math-map/"}, {"@type": "ListItem", "position": 3, "name": "ノード一覧", "item": "https://kaitoinoue0921.github.io/todai-math-map/n/"}, {"@type": "ListItem", "position": 4, "name": "二5 2変数の2次式は平方完成を2回（x について、残りを y について）", "item": "https://kaitoinoue0921.github.io/todai-math-map/n/m2f-q05-twovar.html"}]}</script>
+</head>
+<body>
+<header class="top"><a href="../">受験数学マップ</a></header>
+<main>
+<nav class="crumbs" aria-label="現在地"><a href="/">トップ</a> › <a href="../">受験数学マップ</a> › <a href="./">ノード一覧</a> › 二5 2変数の2次式は平方完成を2回（x について、残りを y について）</nav>
+<h1>二5 2変数の2次式は平方完成を2回（x について、残りを y について）</h1>
+<p class="meta">数学I ／ 2次関数 ／ 東大での重要度 ★★☆☆☆</p>
+<p><a class="open" href="../app.html">アプリで開く →</a><br><span class="open-note">進み具合を記録できるアプリ版です（ノード単位の直リンクはありません）</span></p>
+<h2>要点</h2>
+<p>x と y が独立に動く2次式 f(x, y) の最小値は、まず x について平方完成して (x − …)² を作り（y は定数扱い）、残りの y の式をさらに平方完成して、(…)² + (…)² + 定数の形にする。2つの平方が同時に 0 になれば、定数が最小値。2つの平方が同時に 0 にできない場合は、等号の条件を確かめる。係数が対称な形（x² + y² + xy の形）では、(x + y/2)² + 3y²/4 のように y を残す。ただし東大・京大では単独の2変数2次式は少なく、条件つき（二4）や対称式の実数条件（図9）のほうが頻出。</p>
+<h2>こんなときに使う</h2>
+<ul><li>『x² − 2xy + 2y² − 4y + 5 の最小値』</li><li>x, y が自由に動く2次式の最小値</li><li>『x² + xy + y² − 3x − 3y の最小値』</li></ul>
+<h2>手順</h2>
+<ol class="steps"><li>1. x について平方完成する（y は定数と見る）</li><li>2. 残った y だけの式を平方完成する</li><li>3. (…)² + (…)² + 定数 の形にする</li><li>4. 2つの平方が同時に 0 になる (x, y) を連立で求める</li><li>5. その点を元の式に代入して最小値を検算する</li></ol>
+<h2>例題</h2>
+<div class="problem">x²−2xy+2y²−4y+5 の最小値を求めよ。</div><details><summary>解答</summary><ol class="steps"><li>(x−y)²+y²−4y+5=(x−y)²+(y−2)²+1</li><li>x−y=0, y−2=0 すなわち x=y=2 のとき最小値 1。</li><li>（検算: 4−8+8−8+5=1）</li></ol></details>
+<h2>別解・ほかの見方</h2>
+<ul><li>x² + xy + y² のような対称形は (x + y/2)² + (3/4)y²、または2変数をまとめて固有値の見方（二次形式）で考えられる</li><li>最大最小に条件がつくなら二4（1文字消去）へ。x + y = s、xy = p と置く道なら図9</li><li>3文字（x, y, z）の2次式は同じ手順を3回繰り返す</li></ul>
+<h2>落とし穴</h2>
+<ul><li>x の平方完成だけで止めて、y の式を放置する</li><li>平方の項が同時に 0 になる (x, y) を求めずに、定数を最小値と書く（等号が成り立つか確認）</li><li>平方完成が1回で止まり、残った y の2次式の最小を取り忘れる（あるいは x と y を同時に 0 にできるか確かめない）</li></ul>
+<h2>なぜ大事か</h2>
+<p>x, y が独立に動く2次式の最小値は、x について平方完成し、残りを y について平方完成して、平方の和＋定数にすれば出る</p>
+<h2>東大での出方</h2>
+<p>東大・京大の本格的な出題は少ない。私大や難関大の小問、不等式の証明（平方の和 ≧ 0）の道具として出る。単独で出たときに手が止まらないよう一度解いておく型。</p>
+<h2>発展</h2>
+<p>x と y の2次式の最小値は、2次形式の正定値性（行列の固有値がすべて正）の問題の入口。平方完成2回はコレスキー分解と同じ手順になる。</p>
+<h2>前提になるノード</h2>
+<ul class="links"><li><a href="m2f-quad-complete.html">平方完成</a></li></ul>
+<h2>「2次関数」のノード</h2>
+<ul class="links"><li><a href="m2f-quad-complete.html">平方完成</a></li><li><a href="m2f-minmax.html">二2 軸が動くときは区間との位置で場合分け（最大最小）</a></li><li><a href="m2f-param-minmax.html">文字定数入りの最大最小（逆に見る）</a></li><li><a href="m2f-disc.html">判別式と解の存在</a></li><li><a href="m2f-place.html">図8 文字定数入りの解の配置（判別式・軸・端点）</a></li><li><a href="m2f-ineq2.html">二6 すべての x で成り立つ（最小値 ≧ 0 か判別式で条件を決める）</a></li><li><a href="m2f-q01-abs.html">二1 絶対値は場合分けして折り返す（|f(x)| は x 軸より下を折り返し）</a></li><li><a href="m2f-q03-movedomain.html">二3 定義域が動くときの最大最小（軸は固定、区間をスライド）</a></li><li><a href="m2f-q04-sub.html">二4 置き換え・条件つきの最大最小（1文字消去。新しい変数の範囲を付ける）</a></li><li><span class="cur">二5 2変数の2次式は平方完成を2回（x について、残りを y について）</span></li></ul>
+<p class="own">解説は自作です。誤りに気づいたら <a href="/contact/">お問い合わせ（/contact/）</a>から教えてください。</p>
+<p class="back"><a href="./">ノード一覧</a> ・ <a href="../">受験数学マップについて</a></p>
+</main>
+<footer class="site-footer">
+  <ul>
+    <li><a href="/works/">作ったもの</a></li>
+    <li><a href="/about/">運営者情報</a></li>
+    <li><a href="/contact/">お問い合わせ</a></li>
+  </ul>
+  <p>運営：個人 ／ 広告とCookieについては<a href="/about/">運営者情報</a>をご覧ください</p>
+</footer>
+<script data-goatcounter="https://kaitoinoue.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

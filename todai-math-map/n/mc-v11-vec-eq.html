@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ベ11 ベクトル方程式（直線 p=a+tu、円 |p−c|=r）（ベクトル）｜受験数学マップ</title>
+<meta name="description" content="動点 P の位置ベクトルを p として、図形を p の方程式で表す。直線は、点 A を通り方向 d なら p = a + t·d、点 A を通り法線 n に垂直なら n·(p − a) = 0（成分で書くと a(x −…">
+<link rel="canonical" href="https://kaitoinoue0921.github.io/todai-math-map/n/mc-v11-vec-eq.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="小さな実験室">
+<meta property="og:title" content="ベ11 ベクトル方程式（直線 p=a+tu、円 |p−c|=r）（ベクトル）｜受験数学マップ">
+<meta property="og:description" content="動点 P の位置ベクトルを p として、図形を p の方程式で表す。直線は、点 A を通り方向 d なら p = a + t·d、点 A を通り法線 n に垂直なら n·(p − a) = 0（成分で書くと a(x −…">
+<meta property="og:url" content="https://kaitoinoue0921.github.io/todai-math-map/n/mc-v11-vec-eq.html">
+<meta property="og:image" content="https://kaitoinoue0921.github.io/todai-math-map/ogp.png">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://kaitoinoue0921.github.io/"}, {"@type": "ListItem", "position": 2, "name": "受験数学マップ", "item": "https://kaitoinoue0921.github.io/todai-math-map/"}, {"@type": "ListItem", "position": 3, "name": "ノード一覧", "item": "https://kaitoinoue0921.github.io/todai-math-map/n/"}, {"@type": "ListItem", "position": 4, "name": "ベ11 ベクトル方程式（直線 p=a+tu、円 |p−c|=r）", "item": "https://kaitoinoue0921.github.io/todai-math-map/n/mc-v11-vec-eq.html"}]}</script>
+</head>
+<body>
+<header class="top"><a href="../">受験数学マップ</a></header>
+<main>
+<nav class="crumbs" aria-label="現在地"><a href="/">トップ</a> › <a href="../">受験数学マップ</a> › <a href="./">ノード一覧</a> › ベ11 ベクトル方程式（直線 p=a+tu、円 |p−c|=r）</nav>
+<h1>ベ11 ベクトル方程式（直線 p=a+tu、円 |p−c|=r）</h1>
+<p class="meta">数学C ／ ベクトル ／ 東大での重要度 ★★★★☆</p>
+<p><a class="open" href="../app.html">アプリで開く →</a><br><span class="open-note">進み具合を記録できるアプリ版です（ノード単位の直リンクはありません）</span></p>
+<h2>要点</h2>
+<p>動点 P の位置ベクトルを p として、図形を p の方程式で表す。直線は、点 A を通り方向 d なら p = a + t·d、点 A を通り法線 n に垂直なら n·(p − a) = 0（成分で書くと a(x − x₁) + b(y − y₁) = 0）。円は、中心 C、半径 r なら |p − c| = r。AB を直径とする円は (p − a)·(p − b) = 0（∠APB = 90° の内積表現）。式が |3p − a − 2b| = 6 のように p に係数が付いていたら、係数で割って |p − 中心| = 半径の形に直す。右辺も同じ数で割る。</p>
+<h2>こんなときに使う</h2>
+<ul><li>『|3p − a − 2b| = 6 はどんな図形を表すか』</li><li>『(p − a)·(p − b) = 0 を満たす点 P の軌跡』</li><li>『点 A を通り、n に垂直な直線のベクトル方程式』</li></ul>
+<h2>手順</h2>
+<ol class="steps"><li>1. 式が p·p や |…| を含む → 円（中心と半径）、p の1次式だけ → 直線</li><li>2. 円は p の係数で両辺を割って |p − c| = r の形にする（右辺も割る）</li><li>3. 内積が 0 の形 (p − a)·(p − b) = 0 は『AB を直径とする円』と読む</li><li>4. 直線は p = a + t·d か n·(p − a) = 0 のどちらかに直し、成分を代入して x, y の式にする</li><li>5. 軌跡の問題では、最後に図形を日本語で書く（『線分 AB を 2 : 1 に内分する点を中心とする半径 2 の円』のように）</li></ol>
+<h2>例題</h2>
+<div class="problem">点 (1,2) を通り、n=(3,−1) に垂直な直線の方程式を求めよ。</div><details><summary>解答</summary><ol class="steps"><li>3(x−1)−1·(y−2)=0 より 3x−y−1=0</li></ol></details>
+<h2>別解・ほかの見方</h2>
+<ul><li>|p − a| = |p − b| は線分 AB の垂直二等分線</li><li>|p − a| = 2|p − b| は 2 点からの距離の比が一定のアポロニウスの円</li><li>空間では n·(p − a) = 0 が平面、|p − c| = r が球面（ベ12）</li></ul>
+<h2>落とし穴</h2>
+<ul><li>|3p − a − 2b| = 6 を 3 で割るとき、右辺も 3 で割って 2 にし忘れる</li><li>n·(p − a) = 0 を、p·n = 0（原点を通る）と書いてしまう</li><li>|3p−…|=6 を3で割るとき、右辺も3で割るのを忘れない。</li><li>|3p − a − 2b| = 6 を 3 で割るとき、右辺の 6 を 2 にし忘れる</li></ul>
+<h2>なぜ大事か</h2>
+<p>直線は『通る点＋方向（または法線）』、円は『中心からの距離一定』と、図形ごとに書き方が決まっている</p>
+<h2>東大での出方</h2>
+<p>東大・京大では軌跡や存在範囲の問題を、ベクトル方程式で立てて図形を読み取る形で出す。(p − a)·(p − b) = 0 を『直径の円』と一目で読めると速い。</p>
+<h2>確認問題</h2>
+<ul><li>|3p−a−2b|=6 はどんな図形を表すか（A, B は定点）。（答：：線分ABを 2:1 に内分する点を中心とする半径2の円）</li></ul>
+<h2>発展</h2>
+<p>円のベクトル方程式 |p − c|² = r² を展開すると、成分では (x − x₀)² + (y − y₀)² = r² になる。ベクトル方程式は座標に依らない書き方。</p>
+<h2>前提になるノード</h2>
+<ul class="links"><li><a href="mc-vec-dot.html">ベ4 内積で長さ・角・垂直（|a+b|² を展開、垂直は内積0）</a></li><li><a href="mc-vec-pos.html">位置ベクトル・分点・重心</a></li></ul>
+<h2>「ベクトル」のノード</h2>
+<ul class="links"><li><a href="mc-vec-basic.html">ベ1 始点をそろえて2本の1次独立なベクトルで表す</a></li><li><a href="mc-vec-dot.html">ベ4 内積で長さ・角・垂直（|a+b|² を展開、垂直は内積0）</a></li><li><a href="mc-vec-pos.html">位置ベクトル・分点・重心</a></li><li><a href="mc-vec-line.html">ベ3 共線・共面条件（係数の和=1）</a></li><li><a href="mc-vec-space.html">ベ8 座標を入れる（対称な立体・直交する辺があるなら座標設定）</a></li><li><a href="mc-vec-foot.html">ベ5 垂線の足（H=A+t·AB とおき AH⊥… から t を決める）</a></li><li><a href="mc-vec-region.html">ベ7 終点の存在範囲（s,t の条件を図示）</a></li><li><a href="mc-v02-intersect.html">ベ2 交点の位置ベクトル（2通りに表して係数比較）</a></li><li><a href="mc-v06-plane-dist.html">ベ6 平面への垂線・点と平面の距離（法線ベクトルを作る）</a></li><li><a href="mc-v09-centers.html">ベ9 外心・内心・垂心の位置ベクトル</a></li><li><a href="mc-v10-area.html">ベ10 三角形の面積 (1/2)√(|a|²|b|²−(a·b)²)</a></li><li><span class="cur">ベ11 ベクトル方程式（直線 p=a+tu、円 |p−c|=r）</span></li><li><a href="mc-v12-sphere.html">ベ12 球面と直線・平面は |p−c|=r に代入</a></li></ul>
+<p class="own">解説は自作です。誤りに気づいたら <a href="/contact/">お問い合わせ（/contact/）</a>から教えてください。</p>
+<p class="back"><a href="./">ノード一覧</a> ・ <a href="../">受験数学マップについて</a></p>
+</main>
+<footer class="site-footer">
+  <ul>
+    <li><a href="/works/">作ったもの</a></li>
+    <li><a href="/about/">運営者情報</a></li>
+    <li><a href="/contact/">お問い合わせ</a></li>
+  </ul>
+  <p>運営：個人 ／ 広告とCookieについては<a href="/about/">運営者情報</a>をご覧ください</p>
+</footer>
+<script data-goatcounter="https://kaitoinoue.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

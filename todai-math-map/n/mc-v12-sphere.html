@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ベ12 球面と直線・平面は |p−c|=r に代入（ベクトル）｜受験数学マップ</title>
+<meta name="description" content="空間の直線は、2点 A, B を通るなら p = a + t(b − a) と成分で書く。球面は中心 (a, b, c)、半径 r なら (x − a)² + (y − b)² + (z − c)² = r²（ベクトル…">
+<link rel="canonical" href="https://kaitoinoue0921.github.io/todai-math-map/n/mc-v12-sphere.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="小さな実験室">
+<meta property="og:title" content="ベ12 球面と直線・平面は |p−c|=r に代入（ベクトル）｜受験数学マップ">
+<meta property="og:description" content="空間の直線は、2点 A, B を通るなら p = a + t(b − a) と成分で書く。球面は中心 (a, b, c)、半径 r なら (x − a)² + (y − b)² + (z − c)² = r²（ベクトル…">
+<meta property="og:url" content="https://kaitoinoue0921.github.io/todai-math-map/n/mc-v12-sphere.html">
+<meta property="og:image" content="https://kaitoinoue0921.github.io/todai-math-map/ogp.png">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://kaitoinoue0921.github.io/"}, {"@type": "ListItem", "position": 2, "name": "受験数学マップ", "item": "https://kaitoinoue0921.github.io/todai-math-map/"}, {"@type": "ListItem", "position": 3, "name": "ノード一覧", "item": "https://kaitoinoue0921.github.io/todai-math-map/n/"}, {"@type": "ListItem", "position": 4, "name": "ベ12 球面と直線・平面は |p−c|=r に代入", "item": "https://kaitoinoue0921.github.io/todai-math-map/n/mc-v12-sphere.html"}]}</script>
+</head>
+<body>
+<header class="top"><a href="../">受験数学マップ</a></header>
+<main>
+<nav class="crumbs" aria-label="現在地"><a href="/">トップ</a> › <a href="../">受験数学マップ</a> › <a href="./">ノード一覧</a> › ベ12 球面と直線・平面は |p−c|=r に代入</nav>
+<h1>ベ12 球面と直線・平面は |p−c|=r に代入</h1>
+<p class="meta">数学C ／ ベクトル ／ 東大での重要度 ★★★★☆</p>
+<p><a class="open" href="../app.html">アプリで開く →</a><br><span class="open-note">進み具合を記録できるアプリ版です（ノード単位の直リンクはありません）</span></p>
+<h2>要点</h2>
+<p>空間の直線は、2点 A, B を通るなら p = a + t(b − a) と成分で書く。球面は中心 (a, b, c)、半径 r なら (x − a)² + (y − b)² + (z − c)² = r²（ベクトルなら |p − c| = r）。直線と球面は、直線の式を球面の式に代入して t の2次方程式を作り、判別式 D で共有点の個数（D &gt; 0 で2点、D = 0 で接する、D &lt; 0 で共有点なし）を決める。球面と平面の交わりは円になり、その半径は、球の半径 r と中心から平面までの距離 d から三平方で √(r² − d²)。中心から平面への垂線の足が円の中心になる。</p>
+<h2>こんなときに使う</h2>
+<ul><li>『直線と xy 平面の交点』『直線が球面から切り取る線分の長さ』</li><li>『球面と平面 α の交わりの円の半径・中心』</li><li>『球面に接する平面・直線の方程式』</li></ul>
+<h2>手順</h2>
+<ol class="steps"><li>1. 直線を p = (x, y, z) の成分の形で t を使って書く（A + t·d）</li><li>2. 平面との交点なら、平面の式（z = 0 など）に代入して t を出す</li><li>3. 球面との交点なら、球面の式に代入して t の2次方程式を作り、D で個数を決める</li><li>4. 球面と平面の交わりは、中心から平面までの距離 d（ベ6）をとり、円の半径 = √(r² − d²)、円の中心 = 垂線の足</li><li>5. 半径は、代入して出した式と三平方の検算を両方行う</li></ol>
+<h2>例題</h2>
+<div class="problem">2点 A(1,0,2), B(3,2,1) を通る直線と xy 平面の交点を求めよ。</div><details><summary>解答</summary><ol class="steps"><li>p=(1,0,2)+t(2,2,−1)=(1+2t,2t,2−t)。</li><li>z=0 より t=2。答え (5,4,0)</li></ol></details>
+<h2>別解・ほかの見方</h2>
+<ul><li>球に接する平面は、中心と平面の距離 = 半径 の式で出す</li><li>2 球の交わりは円で、2 つの球面の式を引き算すると交わりを含む平面の式が出る</li><li>切り取る線分の長さは、t の2次方程式の2解 t₁, t₂ から |t₁ − t₂|·|d|</li></ul>
+<h2>落とし穴</h2>
+<ul><li>球面と平面の交わりの円の半径を、球の半径そのままにする（中心と平面の距離で小さくなる）</li><li>直線を代入するときに成分の t の係数（方向ベクトル）を取り違える</li><li>球面と平面の交わりの円の半径を、球の半径そのままにしてしまう</li></ul>
+<h2>なぜ大事か</h2>
+<p>直線は p = a + t·d、球面は |p − c| = r。代入すれば t の2次方程式や円の式になる</p>
+<h2>東大での出方</h2>
+<p>東大では球面と平面・直線の位置関係を、座標を入れて計算する形で出る。交わりの円の半径は三平方で出せば、積分や最短距離の問題の準備にもなる。</p>
+<h2>確認問題</h2>
+<ul><li>球面 (x−1)²+(y+2)²+(z−3)²=25 と xy 平面の交わりを求めよ。（答：：xy 平面上の中心 (1,−2,0)、半径4の円）</li></ul>
+<h2>発展</h2>
+<p>球面と平面の交わりの円は、中心が垂線の足、半径が √(r² − d²)。球を平面で切るという立体の見方が、断面積の積分につながる。</p>
+<h2>前提になるノード</h2>
+<ul class="links"><li><a href="mc-vec-space.html">ベ8 座標を入れる（対称な立体・直交する辺があるなら座標設定）</a></li><li><a href="mc-vec-dot.html">ベ4 内積で長さ・角・垂直（|a+b|² を展開、垂直は内積0）</a></li></ul>
+<h2>「ベクトル」のノード</h2>
+<ul class="links"><li><a href="mc-vec-basic.html">ベ1 始点をそろえて2本の1次独立なベクトルで表す</a></li><li><a href="mc-vec-dot.html">ベ4 内積で長さ・角・垂直（|a+b|² を展開、垂直は内積0）</a></li><li><a href="mc-vec-pos.html">位置ベクトル・分点・重心</a></li><li><a href="mc-vec-line.html">ベ3 共線・共面条件（係数の和=1）</a></li><li><a href="mc-vec-space.html">ベ8 座標を入れる（対称な立体・直交する辺があるなら座標設定）</a></li><li><a href="mc-vec-foot.html">ベ5 垂線の足（H=A+t·AB とおき AH⊥… から t を決める）</a></li><li><a href="mc-vec-region.html">ベ7 終点の存在範囲（s,t の条件を図示）</a></li><li><a href="mc-v02-intersect.html">ベ2 交点の位置ベクトル（2通りに表して係数比較）</a></li><li><a href="mc-v06-plane-dist.html">ベ6 平面への垂線・点と平面の距離（法線ベクトルを作る）</a></li><li><a href="mc-v09-centers.html">ベ9 外心・内心・垂心の位置ベクトル</a></li><li><a href="mc-v10-area.html">ベ10 三角形の面積 (1/2)√(|a|²|b|²−(a·b)²)</a></li><li><a href="mc-v11-vec-eq.html">ベ11 ベクトル方程式（直線 p=a+tu、円 |p−c|=r）</a></li><li><span class="cur">ベ12 球面と直線・平面は |p−c|=r に代入</span></li></ul>
+<p class="own">解説は自作です。誤りに気づいたら <a href="/contact/">お問い合わせ（/contact/）</a>から教えてください。</p>
+<p class="back"><a href="./">ノード一覧</a> ・ <a href="../">受験数学マップについて</a></p>
+</main>
+<footer class="site-footer">
+  <ul>
+    <li><a href="/works/">作ったもの</a></li>
+    <li><a href="/about/">運営者情報</a></li>
+    <li><a href="/contact/">お問い合わせ</a></li>
+  </ul>
+  <p>運営：個人 ／ 広告とCookieについては<a href="/about/">運営者情報</a>をご覧ください</p>
+</footer>
+<script data-goatcounter="https://kaitoinoue.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

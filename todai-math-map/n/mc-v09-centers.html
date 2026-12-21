@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ベ9 外心・内心・垂心の位置ベクトル（ベクトル）｜受験数学マップ</title>
+<meta name="description" content="三角形の心は、位置ベクトルの立て方が心ごとに違う。重心は (a + b + c)/3。内心は角の二等分線が対辺を隣り合う2辺の比に分けることから、BC = α、CA = β、AB = γ として I = (α·A + …">
+<link rel="canonical" href="https://kaitoinoue0921.github.io/todai-math-map/n/mc-v09-centers.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="小さな実験室">
+<meta property="og:title" content="ベ9 外心・内心・垂心の位置ベクトル（ベクトル）｜受験数学マップ">
+<meta property="og:description" content="三角形の心は、位置ベクトルの立て方が心ごとに違う。重心は (a + b + c)/3。内心は角の二等分線が対辺を隣り合う2辺の比に分けることから、BC = α、CA = β、AB = γ として I = (α·A + …">
+<meta property="og:url" content="https://kaitoinoue0921.github.io/todai-math-map/n/mc-v09-centers.html">
+<meta property="og:image" content="https://kaitoinoue0921.github.io/todai-math-map/ogp.png">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://kaitoinoue0921.github.io/"}, {"@type": "ListItem", "position": 2, "name": "受験数学マップ", "item": "https://kaitoinoue0921.github.io/todai-math-map/"}, {"@type": "ListItem", "position": 3, "name": "ノード一覧", "item": "https://kaitoinoue0921.github.io/todai-math-map/n/"}, {"@type": "ListItem", "position": 4, "name": "ベ9 外心・内心・垂心の位置ベクトル", "item": "https://kaitoinoue0921.github.io/todai-math-map/n/mc-v09-centers.html"}]}</script>
+</head>
+<body>
+<header class="top"><a href="../">受験数学マップ</a></header>
+<main>
+<nav class="crumbs" aria-label="現在地"><a href="/">トップ</a> › <a href="../">受験数学マップ</a> › <a href="./">ノード一覧</a> › ベ9 外心・内心・垂心の位置ベクトル</nav>
+<h1>ベ9 外心・内心・垂心の位置ベクトル</h1>
+<p class="meta">数学C ／ ベクトル ／ 東大での重要度 ★★★★☆</p>
+<p><a class="open" href="../app.html">アプリで開く →</a><br><span class="open-note">進み具合を記録できるアプリ版です（ノード単位の直リンクはありません）</span></p>
+<h2>要点</h2>
+<p>三角形の心は、位置ベクトルの立て方が心ごとに違う。重心は (a + b + c)/3。内心は角の二等分線が対辺を隣り合う2辺の比に分けることから、BC = α、CA = β、AB = γ として I = (α·A + β·B + γ·C)/(α + β + γ)（頂点の係数は『その頂点の向かい側の辺の長さ』）。外心 O は OA = OB = OC を内積の式（|OA|² = |OB|²、すなわち OA·OA = OB·OB）で書く。垂心 H は AH·BC = 0、BH·CA = 0 の2式で立てる。外心 O を始点にすれば、垂心は OH = OA + OB + OC と1行で出る。</p>
+<h2>こんなときに使う</h2>
+<ul><li>『△ABC の外心 O について、AO を AB, AC で表せ』</li><li>『内心 I の位置ベクトルを AB, AC で表せ』（AB = 4、AC = 3、BC = 5 など辺の長さが与えられる）</li><li>『垂心 H が OH = OA + OB + OC を満たすことを示せ』</li></ul>
+<h2>手順</h2>
+<ol class="steps"><li>1. 始点を1つの頂点（A）にし、AB = b、AC = c とおく</li><li>2. 内心なら角の二等分線で BD : DC = AB : AC、AI : ID = (AB + AC) : BC の順に比を使う（結果の公式でもよい）</li><li>3. 外心なら AO = x·b + y·c とおき、AO·b = |b|²/2、AO·c = |c|²/2 の2式から x, y を決める</li><li>4. 垂心なら AH = x·b + y·c とおき、AH·BC = 0、(AH − b)·AC = 0 の2式から x, y を決める</li><li>5. 直角三角形や二等辺三角形なら座標を入れたほうが速いので、ベ8 で座標設定の可否を先に考える</li></ol>
+<h2>例題</h2>
+<div class="problem">△ABC で AB = 4、AC = 3、BC = 5 とする。内心 I を AB = b、AC = c で表せ。</div><details><summary>解答</summary><ol class="steps"><li>BC = 5、CA = 3、AB = 4 なので、頂点 A, B, C の係数は 5, 3, 4（向かい側の辺の長さ）。</li><li>I = (5·A + 3·B + 4·C)/12。A を始点にすると AI = (3b + 4c)/12 = (1/4)b + (1/3)c。</li><li>（検算：角 A = 90° として A(0, 0)、B(4, 0)、C(0, 3) をとると I = (1, 1)。内接円の半径 (3 + 4 − 5)/2 = 1 と一致）</li></ol></details>
+<h2>別解・ほかの見方</h2>
+<ul><li>外心 O を始点にすると垂心 H は OH = OA + OB + OC（オイラーの関係）。重心 G は OG = (OA + OB + OC)/3 なので OH = 3·OG</li><li>鈍角三角形では外心・垂心が三角形の外に出る。係数の符号が負になるので、図が合うか確認する</li><li>直角三角形では外心は斜辺の中点、垂心は直角の頂点になる（検算に使える）</li></ul>
+<h2>落とし穴</h2>
+<ul><li>内心の係数を『隣の辺の長さ』にして b と c の係数を入れ替える（AB = 4、AC = 3 なら AB の係数は 3）</li><li>外心の条件を OA = OB だけにして、OA = OC を落とす</li><li>内心の係数を『対辺の長さ』でなく『隣の辺の長さ』にして、係数を入れ替える</li></ul>
+<h2>なぜ大事か</h2>
+<p>外心は距離が等しい、内心は角の二等分線、垂心は垂直、と心ごとに立てる式が決まっている</p>
+<h2>東大での出方</h2>
+<p>東大・京大では外心・垂心を内積の条件で立てる問題が出る。垂直を内積 0 で書き、2本の式を連立するのが定石。</p>
+<h2>発展</h2>
+<p>外心・重心・垂心は一直線（オイラー線）上にあり、OG : GH = 1 : 2。OH = 3·OG の式がその証明になる。</p>
+<h2>前提になるノード</h2>
+<ul class="links"><li><a href="mc-vec-pos.html">位置ベクトル・分点・重心</a></li><li><a href="mc-vec-dot.html">ベ4 内積で長さ・角・垂直（|a+b|² を展開、垂直は内積0）</a></li></ul>
+<h2>「ベクトル」のノード</h2>
+<ul class="links"><li><a href="mc-vec-basic.html">ベ1 始点をそろえて2本の1次独立なベクトルで表す</a></li><li><a href="mc-vec-dot.html">ベ4 内積で長さ・角・垂直（|a+b|² を展開、垂直は内積0）</a></li><li><a href="mc-vec-pos.html">位置ベクトル・分点・重心</a></li><li><a href="mc-vec-line.html">ベ3 共線・共面条件（係数の和=1）</a></li><li><a href="mc-vec-space.html">ベ8 座標を入れる（対称な立体・直交する辺があるなら座標設定）</a></li><li><a href="mc-vec-foot.html">ベ5 垂線の足（H=A+t·AB とおき AH⊥… から t を決める）</a></li><li><a href="mc-vec-region.html">ベ7 終点の存在範囲（s,t の条件を図示）</a></li><li><a href="mc-v02-intersect.html">ベ2 交点の位置ベクトル（2通りに表して係数比較）</a></li><li><a href="mc-v06-plane-dist.html">ベ6 平面への垂線・点と平面の距離（法線ベクトルを作る）</a></li><li><span class="cur">ベ9 外心・内心・垂心の位置ベクトル</span></li><li><a href="mc-v10-area.html">ベ10 三角形の面積 (1/2)√(|a|²|b|²−(a·b)²)</a></li><li><a href="mc-v11-vec-eq.html">ベ11 ベクトル方程式（直線 p=a+tu、円 |p−c|=r）</a></li><li><a href="mc-v12-sphere.html">ベ12 球面と直線・平面は |p−c|=r に代入</a></li></ul>
+<p class="own">解説は自作です。誤りに気づいたら <a href="/contact/">お問い合わせ（/contact/）</a>から教えてください。</p>
+<p class="back"><a href="./">ノード一覧</a> ・ <a href="../">受験数学マップについて</a></p>
+</main>
+<footer class="site-footer">
+  <ul>
+    <li><a href="/works/">作ったもの</a></li>
+    <li><a href="/about/">運営者情報</a></li>
+    <li><a href="/contact/">お問い合わせ</a></li>
+  </ul>
+  <p>運営：個人 ／ 広告とCookieについては<a href="/about/">運営者情報</a>をご覧ください</p>
+</footer>
+<script data-goatcounter="https://kaitoinoue.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
