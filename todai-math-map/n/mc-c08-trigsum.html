@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>複8 三角関数の和を複素数で（1 + z + … + zⁿ⁻¹ = 0 の実部）（複素数平面）｜受験数学マップ</title>
+<meta name="description" content="z = cos(2π/n) + i sin(2π/n) とすると zⁿ = 1、z ≠ 1 なので 1 + z + z² + … + zⁿ⁻¹ = 0。実部を取ると Σₖ₌₀ⁿ⁻¹ cos(2kπ/n) = 0（n ≧…">
+<link rel="canonical" href="https://kaitoinoue0921.github.io/todai-math-map/n/mc-c08-trigsum.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="小さな実験室">
+<meta property="og:title" content="複8 三角関数の和を複素数で（1 + z + … + zⁿ⁻¹ = 0 の実部）（複素数平面）｜受験数学マップ">
+<meta property="og:description" content="z = cos(2π/n) + i sin(2π/n) とすると zⁿ = 1、z ≠ 1 なので 1 + z + z² + … + zⁿ⁻¹ = 0。実部を取ると Σₖ₌₀ⁿ⁻¹ cos(2kπ/n) = 0（n ≧…">
+<meta property="og:url" content="https://kaitoinoue0921.github.io/todai-math-map/n/mc-c08-trigsum.html">
+<meta property="og:image" content="https://kaitoinoue0921.github.io/todai-math-map/ogp.png">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://kaitoinoue0921.github.io/"}, {"@type": "ListItem", "position": 2, "name": "受験数学マップ", "item": "https://kaitoinoue0921.github.io/todai-math-map/"}, {"@type": "ListItem", "position": 3, "name": "ノード一覧", "item": "https://kaitoinoue0921.github.io/todai-math-map/n/"}, {"@type": "ListItem", "position": 4, "name": "複8 三角関数の和を複素数で（1 + z + … + zⁿ⁻¹ = 0 の実部）", "item": "https://kaitoinoue0921.github.io/todai-math-map/n/mc-c08-trigsum.html"}]}</script>
+</head>
+<body>
+<header class="top"><a href="../">受験数学マップ</a></header>
+<main>
+<nav class="crumbs" aria-label="現在地"><a href="/">トップ</a> › <a href="../">受験数学マップ</a> › <a href="./">ノード一覧</a> › 複8 三角関数の和を複素数で（1 + z + … + zⁿ⁻¹ = 0 の実部）</nav>
+<h1>複8 三角関数の和を複素数で（1 + z + … + zⁿ⁻¹ = 0 の実部）</h1>
+<p class="meta">数学C ／ 複素数平面 ／ 東大での重要度 ★★★☆☆</p>
+<p><a class="open" href="../app.html">アプリで開く →</a><br><span class="open-note">進み具合を記録できるアプリ版です（ノード単位の直リンクはありません）</span></p>
+<h2>要点</h2>
+<p>z = cos(2π/n) + i sin(2π/n) とすると zⁿ = 1、z ≠ 1 なので 1 + z + z² + … + zⁿ⁻¹ = 0。実部を取ると Σₖ₌₀ⁿ⁻¹ cos(2kπ/n) = 0（n ≧ 2）、虚部を取ると Σ sin(2kπ/n) = 0。k = 0 の項（cos 0 = 1）を除けば Σₖ₌₁ⁿ⁻¹ cos(2kπ/n) = −1。cos(2kπ/n) = cos(2(n − k)π/n) の対称性で和が半分に減り、cos(2π/n) + cos(4π/n) + … の値が出る。一般の cosθ + cos2θ + … + cos nθ も Re(Σ zᵏ) とみて等比数列の和を実部虚部に分ける。</p>
+<h2>こんなときに使う</h2>
+<ul><li>『cos(2π/7) + cos(4π/7) + cos(6π/7) の値を求めよ』</li><li>『cos θ + cos 2θ + … + cos nθ を求めよ』</li><li>三角関数の等間隔の和（和を積分・極限にする問題の準備にも）</li></ul>
+<h2>手順</h2>
+<ol class="steps"><li>1. z = cos(2π/n) + i sin(2π/n) とおき、zⁿ = 1、z ≠ 1 を確認する</li><li>2. 1 + z + … + zⁿ⁻¹ = 0 の実部を取る（cos の和 = 0）</li><li>3. k = 0 の項（= 1）と、cos(2kπ/n) = cos(2(n − k)π/n) の対称性を使って和を整理する</li><li>4. 求める和を S とおいて方程式にして解く</li><li>5. 数値（cos の近似値）で符号と大きさを検算する</li></ol>
+<h2>例題</h2>
+<div class="problem">cos(2π/7) + cos(4π/7) + cos(6π/7) の値を求めよ。</div><details><summary>解答</summary><ol class="steps"><li>z = cos(2π/7) + i sin(2π/7) とすると z⁷ = 1、z ≠ 1 なので 1 + z + z² + … + z⁶ = 0。</li><li>実部を取ると 1 + Σₖ₌₁⁶ cos(2kπ/7) = 0。cos(2kπ/7) = cos(2(7 − k)π/7) なので Σₖ₌₁⁶ = 2(cos(2π/7) + cos(4π/7) + cos(6π/7))。</li><li>よって 1 + 2S = 0、S = −1/2。</li><li>（検算：cos 51.43° ≒ 0.6235、cos 102.86° ≒ −0.2225、cos 154.29° ≒ −0.9010 で和 ≒ −0.5）</li></ol></details>
+<h2>別解・ほかの見方</h2>
+<ul><li>cos θ + cos 2θ + … + cos nθ は、Σ zᵏ を等比数列の和 z(zⁿ − 1)/(z − 1) とみて実部を取る（分母の有理化が必要）</li><li>n 乗根の和が 0 になることは、正 n 角形の重心が中心にあることの代数的な表現</li><li>和を積に直す公式（和積の公式）と同じ値になるので、検算に使える</li></ul>
+<h2>落とし穴</h2>
+<ul><li>k = 0 の項 cos 0 = 1 を入れるか除くかで、和が 0 か −1 かを取り違える</li><li>cos(2kπ/n) の対称性を使い忘れ、同じ値を2回数えて係数を間違える</li><li>k = 0 の項（cos 0 = 1）を和に含めたまま、または除いたままで −1 と 0 を取り違える</li></ul>
+<h2>なぜ大事か</h2>
+<p>cos kθ の和は zᵏ の実部の和とみなし、等比数列の和 1 + z + … + zⁿ⁻¹ = 0 から出せる</p>
+<h2>東大での出方</h2>
+<p>東大では 1 の n 乗根を誘導にして cos(2π/5) などの値を求める形で出る（複7 と合流）。難関理系の個別試験では cos の和そのものを問うことがある。</p>
+<h2>発展</h2>
+<p>1 の n 乗根の和が 0 になることは、有限巡回群の指標の直交性（離散フーリエ変換の基礎）の最も簡単な場合。</p>
+<h2>前提になるノード</h2>
+<ul class="links"><li><a href="mc-cplx-root.html">複5 1のn乗根と正多角形（zⁿ=1 の解、1+z+…+zⁿ⁻¹=0）</a></li><li><a href="mc-c07-unit.html">複7 |z|=1 なら z̄ = 1/z（z + 1/z = 2cosθ）</a></li></ul>
+<h2>「複素数平面」のノード</h2>
+<ul class="links"><li><a href="mc-cplx-polar.html">複1 極形式とド・モアブル（zⁿ は絶対値 n 乗・偏角 n 倍）</a></li><li><a href="mc-cplx-rot.html">複2 回転と拡大（(w−α)/(z−α) の偏角で角・垂直・共線）</a></li><li><a href="mc-cplx-locus.html">複3 軌跡（|z−α|=|z−β| は垂直二等分線、アポロニウスの円）</a></li><li><a href="mc-cplx-root.html">複5 1のn乗根と正多角形（zⁿ=1 の解、1+z+…+zⁿ⁻¹=0）</a></li><li><a href="mc-c04-image.html">複4 w=f(z) による像（z を w で表して条件に代入）</a></li><li><a href="mc-c06-conj.html">複6 共役・実数条件・純虚数条件（|z|² = z·z̄）</a></li><li><a href="mc-c07-unit.html">複7 |z|=1 なら z̄ = 1/z（z + 1/z = 2cosθ）</a></li><li><span class="cur">複8 三角関数の和を複素数で（1 + z + … + zⁿ⁻¹ = 0 の実部）</span></li></ul>
+<p class="own">解説は自作です。誤りに気づいたら <a href="/contact/">お問い合わせ（/contact/）</a>から教えてください。</p>
+<p class="back"><a href="./">ノード一覧</a> ・ <a href="../">受験数学マップについて</a></p>
+</main>
+<footer class="site-footer">
+  <ul>
+    <li><a href="/works/">作ったもの</a></li>
+    <li><a href="/about/">運営者情報</a></li>
+    <li><a href="/contact/">お問い合わせ</a></li>
+  </ul>
+  <p>運営：個人 ／ 広告とCookieについては<a href="/about/">運営者情報</a>をご覧ください</p>
+</footer>
+<script data-goatcounter="https://kaitoinoue.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

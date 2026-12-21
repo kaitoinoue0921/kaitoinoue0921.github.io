@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>計4 円に内接する四角形は対角の和180°で余弦定理を2回（対角線で2つの三角形に）（図形と計量）｜受験数学マップ</title>
+<meta name="description" content="円に内接する四角形 ABCD は、向かい合う角の和が 180°（A + C = 180°）。したがって cos C = −cos A、sin C = sin A。対角線 BD で △ABD と △CBD に分け、BD²…">
+<link rel="canonical" href="https://kaitoinoue0921.github.io/todai-math-map/n/m1-k04-cyclic.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="小さな実験室">
+<meta property="og:title" content="計4 円に内接する四角形は対角の和180°で余弦定理を2回（対角線で2つの三角形に）（図形と計量）｜受験数学マップ">
+<meta property="og:description" content="円に内接する四角形 ABCD は、向かい合う角の和が 180°（A + C = 180°）。したがって cos C = −cos A、sin C = sin A。対角線 BD で △ABD と △CBD に分け、BD²…">
+<meta property="og:url" content="https://kaitoinoue0921.github.io/todai-math-map/n/m1-k04-cyclic.html">
+<meta property="og:image" content="https://kaitoinoue0921.github.io/todai-math-map/ogp.png">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://kaitoinoue0921.github.io/"}, {"@type": "ListItem", "position": 2, "name": "受験数学マップ", "item": "https://kaitoinoue0921.github.io/todai-math-map/"}, {"@type": "ListItem", "position": 3, "name": "ノード一覧", "item": "https://kaitoinoue0921.github.io/todai-math-map/n/"}, {"@type": "ListItem", "position": 4, "name": "計4 円に内接する四角形は対角の和180°で余弦定理を2回（対角線で2つの三角形に）", "item": "https://kaitoinoue0921.github.io/todai-math-map/n/m1-k04-cyclic.html"}]}</script>
+</head>
+<body>
+<header class="top"><a href="../">受験数学マップ</a></header>
+<main>
+<nav class="crumbs" aria-label="現在地"><a href="/">トップ</a> › <a href="../">受験数学マップ</a> › <a href="./">ノード一覧</a> › 計4 円に内接する四角形は対角の和180°で余弦定理を2回（対角線で2つの三角形に）</nav>
+<h1>計4 円に内接する四角形は対角の和180°で余弦定理を2回（対角線で2つの三角形に）</h1>
+<p class="meta">数学I ／ 図形と計量 ／ 東大での重要度 ★★★☆☆</p>
+<p><a class="open" href="../app.html">アプリで開く →</a><br><span class="open-note">進み具合を記録できるアプリ版です（ノード単位の直リンクはありません）</span></p>
+<h2>要点</h2>
+<p>円に内接する四角形 ABCD は、向かい合う角の和が 180°（A + C = 180°）。したがって cos C = −cos A、sin C = sin A。対角線 BD で △ABD と △CBD に分け、BD² を余弦定理で2通りに表す。BD² = AB² + AD² − 2·AB·AD cos A = CB² + CD² + 2·CB·CD cos A。この等式から cos A が1次方程式で出て、BD、sin A、面積 S = (1/2)(AB·AD + CB·CD) sin A まで順に求まる。トレミーの定理（AC·BD = AB·CD + AD·BC）で対角線 AC を出す道もあり、検算に使う。</p>
+<h2>こんなときに使う</h2>
+<ul><li>『円に内接する四角形 ABCD で AB = 2, BC = 3, CD = 1, DA = 2 のとき、cos A、BD、面積』</li><li>四角形の4辺が与えられ、円に内接している</li><li>『四角形 ABCD が円に内接する』という条件がある辺の長さの問題</li></ul>
+<h2>手順</h2>
+<ol class="steps"><li>1. A + C = 180° を使い、cos C = −cos A、sin C = sin A と置く</li><li>2. 対角線 BD で2つの三角形に分け、BD² を余弦定理で2通りに書く</li><li>3. 2式を等しいとおいて cos A を求める</li><li>4. BD² を代入して BD、sin A = √(1 − cos²A) を求める</li><li>5. 面積は (1/2)(AB·AD + CB·CD) sin A。トレミーの定理や別の対角線 AC で検算する</li></ol>
+<h2>例題</h2>
+<div class="problem">円に内接する四角形 ABCD で AB=2, BC=3, CD=1, DA=2 のとき、cos A、対角線 BD、面積 S を求めよ。</div><details><summary>解答</summary><ol class="steps"><li>△ ABD と △ CBD で余弦定理。C=180°−A より cos C=−cos A。</li><li>BD²=4+4−8 cos A=9+1+6 cos A</li><li>−14 cos A=2 → cos A=−1/7。</li><li>BD²=8+8/7=64/7, BD=8/√7=(8√7)/7</li><li>sin A=sin C=√(1−1/49)=(4√3)/7。</li><li>S=1/2·2·2 sin A+1/2·3·1 sin C=7/2·(4√3)/7=2√3</li></ol></details>
+<h2>別解・ほかの見方</h2>
+<ul><li>もう一方の対角線 AC も同じ方法で求められる（B = 180° − D を使う）。トレミーの定理で積の形に結ぶ</li><li>内接でない一般の四角形は条件が足りず、角 A も辺も与えられないと決まらない</li><li>外接円の半径は、△ABD に正弦定理 BD/sin A = 2R で出る</li></ul>
+<h2>落とし穴</h2>
+<ul><li>角 A をはさむ2辺（AB と AD）と角 C をはさむ2辺（CB と CD）の組を間違える。図に書き込む</li><li>cos C = −cos A の符号を忘れて、cos A の式が解なしや矛盾になる</li><li>角 A をはさむ2辺は AB,AD、角 C をはさむ2辺は CB,CD。組を間違えないよう図に書き込む。</li><li>cos C = −cos A を cos C = cos A と書く、または角 A をはさむ2辺の組を取り違える</li></ul>
+<h2>なぜ大事か</h2>
+<p>円に内接する四角形では C = 180° − A なので cos C = −cos A。対角線 BD を共通にして余弦定理を2回書けば cos A と BD が連立で出る</p>
+<h2>東大での出方</h2>
+<p>東大・京大で四角形の辺・対角線・面積を求める問題の定番。内接の条件を cos C = −cos A に翻訳し、対角線を共通にして2回使う発想は、図形の計量全般で使える。</p>
+<h2>発展</h2>
+<p>トレミーの定理 AC·BD = AB·CD + AD·BC は、内接四角形の4辺と対角線を結ぶ関係。余弦定理2回と同じ内容を対称にまとめた形で、複素数平面の4点が同一円周上にある条件（複比が実数）にもつながる。</p>
+<h2>前提になるノード</h2>
+<ul class="links"><li><a href="m1-sinlaw.html">正弦定理・余弦定理</a></li></ul>
+<h2>「図形と計量」のノード</h2>
+<ul class="links"><li><a href="m1-trigratio.html">三角比の定義と拡張（0〜180°）</a></li><li><a href="m1-sinlaw.html">正弦定理・余弦定理</a></li><li><a href="m1-area.html">三角形の面積・内接円・外接円</a></li><li><a href="m1-space-fig.html">空間図形への三角比の応用</a></li><li><a href="m1-k01-ambiguous.html">計1 三角形が2つできる場合（正弦定理で角を出したら、鈍角の解も確かめる）</a></li><li><a href="m1-k02-shape.html">計2 形状決定は辺だけ（または角だけ）の式に直す（二等辺か直角か）</a></li><li><a href="m1-k03-bisector.html">計3 角の二等分線の長さは面積の和で（△ABC = △ABD + △ADC）</a></li><li><span class="cur">計4 円に内接する四角形は対角の和180°で余弦定理を2回（対角線で2つの三角形に）</span></li><li><a href="m1-k05-median.html">計5 中線定理（AB² + AC² = 2(AM² + BM²)）で中線の長さを出す</a></li></ul>
+<p class="own">解説は自作です。誤りに気づいたら <a href="/contact/">お問い合わせ（/contact/）</a>から教えてください。</p>
+<p class="back"><a href="./">ノード一覧</a> ・ <a href="../">受験数学マップについて</a></p>
+</main>
+<footer class="site-footer">
+  <ul>
+    <li><a href="/works/">作ったもの</a></li>
+    <li><a href="/about/">運営者情報</a></li>
+    <li><a href="/contact/">お問い合わせ</a></li>
+  </ul>
+  <p>運営：個人 ／ 広告とCookieについては<a href="/about/">運営者情報</a>をご覧ください</p>
+</footer>
+<script data-goatcounter="https://kaitoinoue.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

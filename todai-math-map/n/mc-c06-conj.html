@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>複6 共役・実数条件・純虚数条件（|z|² = z·z̄）（複素数平面）｜受験数学マップ</title>
+<meta name="description" content="z = a + bi のとき z̄ = a − bi、|z|² = z·z̄（実数）。z が実数 ⇔ z̄ = z、z が純虚数 ⇔ z̄ = −z かつ z ≠ 0。共役は和・積・商と交換でき、z̄ + w̄ = z…">
+<link rel="canonical" href="https://kaitoinoue0921.github.io/todai-math-map/n/mc-c06-conj.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="小さな実験室">
+<meta property="og:title" content="複6 共役・実数条件・純虚数条件（|z|² = z·z̄）（複素数平面）｜受験数学マップ">
+<meta property="og:description" content="z = a + bi のとき z̄ = a − bi、|z|² = z·z̄（実数）。z が実数 ⇔ z̄ = z、z が純虚数 ⇔ z̄ = −z かつ z ≠ 0。共役は和・積・商と交換でき、z̄ + w̄ = z…">
+<meta property="og:url" content="https://kaitoinoue0921.github.io/todai-math-map/n/mc-c06-conj.html">
+<meta property="og:image" content="https://kaitoinoue0921.github.io/todai-math-map/ogp.png">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://kaitoinoue0921.github.io/"}, {"@type": "ListItem", "position": 2, "name": "受験数学マップ", "item": "https://kaitoinoue0921.github.io/todai-math-map/"}, {"@type": "ListItem", "position": 3, "name": "ノード一覧", "item": "https://kaitoinoue0921.github.io/todai-math-map/n/"}, {"@type": "ListItem", "position": 4, "name": "複6 共役・実数条件・純虚数条件（|z|² = z·z̄）", "item": "https://kaitoinoue0921.github.io/todai-math-map/n/mc-c06-conj.html"}]}</script>
+</head>
+<body>
+<header class="top"><a href="../">受験数学マップ</a></header>
+<main>
+<nav class="crumbs" aria-label="現在地"><a href="/">トップ</a> › <a href="../">受験数学マップ</a> › <a href="./">ノード一覧</a> › 複6 共役・実数条件・純虚数条件（|z|² = z·z̄）</nav>
+<h1>複6 共役・実数条件・純虚数条件（|z|² = z·z̄）</h1>
+<p class="meta">数学C ／ 複素数平面 ／ 東大での重要度 ★★★★☆</p>
+<p><a class="open" href="../app.html">アプリで開く →</a><br><span class="open-note">進み具合を記録できるアプリ版です（ノード単位の直リンクはありません）</span></p>
+<h2>要点</h2>
+<p>z = a + bi のとき z̄ = a − bi、|z|² = z·z̄（実数）。z が実数 ⇔ z̄ = z、z が純虚数 ⇔ z̄ = −z かつ z ≠ 0。共役は和・積・商と交換でき、z̄ + w̄ = z̄ + w̄、(zw)̄ = z̄·w̄、|zw| = |z||w|。絶対値を含む式は2乗して |z|² = z·z̄ に直すと、z̄ を含む整式になる。1/z = z̄/|z|² は分母の有理化。式を実部虚部に分けるより、z と z̄ のまま処理したほうが短く、幾何の意味も保たれる。</p>
+<h2>こんなときに使う</h2>
+<ul><li>『(z − 1)/(z + 1) が実数になる z の軌跡』『z² が純虚数になる条件』</li><li>『|z| = 2 のとき z + 4/z̄ を求めよ』</li><li>絶対値のついた式を、実部虚部に分けず式変形したい</li></ul>
+<h2>手順</h2>
+<ol class="steps"><li>1. 実数条件なら w̄ = w、純虚数条件なら w̄ = −w（かつ w ≠ 0）を立てる</li><li>2. 共役を取り（z̄ の式にして）整理し、z と z̄ の式を展開する</li><li>3. 絶対値は2乗して |z|² = z·z̄ に直す（|z|=r なら z·z̄ = r²）</li><li>4. 条件を図形として読む（円・直線）。z = x + yi と置くのは最後の手段</li><li>5. 除外点（分母 = 0、z ≠ 0 など）を最後に確かめる</li></ol>
+<h2>例題</h2>
+<div class="problem">z=3−4i のとき |z| と 1/z を求めよ。</div><details><summary>解答</summary><ol class="steps"><li>|z|=√(9+16)=5。</li><li>1/z=z/(|z|²)=(3+4i)/25</li></ol></details>
+<h2>別解・ほかの見方</h2>
+<ul><li>|z − α| = r は (z − α)(z̄ − ᾱ) = r² と展開でき、円の方程式に一致</li><li>(z − α)/(z − β) が実数 ⇔ 3点 α, β, z が一直線上（複2 と同じ）</li><li>(z − α)/(z − β) が純虚数 ⇔ ∠αzβ = 90°（αβ を直径とする円、端点を除く）</li></ul>
+<h2>落とし穴</h2>
+<ul><li>|z|² = z² としてしまう（正しくは z·z̄）</li><li>実数条件の式から分母が 0 になる点（除外点）を落とす</li><li>|z|²=z² ではない（z² は一般に複素数）。必ず zz。</li><li>|z|² を z² と取り違える（z² は一般に複素数）</li></ul>
+<h2>なぜ大事か</h2>
+<p>絶対値は2乗して z·z̄ に直し、実数・純虚数の判定は共役で書けば、実部虚部に分けずに式が整理できる</p>
+<h2>東大での出方</h2>
+<p>東大の複素数平面では、実数条件・純虚数条件を共役で立てて軌跡を出す問題が定番。『z̄ を使う』という選択肢を早く思いつけるかが差になる。</p>
+<h2>確認問題</h2>
+<ul><li>|z|=2 のとき、z+4/z を z で表せ。（答：z+4/z=2z）</li></ul>
+<h2>発展</h2>
+<p>複素数を (z, z̄) の2変数とみなす見方は、実数 x, y への変数変換 x = (z + z̄)/2、y = (z − z̄)/(2i) と同じで、複素解析の入口になる。</p>
+<h2>前提になるノード</h2>
+<ul class="links"><li><a href="mc-cplx-polar.html">複1 極形式とド・モアブル（zⁿ は絶対値 n 乗・偏角 n 倍）</a></li></ul>
+<h2>このノードを前提にするノード</h2>
+<ul class="links"><li><a href="mc-c07-unit.html">複7 |z|=1 なら z̄ = 1/z（z + 1/z = 2cosθ）</a></li></ul>
+<h2>「複素数平面」のノード</h2>
+<ul class="links"><li><a href="mc-cplx-polar.html">複1 極形式とド・モアブル（zⁿ は絶対値 n 乗・偏角 n 倍）</a></li><li><a href="mc-cplx-rot.html">複2 回転と拡大（(w−α)/(z−α) の偏角で角・垂直・共線）</a></li><li><a href="mc-cplx-locus.html">複3 軌跡（|z−α|=|z−β| は垂直二等分線、アポロニウスの円）</a></li><li><a href="mc-cplx-root.html">複5 1のn乗根と正多角形（zⁿ=1 の解、1+z+…+zⁿ⁻¹=0）</a></li><li><a href="mc-c04-image.html">複4 w=f(z) による像（z を w で表して条件に代入）</a></li><li><span class="cur">複6 共役・実数条件・純虚数条件（|z|² = z·z̄）</span></li><li><a href="mc-c07-unit.html">複7 |z|=1 なら z̄ = 1/z（z + 1/z = 2cosθ）</a></li><li><a href="mc-c08-trigsum.html">複8 三角関数の和を複素数で（1 + z + … + zⁿ⁻¹ = 0 の実部）</a></li></ul>
+<p class="own">解説は自作です。誤りに気づいたら <a href="/contact/">お問い合わせ（/contact/）</a>から教えてください。</p>
+<p class="back"><a href="./">ノード一覧</a> ・ <a href="../">受験数学マップについて</a></p>
+</main>
+<footer class="site-footer">
+  <ul>
+    <li><a href="/works/">作ったもの</a></li>
+    <li><a href="/about/">運営者情報</a></li>
+    <li><a href="/contact/">お問い合わせ</a></li>
+  </ul>
+  <p>運営：個人 ／ 広告とCookieについては<a href="/about/">運営者情報</a>をご覧ください</p>
+</footer>
+<script data-goatcounter="https://kaitoinoue.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

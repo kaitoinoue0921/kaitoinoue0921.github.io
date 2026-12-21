@@ -3,23 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>1のn乗根と正多角形・和の計算（複素数平面）｜受験数学マップ</title>
+<title>複5 1のn乗根と正多角形（zⁿ=1 の解、1+z+…+zⁿ⁻¹=0）（複素数平面）｜受験数学マップ</title>
 <meta name="description" content="1のn乗根は、zⁿ=1をr(cosθ+isinθ)の形で解くと、絶対値r=1、偏角θ=2kπ/n（k=0,…,n−1）が求まり、これは単位円をn等分する点、つまり正n角形の頂点になる。これらn個の複素数の総和が0になる…">
 <link rel="canonical" href="https://kaitoinoue0921.github.io/todai-math-map/n/mc-cplx-root.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="小さな実験室">
-<meta property="og:title" content="1のn乗根と正多角形・和の計算（複素数平面）｜受験数学マップ">
+<meta property="og:title" content="複5 1のn乗根と正多角形（zⁿ=1 の解、1+z+…+zⁿ⁻¹=0）（複素数平面）｜受験数学マップ">
 <meta property="og:description" content="1のn乗根は、zⁿ=1をr(cosθ+isinθ)の形で解くと、絶対値r=1、偏角θ=2kπ/n（k=0,…,n−1）が求まり、これは単位円をn等分する点、つまり正n角形の頂点になる。これらn個の複素数の総和が0になる…">
 <meta property="og:url" content="https://kaitoinoue0921.github.io/todai-math-map/n/mc-cplx-root.html">
 <meta property="og:image" content="https://kaitoinoue0921.github.io/todai-math-map/ogp.png">
 <link rel="stylesheet" href="style.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://kaitoinoue0921.github.io/"}, {"@type": "ListItem", "position": 2, "name": "受験数学マップ", "item": "https://kaitoinoue0921.github.io/todai-math-map/"}, {"@type": "ListItem", "position": 3, "name": "ノード一覧", "item": "https://kaitoinoue0921.github.io/todai-math-map/n/"}, {"@type": "ListItem", "position": 4, "name": "1のn乗根と正多角形・和の計算", "item": "https://kaitoinoue0921.github.io/todai-math-map/n/mc-cplx-root.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://kaitoinoue0921.github.io/"}, {"@type": "ListItem", "position": 2, "name": "受験数学マップ", "item": "https://kaitoinoue0921.github.io/todai-math-map/"}, {"@type": "ListItem", "position": 3, "name": "ノード一覧", "item": "https://kaitoinoue0921.github.io/todai-math-map/n/"}, {"@type": "ListItem", "position": 4, "name": "複5 1のn乗根と正多角形（zⁿ=1 の解、1+z+…+zⁿ⁻¹=0）", "item": "https://kaitoinoue0921.github.io/todai-math-map/n/mc-cplx-root.html"}]}</script>
 </head>
 <body>
 <header class="top"><a href="../">受験数学マップ</a></header>
 <main>
-<nav class="crumbs" aria-label="現在地"><a href="/">トップ</a> › <a href="../">受験数学マップ</a> › <a href="./">ノード一覧</a> › 1のn乗根と正多角形・和の計算</nav>
-<h1>1のn乗根と正多角形・和の計算</h1>
+<nav class="crumbs" aria-label="現在地"><a href="/">トップ</a> › <a href="../">受験数学マップ</a> › <a href="./">ノード一覧</a> › 複5 1のn乗根と正多角形（zⁿ=1 の解、1+z+…+zⁿ⁻¹=0）</nav>
+<h1>複5 1のn乗根と正多角形（zⁿ=1 の解、1+z+…+zⁿ⁻¹=0）</h1>
 <p class="meta">数学C ／ 複素数平面 ／ 東大での重要度 ★★★★☆</p>
 <p><a class="open" href="../app.html">アプリで開く →</a><br><span class="open-note">進み具合を記録できるアプリ版です（ノード単位の直リンクはありません）</span></p>
 <h2>要点</h2>
@@ -31,17 +31,19 @@
 <h2>例題</h2>
 <div class="problem">1の3乗根をすべて求めよ。</div><details><summary>解答</summary><ol class="steps"><li>1, (−1+√3i)/2, (−1−√3i)/2</li></ol></details>
 <h2>落とし穴</h2>
-<ul><li>偏角の範囲を[0,2π)に収めず、解を重複して数える</li></ul>
+<ul><li>偏角の範囲を[0,2π)に収めず、解を重複して数える</li><li>k を 0 だけで止めて解を1つしか書かないミス。n 乗根は必ず n 個。</li></ul>
 <h2>なぜ大事か</h2>
 <p>対称性と等比数列の和の融合。整数問題とも合流する</p>
 <h2>東大での出方</h2>
 <p>対称性と等比数列の和の融合。正n角形が絡む問題の基盤。</p>
 <h2>確認問題</h2>
-<ul><li>1の4乗根をすべて求め、その和が0になることを確認せよ</li></ul>
+<ul><li>1の4乗根をすべて求め、その和が0になることを確認せよ</li><li>z⁴=−16 を解け。</li><li>z³=8i を解け。</li></ul>
 <h2>前提になるノード</h2>
-<ul class="links"><li><a href="mc-cplx-polar.html">複素数の極形式・ド・モアブルの定理</a></li><li><a href="mb-sigma.html">Σ計算・部分分数分解による差の形（望遠鏡和）</a></li></ul>
+<ul class="links"><li><a href="mc-cplx-polar.html">複1 極形式とド・モアブル（zⁿ は絶対値 n 乗・偏角 n 倍）</a></li><li><a href="mb-sigma.html">Σ計算・部分分数分解による差の形（望遠鏡和）</a></li></ul>
+<h2>このノードを前提にするノード</h2>
+<ul class="links"><li><a href="mc-c08-trigsum.html">複8 三角関数の和を複素数で（1 + z + … + zⁿ⁻¹ = 0 の実部）</a></li></ul>
 <h2>「複素数平面」のノード</h2>
-<ul class="links"><li><a href="mc-cplx-polar.html">複素数の極形式・ド・モアブルの定理</a></li><li><a href="mc-cplx-rot.html">回転と拡大（掛け算の幾何的意味）</a></li><li><a href="mc-cplx-locus.html">複素数平面上の軌跡・図形条件（垂直二等分線・アポロニウス）</a></li><li><span class="cur">1のn乗根と正多角形・和の計算</span></li></ul>
+<ul class="links"><li><a href="mc-cplx-polar.html">複1 極形式とド・モアブル（zⁿ は絶対値 n 乗・偏角 n 倍）</a></li><li><a href="mc-cplx-rot.html">複2 回転と拡大（(w−α)/(z−α) の偏角で角・垂直・共線）</a></li><li><a href="mc-cplx-locus.html">複3 軌跡（|z−α|=|z−β| は垂直二等分線、アポロニウスの円）</a></li><li><span class="cur">複5 1のn乗根と正多角形（zⁿ=1 の解、1+z+…+zⁿ⁻¹=0）</span></li><li><a href="mc-c04-image.html">複4 w=f(z) による像（z を w で表して条件に代入）</a></li><li><a href="mc-c06-conj.html">複6 共役・実数条件・純虚数条件（|z|² = z·z̄）</a></li><li><a href="mc-c07-unit.html">複7 |z|=1 なら z̄ = 1/z（z + 1/z = 2cosθ）</a></li><li><a href="mc-c08-trigsum.html">複8 三角関数の和を複素数で（1 + z + … + zⁿ⁻¹ = 0 の実部）</a></li></ul>
 <p class="own">解説は自作です。誤りに気づいたら <a href="/contact/">お問い合わせ（/contact/）</a>から教えてください。</p>
 <p class="back"><a href="./">ノード一覧</a> ・ <a href="../">受験数学マップについて</a></p>
 </main>

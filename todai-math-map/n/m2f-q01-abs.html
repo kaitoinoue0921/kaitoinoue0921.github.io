@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>二1 絶対値は場合分けして折り返す（|f(x)| は x 軸より下を折り返し）（2次関数）｜受験数学マップ</title>
+<meta name="description" content="絶対値は中身の符号で場合分けして外すのが原則。y = |f(x)| は y = f(x) を描き、x 軸より下の部分を x 軸で折り返す。y = f(|x|) は x ≧ 0 の部分だけ描き、それを y 軸で左右対称に…">
+<link rel="canonical" href="https://kaitoinoue0921.github.io/todai-math-map/n/m2f-q01-abs.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="小さな実験室">
+<meta property="og:title" content="二1 絶対値は場合分けして折り返す（|f(x)| は x 軸より下を折り返し）（2次関数）｜受験数学マップ">
+<meta property="og:description" content="絶対値は中身の符号で場合分けして外すのが原則。y = |f(x)| は y = f(x) を描き、x 軸より下の部分を x 軸で折り返す。y = f(|x|) は x ≧ 0 の部分だけ描き、それを y 軸で左右対称に…">
+<meta property="og:url" content="https://kaitoinoue0921.github.io/todai-math-map/n/m2f-q01-abs.html">
+<meta property="og:image" content="https://kaitoinoue0921.github.io/todai-math-map/ogp.png">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://kaitoinoue0921.github.io/"}, {"@type": "ListItem", "position": 2, "name": "受験数学マップ", "item": "https://kaitoinoue0921.github.io/todai-math-map/"}, {"@type": "ListItem", "position": 3, "name": "ノード一覧", "item": "https://kaitoinoue0921.github.io/todai-math-map/n/"}, {"@type": "ListItem", "position": 4, "name": "二1 絶対値は場合分けして折り返す（|f(x)| は x 軸より下を折り返し）", "item": "https://kaitoinoue0921.github.io/todai-math-map/n/m2f-q01-abs.html"}]}</script>
+</head>
+<body>
+<header class="top"><a href="../">受験数学マップ</a></header>
+<main>
+<nav class="crumbs" aria-label="現在地"><a href="/">トップ</a> › <a href="../">受験数学マップ</a> › <a href="./">ノード一覧</a> › 二1 絶対値は場合分けして折り返す（|f(x)| は x 軸より下を折り返し）</nav>
+<h1>二1 絶対値は場合分けして折り返す（|f(x)| は x 軸より下を折り返し）</h1>
+<p class="meta">数学I ／ 2次関数 ／ 東大での重要度 ★★★☆☆</p>
+<p><a class="open" href="../app.html">アプリで開く →</a><br><span class="open-note">進み具合を記録できるアプリ版です（ノード単位の直リンクはありません）</span></p>
+<h2>要点</h2>
+<p>絶対値は中身の符号で場合分けして外すのが原則。y = |f(x)| は y = f(x) を描き、x 軸より下の部分を x 軸で折り返す。y = f(|x|) は x ≧ 0 の部分だけ描き、それを y 軸で左右対称に写す。絶対値が式全体か x だけかを見分ける。y = |x − a| + |x − b| のように絶対値が並ぶときは、x = a, b で区切って各区間の1次式をつなぎ、折れ線にする。『y = k との共有点の個数』は、グラフを描いて直線 y = k を上下に動かして数えるのが速い（定数分離）。</p>
+<h2>こんなときに使う</h2>
+<ul><li>『y = |x² − 2x − 3| と y = k の共有点が4個となる k』</li><li>『|x − 1| + |x + 2| の最小値』</li><li>方程式 |f(x)| = k の解の個数</li></ul>
+<h2>手順</h2>
+<ol class="steps"><li>1. 絶対値が式全体か x だけか、いくつ並んでいるかを見る</li><li>2. 中身が 0 になる x で区切り、各区間で絶対値を外した式を書く（またはグラフを折り返す）</li><li>3. 区間の境目で値が連続していることを確かめてグラフをつなぐ</li><li>4. 最小値や頂点、x 軸との接点・折れ目の座標を書き込む</li><li>5. 共有点の個数は y = k を上下に動かして数える（境目の k の値を含めるか確認）</li></ol>
+<h2>例題</h2>
+<div class="problem">y=|x²−2x−3| のグラフと直線 y=k の共有点が4個となる k の範囲を求めよ。</div><details><summary>解答</summary><ol class="steps"><li>x²−2x−3=(x+1)(x−3)=(x−1)²−4。</li><li>−1&lt;x&lt;3 の部分（頂点 (1,−4)）を折り返すと、x=1 で高さ 4 の山になる。</li><li>x=−1, 3 で x 軸に接し、山の頂上は y=4。0&lt;k&lt;4 のとき、直線 y=k は山と2回、左右に伸びる2本と1回ずつ交わって計4個。k=4 なら3個、k&gt;4 や k=0 なら2個。</li><li>∴ 0&lt;k&lt;4</li></ol></details>
+<h2>別解・ほかの見方</h2>
+<ul><li>y = x² − 2|x| − 3 は x ≧ 0 で y = (x − 1)² − 4 を描き、y 軸で写す（折り返しではなく対称）</li><li>|x − a| + |x − b| は a ≦ x ≦ b で定数 |a − b| の平らな谷になり、最小値は |a − b|</li><li>|f(x)| = k の解の個数は、折り返したグラフと y = k の共有点の個数（k &lt; 0 なら解なし）</li></ul>
+<h2>落とし穴</h2>
+<ul><li>y = |x² − 2x − 3| と y = x² − 2|x| − 3 を同じ形に描いてしまう</li><li>折り返した山の頂上の高さ（元の頂点の y 座標の絶対値）を忘れて、共有点の個数の境目の k を誤る</li><li>y=|x²−2x−3|（折り返し）と y=x²−2|x|−3（y 軸対称）を混同しない。絶対値が式全体か x だけかを見る。</li><li>y = |f(x)|（折り返し）と y = f(|x|)（y 軸対称）を混同する</li></ul>
+<h2>なぜ大事か</h2>
+<p>絶対値つきのグラフは、中身の符号で場合分けするか折り返しで描けば、共有点の個数や最小値が目で読める</p>
+<h2>東大での出方</h2>
+<p>東大・京大では、絶対値つきの関数の最大最小や、絶対値を含む方程式の解の個数を、場合分けか折り返しのグラフで調べる小問が出る。場合分けの境目を落とさないことが基本。</p>
+<h2>確認問題</h2>
+<ul><li>y=|x−1|+|x+2| の最小値を求めよ。（答：最小値 3（−2≦ x≦1 のとき））</li><li>y=x²−4|x|+3 の最小値 を求めよ（答：−1（x≧0 で y=(x−2)²−1。y 軸対称なので x=±2 で最小））</li></ul>
+<h2>発展</h2>
+<p>y = |x − a| は距離で、|x − a| + |x − b| の最小は2点への距離の和の最小（折れ線が2点の間で一定になる）。中央値が最小点になる性質の入口。</p>
+<h2>前提になるノード</h2>
+<ul class="links"><li><a href="m2f-quad-complete.html">平方完成</a></li></ul>
+<h2>「2次関数」のノード</h2>
+<ul class="links"><li><a href="m2f-quad-complete.html">平方完成</a></li><li><a href="m2f-minmax.html">二2 軸が動くときは区間との位置で場合分け（最大最小）</a></li><li><a href="m2f-param-minmax.html">文字定数入りの最大最小（逆に見る）</a></li><li><a href="m2f-disc.html">判別式と解の存在</a></li><li><a href="m2f-place.html">図8 文字定数入りの解の配置（判別式・軸・端点）</a></li><li><a href="m2f-ineq2.html">二6 すべての x で成り立つ（最小値 ≧ 0 か判別式で条件を決める）</a></li><li><span class="cur">二1 絶対値は場合分けして折り返す（|f(x)| は x 軸より下を折り返し）</span></li><li><a href="m2f-q03-movedomain.html">二3 定義域が動くときの最大最小（軸は固定、区間をスライド）</a></li><li><a href="m2f-q04-sub.html">二4 置き換え・条件つきの最大最小（1文字消去。新しい変数の範囲を付ける）</a></li><li><a href="m2f-q05-twovar.html">二5 2変数の2次式は平方完成を2回（x について、残りを y について）</a></li></ul>
+<p class="own">解説は自作です。誤りに気づいたら <a href="/contact/">お問い合わせ（/contact/）</a>から教えてください。</p>
+<p class="back"><a href="./">ノード一覧</a> ・ <a href="../">受験数学マップについて</a></p>
+</main>
+<footer class="site-footer">
+  <ul>
+    <li><a href="/works/">作ったもの</a></li>
+    <li><a href="/about/">運営者情報</a></li>
+    <li><a href="/contact/">お問い合わせ</a></li>
+  </ul>
+  <p>運営：個人 ／ 広告とCookieについては<a href="/about/">運営者情報</a>をご覧ください</p>
+</footer>
+<script data-goatcounter="https://kaitoinoue.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

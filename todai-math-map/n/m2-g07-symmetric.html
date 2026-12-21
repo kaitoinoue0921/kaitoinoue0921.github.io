@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>図7 対称点（中点が線上・結ぶ線が垂直）と折れ線の最短（図形と方程式）｜受験数学マップ</title>
+<meta name="description" content="点 A の直線 ℓ に関する対称点 B は、(i) AB の中点が ℓ 上にある (ii) AB ⊥ ℓ の2式で決まる（B(p, q) の2変数に2式）。ℓ が ax + by + c = 0 なら、B = A − …">
+<link rel="canonical" href="https://kaitoinoue0921.github.io/todai-math-map/n/m2-g07-symmetric.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="小さな実験室">
+<meta property="og:title" content="図7 対称点（中点が線上・結ぶ線が垂直）と折れ線の最短（図形と方程式）｜受験数学マップ">
+<meta property="og:description" content="点 A の直線 ℓ に関する対称点 B は、(i) AB の中点が ℓ 上にある (ii) AB ⊥ ℓ の2式で決まる（B(p, q) の2変数に2式）。ℓ が ax + by + c = 0 なら、B = A − …">
+<meta property="og:url" content="https://kaitoinoue0921.github.io/todai-math-map/n/m2-g07-symmetric.html">
+<meta property="og:image" content="https://kaitoinoue0921.github.io/todai-math-map/ogp.png">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://kaitoinoue0921.github.io/"}, {"@type": "ListItem", "position": 2, "name": "受験数学マップ", "item": "https://kaitoinoue0921.github.io/todai-math-map/"}, {"@type": "ListItem", "position": 3, "name": "ノード一覧", "item": "https://kaitoinoue0921.github.io/todai-math-map/n/"}, {"@type": "ListItem", "position": 4, "name": "図7 対称点（中点が線上・結ぶ線が垂直）と折れ線の最短", "item": "https://kaitoinoue0921.github.io/todai-math-map/n/m2-g07-symmetric.html"}]}</script>
+</head>
+<body>
+<header class="top"><a href="../">受験数学マップ</a></header>
+<main>
+<nav class="crumbs" aria-label="現在地"><a href="/">トップ</a> › <a href="../">受験数学マップ</a> › <a href="./">ノード一覧</a> › 図7 対称点（中点が線上・結ぶ線が垂直）と折れ線の最短</nav>
+<h1>図7 対称点（中点が線上・結ぶ線が垂直）と折れ線の最短</h1>
+<p class="meta">数学II ／ 図形と方程式 ／ 東大での重要度 ★★★☆☆</p>
+<p><a class="open" href="../app.html">アプリで開く →</a><br><span class="open-note">進み具合を記録できるアプリ版です（ノード単位の直リンクはありません）</span></p>
+<h2>要点</h2>
+<p>点 A の直線 ℓ に関する対称点 B は、(i) AB の中点が ℓ 上にある (ii) AB ⊥ ℓ の2式で決まる（B(p, q) の2変数に2式）。ℓ が ax + by + c = 0 なら、B = A − 2(ax₀ + by₀ + c)/(a² + b²)・(a, b)（A = (x₀, y₀)）と書け、垂線の足 H は H = A − (ax₀ + by₀ + c)/(a² + b²)・(a, b)、B = 2H − A。折れ線 AP + PB（P は ℓ 上）の最小は、A を ℓ に関して折り返した A′ をとると AP = A′P なので AP + PB = A′P + PB ≧ A′B（P が A′B と ℓ の交点のとき等号）。A と B が ℓ の同じ側にあるときだけ折り返し、反対側なら AB 自身が最短。</p>
+<h2>こんなときに使う</h2>
+<ul><li>『直線 ℓ に関して点 A と対称な点を求めよ』</li><li>『ℓ 上の点 P について AP + PB を最小にする P』</li><li>反射の法則・鏡に映った点・x 軸（y 軸）に関する折り返し</li></ul>
+<h2>手順</h2>
+<ol class="steps"><li>1. 対称点を B(p, q) とおく</li><li>2. 中点が ℓ 上、AB ⊥ ℓ の2式を立てる（傾きの積 −1 かベクトルの内積）</li><li>3. 連立して p, q を求める（またはベクトル公式で直接出す）</li><li>4. 折れ線の最短なら、A と B が ℓ の同じ側か反対側かを確かめ、同じ側なら A を折り返す</li><li>5. A′B の長さと、A′B と ℓ の交点 P を求め、中点・垂直で検算する</li></ol>
+<h2>例題</h2>
+<div class="problem">直線 ℓ: x + 2y − 4 = 0 に関して、点 A(3, 3) と対称な点 B を求めよ。</div><details><summary>解答</summary><ol class="steps"><li>B(p, q) とする。垂直：ℓ の傾き −1/2 より (q − 3)/(p − 3) = 2、q = 2p − 3。</li><li>中点 ((p + 3)/2, (q + 3)/2) が ℓ 上：(p + 3)/2 + (q + 3) − 4 = 0、p + 2q = −1。</li><li>代入して p + 4p − 6 = −1、p = 1、q = −1。</li><li>∴ B(1, −1)（中点 (2, 1) が ℓ 上にある）</li></ol></details>
+<h2>別解・ほかの見方</h2>
+<ul><li>ℓ が座標軸のとき（x 軸なら (x, y) → (x, −y)）は計算不要</li><li>公式 B = A − 2(ax₀ + by₀ + c)/(a² + b²)・(a, b) は、法線ベクトルの方向に2回進む形で、ベクトルで考えると1行</li><li>反射の問題（光や玉突き）も、壁に関して折り返した像を作って一直線にする（図7 の応用）</li></ul>
+<h2>落とし穴</h2>
+<ul><li>傾きの積 −1 は ℓ が軸に平行なとき使えない（ℓ の傾きが 0 や無限大）</li><li>A と B が ℓ の反対側にあるのに折り返してしまう（反対側なら AB 自身が最短）</li><li>直線の傾きが 0 や無限大のとき、傾きの積 −1 が使えない（ベクトルや座標で別処理が要る）</li></ul>
+<h2>なぜ大事か</h2>
+<p>点の対称点は2条件（中点が直線上・結ぶ線が直線に垂直）で決まる。折れ線の最短は片方を対称点に替えて一直線にする</p>
+<h2>東大での出方</h2>
+<p>東大・京大で単独で出るより、最短経路・反射・軌跡の途中で対称点が必要になる形が多い。『折り返して一直線』の発想が出れば計算は短い。</p>
+<h2>確認問題</h2>
+<ul><li>A(1,3), B(5,1) と x 軸上の点 P について、AP+PB の最小値とそのときの P を求めよ。（答：最小値 4√2、P(4,0)（検算: AP=3√2, PB=√2））</li></ul>
+<h2>発展</h2>
+<p>鏡映は距離を保つ変換で、ℓ に関する鏡映 2 回の合成は回転、平行な 2 直線なら平行移動になる（合同変換の構造）。</p>
+<h2>前提になるノード</h2>
+<ul class="links"><li><a href="m2-line.html">直線の方程式・点と直線の距離</a></li></ul>
+<h2>「図形と方程式」のノード</h2>
+<ul class="links"><li><a href="m2-line.html">直線の方程式・点と直線の距離</a></li><li><a href="m2-circle.html">図5 円と直線（中心からの距離と半径で位置関係）</a></li><li><a href="m2-locus.html">図1 軌跡（動点を (X, Y) とおいてパラメータを消去、除外点を確認）</a></li><li><a href="m2-region.html">図4 領域と最大最小（x + y = k とおいて直線を動かす）</a></li><li><a href="m2-pass-region.html">図2 通過領域（パラメータの実数解の存在条件に読み替える）</a></li><li><a href="m2-g03-facsimile.html">図3 通過領域（ファクシミリ：x を固定して y の動く範囲を出す）</a></li><li><a href="m2-g06-family.html">図6 交点を通る図形（f + kg = 0 は 2 図形の交点を通る直線・円）</a></li><li><span class="cur">図7 対称点（中点が線上・結ぶ線が垂直）と折れ線の最短</span></li><li><a href="m2-g09-exist.html">図9 存在条件を逆に見る（x, y の条件から ‘実数 t が存在する’ へ）</a></li></ul>
+<p class="own">解説は自作です。誤りに気づいたら <a href="/contact/">お問い合わせ（/contact/）</a>から教えてください。</p>
+<p class="back"><a href="./">ノード一覧</a> ・ <a href="../">受験数学マップについて</a></p>
+</main>
+<footer class="site-footer">
+  <ul>
+    <li><a href="/works/">作ったもの</a></li>
+    <li><a href="/about/">運営者情報</a></li>
+    <li><a href="/contact/">お問い合わせ</a></li>
+  </ul>
+  <p>運営：個人 ／ 広告とCookieについては<a href="/about/">運営者情報</a>をご覧ください</p>
+</footer>
+<script data-goatcounter="https://kaitoinoue.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

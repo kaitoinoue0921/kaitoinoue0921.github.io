@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>図3 通過領域（ファクシミリ：x を固定して y の動く範囲を出す）（図形と方程式）｜受験数学マップ</title>
+<meta name="description" content="直線や曲線が t を動かすと通る範囲（通過領域）は、点 (x, y) が通る ⇔ ある t の範囲内で y = g(x, t) となる、と読む。x を 1 つ固定すると y は t の関数になり、その t の範囲での値…">
+<link rel="canonical" href="https://kaitoinoue0921.github.io/todai-math-map/n/m2-g03-facsimile.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="小さな実験室">
+<meta property="og:title" content="図3 通過領域（ファクシミリ：x を固定して y の動く範囲を出す）（図形と方程式）｜受験数学マップ">
+<meta property="og:description" content="直線や曲線が t を動かすと通る範囲（通過領域）は、点 (x, y) が通る ⇔ ある t の範囲内で y = g(x, t) となる、と読む。x を 1 つ固定すると y は t の関数になり、その t の範囲での値…">
+<meta property="og:url" content="https://kaitoinoue0921.github.io/todai-math-map/n/m2-g03-facsimile.html">
+<meta property="og:image" content="https://kaitoinoue0921.github.io/todai-math-map/ogp.png">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://kaitoinoue0921.github.io/"}, {"@type": "ListItem", "position": 2, "name": "受験数学マップ", "item": "https://kaitoinoue0921.github.io/todai-math-map/"}, {"@type": "ListItem", "position": 3, "name": "ノード一覧", "item": "https://kaitoinoue0921.github.io/todai-math-map/n/"}, {"@type": "ListItem", "position": 4, "name": "図3 通過領域（ファクシミリ：x を固定して y の動く範囲を出す）", "item": "https://kaitoinoue0921.github.io/todai-math-map/n/m2-g03-facsimile.html"}]}</script>
+</head>
+<body>
+<header class="top"><a href="../">受験数学マップ</a></header>
+<main>
+<nav class="crumbs" aria-label="現在地"><a href="/">トップ</a> › <a href="../">受験数学マップ</a> › <a href="./">ノード一覧</a> › 図3 通過領域（ファクシミリ：x を固定して y の動く範囲を出す）</nav>
+<h1>図3 通過領域（ファクシミリ：x を固定して y の動く範囲を出す）</h1>
+<p class="meta">数学II ／ 図形と方程式 ／ 東大での重要度 ★★★★☆</p>
+<p><a class="open" href="../app.html">アプリで開く →</a><br><span class="open-note">進み具合を記録できるアプリ版です（ノード単位の直リンクはありません）</span></p>
+<h2>要点</h2>
+<p>直線や曲線が t を動かすと通る範囲（通過領域）は、点 (x, y) が通る ⇔ ある t の範囲内で y = g(x, t) となる、と読む。x を 1 つ固定すると y は t の関数になり、その t の範囲での値域が『その x における領域の縦の幅』になる。x を動かして値域の上端・下端をつなげば領域が図示できる。図2（判別式で実数解の存在を見る）は t が全実数のときの近道で、t に範囲がつくとそのままでは足りず、このファクシミリ（x 固定の値域）か解の配置に乗せる。2次関数なら、軸 t = x が区間の内にあるか外にあるかで最大・最小の出る場所が変わるので、x の範囲で場合分けする。</p>
+<h2>こんなときに使う</h2>
+<ul><li>『0 ≦ t ≦ 1 のとき、直線 y = 2tx − t² が通過する領域を図示せよ』</li><li>パラメータ t に範囲がついた通過領域（判別式だけでは足りない）</li><li>x を固定すると y が t の2次関数になり、軸と区間の位置関係で場合分けする</li></ul>
+<h2>手順</h2>
+<ol class="steps"><li>1. 点 (x, y) が領域に入る ⇔ ある t（範囲内）で式を満たす、と言い換える</li><li>2. x を固定し、y = g(t) として t の範囲での値域（最大・最小）を求める</li><li>3. 軸が区間の内か外か、区間のどちらの端が軸から遠いかで x を場合分けする</li><li>4. 各場合の y の上端・下端を x の式で書き、境界の曲線（直線）と境界の x の値をそろえて図示する</li><li>5. 場合の境目の x で値が連続しているか検算する</li></ol>
+<h2>例題</h2>
+<div class="problem">0 ≦ t ≦ 1 のとき、直線 y = 2tx − t² が通過する領域を求めよ。</div><details><summary>解答</summary><ol class="steps"><li>点 (x, y) が通る ⇔ ある t（0 ≦ t ≦ 1）で y = −t² + 2xt。x を固定して g(t) = −t² + 2xt = −(t − x)² + x² の 0 ≦ t ≦ 1 での値域を求める。</li><li>x &lt; 0：軸 t = x が区間の左外で g は減少。g(0) = 0 が最大、g(1) = 2x − 1 が最小で 2x − 1 ≦ y ≦ 0。</li><li>0 ≦ x ≦ 1/2：t = x で最大 x²。軸から遠い端は t = 1 なので最小 g(1) = 2x − 1。2x − 1 ≦ y ≦ x²。</li><li>1/2 ≦ x ≦ 1：最大 x²、遠い端は t = 0 なので最小 g(0) = 0。0 ≦ y ≦ x²。</li><li>x &gt; 1：軸が区間の右外で g は増加。g(0) = 0 が最小、g(1) = 2x − 1 が最大で 0 ≦ y ≦ 2x − 1。</li><li>（検算：x = 0 で −1 ≦ y ≦ 0、x = 1/2 で 0 ≦ y ≦ 1/4、x = 1 で 0 ≦ y ≦ 1。境目の x で上端・下端がつながる）</li></ol></details>
+<h2>別解・ほかの見方</h2>
+<ul><li>区間の両端が定数でなく t の範囲が a ≦ t ≦ b のときは、軸 t = x と a, b の位置関係で3〜4通りに場合分けする</li><li>t が全実数なら図2（判別式 D ≧ 0）で一発。t に範囲がついたときだけファクシミリか解の配置を使う</li><li>y の式が t の1次式なら、値域は両端 t = a, b の値の間（場合分けなし）</li></ul>
+<h2>落とし穴</h2>
+<ul><li>軸が区間の内にあるのに端の値だけで最大を決める（頂点 x² を落とす）</li><li>場合の境目の x（0、1/2、1）の大小を決めずに領域を描いてしまう</li><li>x を固定した y = g(t) の値域を求めるとき、軸が t の範囲の内か外かの場合分けを落とす</li></ul>
+<h2>なぜ大事か</h2>
+<p>パラメータに範囲がついた通過領域は、x を固定して y を t の関数とみて値域を求めれば、場合分けつきで領域が読める</p>
+<h2>東大での出方</h2>
+<p>東大・京大の通過領域は、t に範囲がつく形（0 ≦ t ≦ 1 など）で出ることが多く、ファクシミリ（x 固定）で値域を求めるのが標準。境界の場合分けを丁寧にできるかが差になる。</p>
+<h2>発展</h2>
+<p>x を固定して残りの変数の値域を調べる見方は、2変数関数の最大最小で『1変数を固定して動かす』（予選決勝法）と同じ発想。</p>
+<h2>前提になるノード</h2>
+<ul class="links"><li><a href="m2-pass-region.html">図2 通過領域（パラメータの実数解の存在条件に読み替える）</a></li></ul>
+<h2>「図形と方程式」のノード</h2>
+<ul class="links"><li><a href="m2-line.html">直線の方程式・点と直線の距離</a></li><li><a href="m2-circle.html">図5 円と直線（中心からの距離と半径で位置関係）</a></li><li><a href="m2-locus.html">図1 軌跡（動点を (X, Y) とおいてパラメータを消去、除外点を確認）</a></li><li><a href="m2-region.html">図4 領域と最大最小（x + y = k とおいて直線を動かす）</a></li><li><a href="m2-pass-region.html">図2 通過領域（パラメータの実数解の存在条件に読み替える）</a></li><li><span class="cur">図3 通過領域（ファクシミリ：x を固定して y の動く範囲を出す）</span></li><li><a href="m2-g06-family.html">図6 交点を通る図形（f + kg = 0 は 2 図形の交点を通る直線・円）</a></li><li><a href="m2-g07-symmetric.html">図7 対称点（中点が線上・結ぶ線が垂直）と折れ線の最短</a></li><li><a href="m2-g09-exist.html">図9 存在条件を逆に見る（x, y の条件から ‘実数 t が存在する’ へ）</a></li></ul>
+<p class="own">解説は自作です。誤りに気づいたら <a href="/contact/">お問い合わせ（/contact/）</a>から教えてください。</p>
+<p class="back"><a href="./">ノード一覧</a> ・ <a href="../">受験数学マップについて</a></p>
+</main>
+<footer class="site-footer">
+  <ul>
+    <li><a href="/works/">作ったもの</a></li>
+    <li><a href="/about/">運営者情報</a></li>
+    <li><a href="/contact/">お問い合わせ</a></li>
+  </ul>
+  <p>運営：個人 ／ 広告とCookieについては<a href="/about/">運営者情報</a>をご覧ください</p>
+</footer>
+<script data-goatcounter="https://kaitoinoue.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

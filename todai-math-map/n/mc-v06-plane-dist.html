@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ベ6 平面への垂線・点と平面の距離（法線ベクトルを作る）（ベクトル）｜受験数学マップ</title>
+<meta name="description" content="空間の平面は、平面上の2本の1次独立なベクトルの両方に垂直なベクトル n（法線ベクトル）が1本決まれば、n·(p − A) = 0 の形で書ける。成分で書けば ax + by + cz = d。点 Q から平面までの距…">
+<link rel="canonical" href="https://kaitoinoue0921.github.io/todai-math-map/n/mc-v06-plane-dist.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="小さな実験室">
+<meta property="og:title" content="ベ6 平面への垂線・点と平面の距離（法線ベクトルを作る）（ベクトル）｜受験数学マップ">
+<meta property="og:description" content="空間の平面は、平面上の2本の1次独立なベクトルの両方に垂直なベクトル n（法線ベクトル）が1本決まれば、n·(p − A) = 0 の形で書ける。成分で書けば ax + by + cz = d。点 Q から平面までの距…">
+<meta property="og:url" content="https://kaitoinoue0921.github.io/todai-math-map/n/mc-v06-plane-dist.html">
+<meta property="og:image" content="https://kaitoinoue0921.github.io/todai-math-map/ogp.png">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://kaitoinoue0921.github.io/"}, {"@type": "ListItem", "position": 2, "name": "受験数学マップ", "item": "https://kaitoinoue0921.github.io/todai-math-map/"}, {"@type": "ListItem", "position": 3, "name": "ノード一覧", "item": "https://kaitoinoue0921.github.io/todai-math-map/n/"}, {"@type": "ListItem", "position": 4, "name": "ベ6 平面への垂線・点と平面の距離（法線ベクトルを作る）", "item": "https://kaitoinoue0921.github.io/todai-math-map/n/mc-v06-plane-dist.html"}]}</script>
+</head>
+<body>
+<header class="top"><a href="../">受験数学マップ</a></header>
+<main>
+<nav class="crumbs" aria-label="現在地"><a href="/">トップ</a> › <a href="../">受験数学マップ</a> › <a href="./">ノード一覧</a> › ベ6 平面への垂線・点と平面の距離（法線ベクトルを作る）</nav>
+<h1>ベ6 平面への垂線・点と平面の距離（法線ベクトルを作る）</h1>
+<p class="meta">数学C ／ ベクトル ／ 東大での重要度 ★★★★☆</p>
+<p><a class="open" href="../app.html">アプリで開く →</a><br><span class="open-note">進み具合を記録できるアプリ版です（ノード単位の直リンクはありません）</span></p>
+<h2>要点</h2>
+<p>空間の平面は、平面上の2本の1次独立なベクトルの両方に垂直なベクトル n（法線ベクトル）が1本決まれば、n·(p − A) = 0 の形で書ける。成分で書けば ax + by + cz = d。点 Q から平面までの距離は、平面上の1点 A をとって AQ を n の方向に射影した長さ |AQ·n| / |n|、すなわち |ax₀ + by₀ + cz₀ − d| / √(a² + b² + c²)。垂線の足 H は、H = Q − t·n とおいて H が平面上にある条件から t を決める。法線ベクトルは (x, y, z) とおいて AB·n = 0、AC·n = 0 の2式から比を出し、大きさは後で調整する。</p>
+<h2>こんなときに使う</h2>
+<ul><li>『点 O から平面 ABC に下ろした垂線の足 H の座標を求めよ』</li><li>『四面体 OABC の頂点 O から底面 ABC までの高さ』</li><li>『平面 ABC と原点の距離』『平面 α に関して点 P と対称な点』</li></ul>
+<h2>手順</h2>
+<ol class="steps"><li>1. 平面上の2本のベクトル（AB と AC など）をとる</li><li>2. n = (x, y, z) とおき、n·AB = 0、n·AC = 0 から x : y : z の比を出す（1つ決めて他を出す）</li><li>3. 平面を n·(p − A) = 0、すなわち ax + by + cz = d の形にする</li><li>4. 距離なら |ax₀ + by₀ + cz₀ − d| / √(a² + b² + c²)、垂線の足なら H = Q − t·n を平面の式に代入して t を出す</li><li>5. 距離は、体積 V = (1/3)·底面積·高さ から逆算して検算できる</li></ol>
+<h2>例題</h2>
+<div class="problem">A(1, 0, 0)、B(0, 2, 0)、C(0, 0, 3) とする。原点 O から平面 ABC までの距離を求めよ。</div><details><summary>解答</summary><ol class="steps"><li>AB = (−1, 2, 0)、AC = (−1, 0, 3)。n = (x, y, z) とおくと、n·AB = −x + 2y = 0、n·AC = −x + 3z = 0。</li><li>x = 6 とすると y = 3、z = 2 なので n = (6, 3, 2)。</li><li>平面 ABC は 6(x − 1) + 3y + 2z = 0、すなわち 6x + 3y + 2z = 6。</li><li>距離 = |0 + 0 + 0 − 6| / √(36 + 9 + 4) = 6/7。</li><li>（検算：切片形 x/1 + y/2 + z/3 = 1 を 6 倍して 6x + 3y + 2z = 6 と一致）</li></ol></details>
+<h2>別解・ほかの見方</h2>
+<ul><li>垂線の足 H：H = t·n（O から下ろすなら）とおき、平面の式に代入すると 49t = 6、t = 6/49 で H = (36/49, 18/49, 12/49)</li><li>点 P と平面に関して対称な点 P′ は、垂線の足 H を使って P′ = 2H − P</li><li>法線ベクトルは外積でも出るが、記述式では内積の2式から導く書き方が安全</li></ul>
+<h2>落とし穴</h2>
+<ul><li>n·AB = 0 だけで n を決めてしまい、n·AC = 0 を確かめない</li><li>距離の公式の分母に √ を付け忘れる（分母は √(a² + b² + c²)）</li><li>法線ベクトルを平面上の1本のベクトルにだけ垂直に作り、もう1本との垂直を確かめない</li></ul>
+<h2>なぜ大事か</h2>
+<p>平面上の2本のベクトルに垂直な n を1本作れば、点と平面の距離も垂線の足も n の向きの計算で出る</p>
+<h2>東大での出方</h2>
+<p>四面体の体積を、底面の面積と高さ（点と平面の距離）から出す場面で定番。座標が入る空間図形では、まず法線ベクトルを作ると見通しがよい。</p>
+<h2>発展</h2>
+<p>点と平面の距離は、点と直線の距離（平面上の公式）を空間に持ち上げたもの。どちらも『法線方向への射影の長さ』で一本化できる。</p>
+<h2>前提になるノード</h2>
+<ul class="links"><li><a href="mc-vec-dot.html">ベ4 内積で長さ・角・垂直（|a+b|² を展開、垂直は内積0）</a></li><li><a href="mc-vec-space.html">ベ8 座標を入れる（対称な立体・直交する辺があるなら座標設定）</a></li></ul>
+<h2>「ベクトル」のノード</h2>
+<ul class="links"><li><a href="mc-vec-basic.html">ベ1 始点をそろえて2本の1次独立なベクトルで表す</a></li><li><a href="mc-vec-dot.html">ベ4 内積で長さ・角・垂直（|a+b|² を展開、垂直は内積0）</a></li><li><a href="mc-vec-pos.html">位置ベクトル・分点・重心</a></li><li><a href="mc-vec-line.html">ベ3 共線・共面条件（係数の和=1）</a></li><li><a href="mc-vec-space.html">ベ8 座標を入れる（対称な立体・直交する辺があるなら座標設定）</a></li><li><a href="mc-vec-foot.html">ベ5 垂線の足（H=A+t·AB とおき AH⊥… から t を決める）</a></li><li><a href="mc-vec-region.html">ベ7 終点の存在範囲（s,t の条件を図示）</a></li><li><a href="mc-v02-intersect.html">ベ2 交点の位置ベクトル（2通りに表して係数比較）</a></li><li><span class="cur">ベ6 平面への垂線・点と平面の距離（法線ベクトルを作る）</span></li><li><a href="mc-v09-centers.html">ベ9 外心・内心・垂心の位置ベクトル</a></li><li><a href="mc-v10-area.html">ベ10 三角形の面積 (1/2)√(|a|²|b|²−(a·b)²)</a></li><li><a href="mc-v11-vec-eq.html">ベ11 ベクトル方程式（直線 p=a+tu、円 |p−c|=r）</a></li><li><a href="mc-v12-sphere.html">ベ12 球面と直線・平面は |p−c|=r に代入</a></li></ul>
+<p class="own">解説は自作です。誤りに気づいたら <a href="/contact/">お問い合わせ（/contact/）</a>から教えてください。</p>
+<p class="back"><a href="./">ノード一覧</a> ・ <a href="../">受験数学マップについて</a></p>
+</main>
+<footer class="site-footer">
+  <ul>
+    <li><a href="/works/">作ったもの</a></li>
+    <li><a href="/about/">運営者情報</a></li>
+    <li><a href="/contact/">お問い合わせ</a></li>
+  </ul>
+  <p>運営：個人 ／ 広告とCookieについては<a href="/about/">運営者情報</a>をご覧ください</p>
+</footer>
+<script data-goatcounter="https://kaitoinoue.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
