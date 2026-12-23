@@ -1,0 +1,539 @@
+## numexp | 数と式 | 数学I
+= 2次の乗法公式 | numexp-expand
+(a\pm b)^2 @= a^2\pm 2ab+b^2
+(a+b)(a-b) @= a^2-b^2
+(x+a)(x+b) @= x^2+(a+b)x+ab
+(a+b+c)^2 @= a^2+b^2+c^2+2ab+2bc+2ca
+fig: square2
+= たすき掛け | numexp-factor
+acx^2+(ad+bc)x+bd @= (ax+b)(cx+d)
+= 3文字の3乗 | numexp-abc
+a^3+b^3+c^3-3abc @= (a+b+c)(a^2+b^2+c^2-ab-bc-ca)
+= 対称式は和と積で | numexp-symmetric
+a^2+b^2 @= (a+b)^2-2ab
+(a-b)^2 @= (a+b)^2-4ab
+a^3+b^3 @= (a+b)^3-3ab(a+b)
+= 根号と絶対値 | numexp-sqrt-abs
+\sqrt{a^2} @= |a|
+|a| @= \begin{cases}a&(a\geqq 0)\\-a&(a<0)\end{cases}
+= 分母の有理化 | numexp-rational
+? $a>0,\ b>0,\ a\neq b$
+\frac{1}{\sqrt a+\sqrt b} @= \frac{\sqrt a-\sqrt b}{a-b}
+= 二重根号 | numexp-double-root
+? $a>b>0$
+\sqrt{a+b\pm2\sqrt{ab}} @= \sqrt a\pm\sqrt b
+= 絶対値の方程式・不等式 | numexp-abs-eq
+? $c>0$
+|x|=c @\iff x=\pm c
+|x|<c @\iff -c<x<c
+|x|>c @\iff x<-c,\ \ c<x
+fig: absline
+= ド・モルガンの法則 | numexp-set
+\overline{A\cup B} @= \overline A\cap\overline B
+\overline{A\cap B} @= \overline A\cup\overline B
+fig: venn
+= 要素の個数 | numexp-set
+n(A\cup B) @= n(A)+n(B)-n(A\cap B)
+= 必要条件・十分条件 | numexp-condition
+? $p,q$ の真理集合を $P,Q$ とする
+p\Rightarrow q\ \text{が真} @\iff P\subset Q
+! このとき $p$ は十分条件、$q$ は必要条件。
+fig: subset
+= 対偶 | numexp-contrapositive
+(p\Rightarrow q) @\iff (\overline q\Rightarrow\overline p)
+! 逆と裏は、もとの命題と真偽が一致するとは限らない。
+
+## quad | 二次関数 | 数学I
+= 平方完成と頂点 | quad-vertex
+? $a\neq0$
+ax^2+bx+c @= a\left(x+\frac{b}{2a}\right)^2-\frac{b^2-4ac}{4a}
+\text{頂点} @: \left(-\frac{b}{2a},\ -\frac{b^2-4ac}{4a}\right)
+fig: parabola
+= 式の決め方 | quad-determine
+\text{頂点}\ (p,q) @\to y=a(x-p)^2+q
+x\text{軸との交点}\ \alpha,\beta @\to y=a(x-\alpha)(x-\beta)
+\text{3点} @\to y=ax^2+bx+c
+= 平行移動・対称移動 | quad-move
+? $y=f(x)$ のグラフを動かす
+x\text{方向}\,p,\ y\text{方向}\,q @: y-q=f(x-p)
+x\text{軸対称} @: y=-f(x)
+y\text{軸対称} @: y=f(-x)
+\text{原点対称} @: y=-f(-x)
+= 解の公式 | quad-discriminant
+? $a\neq0$
+ax^2+bx+c=0 @\iff x=\frac{-b\pm\sqrt{b^2-4ac}}{2a}
+ax^2+2b'x+c=0 @\iff x=\frac{-b'\pm\sqrt{b'^2-ac}}{a}
+= 判別式と共有点の個数 | quad-discriminant
+? $D=b^2-4ac$、$y=ax^2+bx+c$ と $x$ 軸
+D>0 @\iff \text{2点で交わる}
+D=0 @\iff \text{接する}
+D<0 @\iff \text{共有点なし}
+fig: disc
+= 二次不等式 | quad-ineq
+? $\alpha<\beta$
+(x-\alpha)(x-\beta)>0 @\iff x<\alpha,\ \ \beta<x
+(x-\alpha)(x-\beta)<0 @\iff \alpha<x<\beta
+fig: quadineq
+= すべての x で成り立つ | quad-always
+? $a\neq0$、$D=b^2-4ac$
+ax^2+bx+c>0 @\iff a>0,\ D<0
+ax^2+bx+c<0 @\iff a<0,\ D<0
+= 解の配置 | quad-root-position
+? $f(x)=ax^2+bx+c$、$a>0$、重解も2つと数える
+\text{2解とも}\ k\ \text{より大} @\iff D\geqq0,\ -\frac{b}{2a}>k,\ f(k)>0
+\text{2解の間に}\ k @\iff f(k)<0
+fig: rootpos
+= 区間での最小値 | quad-maxmin-param
+? $a>0$、軸 $x=p$、区間 $s\leqq x\leqq t$
+p<s @\to \text{最小値}\ f(s)
+s\leqq p\leqq t @\to \text{最小値}\ f(p)
+t<p @\to \text{最小値}\ f(t)
+! 最大値は、軸から遠いほうの端でとる。
+
+## trigratio | 図形と計量 | 数学I
+= 三角比の定義 | trigratio-def
+? $C=90^\circ$ の直角三角形
+\sin A @= \frac{a}{c}
+\cos A @= \frac{b}{c}
+\tan A @= \frac{a}{b}
+fig: rtri
+= 有名角の値 | trigratio-def
+\sin30^\circ,\ \sin45^\circ,\ \sin60^\circ @= \tfrac12,\ \tfrac{1}{\sqrt2},\ \tfrac{\sqrt3}{2}
+\cos30^\circ,\ \cos45^\circ,\ \cos60^\circ @= \tfrac{\sqrt3}{2},\ \tfrac{1}{\sqrt2},\ \tfrac12
+\tan30^\circ,\ \tan45^\circ,\ \tan60^\circ @= \tfrac{1}{\sqrt3},\ 1,\ \sqrt3
+= 相互関係 | trigratio-relations
+\sin^2\theta+\cos^2\theta @= 1
+\tan\theta @= \frac{\sin\theta}{\cos\theta}
+1+\tan^2\theta @= \frac{1}{\cos^2\theta}
+= 90°−θ、180°−θ | trigratio-def
+\sin(90^\circ-\theta) @= \cos\theta
+\cos(90^\circ-\theta) @= \sin\theta
+\tan(90^\circ-\theta) @= \frac{1}{\tan\theta}
+\sin(180^\circ-\theta) @= \sin\theta
+\cos(180^\circ-\theta) @= -\cos\theta
+\tan(180^\circ-\theta) @= -\tan\theta
+= 正弦定理 | trigratio-sine-law
+? $R$ は外接円の半径
+\frac{a}{\sin A}=\frac{b}{\sin B}=\frac{c}{\sin C} @= 2R
+fig: sinelaw
+= 余弦定理 | trigratio-cosine-law
+a^2 @= b^2+c^2-2bc\cos A
+\cos A @= \frac{b^2+c^2-a^2}{2bc}
+fig: tri
+= 三角形の面積 | trigratio-area
+? $r$ は内接円、$R$ は外接円の半径
+S @= \frac12bc\sin A
+S @= \frac12r(a+b+c)
+S @= \frac{abc}{4R}
+fig: incircle
+= ヘロンの公式 | trigratio-heron
+? $s=\dfrac{a+b+c}{2}$
+S @= \sqrt{s(s-a)(s-b)(s-c)}
+= 角の二等分線の長さ | trigratio-bisector
+? $AD$ は $\angle A$ の二等分線
+AD @= \frac{2bc}{b+c}\cos\frac{A}{2}
+= 円に内接する四角形 | trigratio-cyclic
+? $AB=a,\ BC=b,\ CD=c,\ DA=d$
+B+D @= 180^\circ
+S @= \frac12(ab+cd)\sin B
+fig: cyclic
+= 三角形が2つできる場合 | trigratio-ambiguous
+? $a,\ b,\ A$ が与えられ、$A$ は鋭角
+\text{三角形は2つ} @\iff b\sin A<a<b
+fig: ambiguous
+= 正四面体 | trigratio-space
+? 1辺 $a$、高さ $h$、体積 $V$
+h @= \frac{\sqrt6}{3}a
+V @= \frac{\sqrt2}{12}a^3
+fig: tetra
+
+## data | データの分析 | 数学I
+= 平均値 | data-mean
+\overline{x} @= \frac{1}{n}(x_1+x_2+\cdots+x_n)
+= 分散と標準偏差 | data-var
+s^2 @= \frac1n\sum_{k=1}^{n}(x_k-\overline{x})^2
+s^2 @= \overline{x^2}-(\overline{x})^2
+s @= \sqrt{s^2}
+! 2つめは「2乗の平均 − 平均の2乗」。
+= 変量の変換 | data-transform
+? $y=ax+b$
+\overline{y} @= a\overline{x}+b
+s_y{}^2 @= a^2s_x{}^2
+s_y @= |a|s_x
+= 四分位範囲と外れ値 | data-outlier
+? $R=Q_3-Q_1$（四分位範囲）
+\text{外れ値} @: x\leqq Q_1-1.5R,\ \ Q_3+1.5R\leqq x
+fig: boxplot
+= 共分散 | data-cov
+s_{xy} @= \frac1n\sum_{k=1}^{n}(x_k-\overline{x})(y_k-\overline{y})
+s_{xy} @= \overline{xy}-\overline{x}\,\overline{y}
+= 相関係数 | data-cov
+r @= \frac{s_{xy}}{s_xs_y}
+@\,-1\leqq r\leqq1
+fig: scatter
+= 変換したときの相関 | data-corr-transform
+? $u=ax+b,\ v=cy+d$、$ac\neq0$
+s_{uv} @= ac\,s_{xy}
+ac>0\ \text{のとき}\ r_{uv} @= r_{xy}
+ac<0\ \text{のとき}\ r_{uv} @= -r_{xy}
+= 2つの集団を合わせる | data-merge
+? $m$ 個（平均 $\overline{x}$）と $n$ 個（平均 $\overline{y}$）、全体の平均 $\overline{z}$
+\overline{z} @= \frac{m\overline{x}+n\overline{y}}{m+n}
+s_z{}^2 @= \frac{m(s_x{}^2+\overline{x}^2)+n(s_y{}^2+\overline{y}^2)}{m+n}-\overline{z}^2
+= 標準化と偏差値 | data-zscore
+z @= \frac{x-\overline{x}}{s}
+\text{偏差値} @= 50+10z
+
+## prob | 場合の数と確率 | 数学A
+= 和の法則・積の法則 | prob-sum-product
+\text{同時に起こらない}\ m\ \text{通りと}\ n\ \text{通り} @: m+n
+\text{続けて選ぶ}\ m\ \text{通りと}\ n\ \text{通り} @: mn
+fig: tree
+= 順列 | prob-perm
+{}_n\mathrm{P}_r @= n(n-1)\cdots(n-r+1)
+{}_n\mathrm{P}_r @= \frac{n!}{(n-r)!}
+= 組合せ | prob-comb
+{}_n\mathrm{C}_r @= \frac{n!}{r!(n-r)!}
+{}_n\mathrm{C}_r @= {}_n\mathrm{C}_{n-r}
+{}_n\mathrm{C}_r @= {}_{n-1}\mathrm{C}_{r-1}+{}_{n-1}\mathrm{C}_{r}
+= 円順列・じゅず順列 | prob-circle
+\text{円に並べる} @: (n-1)!
+\text{裏返しも同じ}\ (n\geqq3) @: \frac{(n-1)!}{2}
+fig: ring
+= 重複順列 | prob-repeat
+\text{$n$ 種から $r$ 個、くり返し可} @: n^r
+= 同じものを含む順列 | prob-same
+? $p+q+r=n$
+\text{並べ方} @: \frac{n!}{p!\,q!\,r!}
+= 重複組合せ | prob-dupcomb
+{}_n\mathrm{H}_r @= {}_{n+r-1}\mathrm{C}_{r}
+! ○を $r$ 個、しきりを $n-1$ 本並べる。
+fig: bars
+= 組分け | prob-group
+? $n=rk$ 人を $r$ 人ずつ $k$ 組に分ける
+\text{組に名前がある} @: \frac{n!}{(r!)^k}
+\text{組に名前がない} @: \frac{n!}{(r!)^k\,k!}
+= 確率の定義 | prob-basic
+? 根元事象はすべて同様に確からしい
+P(A) @= \frac{n(A)}{n(U)}
+= 和事象・余事象 | prob-complement
+P(A\cup B) @= P(A)+P(B)-P(A\cap B)
+P(\overline A) @= 1-P(A)
+! 「少なくとも1つ」は余事象から。
+= 反復試行 | prob-binomial
+? 1回で起こる確率 $p$、$n$ 回中ちょうど $r$ 回
+P @= {}_n\mathrm{C}_r\,p^r(1-p)^{n-r}
+= 独立な事象 | prob-binomial
+A,B\ \text{が独立} @\iff P(A\cap B)=P(A)P(B)
+= 条件付き確率 | prob-cond
+P_A(B) @= \frac{P(A\cap B)}{P(A)}
+P(A\cap B) @= P(A)P_A(B)
+! 分母は「$A$ が起こった世界」だけ。
+fig: cond
+= 期待値 | prob-expect
+E @= x_1p_1+x_2p_2+\cdots+x_np_n
+= 完全順列 | prob-derangement
+? 全員が自分以外を受け取る。$D_1=0,\ D_2=1$
+D_n @= (n-1)(D_{n-1}+D_{n-2})
+= 2状態の推移 | prob-markov2
+? A→A の確率 $a$、B→A の確率 $b$
+p_{n+1} @= a\,p_n+b(1-p_n)
+fig: markov
+
+## integer | 整数の性質 | 数学A
+= 約数の個数と総和 | integer-divisor
+? $N=p^aq^b$（$p,q$ は異なる素数）
+\text{個数} @: (a+1)(b+1)
+\text{総和} @: (1+p+\cdots+p^a)(1+q+\cdots+q^b)
+= 最大公約数と最小公倍数 | integer-gcd-lcm
+? 最大公約数 $G$、最小公倍数 $L$
+ab @= GL
+a=Ga',\ b=Gb' @\implies L=Ga'b'
+! $a'$ と $b'$ は互いに素。
+= ユークリッドの互除法 | integer-euclid
+? $a=bq+r$
+\gcd(a,b) @= \gcd(b,r)
+fig: euclid
+= 1次不定方程式 | integer-diophantine
+? $a,b$ は互いに素、$(x_0,y_0)$ は1組の解、$k$ は整数
+ax+by=c @\iff x=x_0+bk,\ y=y_0-ak
+= 積の形に直す | integer-product-form
+xy+ax+by @= (x+b)(y+a)-ab
+= 合同式 | integer-congruence
+? $a\equiv b,\ c\equiv d\pmod m$
+a\pm c @\equiv b\pm d
+ac @\equiv bd
+a^k @\equiv b^k
+= n! に含まれる素因数 | integer-factorial
+? $p$ は素数、$[\ ]$ は整数部分
+\text{$n!$ の中の $p$ の個数} @: \left[\frac np\right]+\left[\frac n{p^2}\right]+\left[\frac n{p^3}\right]+\cdots
+= フェルマーの小定理 | integer-fermat
+? $p$ は素数、$a$ は $p$ の倍数でない
+a^{p-1} @\equiv 1\pmod p
+= n 進法 | integer-base
+abc_{(n)} @= an^2+bn+c
+0.ab_{(n)} @= \frac an+\frac b{n^2}
+= 倍数の見分け方 | integer-remainder
+\text{3, 9 の倍数} @: \text{各位の和が 3, 9 の倍数}
+\text{4 の倍数} @: \text{下2桁が 4 の倍数}
+\text{8 の倍数} @: \text{下3桁が 8 の倍数}
+\text{11 の倍数} @: \text{1桁おきの和の差が 11 の倍数}
+
+## geom | 図形の性質 | 数学A
+= 角の二等分線と比 | geom-bisector
+? $D$ は内角の二等分線と $BC$、$E$ は外角の二等分線と直線 $BC$ の交点
+BD:DC @= AB:AC
+BE:EC @= AB:AC
+fig: bisector
+= 三角形の心 | geom-centers
+\text{重心} @: \text{中線の交点。}AG:GD=2:1
+\text{内心} @: \text{内角の二等分線の交点}
+\text{外心} @: \text{辺の垂直二等分線の交点}
+\text{垂心} @: \text{頂点から下ろした垂線の交点}
+fig: centroid
+= チェバの定理 | geom-ceva
+\frac{AF}{FB}\cdot\frac{BD}{DC}\cdot\frac{CE}{EA} @= 1
+fig: ceva
+= メネラウスの定理 | geom-menelaus
+? 直線が $BC,CA,AB$ またはその延長と $P,Q,R$ で交わる
+\frac{BP}{PC}\cdot\frac{CQ}{QA}\cdot\frac{AR}{RB} @= 1
+fig: menelaus
+= 面積比 | geom-area
+? $D$ は $AB$ 上、$E$ は $AC$ 上
+\frac{\triangle ADE}{\triangle ABC} @= \frac{AD\cdot AE}{AB\cdot AC}
+\text{高さ共通} @: \text{面積の比}=\text{底辺の比}
+= 円周角の定理 | geom-inscribed
+? $P$ は弧 $AB$ を除いた円周上
+\angle APB @= \frac12\angle AOB
+\text{四角形が内接} @\iff \text{対角の和が}\ 180^\circ
+fig: inscribed
+= 接弦定理 | geom-tangent
+? $AT$ は $A$ での接線、$\angle ACB$ は $\angle BAT$ の内部の弧に対する円周角
+\angle BAT @= \angle ACB
+\text{外の点からの接線の長さ} @: \text{2本とも等しい}
+fig: tanchord
+= 方べきの定理 | geom-power
+PA\cdot PB @= PC\cdot PD
+PA\cdot PB @= PT^2\ \ (PT\ \text{は接線})
+fig: power
+= トレミーの定理 | geom-ptolemy
+? 四角形 $ABCD$ が円に内接
+AB\cdot CD+AD\cdot BC @= AC\cdot BD
+= 2円の位置関係 | geom-two-circles
+? 半径 $r,r'$、中心間の距離 $d$
+\text{離れている} @\iff d>r+r'
+\text{外接} @\iff d=r+r'
+\text{2点で交わる} @\iff |r-r'|<d<r+r'
+\text{内接} @\iff d=|r-r'|\ (r\neq r')
+\text{一方が内部} @\iff d<|r-r'|
+fig: twocircles
+= 共通接線の長さ | geom-two-circles
+\text{外側の接線} @: \sqrt{d^2-(r-r')^2}
+\text{内側の接線} @: \sqrt{d^2-(r+r')^2}
+= オイラーの多面体定理 | geom-solid
+? へこみのない多面体の頂点 $v$、辺 $e$、面 $f$
+v-e+f @= 2
+fig: cube
+= 三角形の成立条件 | geom-triangle-ineq
+\text{3辺}\ a,b,c\ \text{で三角形} @\iff |b-c|<a<b+c
+
+## eqproof | 式と証明 | 数学II
+= 3次の展開と因数分解 | eqproof-factor-thm
+(a\pm b)^3 @= a^3\pm3a^2b+3ab^2\pm b^3
+a^3\pm b^3 @= (a\pm b)(a^2\mp ab+b^2)
+fig: cube3
+= 二項定理 | eqproof-binom
+(a+b)^n @= \sum_{r=0}^{n}{}_n\mathrm{C}_r\,a^{n-r}b^r
+\text{一般項} @: {}_n\mathrm{C}_r\,a^{n-r}b^r
+fig: pascal
+= 二項係数の和 | eqproof-binom-sum
+\sum_{r=0}^{n}{}_n\mathrm{C}_r @= 2^n
+\sum_{r=0}^{n}(-1)^r{}_n\mathrm{C}_r @= 0\ \ (n\geqq1)
+= 多項定理 | eqproof-multinom
+? $p+q+r=n$
+(a+b+c)^n\ \text{の一般項} @: \frac{n!}{p!\,q!\,r!}\,a^pb^qc^r
+= 整式の割り算 | eqproof-division
+? $R$ の次数は $B$ の次数より低い（または $R=0$）
+A\div B\ \text{の商}\ Q,\ \text{余り}\ R @\iff A=BQ+R
+= 剰余の定理 | eqproof-remainder
+P(x)\div(x-a)\ \text{の余り} @: P(a)
+P(x)\div(ax+b)\ \text{の余り} @: P\left(-\frac ba\right)
+= 因数定理 | eqproof-factor-thm
+x-a\ \text{が}\ P(x)\ \text{の因数} @\iff P(a)=0
+= 恒等式 | eqproof-identity
+ax^2+bx+c=a'x^2+b'x+c'\ \text{が恒等式} @\iff a=a',\ b=b',\ c=c'
+= 部分分数分解 | eqproof-fraction
+? $a\neq b$
+\frac{1}{(x+a)(x+b)} @= \frac{1}{b-a}\left(\frac1{x+a}-\frac1{x+b}\right)
+= 相加平均と相乗平均 | eqproof-amgm
+? $a>0,\ b>0$。等号は $a=b$ のとき
+\frac{a+b}{2} @\geqq \sqrt{ab}
+fig: amgm
+= コーシー・シュワルツの不等式 | eqproof-cauchy
+(a^2+b^2)(x^2+y^2) @\geqq (ax+by)^2
+(a^2+b^2+c^2)(x^2+y^2+z^2) @\geqq (ax+by+cz)^2
+! 2文字のとき、等号は $ay=bx$ のとき。
+= 比例式 | eqproof-eq-proof
+\frac ab=\frac cd=k\ \text{とおく} @\implies a=bk,\ c=dk
+
+## complexeq | 複素数と方程式 | 数学II
+= 虚数単位と負の数の平方根 | complexeq-negroot
+? $a>0$
+i^2 @= -1
+\sqrt{-a} @= \sqrt a\,i
+= 複素数の相等 | complexeq-equal
+? $a,b,c,d$ は実数
+a+bi=c+di @\iff a=c,\ b=d
+= 四則計算 | complexeq-calc
+(a+bi)(c+di) @= (ac-bd)+(ad+bc)i
+\frac{a+bi}{c+di} @= \frac{(ac+bd)+(bc-ad)i}{c^2+d^2}
+= 解の判別 | complexeq-disc
+? 実数係数の $ax^2+bx+c=0$、$D=b^2-4ac$
+D>0 @\iff \text{異なる2つの実数解}
+D=0 @\iff \text{重解}
+D<0 @\iff \text{異なる2つの虚数解}
+= 解と係数の関係（2次） | complexeq-vieta
+? $ax^2+bx+c=0$ の2解 $\alpha,\beta$
+\alpha+\beta @= -\frac ba
+\alpha\beta @= \frac ca
+= 2数を解とする2次方程式 | complexeq-newequation
+\alpha,\beta\ \text{が解} @\to x^2-(\alpha+\beta)x+\alpha\beta=0
+= 解の符号 | complexeq-root-sign
+\text{2解とも正} @\iff D\geqq0,\ \alpha+\beta>0,\ \alpha\beta>0
+\text{2解とも負} @\iff D\geqq0,\ \alpha+\beta<0,\ \alpha\beta>0
+\text{異符号} @\iff \alpha\beta<0
+= 解と係数の関係（3次） | complexeq-cubic-vieta
+? $ax^3+bx^2+cx+d=0$ の3解 $\alpha,\beta,\gamma$
+\alpha+\beta+\gamma @= -\frac ba
+\alpha\beta+\beta\gamma+\gamma\alpha @= \frac ca
+\alpha\beta\gamma @= -\frac da
+= 共役な解 | complexeq-coef-from-root
+? 係数がすべて実数の方程式
+p+qi\ \text{が解} @\implies p-qi\ \text{も解}
+fig: conj
+= 1の3乗根 ω | complexeq-omega
+\omega^3 @= 1
+\omega^2+\omega+1 @= 0
+\omega @= \frac{-1\pm\sqrt3\,i}{2}
+fig: omega
+= 相反方程式の置き換え | complexeq-reciprocal
+? $t=x+\dfrac1x$
+x^2+\frac1{x^2} @= t^2-2
+x^3+\frac1{x^3} @= t^3-3t
+
+## coord | 図形と方程式 | 数学II
+= 2点間の距離 | coord-points
+AB @= \sqrt{(x_2-x_1)^2+(y_2-y_1)^2}
+= 内分点・外分点・重心 | coord-points
+? $AB$ を $m:n$ に分ける
+\text{内分} @: \left(\frac{nx_1+mx_2}{m+n},\ \frac{ny_1+my_2}{m+n}\right)
+\text{外分} @: \left(\frac{-nx_1+mx_2}{m-n},\ \frac{-ny_1+my_2}{m-n}\right)
+\text{重心} @: \left(\frac{x_1+x_2+x_3}3,\ \frac{y_1+y_2+y_3}3\right)
+fig: divide
+= 直線の方程式 | coord-line
+\text{点}(x_1,y_1),\ \text{傾き}\,m @: y-y_1=m(x-x_1)
+\text{2点を通る} @: (y_2-y_1)(x-x_1)-(x_2-x_1)(y-y_1)=0
+\text{切片}\ a,b\ (ab\neq0) @: \frac xa+\frac yb=1
+= 平行と垂直 | coord-line
+? $y=m_1x+n_1$ と $y=m_2x+n_2$
+\text{平行} @\iff m_1=m_2
+\text{垂直} @\iff m_1m_2=-1
+! $a_1x+b_1y+c_1=0$ の形なら、平行は $a_1b_2-a_2b_1=0$、垂直は $a_1a_2+b_1b_2=0$。
+= 点と直線の距離 | coord-distance
+? 点 $(x_1,y_1)$ と直線 $ax+by+c=0$
+d @= \frac{|ax_1+by_1+c|}{\sqrt{a^2+b^2}}
+fig: ptline
+= 三角形の面積 | vector-area
+? $O(0,0),\ A(x_1,y_1),\ B(x_2,y_2)$
+S @= \frac12|x_1y_2-x_2y_1|
+= 直線に関する対称点 | coord-symmetric
+P,Q\ \text{が}\ \ell\ \text{に関して対称} @\iff PQ\perp\ell,\ \ PQ\ \text{の中点が}\ \ell\ \text{上}
+fig: mirror
+= 円の方程式 | coord-circle
+\text{中心}(a,b),\ \text{半径}\,r @: (x-a)^2+(y-b)^2=r^2
+x^2+y^2+lx+my+n=0 @: \text{中心}\left(-\frac l2,-\frac m2\right),\ r=\frac{\sqrt{l^2+m^2-4n}}2
+! 一般形が円を表すのは $l^2+m^2-4n>0$ のとき。
+= 円と直線 | coord-circle-line
+? 中心と直線の距離 $d$、半径 $r$
+d<r @\iff \text{2点で交わる}
+d=r @\iff \text{接する}
+d>r @\iff \text{共有点なし}
+\text{弦の長さ} @= 2\sqrt{r^2-d^2}
+fig: chord
+= 円の接線 | coord-tangent
+? 接点 $(x_1,y_1)$
+x^2+y^2=r^2 @: x_1x+y_1y=r^2
+(x-a)^2+(y-b)^2=r^2 @: (x_1-a)(x-a)+(y_1-b)(y-b)=r^2
+= 交点を通る図形 | coord-two-circles
+f=0,\ g=0\ \text{の交点を通る} @: f+kg=0
+! $g=0$ そのものは表せない。
+= 不等式の表す領域 | coord-region
+y>f(x) @: \text{曲線の上側}
+y<f(x) @: \text{曲線の下側}
+x^2+y^2<r^2 @: \text{円の内部}
+x^2+y^2>r^2 @: \text{円の外部}
+
+## trigfunc | 三角関数 | 数学II
+= 弧度法と扇形 | trigfunc-radian
+? 半径 $r$、中心角 $\theta$（ラジアン）
+180^\circ @= \pi
+\text{弧の長さ}\ l @= r\theta
+S @= \frac12r^2\theta=\frac12rl
+fig: sector
+= 単位円 | trigfunc-unitcircle
+? 角 $\theta$ の動径と単位円の交点 $(x,y)$
+x @= \cos\theta
+y @= \sin\theta
+\text{動径の傾き} @= \tan\theta
+fig: unitcircle
+= 角の変換 | trigfunc-unitcircle
+\sin(-\theta) @= -\sin\theta
+\cos(-\theta) @= \cos\theta
+\sin(\theta+\pi) @= -\sin\theta
+\cos(\theta+\pi) @= -\cos\theta
+\tan(\theta+\pi) @= \tan\theta
+\sin\left(\theta+\frac\pi2\right) @= \cos\theta
+\cos\left(\theta+\frac\pi2\right) @= -\sin\theta
+= グラフの周期 | trigfunc-graph
+? $k\neq0$
+y=\sin kx,\ y=\cos kx @: \frac{2\pi}{|k|}
+y=\tan kx @: \frac{\pi}{|k|}
+fig: sine
+= 加法定理 | trigfunc-addition
+? 複号同順
+\sin(\alpha\pm\beta) @= \sin\alpha\cos\beta\pm\cos\alpha\sin\beta
+\cos(\alpha\pm\beta) @= \cos\alpha\cos\beta\mp\sin\alpha\sin\beta
+\tan(\alpha\pm\beta) @= \frac{\tan\alpha\pm\tan\beta}{1\mp\tan\alpha\tan\beta}
+= 2倍角 | trigfunc-double
+\sin2\alpha @= 2\sin\alpha\cos\alpha
+\cos2\alpha @= \cos^2\alpha-\sin^2\alpha
+\cos2\alpha @= 2\cos^2\alpha-1=1-2\sin^2\alpha
+\tan2\alpha @= \frac{2\tan\alpha}{1-\tan^2\alpha}
+= 半角 | trigfunc-double
+\sin^2\frac\alpha2 @= \frac{1-\cos\alpha}2
+\cos^2\frac\alpha2 @= \frac{1+\cos\alpha}2
+\tan^2\frac\alpha2 @= \frac{1-\cos\alpha}{1+\cos\alpha}
+= 3倍角 | trigfunc-double
+\sin3\alpha @= 3\sin\alpha-4\sin^3\alpha
+\cos3\alpha @= 4\cos^3\alpha-3\cos\alpha
+= 合成 | trigfunc-synthesis
+? $\cos\varphi=\dfrac{a}{\sqrt{a^2+b^2}},\ \sin\varphi=\dfrac{b}{\sqrt{a^2+b^2}}$
+a\sin\theta+b\cos\theta @= \sqrt{a^2+b^2}\,\sin(\theta+\varphi)
+fig: synth
+= 積を和に | trigfunc-sum-product
+\sin\alpha\cos\beta @= \frac12\{\sin(\alpha+\beta)+\sin(\alpha-\beta)\}
+\cos\alpha\sin\beta @= \frac12\{\sin(\alpha+\beta)-\sin(\alpha-\beta)\}
+\cos\alpha\cos\beta @= \frac12\{\cos(\alpha+\beta)+\cos(\alpha-\beta)\}
+\sin\alpha\sin\beta @= -\frac12\{\cos(\alpha+\beta)-\cos(\alpha-\beta)\}
+= 和を積に | trigfunc-sum-product
+\sin A+\sin B @= 2\sin\frac{A+B}2\cos\frac{A-B}2
+\sin A-\sin B @= 2\cos\frac{A+B}2\sin\frac{A-B}2
+\cos A+\cos B @= 2\cos\frac{A+B}2\cos\frac{A-B}2
+\cos A-\cos B @= -2\sin\frac{A+B}2\sin\frac{A-B}2
+= 2直線のなす角 | trigfunc-two-lines
+? 傾き $m_1,m_2$、$m_1m_2\neq-1$、$0\leqq\theta<\dfrac\pi2$
+\tan\theta @= \left|\frac{m_1-m_2}{1+m_1m_2}\right|
+= sin と cos の和の置き換え | trigfunc-sincos-t
+? $t=\sin\theta+\cos\theta$
+\sin\theta\cos\theta @= \frac{t^2-1}2
+t\ \text{の範囲} @: -\sqrt2\leqq t\leqq\sqrt2
