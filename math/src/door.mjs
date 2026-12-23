@@ -23,16 +23,16 @@ const CON=[
  {id:'arrow',name:'やじるし座',sub:'数学C',stars:[['vector',-135,56],['cplane',0,0],['curve',135,-56]],
   art:()=>{const u=[.923,-.383],v=[.383,.923],p=(a,b)=>[u[0]*a+v[0]*b,u[1]*a+v[1]*b];return[[p(-168,2),p(140,2)],[p(-168,-2),p(140,-2)],[p(178,0),p(136,17),p(148,0),p(136,-17),p(178,0)],...[-1,1].flatMap(s=>[[p(-168,2*s),p(-192,24*s),p(-134,24*s),p(-110,2*s)],...[0,1,2,3,4].map(i=>[p(-160+i*11,3*s),p(-184+i*11,23*s)])])]}},
  {id:'wave',name:'おおなみ座',sub:'数学III',stars:[['limit',-165,70],['diff3',5,-72],['integ3',175,52]],
-  art:()=>{const o=[];for(let k=0;k<6;k++){const d=k*11;o.push([...bz([[-250,92+d*.35],[-150,96+d*.2],[-95,40+d],[-62,-12+d*.8]]),...bz([[-62,-12+d*.8],[-30,-66+d*.8],[30,-92+d*.9],[72-d*.5,-62+d*.7]])])}
-   o.push([...bz([[72,-62],[104,-40],[96,2],[66,4]]),...bz([[66,4],[44,4],[40,-18],[56,-24]])]);o.push(bz([[46,-7],[24,40],[70,82],[140,74]]));o.push(bz([[140,74],[190,68],[214,40],[262,58]]));o.push(bz([[30,34],[48,86],[120,104],[262,84]]));
+  art:()=>{const o=[];for(let k=0;k<6;k++){const d=k*11;o.push([...bz([[-250-k*13,92+d*.35],[-150,96+d*.2],[-95,40+d],[-62,-12+d*.8]]),...bz([[-62,-12+d*.8],[-30,-66+d*.8],[30,-92+d*.9],[72-d*.5,-62+d*.7]])])}
+   o.push([...bz([[72,-62],[104,-40],[96,2],[66,4]]),...bz([[66,4],[44,4],[40,-18],[56,-24]])]);o.push(bz([[46,-7],[24,40],[70,82],[140,74]]));o.push(bz([[140,74],[190,68],[250,36],[332,62]]));o.push(bz([[30,34],[48,86],[130,112],[332,92]]));
    for(const [x,y,r] of [[96,-74,3],[112,-58,2.2],[108,-84,1.8],[122,-74,2.6],[88,-90,2]])o.push(Array.from({length:9},(_,i)=>[x+r*Math.cos(i*Math.PI/4),y+r*Math.sin(i*Math.PI/4)]));return o}},
 ];
 const SHORT={explog:'指数・対数',prob:'場合の数と確率',data:'データの分析',stat:'統計的な推測',integer:'整数の性質',geom:'図形の性質'};
 const G='αβγδεζη';
 const ROUTE=[['numexp','eqproof'],['trigratio','trigfunc'],['trigratio','vector'],['complexeq','cplane'],['coord','curve'],['diff2','diff3'],['seq','limit'],['prob','stat'],['data','stat'],['quad','coord']];
-const WIDE={w:1600,h:900,pole:[800,405],cls:'wide',at:{arch:[350,745,1],dice:[232,452,1],bridge:[965,640,1],stairs:[1408,498,1],arrow:[720,172,1],wave:[1240,232,1]},
- lab:{numexp:[-16,30,'e'],quad:[-14,-12,'e'],trigratio:[14,-12,'s'],data:[16,30,'s'],prob:[-8,-20,'m'],integer:[8,-20,'m'],geom:[16,20,'s'],eqproof:[-14,-8,'e'],complexeq:[-16,-6,'e'],coord:[0,-22,'m'],trigfunc:[0,-22,'m'],explog:[0,-22,'m'],diff2:[18,-6,'s'],integ2:[18,-8,'s'],seq:[-14,-12,'e'],stat:[-14,-14,'e'],vector:[12,30,'s'],cplane:[14,28,'s'],curve:[-4,-26,'e'],limit:[-4,-18,'e'],diff3:[-10,-20,'e'],integ3:[12,-16,'s']},
- cn:{arch:[0,-30],dice:[0,126],bridge:[0,-28],stairs:[8,136],arrow:[-128,-34],wave:[20,150]},fs:21,ps:26};
+const WIDE={w:1600,h:900,pole:[800,405],cls:'wide',at:{arch:[350,745,1],dice:[232,418,1],bridge:[965,640,1],stairs:[1408,498,1],arrow:[720,172,1],wave:[1240,232,1]},
+ lab:{numexp:[-16,30,'e'],quad:[-14,-12,'e'],trigratio:[14,-12,'s'],data:[16,30,'s'],prob:[-8,-20,'m'],integer:[8,-20,'m'],geom:[16,20,'s'],eqproof:[0,34,'m'],complexeq:[-16,-6,'e'],coord:[0,-22,'m'],trigfunc:[0,-22,'m'],explog:[0,-22,'m'],diff2:[18,-6,'s'],integ2:[18,-8,'s'],seq:[-14,-12,'e'],stat:[-14,-14,'e'],vector:[12,30,'s'],cplane:[14,28,'s'],curve:[-4,-26,'e'],limit:[-4,-18,'e'],diff3:[-10,-20,'e'],integ3:[12,-16,'s']},
+ cn:{arch:[0,-30],dice:[172,24],bridge:[0,-28],stairs:[8,136],arrow:[-128,-34],wave:[20,150]},fs:21,ps:26};
 const TALL={w:390,h:1010,pole:[195,474],cls:'tall',at:{arch:[195,900,.62],dice:[70,466,.5],bridge:[195,678,.52],stairs:[318,488,.42],arrow:[104,318,.46],wave:[286,318,.42]},
  lab:{numexp:[-4,20,'m'],quad:[-8,-9,'e'],trigratio:[8,-9,'s'],data:[4,20,'m'],prob:[-32,-12,'s'],integer:[-4,-12,'s'],geom:[0,22,'m'],eqproof:[-12,24,'s'],complexeq:[-4,-13,'m'],coord:[0,22,'m'],trigfunc:[0,-13,'m'],explog:[0,22,'m'],diff2:[2,-13,'m'],integ2:[12,24,'e'],seq:[-6,-10,'e'],stat:[24,-13,'e'],vector:[-20,22,'s'],cplane:[6,19,'s'],curve:[8,-12,'m'],limit:[-10,20,'m'],diff3:[0,-13,'m'],integ3:[12,-11,'e']},
  cn:{arch:[0,-12],dice:[0,84],bridge:[0,-34],stairs:[-6,70],arrow:[-40,-34],wave:[0,62]},fs:12.5,ps:15};
