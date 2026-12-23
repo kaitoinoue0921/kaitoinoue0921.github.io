@@ -42,8 +42,8 @@ function plate(O,chs){
   const Q=[];for(let i=1;i<ALL.length;i++)Q.push([ALL[i-1],ALL[i],tun(P[ALL[i-1]],P[ALL[i]])]);const last=P.c4d,end=big?[cx-34,O.pole[1]-18]:[cx-22,O.pole[1]-30];const tail=big?`M${n(last[0])} ${n(last[1])}Q${n(last[0]+90)} ${n(last[1]+44)} ${end[0]} ${end[1]}`:`M${n(last[0])} ${n(last[1])}Q${n(last[0]-4)} ${n(last[1]+60)} ${end[0]} ${end[1]}`;
   o+=Q.map(q=>`<path class="tn" d="${q[2]}"/>`).join('')+`<path class="tn" d="${tail}"/><path class="gd" d="${lad}"/><path class="cl" d="M${n(fx)} ${n(ty)}V${n(P.b1a[1])}H${n(P.b1a[0])}" data-a="b1a" data-b="b1a"/>`+Q.map(q=>`<path class="cl" data-a="${q[0]}" data-b="${q[1]}" d="${q[2]}"/>`).join('')+`<path class="cl" data-a="c4d" data-b="c4d" d="${tail}"/></g>`;
   // 地層の名前
-  const nm=big?[['化学基礎',O.rows[0][0]+6],['理論化学',446],['無機・有機',656],['高分子',758]]:[['化学基礎',O.surf+20],['理論化学',440],['無機化学',676],['有機化学',760],['高分子',844]];
-  o+=nm.map(([s,y])=>`<text class="cn" x="${big?56:18}" y="${n(big?y:y)}" style="text-anchor:start">${s}</text>`).join('');
+  const nm=big?[['化学基礎',O.rows[0][0]+6],['理論化学',446],['無機・有機',656],['高分子',758]]:[['化学基礎',O.surf+22],['理論化学',451],['無機化学',688],['有機化学',771],['高分子',855]];
+  o+=nm.map(([s,y])=>`<text class="cn" x="${big?56:W-17}" y="${n(y)}" style="text-anchor:${big?'start':'end'}">${s}</text>`).join('');
   // 灯り＝化学とは何か
   o+=`<a class="pole" href="what/"><circle class="hit" cx="${O.pole[0]}" cy="${O.pole[1]}" r="${big?70:44}"/>${(()=>{const[x,y]=[O.pole[0],O.pole[1]-(big?22:28)],k=big?1:.72;return`<g transform="translate(${x} ${y}) scale(${k})"><path class="lm" d="M-9 -20h18M-12 -14h24l5 26h-34zM-14 12h28v7h-28zM0 -20v-8M-7 -28a7 7 0 0 1 14 0"/><path class="lf" d="M0 8c-7 0-8-7-3-12c1 3 3 2 3-4c5 4 9 16 0 16"/></g>`})()}<text class="pt" x="${O.pole[0]}" y="${O.pole[1]+(big?30:14)}">化学とは何か</text></a>`;
   for(const id of ALL){const[x,y]=P[id],r=O.r;const hx=q=>Array.from({length:6},(_,k)=>{const t=(60*k+30)*Math.PI/180;return n(x+q*Math.cos(t))+' '+n(y+q*Math.sin(t))}).join('L');
