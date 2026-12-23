@@ -1,0 +1,5 @@
+/* 化学の色。地面の下の赤茶に、灯りの金と、硫酸銅の青 */
+@media screen{
+:root{--paper:#faf5f2;--ink:#3a1d14;--sub:#6b4b3f;--mute:#84665a;--line:#e0cfc6;--tint:#f3e6df;--hl:#0c6a78;--on:#b98a1f;--cover:#ecd9cf;--sky:#260f0a;--sky2:#5a2a1b;--wh:#fbf0e8;--art:#e7c4b0;--gold:#ffcf73}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]):has(body[data-subject]){--paper:#1c0d09;--page:#28140e;--ink:#f8ebe3;--sub:#dcbfb1;--mute:#b99684;--line:#573326;--tint:#40231a;--hl:#6fcbd8;--on:#f0c766;--cover:#553224}}
+}

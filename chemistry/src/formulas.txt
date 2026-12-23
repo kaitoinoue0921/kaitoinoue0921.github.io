@@ -1,0 +1,714 @@
+## b1a | 物質の分離と三態 | 化学基礎
+= 分離の方法 | ch-matter-sep
+\text{ろ過} @: \text{溶けない固体を分ける}
+\text{蒸留} @: \text{沸点の差で液体を取り出す}
+\text{再結晶} @: \text{温度による溶解度の差で固体を精製}
+\text{抽出} @: \text{溶けやすい溶媒へ移す}
+\text{昇華法} @: \text{固体から直接気体になる物質を分ける}
+\text{クロマトグラフィー} @: \text{吸着されやすさの差}
+fig: distill
+= 同素体 | ch-matter-allotrope
+\ce{S} @: \text{斜方硫黄・単斜硫黄・ゴム状硫黄}
+\ce{C} @: \text{ダイヤモンド・黒鉛・フラーレン}
+\ce{O} @: \ce{O2}\ \text{・オゾン}\ \ce{O3}
+\ce{P} @: \text{黄リン・赤リン}
+! 「スコップ」（S・C・O・P）。
+= 炎色反応 | ch-matter-flame
+\ce{Li},\ \ce{Na},\ \ce{K} @: \text{赤、黄、赤紫}
+\ce{Cu},\ \ce{Ca} @: \text{青緑、橙赤}
+\ce{Sr},\ \ce{Ba} @: \text{紅、黄緑}
+fig: flame
+= 成分元素の検出 | ch-matter-detect
+\text{塩素（硝酸銀を加える）} @: \ce{AgCl}\ \text{の白い沈殿}
+\text{炭素（石灰水に通す）} @: \ce{CaCO3}\ \text{の白い沈殿}
+\text{水素（硫酸銅(II)無水塩に触れさせる）} @: \text{白から青へ}
+= 三態変化 | ch-matter-state
+\text{固体}\to\text{液体}\to\text{気体} @: \text{融解、蒸発（熱を吸収）}
+\text{気体}\to\text{液体}\to\text{固体} @: \text{凝縮、凝固（熱を放出）}
+\text{固体}\to\text{気体}\to\text{固体} @: \text{昇華、凝華}
+fig: states
+= 絶対温度 | ch-matter-kelvin
+T\,[\mathrm K] @= t\,[{}^\circ\mathrm C]+273
+
+## b2a | 原子の構造と周期表 | 化学基礎
+= 原子の表し方 | ch-atom-struct
+\text{質量数} @= \text{陽子の数}+\text{中性子の数}
+\text{原子番号} @= \text{陽子の数}
+\text{イオンの電子の数} @= \text{原子番号}-\text{（価数、陰イオンは足す）}
+fig: atom
+= 原子量 | ch-atom-isotope
+? 同位体の相対質量 $M_1,\ M_2$、存在比 $x_1,\ x_2$（合計1）
+\text{原子量} @= M_1x_1+M_2x_2
+= 半減期 | ch-atom-radio
+? 半減期 $T$
+\frac N{N_0} @= \left(\frac12\right)^{\frac tT}
+fig: half
+= 電子殻 | ch-atom-config
+? 内側から $n$ 番目の殻
+\text{入る電子の最大数} @: 2n^2
+\ce{K},\ \ce{L},\ \ce{M},\ \ce{N} @: 2,\ 8,\ 18,\ 32
+= イオンのでき方 | ch-atom-ion
+\text{金属元素} @: \text{電子を失い、陽イオンになる}
+\text{非金属元素} @: \text{電子を受け取り、陰イオンになる}
+! 貴ガスと同じ電子配置になりやすい。同じ電子配置なら、原子番号が大きいほど小さい。
+= 周期表と性質 | ch-atom-ie
+\text{イオン化エネルギー} @: \text{右上ほど大きい（最大は}\ \ce{He}\text{）}
+\text{電気陰性度} @: \text{右上ほど大きい（最大は}\ \ce{F}\text{、貴ガスを除く）}
+\text{原子半径} @: \text{左下ほど大きい（貴ガスを除く）}
+fig: ptable
+
+## b2b | 化学結合 | 化学基礎
+= 結合の見分け方 | ch-bond-kinds
+\text{金属}+\text{非金属} @: \text{イオン結合}
+\text{非金属}+\text{非金属} @: \text{共有結合}
+\text{金属}+\text{金属} @: \text{金属結合}
+! アンモニウム塩は、非金属だけでもイオン結合を含む。
+= 組成式 | ch-bond-ionic
+\text{陽イオンの価数}\times\text{数} @= \text{陰イオンの価数}\times\text{数}
+= 分子の形 | ch-bond-shape
+\ce{CH4},\ \ce{NH4+} @: \text{正四面体形}
+\ce{NH3} @: \text{三角錐形}
+\ce{H2O} @: \text{折れ線形}
+\ce{CO2} @: \text{直線形}
+fig: shapes
+= 極性分子と無極性分子 | ch-bond-polar
+\text{極性分子} @: \ce{H2O},\ \ce{NH3},\ \ce{HCl}
+\text{無極性分子} @: \ce{CO2},\ \ce{CH4},\ \ce{Cl2}
+! 結合に極性があっても、形が対称なら打ち消し合う。
+= 配位結合 | ch-bond-coord
+\ce{NH3 + H+} @\to \ce{NH4+}
+\ce{H2O + H+} @\to \ce{H3O+}
+= 沸点の比べ方 | ch-bond-imf
+\text{水素結合をもつ} @: \ce{HF},\ \ce{H2O},\ \ce{NH3}\ \text{（異常に高い）}
+\text{水素結合がない} @: \text{分子量が大きいほど高い}
+fig: bp
+
+## b3a | 物質量と化学反応式 | 化学基礎
+= 物質量の3つの入口 | ch-mol-mol
+? モル質量 $M$（g/mol）、標準状態は 0 ℃、$1.013\times10^5$ Pa
+n @= \frac{w\,[\mathrm g]}M
+n @= \frac N{6.02\times10^{23}}
+n @= \frac{V\,[\mathrm L]}{22.4}\ \text{（標準状態の気体）}
+fig: molgate
+= 気体の密度と分子量 | ch-mol-gas
+? 標準状態での密度 $d$（g/L）
+M @= 22.4d
+= 平均分子量 | ch-mol-avg
+\overline M @= M_1x_1+M_2x_2
+! $x_1,\ x_2$ は物質量の割合。
+= 濃度 | ch-mol-conc
+\text{質量パーセント濃度} @= \frac{\text{溶質の質量}}{\text{溶液の質量}}\times100
+c\,[\mathrm{mol/L}] @= \frac{n\,[\mathrm{mol}]}{V\,[\mathrm L]}
+= 濃度の換算 | ch-mol-convert
+? 密度 $d$（g/cm³）、質量パーセント濃度 $a$
+c @= \frac{10ad}M
+! 溶液 1 L（$1000d$ g）で考える。
+= 希釈 | ch-mol-dilute
+c_1V_1 @= c_2V_2
+fig: dilute
+= 係数の意味 | ch-stoich-ratio
+\text{係数の比} @= \text{物質量の比}
+\text{係数の比} @= \text{気体の体積の比（同温・同圧）}
+= 過不足のある反応 | ch-stoich-excess
+? $a\mathrm A+b\mathrm B\to\cdots$
+\text{先になくなるもの} @: \frac{n}{\text{係数}}\ \text{が小さいほう}
+fig: excess
+= 基本法則 | ch-stoich-laws
+\text{質量保存} @: \text{ラボアジエ}
+\text{定比例} @: \text{プルースト}
+\text{倍数比例} @: \text{ドルトン}
+\text{気体反応} @: \text{ゲーリュサック}
+\text{アボガドロの法則} @: \text{同温・同圧・同体積なら同数の分子}
+
+## b3b | 酸・塩基と中和 | 化学基礎
+= 酸と塩基の定義 | ch-acidbase-def
+\text{アレニウス} @: \text{水中で}\ \ce{H+}\ \text{を出す酸、}\ \ce{OH-}\ \text{を出す塩基}
+\text{ブレンステッド・ローリー} @: \ce{H+}\ \text{を与える酸、受け取る塩基}
+fig: proton
+= 強い酸・強い塩基 | ch-acidbase-list
+\text{強酸} @: \ce{HCl},\ \ce{HBr},\ \ce{HI},\ \ce{HNO3},\ \ce{H2SO4}
+\text{強塩基} @: \ce{NaOH},\ \ce{KOH},\ \ce{Ca(OH)2},\ \ce{Ba(OH)2}
+= 水素イオン濃度 | ch-acidbase-ph
+? 価数 $a$、モル濃度 $c$、電離度 $\alpha$
+[\ce{H+}] @= ac\alpha
+[\ce{H+}]=10^{-n} @\implies \mathrm{pH}=n
+[\ce{H+}][\ce{OH-}] @= 1.0\times10^{-14}\ \text{（25 ℃）}
+fig: phscale
+= 中和の量的関係 | ch-acidbase-neut
+? 価数 $a,\ b$
+acV @= bc'V'
+! 酸・塩基の強弱によらない。
+= 塩の水溶液 | ch-acidbase-salt
+? 正塩
+\text{強酸}+\text{強塩基} @: \text{中性}
+\text{強酸}+\text{弱塩基} @: \text{酸性}
+\text{弱酸}+\text{強塩基} @: \text{塩基性}
+! 酸性塩は別。\ $\ce{NaHSO4}$ は酸性、$\ce{NaHCO3}$ は弱い塩基性。
+= 指示薬 | ch-acidbase-curve
+\text{フェノールフタレイン} @: \text{pH 8.0〜9.8（無色から赤）}
+\text{メチルオレンジ} @: \text{pH 3.1〜4.4（赤から黄）}
+\text{弱酸}+\text{強塩基} @: \text{フェノールフタレイン}
+\text{強酸}+\text{弱塩基} @: \text{メチルオレンジ}
+fig: titr
+= 炭酸ナトリウムの二段階中和 | ch-acidbase-twostep
+\ce{Na2CO3 + HCl} @\to \ce{NaHCO3 + NaCl}
+\ce{NaHCO3 + HCl} @\to \ce{NaCl + H2O + CO2}
+
+## b3c | 酸化と還元 | 化学基礎
+= 酸化と還元 | ch-redox-def
+\text{酸化される} @: \text{電子を失う（酸化数が増える）}
+\text{還元される} @: \text{電子を受け取る（酸化数が減る）}
+fig: etransfer
+= 酸化数の決め方 | ch-redox-ox
+\text{単体} @: 0
+\text{化合物中の}\ \ce{H},\ \ce{O} @: +1,\ -2
+\text{化合物の合計} @: 0
+\text{多原子イオンの合計} @: \text{イオンの電荷}
+! 例外は $\ce{H2O2}$ の O が $-1$、$\ce{NaH}$ の H が $-1$。
+= おもな酸化剤 | ch-redox-agents
+\ce{MnO4- + 8H+ + 5e-} @\to \ce{Mn^2+ + 4H2O}
+\ce{Cr2O7^2- + 14H+ + 6e-} @\to \ce{2Cr^3+ + 7H2O}
+\ce{H2O2 + 2H+ + 2e-} @\to \ce{2H2O}
+\ce{SO2 + 4H+ + 4e-} @\to \ce{S + 2H2O}
+= 硝酸と熱濃硫酸 | ch-redox-agents
+\text{希硝酸：}\ce{HNO3 + 3H+ + 3e-} @\to \ce{NO + 2H2O}
+\text{濃硝酸：}\ce{HNO3 + H+ + e-} @\to \ce{NO2 + H2O}
+\text{熱濃硫酸：}\ce{H2SO4 + 2H+ + 2e-} @\to \ce{SO2 + 2H2O}
+= おもな還元剤 | ch-redox-agents
+\ce{H2C2O4} @\to \ce{2CO2 + 2H+ + 2e-}
+\ce{H2O2} @\to \ce{O2 + 2H+ + 2e-}
+\ce{H2S} @\to \ce{S + 2H+ + 2e-}
+\ce{SO2 + 2H2O} @\to \ce{SO4^2- + 4H+ + 2e-}
+\ce{Fe^2+} @\to \ce{Fe^3+ + e-}
+\ce{2I-} @\to \ce{I2 + 2e-}
+= 半反応式のつくり方 | ch-redox-half
+\text{O の数} @: \ce{H2O}\ \text{でそろえる}
+\text{H の数} @: \ce{H+}\ \text{でそろえる}
+\text{電荷} @: \ce{e-}\ \text{でそろえる}
+= 酸化還元滴定 | ch-redox-titr
+? 1 mol が受け渡す電子の数 $a,\ b$
+acV @= bc'V'
+! 過マンガン酸カリウムは $a=5$（硫酸酸性）。
+= ヨウ素滴定 | ch-redox-iodo
+\ce{I2 + 2S2O3^2-} @\to \ce{2I- + S4O6^2-}
+! デンプンの青紫色が消えたところが終点。
+= イオン化傾向 | ch-redox-series
+\text{大きい順} @: \ce{Li}>\ce{K}>\ce{Ca}>\ce{Na}>\ce{Mg}>\ce{Al}
+\text{つづき} @: >\ce{Zn}>\ce{Fe}>\ce{Ni}>\ce{Sn}>\ce{Pb}>(\ce{H2})
+\text{つづき} @: >\ce{Cu}>\ce{Hg}>\ce{Ag}>\ce{Pt}>\ce{Au}
+fig: series
+
+## c1a | 気体と固体の構造 | 理論化学
+= ボイル・シャルルの法則 | ch-gas-boyle
+\frac{p_1V_1}{T_1} @= \frac{p_2V_2}{T_2}
+= 気体の状態方程式 | ch-gas-eos
+? $R=8.31\times10^3$ Pa·L/(K·mol)
+pV @= nRT
+M @= \frac{wRT}{pV}
+M @= \frac{dRT}p\ \text{（}d\ \text{は g/L）}
+fig: piston
+= 分圧 | ch-gas-partial
+p @= p_\mathrm A+p_\mathrm B
+p_\mathrm A @= p\times\frac{n_\mathrm A}{n_\mathrm A+n_\mathrm B}
+fig: partial
+= 水上置換 | ch-gas-water
+p @= p_{\text{気体}}+p_{\text{水蒸気}}
+= 液体が残るか | ch-gas-vpcalc
+? すべて気体と仮定した圧力 $p'$、飽和蒸気圧 $p_v$
+p'>p_v @: \text{液体が残り、圧力は}\ p_v
+p'\leqq p_v @: \text{すべて気体で、圧力は}\ p'
+fig: vp
+= 実在気体 | ch-gas-real
+\text{理想気体に近づく条件} @: \text{高温・低圧}
+\left(p+\frac{an^2}{V^2}\right)(V-nb) @= nRT
+! $a$ は分子間力、$b$ は分子の体積の効果。
+fig: zplot
+= 単位格子 | ch-bond-unitcell
+\text{体心立方格子} @: 2\ \text{個、配位数}\ 8
+\text{面心立方格子} @: 4\ \text{個、配位数}\ 12
+\text{六方最密構造} @: 2\ \text{個、配位数}\ 12
+fig: cells
+= 半径と一辺・密度 | ch-bond-unitcell
+? 一辺 $a$、単位格子中の原子の数 $Z$
+\text{体心立方} @: r=\frac{\sqrt3}4a
+\text{面心立方} @: r=\frac{\sqrt2}4a
+\text{密度} @= \frac{ZM}{N_\mathrm Aa^3}
+\text{充塡率} @= \frac{\frac43\pi r^3\times Z}{a^3}
+
+## c1b | 溶解平衡 | 理論化学
+= 固体の溶解度 | ch-solution-solubility
+? 溶解度 $S$（水 100 g あたりの g 数）
+\frac{\text{溶質の質量}}{\text{水の質量}} @= \frac S{100}
+\text{冷やしたときの析出量} @= \frac{S_1-S_2}{100+S_1}\times\text{はじめの飽和溶液の質量}
+fig: solub
+= 水和物の析出 | ch-solution-hydrate
+? $\ce{CuSO4.5H2O}$ が $x$ g 出るとき
+\text{出ていく無水物} @: \frac{160}{250}x
+\text{出ていく水} @: \frac{90}{250}x
+= ヘンリーの法則 | ch-solution-henry
+? 温度一定、溶解度の小さい気体
+\text{溶ける物質量・質量} @: \text{分圧に比例}
+\text{溶ける体積（その圧力で測る）} @: \text{圧力によらず一定}
+fig: henry
+= 溶解度積 | ch-equil-ksp
+\ce{AgCl}\ \text{の}\ K_{sp} @= [\ce{Ag+}][\ce{Cl-}]
+\text{積}>K_{sp} @: \text{沈殿する}
+\text{積}\leqq K_{sp} @: \text{沈殿しない}
+= 溶解度積から溶解度 | ch-ion-ksp-sol
+? 溶解度 $s$（mol/L）
+\ce{AB}\ \text{型} @: s=\sqrt{K_{sp}}
+\ce{AB2}\ \text{型} @: s=\sqrt[3]{\frac{K_{sp}}4}
+= 硫化物の沈殿 | ch-equil-h2s
+\text{酸性でも沈殿} @: \ce{Cu^2+},\ \ce{Ag+},\ \ce{Pb^2+},\ \ce{Cd^2+}
+\text{中性・塩基性で沈殿} @: \ce{Zn^2+},\ \ce{Fe^2+},\ \ce{Ni^2+},\ \ce{Mn^2+}
+! $\ce{Fe^3+}$ は硫化水素で還元され、$\ce{Fe^2+}$ になる。
+
+## c1c | 溶液の性質 | 理論化学
+= 質量モル濃度 | ch-solution-conc
+m\,[\mathrm{mol/kg}] @= \frac{\text{溶質の物質量}}{\text{溶媒の質量}\,[\mathrm{kg}]}
+= 沸点上昇・凝固点降下 | ch-solution-bp
+\Delta t @= K_bm
+\Delta t @= K_fm
+! 電解質は、電離したあとの粒子の数で考える。
+fig: elev
+= ラウールの法則 | ch-solution-raoult
+? 溶媒の物質量 $N$、溶質の物質量 $n$、純溶媒の蒸気圧 $p_0$
+p @= \frac N{N+n}p_0
+= 分子量を求める | ch-solution-molar
+? 溶質 $w$ g、溶媒 $W$ kg
+M @= \frac{K_fw}{\Delta t\,W}
+= 冷却曲線 | ch-solution-cooling
+\text{凝固点} @: \text{過冷却がなかったとして延ばした点}
+\text{溶液が下がり続ける理由} @: \text{溶媒だけが凍り、濃くなるから}
+fig: cooling
+= 浸透圧 | ch-solution-osmotic
+\Pi @= cRT
+\Pi V @= nRT
+fig: osmosis
+= コロイドの性質 | ch-solution-colloid
+\text{チンダル現象} @: \text{光の通り道が見える}
+\text{ブラウン運動} @: \text{溶媒の分子がぶつかって動く}
+\text{電気泳動} @: \text{帯電しているので電極へ動く}
+\text{疎水コロイド}\to\text{凝析} @: \text{少量の電解質}
+\text{親水コロイド}\to\text{塩析} @: \text{多量の電解質}
+! 凝析は、コロイドと反対の電荷で価数の大きいイオンほど効く。
+
+## c2a | 反応と熱 | 理論化学
+= エンタルピー変化 | ch-energy-dh
+\Delta H @= H_{\text{生成物}}-H_{\text{反応物}}
+\Delta H<0 @: \text{発熱反応}
+\Delta H>0 @: \text{吸熱反応}
+fig: dh
+= 反応エンタルピーの種類 | ch-energy-kinds
+\text{生成} @: \text{単体から化合物 1 mol ができる}
+\text{燃焼} @: \text{1 mol が完全燃焼する}
+\text{溶解} @: \text{1 mol が多量の水に溶ける}
+\text{中和} @: \text{水 1 mol ができる}
+= 発熱量の測定 | ch-energy-calorimetry
+? 比熱 $c$、質量 $m$、温度変化 $\Delta t$
+q @= mc\Delta t
+= ヘスの法則 | ch-energy-hess-add
+\text{全体の}\ \Delta H @= \text{途中の}\ \Delta H\ \text{の和}
+! はじめと終わりの状態だけで決まる。
+fig: hess
+= 生成エンタルピーから | ch-energy-hess-formula
+\Delta H @= \text{生成物の生成エンタルピーの和}-\text{反応物の和}
+\Delta H @= \text{反応物の燃焼エンタルピーの和}-\text{生成物の和}
+! 単体の生成エンタルピーは 0。係数をかけてから足す。
+= 結合エネルギーから | ch-energy-bond
+? すべて気体のとき
+\Delta H @= \text{反応物の結合エネルギーの和}-\text{生成物の和}
+fig: bonde
+= 反応の進む向き | ch-energy-entropy
+\Delta G @= \Delta H-T\Delta S
+\Delta G<0 @: \text{自然に進む}
+
+## c2b | 電池 | 理論化学
+= 負極と正極 | ch-electro-basic
+\text{負極} @: \text{電子を出す（酸化）。イオン化傾向の大きい金属}
+\text{正極} @: \text{電子を受け取る（還元）}
+fig: cell
+= ダニエル電池 | ch-electro-daniell
+\text{負極：}\ce{Zn} @\to \ce{Zn^2+ + 2e-}
+\text{正極：}\ce{Cu^2+ + 2e-} @\to \ce{Cu}
+= 鉛蓄電池（放電） | ch-electro-lead
+\text{負極：}\ce{Pb + SO4^2-} @\to \ce{PbSO4 + 2e-}
+\text{正極：}\ce{PbO2 + 4H+ + SO4^2- + 2e-} @\to \ce{PbSO4 + 2H2O}
+\text{全体：}\ce{Pb + PbO2 + 2H2SO4} @\to \ce{2PbSO4 + 2H2O}
+! 電子 2 mol で、負極は 96 g、正極は 64 g 重くなる。
+= 燃料電池（リン酸型） | ch-electro-fuel
+\text{負極：}\ce{H2} @\to \ce{2H+ + 2e-}
+\text{正極：}\ce{O2 + 4H+ + 4e-} @\to \ce{2H2O}
+= 燃料電池（アルカリ型） | ch-electro-fuel
+\text{負極：}\ce{H2 + 2OH-} @\to \ce{2H2O + 2e-}
+\text{正極：}\ce{O2 + 2H2O + 4e-} @\to \ce{4OH-}
+= 起電力 | ch-electro-potential
+E @= E^\circ_{\text{正極}}-E^\circ_{\text{負極}}
+
+## c2c | 電気分解 | 理論化学
+= 陰極（還元） | ch-electro-rule
+\text{イオン化傾向の小さい金属のイオン} @: \text{金属が析出}
+\ce{Ag+ + e-} @\to \ce{Ag}
+\ce{Cu^2+ + 2e-} @\to \ce{Cu}
+\text{それ以外（酸性）：}\ce{2H+ + 2e-} @\to \ce{H2}
+\text{それ以外（中性・塩基性）：}\ce{2H2O + 2e-} @\to \ce{H2 + 2OH-}
+fig: electrolysis
+= 陽極（酸化） | ch-electro-rule
+\text{電極が}\ \ce{Cu},\ \ce{Ag} @: \text{電極が溶ける}
+\ce{Cu} @\to \ce{Cu^2+ + 2e-}
+\text{塩化物イオン：}\ce{2Cl-} @\to \ce{Cl2 + 2e-}
+\text{それ以外（酸性・中性）：}\ce{2H2O} @\to \ce{O2 + 4H+ + 4e-}
+\text{それ以外（塩基性）：}\ce{4OH-} @\to \ce{O2 + 2H2O + 4e-}
+= ファラデーの法則 | ch-electro-faraday
+? $F=9.65\times10^4$ C/mol
+Q @= It
+n(\ce{e-}) @= \frac{It}F
+= 直列と並列 | ch-electro-series
+\text{直列} @: \text{どの槽も流れる電気量が同じ}
+\text{並列} @: \text{全体}=\text{各槽の和}
+= 水酸化ナトリウムの製造 | ch-electro-nacl
+\ce{2NaCl + 2H2O} @\to \ce{2NaOH + H2 + Cl2}
+! 陽イオン交換膜が $\ce{Na+}$ だけを通す。
+= 銅とアルミニウム | ch-electro-refine
+\text{銅の電解精錬} @: \text{粗銅を陽極、純銅を陰極}
+\text{アルミニウム（陰極）：}\ce{Al^3+ + 3e-} @\to \ce{Al}
+\text{アルミニウム（陽極）：}\ce{C + O^2-} @\to \ce{CO + 2e-}
+
+## c2d | 反応速度 | 理論化学
+= 平均の反応速度 | ch-equil-rate
+\overline v @= -\frac{\Delta[\mathrm A]}{\Delta t}
+! 係数が違えば、速度の値は係数の比になる。
+fig: rate
+= 反応速度式 | ch-equil-rlaw
+v @= k[\mathrm A]^x[\mathrm B]^y
+! $x,\ y$ は実験で決める。係数とは限らない。
+= 活性化エネルギーと触媒 | ch-equil-ea
+\text{触媒が変えるもの} @: \text{活性化エネルギーと反応速度}
+\text{触媒が変えないもの} @: \Delta H\ \text{と平衡定数}
+\text{逆反応の活性化エネルギー} @= E_a-\Delta H
+fig: ea
+= アレニウスの式 | ch-equil-arrhenius
+k @= Ae^{-\frac{E_a}{RT}}
+\log_ek @= -\frac{E_a}{RT}+\log_eA
+fig: arrh
+= 速くする条件 | ch-equil-rate
+\text{濃度・圧力を上げる} @: \text{衝突の回数が増える}
+\text{温度を上げる} @: \text{活性化エネルギーを超える分子が増える}
+\text{触媒を加える} @: \text{活性化エネルギーの低い道ができる}
+
+## c2e | 化学平衡 | 理論化学
+= 平衡定数 | ch-equil-k
+? $a\mathrm A+b\mathrm B\rightleftharpoons c\mathrm C+d\mathrm D$
+K @= \frac{[\mathrm C]^c[\mathrm D]^d}{[\mathrm A]^a[\mathrm B]^b}
+! 温度だけで決まる。固体と溶媒の水は入れない。
+fig: equil
+= 圧平衡定数 | ch-equil-kp
+K_p @= \frac{p_\mathrm C{}^cp_\mathrm D{}^d}{p_\mathrm A{}^ap_\mathrm B{}^b}
+K_p @= K(RT)^{(c+d)-(a+b)}
+= 平衡時の量 | ch-equil-kcalc
+? $\ce{H2 + I2 <=> 2HI}$、はじめ 1 mol ずつ、反応した量 $x$
+K @= \frac{(2x)^2}{(1-x)^2}
+= 平衡の移動 | ch-equil-lechatelier
+\text{濃度を増やす} @: \text{その物質が減る向き}
+\text{圧力を上げる} @: \text{気体の分子が減る向き}
+\text{温度を上げる} @: \text{吸熱の向き}
+\text{触媒を加える} @: \text{移動しない（早く着くだけ）}
+! 体積一定で関係のない気体を加えても、移動しない。
+fig: lecha
+
+## c2f | 電離平衡 | 理論化学
+= 水のイオン積 | ch-ion-kw
+K_w @= [\ce{H+}][\ce{OH-}]=1.0\times10^{-14}\ \text{（25 ℃）}
+\mathrm{pH}+\mathrm{pOH} @= 14
+\mathrm{pH} @= -\log_{10}[\ce{H+}]
+= 弱酸 | ch-equil-weak
+? 濃度 $c$、$\alpha\ll1$ のとき
+K_a @= \frac{c\alpha^2}{1-\alpha}\fallingdotseq c\alpha^2
+\alpha @\fallingdotseq \sqrt{\frac{K_a}c}
+[\ce{H+}] @\fallingdotseq \sqrt{cK_a}
+fig: alpha
+= 弱塩基 | ch-ion-weakbase
+[\ce{OH-}] @\fallingdotseq \sqrt{cK_b}
+[\ce{H+}] @= \frac{K_w}{[\ce{OH-}]}
+= 共役な酸と塩基 | ch-ion-kakb
+K_aK_b @= K_w
+= 緩衝液 | ch-equil-buffer
+? 弱酸の濃度 $c_a$、その塩の濃度 $c_s$
+[\ce{H+}] @= K_a\frac{c_a}{c_s}
+\mathrm{pH} @= \mathrm pK_a+\log_{10}\frac{c_s}{c_a}
+fig: buffer
+= 塩の加水分解 | ch-equil-hydrolysis
+? 弱酸と強塩基の塩、濃度 $c$
+\ce{CH3COO- + H2O} @\rightleftharpoons \ce{CH3COOH + OH-}
+K_h @= \frac{K_w}{K_a}
+[\ce{OH-}] @\fallingdotseq \sqrt{\frac{cK_w}{K_a}}
+= 滴定の途中の pH | ch-ion-titration
+? 弱酸を強塩基で滴定
+\text{はじめ} @: [\ce{H+}]=\sqrt{cK_a}
+\text{半分中和したとき} @: \mathrm{pH}=\mathrm pK_a
+\text{中和点} @: \text{塩の加水分解で塩基性}
+fig: halfway
+= 二価の弱酸 | ch-equil-h2s
+? $\ce{H2S}$ の濃度を一定とみるとき
+[\ce{S^2-}] @= K_1K_2\frac{[\ce{H2S}]}{[\ce{H+}]^2}
+
+## c3a | 典型元素 | 無機化学
+= 弱酸の遊離・弱塩基の遊離 | ch-inorg-nm-gasprep
+\ce{FeS + H2SO4} @\to \ce{FeSO4 + H2S}
+\ce{CaCO3 + 2HCl} @\to \ce{CaCl2 + H2O + CO2}
+\ce{NaHSO3 + H2SO4} @\to \ce{NaHSO4 + H2O + SO2}
+\ce{2NH4Cl + Ca(OH)2} @\to \ce{CaCl2 + 2H2O + 2NH3}
+= 酸化還元で発生 | ch-inorg-nm-gasprep
+\ce{MnO2 + 4HCl} @\to \ce{MnCl2 + 2H2O + Cl2}
+\ce{Cu + 4HNO3}\ \text{（濃）} @\to \ce{Cu(NO3)2 + 2H2O + 2NO2}
+\ce{3Cu + 8HNO3}\ \text{（希）} @\to \ce{3Cu(NO3)2 + 4H2O + 2NO}
+\ce{Cu + 2H2SO4}\ \text{（熱濃）} @\to \ce{CuSO4 + 2H2O + SO2}
+\ce{2H2O2} @\to \ce{2H2O + O2}
+= 揮発性の酸・脱水で発生 | ch-inorg-nm-gasprep
+\ce{NaCl + H2SO4} @\to \ce{NaHSO4 + HCl}
+\ce{CaF2 + H2SO4} @\to \ce{CaSO4 + 2HF}
+\ce{HCOOH} @\to \ce{H2O + CO}
+\ce{NH4NO2} @\to \ce{N2 + 2H2O}
+= 気体の集め方 | ch-inorg-nm-collect
+\text{水に溶けない} @: \text{水上置換}
+\text{溶けて空気より軽い} @: \text{上方置換（}\ce{NH3}\text{）}
+\text{溶けて空気より重い} @: \text{下方置換}
+\text{塩基性の気体に使えない乾燥剤} @: \ce{H2SO4},\ \ce{P4O10},\ \ce{CaCl2}
+fig: collect
+= ハロゲン | ch-inorg-nm-halogen
+\text{酸化力} @: \ce{F2}>\ce{Cl2}>\ce{Br2}>\ce{I2}
+\ce{2KI + Cl2} @\to \ce{2KCl + I2}
+\ce{2F2 + 2H2O} @\to \ce{4HF + O2}
+\ce{Cl2 + H2O} @\rightleftharpoons \ce{HCl + HClO}
+= 硫酸（接触法） | ch-inorg-nm-h2so4
+\ce{S + O2} @\to \ce{SO2}
+\ce{2SO2 + O2} @\to \ce{2SO3}
+\ce{SO3 + H2O} @\to \ce{H2SO4}
+! 2つめの触媒は $\ce{V2O5}$。
+= アンモニアと硝酸 | ch-inorg-nm-nitrogen
+\ce{N2 + 3H2} @\rightleftharpoons \ce{2NH3}
+\ce{4NH3 + 5O2} @\to \ce{4NO + 6H2O}
+\ce{2NO + O2} @\to \ce{2NO2}
+\ce{3NO2 + H2O} @\to \ce{2HNO3 + NO}
+! 1つめはハーバー・ボッシュ法（$\ce{Fe3O4}$）、下の3つはオストワルト法（$\ce{Pt}$）。
+= リンとケイ素 | ch-inorg-nm-silicon
+\ce{4P + 5O2} @\to \ce{P4O10}
+\ce{P4O10 + 6H2O} @\to \ce{4H3PO4}
+\ce{SiO2 + 6HF} @\to \ce{H2SiF6 + 2H2O}
+\ce{SiO2 + 2C} @\to \ce{Si + 2CO}
+= アルカリ金属 | ch-inorg-m-alkali
+\ce{2Na + 2H2O} @\to \ce{2NaOH + H2}
+\ce{2NaOH + CO2} @\to \ce{Na2CO3 + H2O}
+\ce{2NaHCO3} @\to \ce{Na2CO3 + H2O + CO2}
+= アンモニアソーダ法 | ch-inorg-m-solvay
+\ce{NaCl + NH3 + CO2 + H2O} @\to \ce{NaHCO3 + NH4Cl}
+\text{全体：}\ce{2NaCl + CaCO3} @\to \ce{Na2CO3 + CaCl2}
+= カルシウム | ch-inorg-m-alkearth
+\ce{CaCO3} @\to \ce{CaO + CO2}
+\ce{CaO + H2O} @\to \ce{Ca(OH)2}
+\ce{Ca(OH)2 + CO2} @\to \ce{CaCO3 + H2O}
+\ce{CaCO3 + CO2 + H2O} @\rightleftharpoons \ce{Ca(HCO3)2}
+fig: cavern
+= 両性金属 | ch-inorg-m-amphoteric
+\ce{2Al + 6HCl} @\to \ce{2AlCl3 + 3H2}
+\ce{2Al + 2NaOH + 6H2O} @\to \ce{2Na[Al(OH)4] + 3H2}
+\ce{Al2O3 + 2NaOH + 3H2O} @\to \ce{2Na[Al(OH)4]}
+\ce{Zn + 2NaOH + 2H2O} @\to \ce{Na2[Zn(OH)4] + H2}
+! 「ああすんなり」（Al・Zn・Sn・Pb）。
+
+## c3b | 遷移元素と沈殿 | 無機化学
+= 鉄 | ch-inorg-m-fe
+\ce{Fe2O3 + 3CO} @\to \ce{2Fe + 3CO2}
+\ce{Fe^2+}+\ce{K3[Fe(CN)6]} @: \text{濃青色の沈殿}
+\ce{Fe^3+}+\ce{K4[Fe(CN)6]} @: \text{濃青色の沈殿}
+\ce{Fe^3+}+\ce{KSCN} @: \text{血赤色の溶液}
+= 銅 | ch-inorg-m-cu
+\ce{Cu^2+ + 2OH-} @\to \ce{Cu(OH)2}
+\ce{Cu(OH)2} @\to \ce{CuO + H2O}
+\ce{Cu(OH)2 + 4NH3} @\to \ce{[Cu(NH3)4]^2+ + 2OH-}
+! 青白色の沈殿、加熱で黒色、過剰のアンモニア水で深青色。
+fig: complex
+= 銀 | ch-inorg-m-ag
+\ce{2Ag+ + 2OH-} @\to \ce{Ag2O + H2O}
+\ce{Ag2O + H2O + 4NH3} @\to \ce{2[Ag(NH3)2]+ + 2OH-}
+\ce{AgCl + 2NH3} @\to \ce{[Ag(NH3)2]+ + Cl-}
+\ce{AgCl},\ \ce{AgBr},\ \ce{AgI} @: \text{白、淡黄、黄}
+= 過剰に加えると溶ける水酸化物 | ch-inorg-m-oh
+\text{過剰の}\ \ce{NaOH} @: \ce{Al},\ \ce{Zn},\ \ce{Sn},\ \ce{Pb}
+\text{過剰の}\ \ce{NH3} @: \ce{Cu},\ \ce{Zn},\ \ce{Ag}\ \text{（など）}
+= 沈殿をつくる組み合わせ | ch-inorg-m-ppt
+\ce{Cl-} @: \ce{Ag+},\ \ce{Pb^2+}
+\ce{SO4^2-} @: \ce{Ca^2+},\ \ce{Sr^2+},\ \ce{Ba^2+},\ \ce{Pb^2+}
+\ce{CO3^2-} @: \ce{Ca^2+},\ \ce{Sr^2+},\ \ce{Ba^2+}\ \text{など}
+\ce{CrO4^2-} @: \ce{Ag+}\ \text{（赤褐）},\ \ce{Pb^2+},\ \ce{Ba^2+}\ \text{（黄）}
+= 錯イオンの形 | ch-inorg-m-complex
+\ce{[Ag(NH3)2]+} @: \text{直線形}
+\ce{[Cu(NH3)4]^2+} @: \text{正方形}
+\ce{[Zn(NH3)4]^2+} @: \text{正四面体形}
+\ce{[Fe(CN)6]^3-} @: \text{正八面体形}
+= 系統分離の順 | ch-inorg-m-separation
+\text{希塩酸} @: \ce{Ag+},\ \ce{Pb^2+}
+\text{硫化水素（酸性）} @: \ce{Cu^2+},\ \ce{Cd^2+}
+\text{煮沸・硝酸のあとアンモニア水} @: \ce{Fe^3+},\ \ce{Al^3+}
+\text{硫化水素（塩基性）} @: \ce{Zn^2+},\ \ce{Ni^2+}
+\text{炭酸アンモニウム} @: \ce{Ca^2+},\ \ce{Ba^2+}
+\text{残る（炎色反応で見る）} @: \ce{Na+},\ \ce{K+}
+fig: sepa
+
+## c4a | 脂肪族化合物 | 有機化学
+= 元素分析 | ch-org-aliph-analysis
+\text{C の質量} @= w(\ce{CO2})\times\frac{12}{44}
+\text{H の質量} @= w(\ce{H2O})\times\frac{2.0}{18}
+\text{O の質量} @= \text{試料}-(\text{C}+\text{H})
+\ce{C}:\ce{H}:\ce{O} @= \frac{w_\mathrm C}{12}:\frac{w_\mathrm H}{1.0}:\frac{w_\mathrm O}{16}
+fig: combust
+= 不飽和度 | ch-org-aliph-isomer
+? $\ce{C}_n\ce{H}_m\ce{O}_l$
+U @= \frac{2n+2-m}2
+! 二重結合と環は1、三重結合は2、ベンゼン環は4。
+= 炭化水素の一般式 | ch-org-aliph-alkane
+\text{アルカン} @: \mathrm C_n\mathrm H_{2n+2}
+\text{アルケン・シクロアルカン} @: \mathrm C_n\mathrm H_{2n}
+\text{アルキン} @: \mathrm C_n\mathrm H_{2n-2}
+= 置換と付加 | ch-org-aliph-alkene
+\ce{CH4 + Cl2} @\to \ce{CH3Cl + HCl}
+\ce{CH2=CH2 + Br2} @\to \ce{CH2BrCH2Br}
+\ce{CH2=CH2 + H2O} @\to \ce{CH3CH2OH}
+! 置換は光を当てて進む。付加は二重結合が開く。
+= アセチレン | ch-org-aliph-alkyne
+\ce{CaC2 + 2H2O} @\to \ce{Ca(OH)2 + C2H2}
+\ce{C2H2 + H2O} @\to \ce{CH3CHO}
+\ce{3C2H2} @\to \ce{C6H6}
+= エタノールの脱水 | ch-org-aliph-alcohol
+\text{約170 ℃：}\ce{C2H5OH} @\to \ce{CH2=CH2 + H2O}
+\text{約130 ℃：}\ce{2C2H5OH} @\to \ce{C2H5OC2H5 + H2O}
+\ce{2C2H5OH + 2Na} @\to \ce{2C2H5ONa + H2}
+! 触媒は濃硫酸。
+= アルコールの酸化 | ch-org-aliph-alcohol
+\text{第一級} @: \text{アルデヒド、さらにカルボン酸}
+\text{第二級} @: \text{ケトン}
+\text{第三級} @: \text{酸化されにくい}
+fig: oxid
+= 検出反応 | ch-org-aliph-test
+\text{銀鏡反応} @: \text{アルデヒド基（銀が析出）}
+\text{フェーリング液} @: \text{アルデヒド基（}\ce{Cu2O}\ \text{の赤色沈殿）}
+\text{ヨードホルム反応} @: \ce{CH3CO-},\ \ce{CH3CH(OH)-}\ \text{（}\ce{CHI3}\ \text{の黄色沈殿）}
+\text{炭酸水素ナトリウム} @: \text{カルボキシ基（}\ce{CO2}\ \text{が発生）}
+= エステル化と加水分解 | ch-org-aliph-ester
+\ce{CH3COOH + C2H5OH} @\rightleftharpoons \ce{CH3COOC2H5 + H2O}
+\ce{CH3COOC2H5 + NaOH} @\to \ce{CH3COONa + C2H5OH}
+fig: ester
+= 油脂 | ch-org-aliph-fat
+? 油脂の分子量 $M$、1分子中の C=C の数 $k$
+\text{けん化価} @= \frac{3\times56\times10^3}M
+\text{ヨウ素価} @= \frac{100}M\times254k
+\text{油脂 1 mol のけん化} @: \ce{NaOH}\ 3\ \mathrm{mol}
+= セッケン | ch-org-aliph-soap
+\text{水溶液} @: \text{弱い塩基性}
+\text{硬水} @: \text{沈殿して泡立たない}
+! 合成洗剤は中性で、硬水でも使える。
+fig: micelle
+
+## c4b | 芳香族化合物 | 有機化学
+= ベンゼンの置換 | ch-org-arom-subst
+\ce{C6H6 + Cl2} @\to \ce{C6H5Cl + HCl}
+\ce{C6H6 + HNO3} @\to \ce{C6H5NO2 + H2O}
+\ce{C6H6 + H2SO4} @\to \ce{C6H5SO3H + H2O}
+! 触媒は、順に鉄（塩化鉄(III)）、濃硫酸。3つめは加熱する。
+fig: benzene
+= フェノールの性質 | ch-org-arom-phenol
+\ce{C6H5OH + NaOH} @\to \ce{C6H5ONa + H2O}
+\ce{C6H5ONa + CO2 + H2O} @\to \ce{C6H5OH + NaHCO3}
+\ce{C6H5OH + 3Br2} @\to \ce{C6H2Br3OH + 3HBr}
+\text{塩化鉄(III)水溶液} @: \text{紫色}
+= クメン法 | ch-org-arom-phenol-make
+\ce{C6H6 + CH2=CHCH3} @\to \ce{C6H5CH(CH3)2}
+\ce{C6H5CH(CH3)2 + O2} @\to \ce{C6H5C(CH3)2OOH}
+\ce{C6H5C(CH3)2OOH} @\to \ce{C6H5OH + CH3COCH3}
+= 酸の強さの順 | ch-org-arom-extract
+\text{強い順} @: \text{スルホン酸}>\text{カルボン酸}>\text{炭酸}>\text{フェノール類}
+! 強い酸が、弱い酸の塩から弱い酸を追い出す。
+fig: extract
+= サリチル酸 | ch-org-arom-salicylic
+\ce{C6H5ONa + CO2} @\to \ce{C6H4(OH)COONa}
+\ce{C6H4(OH)COOH + CH3OH} @\to \ce{C6H4(OH)COOCH3 + H2O}
+\ce{C6H4(OH)COOH + (CH3CO)2O} @\to \ce{C6H4(OCOCH3)COOH + CH3COOH}
+! 2つめはサリチル酸メチル（消炎鎮痛）、3つめはアセチルサリチル酸（解熱鎮痛）。
+= アニリン | ch-org-arom-aniline
+\ce{2C6H5NO2 + 3Sn + 14HCl} @\to \ce{2C6H5NH3Cl + 3SnCl4 + 4H2O}
+\ce{C6H5NH3Cl + NaOH} @\to \ce{C6H5NH2 + NaCl + H2O}
+\ce{C6H5NH2 + (CH3CO)2O} @\to \ce{C6H5NHCOCH3 + CH3COOH}
+\text{さらし粉水溶液} @: \text{赤紫色}
+= ジアゾ化とカップリング | ch-org-arom-diazo
+? 5 ℃以下
+\ce{C6H5NH2 + 2HCl + NaNO2} @\to \ce{C6H5N2Cl + NaCl + 2H2O}
+\ce{C6H5N2Cl + C6H5ONa} @\to \ce{C6H5N=NC6H4OH + NaCl}
+= 側鎖の酸化 | ch-org-arom-sidechain
+\ce{C6H5CH3} @\to \ce{C6H5COOH}\ \text{（安息香酸）}
+o\text{-キシレン} @\to \text{フタル酸}
+p\text{-キシレン} @\to \text{テレフタル酸}
+= 配向性 | ch-org-arom-orient
+\text{オルト・パラ配向} @: \ce{-OH},\ \ce{-NH2},\ \ce{-CH3},\ \ce{-Cl}
+\text{メタ配向} @: \ce{-NO2},\ \ce{-COOH},\ \ce{-SO3H}
+fig: orient
+
+## c4c | 合成高分子 | 高分子化合物
+= 重合度 | ch-polymer-calc
+? 高分子の平均分子量 $M$
+n @= \frac M{\text{くり返し単位の式量}}
+fig: chain
+= 重合の種類 | ch-polymer-type
+\text{付加重合} @: \text{二重結合が開いてつながる}
+\text{縮合重合} @: \text{水などがとれてつながる}
+\text{開環重合} @: \text{環が開いてつながる}
+= 合成繊維 | ch-polymer-fiber
+\text{ナイロン66} @: \text{アジピン酸}+\text{ヘキサメチレンジアミン}
+\text{ナイロン6} @: \varepsilon\text{-カプロラクタム}
+\text{PET} @: \text{テレフタル酸}+\text{エチレングリコール}
+= ビニロン | ch-polymer-vinylon
+\text{作り方} @: \text{ポリ酢酸ビニル、けん化、アセタール化}
+\text{アセタール化}\ x\ \text{の割合} @: \text{単位2つ（88）が 100 になる}
+= 合成樹脂 | ch-polymer-resin
+\text{熱可塑性} @: \text{鎖状（ポリエチレンなど）}
+\text{熱硬化性} @: \text{立体網目状（フェノール樹脂など）}
+fig: resin
+= ゴム | ch-polymer-rubber
+\text{天然ゴム} @: \text{ポリイソプレン（シス形）}
+\text{加硫} @: \text{硫黄で橋をかけ、弾性を強くする}
+= イオン交換樹脂 | ch-polymer-ion
+? 樹脂の骨格を R とする
+\ce{RSO3H + NaCl} @\to \ce{RSO3Na + HCl}
+! 出てきた酸を滴定すれば、はじめの塩の量が分かる。
+
+## c4d | 天然高分子 | 高分子化合物
+= 糖の分子式 | ch-polymer-mono
+\text{単糖} @: \ce{C6H12O6}
+\text{二糖} @: \ce{C12H22O11}
+\text{多糖} @: \ce{(C6H10O5)_n}
+\ce{C6H12O6} @\to \ce{2C2H5OH + 2CO2}
+! 最後はアルコール発酵。
+fig: glucose
+= 二糖 | ch-polymer-di
+\text{マルトース} @: \text{グルコース}+\text{グルコース}
+\text{スクロース} @: \text{グルコース}+\text{フルクトース（還元性なし）}
+\text{ラクトース} @: \text{グルコース}+\text{ガラクトース}
+= 多糖 | ch-polymer-poly
+\text{デンプン} @: \alpha\text{-グルコース（らせん、ヨウ素で青紫）}
+\text{セルロース} @: \beta\text{-グルコース（直線、ヨウ素で変化なし）}
+\ce{(C6H10O5)_n}+n\ce{H2O} @\to n\ce{C6H12O6}
+= アミノ酸 | ch-polymer-amino
+\text{酸性の水溶液中} @: \text{陽イオン}
+\text{等電点} @: \text{双性イオン（全体の電荷が 0）}
+\text{塩基性の水溶液中} @: \text{陰イオン}
+[\ce{H+}]\ \text{（等電点）} @= \sqrt{K_1K_2}
+fig: amino
+= タンパク質の検出 | ch-polymer-protein
+\text{ビウレット反応} @: \text{ペプチド結合2つ以上（赤紫）}
+\text{キサントプロテイン反応} @: \text{ベンゼン環（黄、塩基性で橙黄）}
+\text{ニンヒドリン反応} @: \text{アミノ基（赤紫〜青紫）}
+\text{硫黄の検出（酢酸鉛(II)）} @: \ce{PbS}\ \text{の黒色沈殿}
+= 核酸 | ch-polymer-nucleic
+\text{DNA} @: \text{デオキシリボース、A・T・G・C、二重らせん}
+\text{RNA} @: \text{リボース、A・U・G・C、多くは1本鎖}
+\text{水素結合} @: \text{A と T は2本、G と C は3本}
+fig: dna
