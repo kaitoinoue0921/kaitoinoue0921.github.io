@@ -1989,7 +1989,7 @@ function selectSpot(id,focus=true,shareAction=null,fromPin=false){
   renderFavoriteButton(sp);
   if(MapA && focus) MapA.focus(sp);
   document.getElementById('dbody').innerHTML=detailHTML(sp);
-  if(DB.mode==='cache'){const notice=document.createElement('p');notice.className='hint';notice.style.padding='8px 16px';notice.textContent='閲覧のみ：'+dbSyncLabel()+'取得時点の情報';document.getElementById('dbody').prepend(notice);document.getElementById('dbody').querySelectorAll('#addRev,#addFlag,.fac-qbtn,.rev-del').forEach(b=>b.disabled=true);}
+  if(DB.mode==='cache'){const notice=document.createElement('p');notice.className='hint';notice.style.padding='8px 16px';notice.textContent='閲覧のみ：'+dbSyncLabel()+'取得時点の情報';document.getElementById('dbody').prepend(notice);document.getElementById('dbody').querySelectorAll('#reportEquipment,#addRev,#addFlag,.fac-qbtn,.rev-del').forEach(b=>b.disabled=true);}
   document.getElementById('speedButton').onclick=()=>measureSpeed(sp.id);
   showSpeedHistory(sp.id);
   syncCompare();
@@ -2009,6 +2009,7 @@ function selectSpot(id,focus=true,shareAction=null,fromPin=false){
   document.getElementById('dbody').querySelectorAll('[data-share-action]').forEach(button=>{
     button.onclick=()=>copySpotLink(sp,button.dataset.shareAction);
   });
+  const equip=document.getElementById("reportEquipment");if(equip)equip.onclick=()=>openEquipmentOnly(sp);
   const editFac=document.getElementById('editFacilities');if(editFac)editFac.onclick=()=>openFacilityDetailsForm(sp);
   const fb=document.getElementById('addFlag'); if(fb) fb.onclick=()=>openFlagForm(sp);
   const gb=document.getElementById('btnGplace'); if(gb) gb.onclick=()=>fetchGooglePlace(sp);
@@ -2051,6 +2052,44 @@ function facilityReportsHTML(sp){
     return '<p class="hint"><b>'+label+'の現地報告（未検証）</b> '+esc(labels[r.status]||'')+(r.checked_at?' ／ '+esc(String(r.checked_at).slice(0,10)):'')+(r.detail?'<br>'+esc(r.detail):'')+'</p>';
   }).join('');
 }
+function openEquipmentOnly(sp){
+  const sel={};
+  openModal(`<h2>電源・Wi-Fiだけ報告</h2>
+    <p>${esc(sp.name)}</p>
+    <p class="hint">どちらか一方だけでもOK。「不明のまま」の項目は変更しません。電源は利用が許可されている場合のみ「利用可」を選んでください。</p>
+    ${factsBlock(sel)}
+    <p class="hint">星評価・コメントは不要です。公式情報は残し、現地報告として共有します。</p>
+    <button class="btn" id="sendEquipment" disabled>選んだ項目を匿名で共有</button>
+    <p role="alert" id="equipmentError"></p>`);
+  const root=document.getElementById('sheet'), send=root.querySelector('#sendEquipment');
+  const buttons=root.querySelectorAll('.seg button');
+  wireSeg(root,sel);
+  const sync=()=>{
+    send.disabled=!sel.f_power&&!sel.f_wifi;
+    buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.classList.contains('on'))));
+  };
+  buttons.forEach(b=>b.addEventListener('click',sync));
+  sync();
+  send.onclick=async()=>{
+    if(send.disabled)return;
+    send.disabled=true;
+    buttons.forEach(b=>b.disabled=true);
+    send.textContent='保存中…';
+    try{
+      await DB.updateFacilities(sp,factsPatch(sel));
+    }catch(err){
+      buttons.forEach(b=>b.disabled=false);
+      send.textContent='再試行';
+      sync();
+      if(send.isConnected)root.querySelector('#equipmentError').textContent='保存できませんでした。'+(err.message||err);
+      return;
+    }
+    if(send.isConnected)closeModal();
+    if(state.sel===sp.id)selectSpot(sp.id,false);
+    toast('選んだ設備の情報を共有しました');
+  };
+}
+
 function openFacilityDetailsForm(sp){
   if(DB.mode!=='cloud'){toast('共有DBへ接続してから操作してください');return;}
   openModal(`<h2>${esc(sp.name)}</h2><p class="lead">公式情報は残したまま、現地で確認した内容を共有します。</p>
@@ -2146,6 +2185,7 @@ function detailHTML(sp){
   </div>
 
   <div class="facs" style="margin-top:-4px">${topfacs}</div>
+  <button type="button" class="btn ghost" style="width:100%;margin:10px 0" id="reportEquipment">⚡ 電源・Wi-Fiだけ報告</button>
   <div class="speed-test">
     <button type="button" id="speedButton" aria-describedby="speedNote">
       <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
@@ -2932,7 +2972,7 @@ window.addEventListener('offline',()=>{
   <p><b>📍 探す</b>地域を選ぶか「現在地」をタップ。</p>
   <p><b>🔎 絞る</b>無料・電源・Wi-Fiなどを選択。</p>
   <p><b>⚖️ 比べる</b>最大3件の設備や評価を比較。</p>
-  <p><b>⭐ 残す</b>お気に入りに保存。行ったら口コミも。</p>
+  <p><b>⭐ 残す</b>お気に入りに保存。電源・Wi-Fiだけの報告もできます。</p>
   <details><summary>ランクの見方（S〜C・未・Z）</summary>
     <p>口コミの星評価を静音性25%、座席20%、周囲の集中度20%、息抜き15%、空調・空間20%で集計します。</p>
     <p>S 85点以上／A 72〜84点／B 58〜71点／C 57点以下</p>
