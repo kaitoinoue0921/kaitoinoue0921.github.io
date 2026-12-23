@@ -3,3 +3,16 @@
 :root{--paper:#faf5f2;--ink:#3a1d14;--sub:#6b4b3f;--mute:#84665a;--line:#e0cfc6;--tint:#f3e6df;--hl:#0c6a78;--on:#b98a1f;--cover:#ecd9cf;--sky:#260f0a;--sky2:#5a2a1b;--wh:#fbf0e8;--art:#e7c4b0;--gold:#ffcf73}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]):has(body[data-subject]){--paper:#1c0d09;--page:#28140e;--ink:#f8ebe3;--sub:#dcbfb1;--mute:#b99684;--line:#573326;--tint:#40231a;--hl:#6fcbd8;--on:#f0c766;--cover:#553224}}
 }
+/* 地底図 */
+.door .sky{background:linear-gradient(#0e1730,#26304f 27%,#3a1a10 42%,#1c0a06)}
+.door .plate path.ly{stroke:none}.l0{fill:#6a4027!important}.l1{fill:#54291b!important}.l2{fill:#46202a!important}.l3{fill:#331419!important}.wide .l3{fill:#2b1014!important}.l4{fill:#26100f!important}
+.pt0 path{stroke:#f2cdb0;stroke-width:1.1;stroke-opacity:.3;stroke-linecap:round;stroke-linejoin:round}.pt0 .m0{stroke-width:1.3}.pt0 .m2{stroke:#ffd9a0;stroke-opacity:.36}.pt0 .m4{stroke-opacity:.5;stroke-width:1.3}
+.bd{stroke:#f2cdb0;stroke-opacity:.6;stroke-width:1.4}.bd.sf{stroke:#cfe0c4;stroke-opacity:.9;stroke-width:2}
+.gd{stroke:#dfe8d8;stroke-opacity:.8;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.tn{stroke:#1d0a06;stroke-width:22;stroke-linecap:round;stroke-opacity:.8}.cg0{stroke:var(--gold);stroke-opacity:.35;stroke-width:1.2}
+.door .cl{stroke:#ffe2b8;stroke-opacity:.7;stroke-dasharray:3 7;stroke-width:1.8;stroke-linecap:round}.door .cl.on{stroke:var(--gold);stroke-opacity:1;stroke-dasharray:none;stroke-width:3}
+.door .co{fill:#1d0a06!important;stroke-width:2}.ce{stroke:var(--wh);stroke-width:1.2;stroke-opacity:.7}.door .gw{fill:var(--gold);fill-opacity:0}
+.door .st.lit .co{fill:color-mix(in srgb,var(--gold) var(--r,30%),#1d0a06)!important}.door .st.lit .gw{fill-opacity:.2}.st.lit .ce{stroke:#1d0a06;stroke-opacity:.8}
+.door .lb{stroke:#1d0a06;stroke-opacity:.85}.door .pt{stroke:#7a2f16;stroke-opacity:.8}.door .cn{fill:#f6dcc6!important;letter-spacing:.12em}
+.lm{stroke:#2a0f08;stroke-width:2.4;stroke-linejoin:round}.door .plate .lf{fill:#fff6da;stroke:#2a0f08;stroke-width:1.4}
+@media(max-width:820px){.door .sky{background:linear-gradient(#0e1730,#26304f 20%,#3a1a10 30%,#1c0a06)}.tn{stroke-width:12}.pt0 path{stroke-width:.8}.gd{stroke-width:.9}.bd{stroke-width:1}.door .cl{stroke-width:1.2;stroke-dasharray:2 5}.door .cl.on{stroke-width:2}.door .co{stroke-width:1.4}.ce{stroke-width:.8}}

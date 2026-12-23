@@ -8,8 +8,8 @@ jobs:
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
       - run: |
-          sudo apt-get install -y -qq fonts-noto-cjk fonts-noto-cjk-extra >/dev/null &
+          sudo timeout 100 apt-get install -y -qq fonts-noto-cjk fonts-noto-cjk-extra >/dev/null &
           mkdir -p /tmp/pw /tmp/s && cd /tmp/pw && npm init -y >/dev/null && npm i playwright-core >/dev/null 2>&1; wait
           cd "$GITHUB_WORKSPACE" && (python3 -m http.server 8765 --bind 127.0.0.1 >/dev/null 2>&1 &) ; sleep 1
-          NODE_PATH=/tmp/pw/node_modules node shots/shot.cjs shots/jobs.json > /tmp/s/log.txt 2>&1 || true
+          NODE_PATH=/tmp/pw/node_modules timeout 75 node shots/shot.cjs shots/jobs.json > /tmp/s/log.txt 2>&1 || true
           cd /tmp/s && git init -q && git add -A && git -c user.name=shots -c user.email=shots@localhost commit -qm "$GITHUB_SHA" && git push -qf "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY" HEAD:refs/heads/claude/shots-math-out
