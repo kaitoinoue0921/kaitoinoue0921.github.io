@@ -56,10 +56,10 @@ a{color:inherit}button,select{font:inherit;color:inherit}
 .empty{display:none;color:var(--sub);padding:20px 0}
 .todo .ch.all .empty{display:block}
 /* 見開き */
-.book{position:relative;height:calc(100dvh - var(--bar) - var(--foot));padding:18px clamp(16px,3vw,44px) 14px;overflow:hidden;background:var(--page)}
+.book{position:relative;height:calc(100dvh - var(--bar) - var(--foot));min-height:430px;padding:18px clamp(16px,3vw,44px) 14px;overflow:hidden;background:var(--page)}
 .book::after{content:"";position:absolute;top:18px;bottom:14px;left:50%;border-left:1px solid var(--line);pointer-events:none}
 .win{height:100%;overflow:hidden}
-.flow{height:100%;column-fill:auto;transition:transform .28s ease}
+.flow{position:relative;height:100%;column-fill:auto;transition:transform .28s ease}
 .foot{height:var(--foot);display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 16px;border-top:1px solid var(--line);background:var(--paper)}
 .foot button{min-width:112px;min-height:42px;border:1px solid var(--line);border-radius:4px;background:var(--page);cursor:pointer;font-size:14px}
 .foot button:disabled{opacity:.35;cursor:default}

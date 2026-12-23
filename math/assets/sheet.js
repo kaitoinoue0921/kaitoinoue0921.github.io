@@ -16,16 +16,16 @@
     each(chs,function(c,i){c.hidden=i!==cur});
     var W=win.clientWidth,two=W>760,gap=two?(book.clientWidth-W):32,cw=two?(W-gap)/2:W;
     flow.style.columnWidth=cw+'px';flow.style.columnGap=gap+'px';flow.style.width=W+'px';fit(chs[cur]);
-    step=W+gap;pages=Math.max(1,Math.round((flow.scrollWidth+gap)/step+.24));page=Math.min(page,pages-1);move()}
+    step=W+gap;pages=Math.max(1,Math.ceil((flow.scrollWidth+gap)/step-.1));page=Math.min(page,pages-1);move()}
   function move(){win.scrollLeft=0;win.scrollTop=0;flow.style.transform='translateX('+(-page*step)+'px)';
-    each(q('.it',chs[cur]),function(it){var x=it.offsetLeft-flow.offsetLeft;it.inert=x<page*step-2||x>=(page+1)*step-2});
+    each(q('.it',chs[cur]),function(it){var x=it.offsetLeft;it.inert=x<page*step-2||x>=(page+1)*step-2});
     pos.innerHTML='<b>'+chs[cur].dataset.name+'</b><br>'+(page+1)+'／'+pages+(win.clientWidth>760?' 見開き':' ページ');
     prev.disabled=!cur&&!page;next.disabled=cur===chs.length-1&&page===pages-1;
     prev.textContent=page?'← 前へ':'← 前の章';next.textContent=page<pages-1?'次へ →':'次の章 →';sel.value=chs[cur].id}
   function go(c,p,keep){cur=c;page=p||0;layout();if(p==='end'){page=pages-1;move()}if(!keep)history.replaceState(null,'','#'+chs[cur].id)}
   function fwd(){if(page<pages-1){page++;move()}else if(cur<chs.length-1)go(cur+1,0)}
   function back(){if(page){page--;move()}else if(cur)go(cur-1,'end')}
-  function show(e){if(e&&e.offsetParent&&e.classList.contains('it')){page=Math.min(pages-1,Math.max(0,Math.floor((e.offsetLeft-flow.offsetLeft+2)/step)));move()}}
+  function show(e){if(e&&e.offsetParent&&e.classList.contains('it')){page=Math.min(pages-1,Math.max(0,Math.floor((e.offsetLeft+2)/step)));move()}}
   function open(id){var e=id&&document.getElementById(id);if(!e)return false;var c=e.closest('.ch');if(!c)return false;
     if(sheet()){e.scrollIntoView();return true}cur=chs.indexOf(c);page=0;layout();if(e!==c){show(e);e.querySelector('.ck').focus({preventScroll:true})}return true}
   // 切り替え
