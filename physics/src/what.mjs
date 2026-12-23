@@ -8,7 +8,7 @@ S.push({h:'起きる前に、なぜ言えるのか',fig:rings(118,220)+(()=>{con
  // 同じ時間ごとの位置
  for(let k=0;k<24;k++){const M=2*PI*k/24;let E=M;for(let j=0;j<60;j++)E=M+e*sin(E);const p=pt(E);o+=C(p[0],p[1],2.4,'fw')}
  const E=.95,[x,y]=pt(E),d=Math.atan2(y-220,x-sx);for(const w of [-.13,-.05,.04,.12])o+=P([[x,y],[x+76*cos(d+w),y+76*sin(d+w)]],'t');o+=C(x,y,6,'f');
- return o+C(sx,220,36,'t')+T(sx,284,'太陽','s')+T(172,122,'彗星','')+T(330,356,'点は、同じ時間ごとの位置','s')})(),
+ return o+C(sx,220,36,'t')+T(sx,284,'太陽','s')+T(134,130,'彗星','')+T(330,356,'点は、同じ時間ごとの位置','s')})(),
  b:`<p>1531年、1607年、1682年。よく似た道を通る明るい彗星の記録があった。ハレーは、ニュートンの重力の理論で軌道を計算し、これは同じ一つの彗星だと考えた。そして、1758年に戻ると予言した。</p><p>本人は1742年に亡くなった。彗星は、1758年の12月に見つかった。</p><p>決まりが分かれば、まだ見ていないことまで言える。物理は、その決まりを探している。</p>${src([['NASA「1P/Halley」','https://science.nasa.gov/solar-system/comets/1p-halley'],['Encyclopedia.com「Edmond Halley Successfully Predicts…」','https://encyclopedia.com/science/encyclopedias-almanacs-transcripts-and-maps/edmond-halley-successfully-predicts-return-great-comet-1682']])}`});
 // 2 羽根とハンマー
 S.push({h:'捨てると、見えてくる',fig:rings()+(()=>{const ham=(x,y)=>`<g transform="translate(${x} ${y.toFixed(1)}) scale(.62)"><path d="M-4 -26V14M4 -26V14M-4 14H4M-17 -38H17V-25H-17Z"/></g>`,fe=(x,y)=>`<g transform="translate(${x} ${y.toFixed(1)}) rotate(18) scale(.68)"><path d="M0 16V-34M0 6Q-13 -8 0 -34Q13 -8 0 6" /><path class="t" d="M0 0L-7 -8M0 -8L-8 -16M0 -16L-7 -23M0 0L7 -8M0 -8L8 -16M0 -16L7 -23"/></g>`;let o='';
