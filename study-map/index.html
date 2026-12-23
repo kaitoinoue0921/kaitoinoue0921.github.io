@@ -592,6 +592,17 @@ button{cursor:pointer}
   .site-label-compact{display:inline}
   #siteLinks button,#siteLinks #dbstat{min-height:44px}
 }
+#studyGuide{width:min(420px,92vw);max-height:90dvh;box-sizing:border-box;margin:auto;padding:22px;border:1px solid var(--line);border-radius:20px;color:var(--tx);background:var(--panel);font:inherit;font-size:14px;line-height:1.65;overscroll-behavior:contain}
+#studyGuide::backdrop{background:#05090dc9}
+#studyGuide h2{font-size:20px;margin:0 0 14px}
+#studyGuide small{color:var(--accent);font-weight:bold}
+#studyGuide p{margin:8px 0}
+#studyGuide b{display:inline-block;color:var(--accent);min-width:5em}
+#studyGuide details{padding:10px 12px;background:var(--panel2);border-radius:10px;margin:15px 0;font-size:13px}
+#studyGuide summary{cursor:pointer}
+#studyGuide button{padding:9px;color:inherit;background:none;border:0;cursor:pointer;font:inherit}
+#studyGuide .start{width:100%;background:var(--accent);color:#071914;font-weight:bold;border-radius:10px}
+#studyGuide footer{display:flex;justify-content:space-between;font-size:13px}
 </style>
 <script type="application/ld+json">
 {
@@ -633,7 +644,7 @@ button{cursor:pointer}
   <button type="button" class="back" id="siteToggle" aria-label="サイトメニュー" aria-controls="siteLinks" aria-expanded="false">☰</button>
   <div id="siteLinks">
   <button type="button" class="back" id="feeToggle" aria-pressed="true" aria-label="有料・購入必要・料金未確認の施設を含める"><span class="site-label-wide">有料も含む</span><span class="site-label-compact">有料含む</span></button>
-  <button id="topabout" title="このサイトを作った理由"><span class="site-label-wide">💡 サイト紹介</span><span class="site-label-compact">紹介</span></button>
+  <button id="topabout" title="使い方・サイト紹介"><span class="site-label-wide">💡 使い方・サイト紹介</span><span class="site-label-compact">使い方</span></button>
   <button id="topthanks" title="口コミ・報告を書いてくれた人への感謝">🙏 協力者</button>
   <button id="topsupport" data-ksup-open="study-map" data-skin="dark"
           title="応援・感想・気になる点を送る"><span class="site-label-wide">♡ 応援・感想</span><span class="site-label-compact">応援</span></button>
@@ -2509,14 +2520,14 @@ function openThanks(){
 }
 document.getElementById('topthanks').onclick=openThanks;
 
-document.getElementById('topabout').onclick=()=>{
+function showStudyAbout(){
   openModal(`<h2>このサイトを作った理由</h2>
     <p class="lead">お金も情報もあまり持っていない高校生・大学生のためのサイトです。</p>
     <p>塾の自習室や有料のコワーキングスペースは、月に何千円・何万円もかかります。動ける範囲も、
     知っている選択肢も、お金がある人ほど広がります。でも図書館や公民館には、今日から座れる机と椅子が、
     もう無料で用意されています。問題は、それがあまり知られていないことと、比較する手段がなかったことです。</p>
     <p><a href="/" style="color:inherit">← 小さな実験室のトップへ</a></p>
-    <p>このサイトは、無料で勉強できる場所を地図に並べて、静音性・座席・周囲の集中度・息抜き・空調空間の5軸と電源・Wi-Fiの設備情報でS〜Cのランクをつけています。
+    <p>このサイトは、無料で勉強できる場所を地図に並べて、静音性・座席・周囲の集中度・息抜き・空調空間の5軸でS〜Cのランクをつけています。
     行った人の口コミが増えるほど、次に行く人が場所を選びやすくなります。</p>
     <p class="hint">図書館や公民館は、もっと活用されていい場所だと思っています。個人で作って、個人で運営しています。</p>
     <button class="btn ghost" id="aboutclose">閉じる</button>`);
@@ -2915,5 +2926,38 @@ window.addEventListener('offline',()=>{
 <script src="/comments/comments.js"></script>
 <script data-goatcounter="https://kaitoinoue.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
+<dialog id="studyGuide" aria-labelledby="guideTitle">
+  <small>スタディスポットMAP の使い方</small>
+  <h2 id="guideTitle">今日はどこで勉強する？</h2>
+  <p><b>📍 探す</b>地域を選ぶか「現在地」をタップ。</p>
+  <p><b>🔎 絞る</b>無料・電源・Wi-Fiなどを選択。</p>
+  <p><b>⚖️ 比べる</b>最大3件の設備や評価を比較。</p>
+  <p><b>⭐ 残す</b>お気に入りに保存。行ったら口コミも。</p>
+  <details><summary>ランクの見方（S〜C・未・Z）</summary>
+    <p>口コミの星評価を静音性25%、座席20%、周囲の集中度20%、息抜き15%、空調・空間20%で集計します。</p>
+    <p>S 85点以上／A 72〜84点／B 58〜71点／C 57点以下</p>
+    <p>未 … 星評価も「勉強できなかった」報告もありません。<br>Z … 星評価がなく「勉強できなかった」報告があります。理由は施設の詳細で確認してください。</p>
+  </details>
+  <button class="start" autofocus>さっそく探してみる →</button>
+  <footer><button class="about">サイト紹介</button><button class="skip">スキップ</button></footer>
+</dialog>
+<script>
+(()=>{
+  const guide=document.getElementById('studyGuide');
+  const key='study-map.guide.seen.v1';
+  function showGuide(){
+    guide.querySelector('details').open=false;
+    guide.showModal();
+    guide.scrollTop=0;
+    try{localStorage.setItem(key,'1')}catch{}
+  }
+  guide.querySelector('.start').onclick=guide.querySelector('.skip').onclick=()=>guide.close();
+  guide.querySelector('.about').onclick=()=>{guide.close();showStudyAbout()};
+  document.getElementById('topabout').onclick=showGuide;
+  if(new URLSearchParams(location.search).has('spot'))return;
+  try{if(localStorage.getItem(key))return}catch{}
+  showGuide();
+})();
+</script>
 </body>
 </html>
