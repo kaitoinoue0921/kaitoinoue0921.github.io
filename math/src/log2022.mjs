@@ -122,7 +122,7 @@ ${Q('a2','<b>(2)</b> $\\log_ab=t$ とおき、$t<\\dfrac1t$ を解け。','$t>0$
 ${Q('a3','<b>(3)</b> $a=5$ のときと $a=\\dfrac15$ のときの、$b$ の範囲は。','$a=5$ なら $0<b<\\dfrac15,\\ 1<b<5$。$a=\\dfrac15$ なら $\\dfrac15<b<1,\\ 5<b$。',()=>range(b=>lg(5,b)<lg(b,5),b=>b<.2||(b>1&&b<5),0,20,[.2,1,5])&&range(b=>lg(.2,b)<lg(b,.2),b=>(b>.2&&b<1)||b>5,0,20,[.2,1,5]))}
 ${Q('a4','<b>(4)</b> $p=\\dfrac78,\\ q=\\dfrac76,\\ r=\\dfrac98$ のとき、$\\log_pq$ と $\\log_qp$、$\\log_pr$ と $\\log_rp$ の大小は。','$\\dfrac1p=\\dfrac87=1+\\dfrac17$。$q=1+\\dfrac16$ は $\\dfrac1p$ より大きいので $\\log_pq<\\log_qp$。$r=1+\\dfrac18$ は 1 と $\\dfrac1p$ の間なので $\\log_pr>\\log_rp$。',()=>{const p=7/8,q=7/6,r=9/8;return lg(p,q)<lg(q,p)&&lg(p,r)>lg(r,p)&&q>1/p&&r<1/p&&r>1})}`});
 /* 13 類題2 */
-S.push({h:'類題2　|比べる相手を、|4倍にする',fig:rings()+recip(4,0)+T(...gm(1.35,2.85),`${i('y')} ＝ 4/${i('t')}`,'n en')+T(...gm(2.72,2.2),`${i('y')} ＝ ${i('t')}`,'n')+T(240,436,'2つの線が交わる場所から考える','au'),
+S.push({h:'類題2　|比べる相手を、|4倍にする',fig:rings()+recip(4,0)+T(...gm(1.18,2.85),`${i('y')} ＝ 4/${i('t')}`,'n en')+T(...gm(2.72,2.2),`${i('y')} ＝ ${i('t')}`,'n')+T(240,436,'2つの線が交わる場所から考える','au'),
  b:`<p>$\\log_ab$ と $4\\log_ba$ の大小を調べる。$a,b$ は 1 でない正の数。境目が動くだけで、進め方は変わらない。</p>
 ${Q('b1','<b>(1)</b> $\\log_ab=t$ とおく。$4\\log_ba$ を $t$ で表すと。','$\\log_ba=\\dfrac1t$ なので $\\dfrac4t$。',()=>{const a=1.7,b=4;return eq(4*lg(b,a),4/lg(a,b))})}
 ${Q('b2','<b>(2)</b> $t>\\dfrac4t$ を解け。','$t>0$ なら $t^2>4$ で $2<t$。$t<0$ なら $t^2<4$ で $-2<t<0$。',()=>range(t=>t>4/t,t=>(t>-2&&t<0)||t>2,-7,7,[-2,0,2]))}
@@ -141,7 +141,7 @@ S.push({h:'覚えて|おくのは、|この3つ',fig:rings()+(()=>{let o='';cons
 <nav class="go"><a href="../formulas/#explog">公式一覧　指数・対数</a><a href="/works/math-patterns/explog.html">パターン図鑑　指数・対数</a></nav>`});
 export default function({out,tex,COUNT}){
  const dir=path.join(out,'kyotsu-2022-log');fs.mkdirSync(dir,{recursive:true});
- const math=s=>s.replace(/\$\$([^$]+)\$\$/g,(_,m)=>`<div class="fm">${tex(m)}</div>`).replace(/\$([^$]+)\$([、。」）]*)/g,(_,m,z)=>z?`<span class="nw">${tex(m,false)}${z}</span>`:tex(m,false));
+ const math=s=>s.replace(/\$\$([^$]+)\$\$/g,(_,m)=>`<div class="fm">${tex(m)}</div>`).replace(/([（「]*)\$([^$]+)\$([、。」）]*)/g,(_,y,m,z)=>y||z?`<span class="nw">${y}${tex(m,false)}${z}</span>`:tex(m,false));
  for(const s of S)s.b=math(s.b);
  // 見出しの | は、折り返してよい場所
  const html=whatHtml({title:'共通テスト2022 対数の問題を解くための知識',desc:'2022年の共通テスト 数学II・B 第1問〔2〕（log_a b と log_b a の大小）を解くための知識を、対数の定義から順に、図と小さな問いの見開きで。',canonical:'https://kaitoinoue0921.github.io/math/kyotsu-2022-log/',assets:'../assets/',home:'../',homeName:'星図へ',spreads:S,

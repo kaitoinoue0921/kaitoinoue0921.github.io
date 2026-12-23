@@ -14,7 +14,7 @@ main{height:calc(100dvh - var(--foot));min-height:480px}
 .pl text{fill:var(--wh);font:15px var(--min);text-anchor:middle}.pl .s{font-size:12.5px;fill:var(--art)}.pl .m{font:italic 17px KaTeX_Math,Georgia,serif}.pl .n{font:17px KaTeX_Main,Georgia,serif}.pl .au{fill:var(--gold)}.pl .st{text-anchor:start}.pl .en{text-anchor:end}
 .tx{overflow-y:auto;padding:clamp(20px,4vw,60px) clamp(20px,4.4vw,72px);display:flex;flex-direction:column}
 .tx>div{margin:auto 0;max-width:35em}
-.tx h2{font:600 clamp(23px,2.35vw,33px)/1.55 var(--min);margin:0 0 .7em;letter-spacing:.03em;text-wrap:balance}
+.tx h2{font:600 clamp(23px,2.35vw,33px)/1.55 var(--min);margin:0 0 .7em;letter-spacing:.03em;text-wrap:balance;word-break:auto-phrase}
 .tx p{margin:0 0 1em}.src{font-size:12.5px;line-height:1.7;color:var(--sub);margin-top:1.5em!important}.src a{text-underline-offset:3px}
 .tx dl{margin:0 0 1em}.tx dt{font:600 17px/1.6 var(--min);border-top:1px solid var(--line);padding-top:9px}.tx dt small{font:12.5px var(--goth);color:var(--sub);margin-left:10px}.tx dd{margin:0 0 9px;font-size:15px;line-height:1.75}
 .yr{display:grid;grid-template-columns:5.6em 1fr;gap:0 14px;margin:0 0 1em}.yr dt{border-top:1px solid var(--line);padding-top:7px;font:16px/1.7 KaTeX_Main,var(--min)}.yr dd{border-top:1px solid var(--line);padding:7px 0;margin:0;font-size:14.5px;line-height:1.7}
