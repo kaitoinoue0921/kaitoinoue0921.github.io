@@ -5,7 +5,7 @@ const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').r
 export function loadKatex(dir){const k=require(dir+'/katex.js');global.katex=k;globalThis.katex=k;return k}
 export function makeTex(k){const cache={};return (s,d=true)=>cache[d+s]??=k.renderToString((d?'\\displaystyle ':'')+s,{output:'html',throwOnError:true,strict:'ignore'})}
 export const inline=(s,tex)=>s.split('$').map((p,i)=>i%2?tex(p,false):esc(p)).join('');
-const REL=/^(=|:|\\iff|\\implies|\\to(?![a-z])|\\geqq|\\leqq|\\equiv|\\fallingdotseq|\\Rightarrow)\s*/;
+const REL=/^(=|:|\\iff|\\implies|\\to(?![a-z])|\\geqq|\\leqq|\\equiv|\\fallingdotseq|\\rightleftharpoons|\\Rightarrow)\s*/;
 export function sheetHtml(o){ // {files,figs,tex,href,head,foot,title,desc,canonical,subject,home,homeName,assets}
   const chs=parse(o.files),{tex}=o;let items=0,figs=0;
   const line=L=>{const m=L.r.match(REL);const rel=m?m[1]:'',r=m?L.r.slice(m[0].length):L.r;
