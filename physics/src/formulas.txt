@@ -1,0 +1,549 @@
+## kinem | 等加速度直線運動・落体 | 力学
+= 速度と加速度 | ph-kinem-vel
+\overline v @= \frac{\Delta x}{\Delta t}
+\overline a @= \frac{\Delta v}{\Delta t}
+! 速度は向きをもつ。速さはその大きさ。
+= 等加速度直線運動 | ph-kinem-3eq
+? 初速度 $v_0$、加速度 $a$（一定）、時刻0で $x=0$
+v @= v_0+at
+x @= v_0t+\frac12at^2
+v^2-v_0{}^2 @= 2ax
+! $t$ が出てこない問題は3つめ。
+fig: vt
+= v-t グラフ | ph-kinem-vt
+\text{傾き} @: \text{加速度}
+t\ \text{軸との間の面積} @: \text{変位（下側は負）}
+fig: vtarea
+= x-t・a-t グラフ | ph-kinem-xt
+x\text{-}t\ \text{の接線の傾き} @: \text{その時刻の速度}
+a\text{-}t\ \text{の面積} @: \text{速度の変化}
+= 自由落下 | ph-kinem-free
+? 下向きを正
+v @= gt
+y @= \frac12gt^2
+v^2 @= 2gy
+= 鉛直投げ上げ | ph-kinem-vert
+? 上向きを正、投げた点を $y=0$
+v @= v_0-gt
+y @= v_0t-\frac12gt^2
+v^2-v_0{}^2 @= -2gy
+\text{最高点の高さ} @: \frac{v_0{}^2}{2g}
+fig: throwup
+
+## proj | 平面運動・放物運動 | 力学
+= 速度の合成・分解 | ph-proj-vec
+v_x,\ v_y @= v\cos\theta,\ v\sin\theta
+v @= \sqrt{v_x{}^2+v_y{}^2}
+fig: vecv
+= 相対速度 | ph-proj-rel
+? A から見た B の速度
+\vec v_{AB} @= \vec v_B-\vec v_A
+! 「見ている側」を引く。
+= 水平投射 | ph-proj-horiz
+? 下向きを正
+v_x,\ v_y @= v_0,\ gt
+x @= v_0t
+y @= \frac12gt^2
+fig: horiz
+= 斜方投射 | ph-proj-oblique
+? 仰角 $\theta$、上向きを正
+v_x,\ v_y @= v_0\cos\theta,\ v_0\sin\theta-gt
+x @= v_0\cos\theta\cdot t
+y @= v_0\sin\theta\cdot t-\frac12gt^2
+fig: oblique
+= 最高点と着地 | ph-proj-cond
+? 水平な地面から投げて、同じ高さに落ちるとき
+\text{最高点の時刻} @: \frac{v_0\sin\theta}{g}
+\text{最高点の高さ} @: \frac{v_0{}^2\sin^2\theta}{2g}
+\text{水平到達距離} @: \frac{v_0{}^2\sin2\theta}{g}
+! 最高点は $v_y=0$、着地は $y=0$。
+
+## force | 力とつりあい・剛体 | 力学
+= 重力とばねの力 | ph-force-hooke
+W @= mg
+F @= kx
+! $x$ は自然の長さからの伸び・縮み。
+fig: spring
+= ばねのつなぎ方 | ph-force-spring
+\text{並列} @: k=k_1+k_2
+\text{直列} @: \frac1k=\frac1{k_1}+\frac1{k_2}
+= 摩擦力 | ph-force-fric
+? 垂直抗力 $N$
+\text{静止摩擦力} @: f\leqq\mu N
+\text{動摩擦力} @: f'=\mu'N
+fig: friction
+= 力のつりあい | ph-force-eq
+\sum F_x,\ \sum F_y @= 0,\ 0
+= 作用・反作用 | ph-force-3law
+\text{作用と反作用} @: \text{2つの物体が互いに及ぼし合う}
+\text{つりあい} @: \text{1つの物体にはたらく}
+= 力のモーメント | ph-force-moment
+? $\theta$ は腕と力のなす角
+M @= Fl\sin\theta
+! $l\sin\theta$ は、回転軸から力の作用線までの距離。
+fig: moment
+= 剛体のつりあい | ph-force-rigid
+\text{動き出さない} @: \text{力の和が}\ 0
+\text{回り出さない} @: \text{モーメントの和が}\ 0
+= 重心 | ph-force-cg
+x_G @= \frac{m_1x_1+m_2x_2}{m_1+m_2}
+fig: cg
+
+## motion | 運動方程式 | 力学
+= 運動の法則 | ph-motion-law
+m\vec a @= \vec F
+! 向きを決め、物体ごとに立てる。
+fig: ma
+= 斜面の上の物体 | ph-motion-slope
+? 傾き $\theta$、なめらかな面
+\text{斜面方向の重力} @: mg\sin\theta
+N @= mg\cos\theta
+a @= g\sin\theta
+fig: slope
+= 動摩擦があるとき | ph-motion-kinfric
+? 水平面を滑る物体
+a @= -\mu'g
+= 圧力と浮力 | ph-motion-buoy
+? 流体の密度 $\rho$、深さ $h$、大気圧 $p_0$
+p @= p_0+\rho gh
+F @= \rho Vg
+! $V$ は流体の中にある部分の体積。
+fig: buoy
+= 動滑車 | ph-motion-pulley
+? 軽い動滑車1つ
+\text{引く力} @: \text{半分}
+\text{引く長さ} @: \text{2倍}
+
+## energy | 仕事と力学的エネルギー | 力学
+= 仕事 | ph-energy-work
+? 力と動く向きのなす角 $\theta$
+W @= Fx\cos\theta
+fig: work
+= 仕事率 | ph-energy-power
+P @= \frac Wt
+P @= Fv
+= 運動エネルギー | ph-energy-ke
+K @= \frac12mv^2
+\frac12mv^2-\frac12mv_0{}^2 @= W
+! 右辺は、はたらいた力すべての仕事の和。
+= 位置エネルギー | ph-energy-pe
+\text{重力} @: U=mgh
+\text{弾性力} @: U=\frac12kx^2
+fig: energyarea
+= 力学的エネルギー保存 | ph-energy-cons
+? 保存力（重力・弾性力）だけが仕事をするとき
+K+U @= \text{一定}
+fig: roller
+= 保存しないとき | ph-energy-noncons
+\text{力学的エネルギーの変化} @= \text{非保存力の仕事}
+\text{動摩擦の仕事} @: -\mu'Nx
+
+## momentum | 運動量と力積 | 力学
+= 運動量と力積 | ph-momentum-def
+\vec p @= m\vec v
+m\vec v'-m\vec v @= \vec F\Delta t
+= F-t グラフ | ph-momentum-ft
+\text{面積} @: \text{力積}
+fig: impulse
+= 運動量保存則 | ph-momentum-cons
+? 外力の力積が無視できるとき
+m_1v_1+m_2v_2 @= m_1v_1'+m_2v_2'
+fig: collide
+= 反発係数 | ph-momentum-e
+e @= -\frac{v_1'-v_2'}{v_1-v_2}
+e=1 @: \text{弾性衝突（運動エネルギーが保存）}
+e=0 @: \text{完全非弾性衝突（くっつく）}
+= 床とのはね返り | ph-momentum-oblique
+? なめらかな床
+\text{面に垂直な成分} @: e\ \text{倍}
+\text{面に平行な成分} @: \text{変わらない}
+\text{高さ}\ h\ \text{から落とす} @: h'=e^2h
+= 失われるエネルギー | ph-momentum-loss
+\Delta K @= \frac12\frac{m_1m_2}{m_1+m_2}(1-e^2)(v_1-v_2)^2
+= 重心の速度 | ph-momentum-cm
+v_G @= \frac{m_1v_1+m_2v_2}{m_1+m_2}
+! 外力がなければ、衝突しても変わらない。
+
+## circ | 円運動・慣性力・万有引力 | 力学
+= 角速度と周期 | ph-circ-omega
+v @= r\omega
+T @= \frac{2\pi}\omega=\frac{2\pi r}v
+f @= \frac1T
+= 向心加速度と向心力 | ph-circ-acc
+a @= r\omega^2=\frac{v^2}r
+F @= mr\omega^2=\frac{mv^2}r
+! 向きはいつも円の中心。
+fig: circular
+= 慣性力・遠心力 | ph-circ-cf
+? 加速度 $\vec a$ で動く人から見る
+\text{慣性力} @: -m\vec a
+\text{遠心力} @: mr\omega^2=\frac{mv^2}r
+= 鉛直面内の円運動 | ph-circ-vert
+? 糸につけた小球、半径 $r$
+\text{最高点を通る条件} @: v\geqq\sqrt{gr}
+\text{最下点での速さ} @: v_0\geqq\sqrt{5gr}
+fig: loop
+= 万有引力 | ph-circ-gravity
+F @= G\frac{Mm}{r^2}
+g @= \frac{GM}{R^2}
+fig: gravity
+= 位置エネルギーと脱出速度 | ph-circ-ugpe
+? 無限の遠くを基準にする
+U @= -G\frac{Mm}r
+\text{脱出速度} @: \sqrt{\frac{2GM}R}
+= 人工衛星 | ph-circ-satellite
+v @= \sqrt{\frac{GM}r}
+T @= 2\pi\sqrt{\frac{r^3}{GM}}
+= ケプラーの法則 | ph-circ-kepler
+\text{第1} @: \text{太陽を焦点の1つとする楕円を回る}
+\text{第2} @: \text{面積速度}\ \frac12rv\sin\theta\ \text{が一定}
+\text{第3} @: \frac{T^2}{a^3}=\text{一定}
+fig: kepler
+
+## shm | 単振動 | 力学
+= 変位・速度・加速度 | ph-shm-def
+x @= A\sin\omega t
+v @= A\omega\cos\omega t
+a @= -A\omega^2\sin\omega t=-\omega^2x
+fig: shm
+= 復元力と周期 | ph-shm-cond
+? 変位 $x$ に対して $F=-Kx$ の形になるとき
+\omega @= \sqrt{\frac Km}
+T @= 2\pi\sqrt{\frac mK}
+= ばね振り子 | ph-shm-springv
+T @= 2\pi\sqrt{\frac mk}
+\text{鉛直につるすときの中心} @: \text{つりあいの位置}\ \frac{mg}k
+! 鉛直でも周期は同じ。
+fig: springv
+= 単振り子 | ph-shm-pend
+? 振れ角が小さいとき
+T @= 2\pi\sqrt{\frac lg}
+! 質量と振れ幅によらない。
+fig: pendulum
+= 単振動のエネルギー | ph-shm-energy
+E @= \frac12mv^2+\frac12Kx^2
+E @= \frac12KA^2
+v @= \pm\omega\sqrt{A^2-x^2}
+
+## thermo | 熱と気体 | 熱
+= 熱量 | ph-thermo-heat
+Q @= mc\Delta T
+Q @= C\Delta T
+T\,[\mathrm K] @= t\,[{}^\circ\mathrm C]+273
+= 熱量の保存 | ph-thermo-calor
+\text{高温側が出した熱} @= \text{低温側が受け取った熱}
+= 状態方程式 | ph-thermo-eos
+pV @= nRT
+\frac{p_1V_1}{T_1} @= \frac{p_2V_2}{T_2}
+= 気体がする仕事 | ph-thermo-work
+? 圧力が一定のとき
+W @= p\Delta V
+p\text{-}V\ \text{図の面積} @: \text{仕事の大きさ}
+fig: pv
+= 熱力学第1法則 | ph-thermo-first
+? $Q$ は吸収した熱、$W$ は気体がした仕事
+\Delta U @= Q-W
+fig: firstlaw
+= 内部エネルギーとモル比熱 | ph-thermo-internal
+? 単原子分子の理想気体
+U @= \frac32nRT
+C_V,\ C_p @= \frac32R,\ \frac52R
+C_p-C_V @= R
+! 3つめは、単原子でなくても理想気体なら成り立つ。
+= 4つの状態変化 | ph-thermo-process
+\text{定積} @: W=0,\ \ Q=\Delta U=nC_V\Delta T
+\text{定圧} @: W=p\Delta V,\ \ Q=nC_p\Delta T
+\text{等温} @: \Delta U=0,\ \ Q=W
+\text{断熱} @: Q=0,\ \ \Delta U=-W
+fig: fourpv
+= 断熱変化 | ph-thermo-adiabatic
+? $\gamma=\dfrac{C_p}{C_V}$
+pV^\gamma @= \text{一定}
+TV^{\gamma-1} @= \text{一定}
+= 熱効率 | ph-thermo-cycle
+e @= \frac W{Q_1}=\frac{Q_1-Q_2}{Q_1}
+! $Q_1$ は吸収した熱、$Q_2$ は捨てた熱。1にはならない。
+= 気体分子運動論 | ph-thermo-kinetic
+? 分子数 $N$、分子の質量 $m$
+p @= \frac{Nm\overline{v^2}}{3V}
+\frac12m\overline{v^2} @= \frac32k_BT
+\sqrt{\overline{v^2}} @= \sqrt{\frac{3RT}M}
+! $M$ は 1 mol の質量（kg/mol）。
+fig: molecules
+
+## wave | 波の性質 | 波
+= 波の基本式 | ph-wave-basic
+v @= f\lambda=\frac\lambda T
+f @= \frac1T
+fig: wave
+= 正弦波の式 | ph-wave-eq
+? $x$ 軸の正の向きに進み、原点が $y=A\sin\omega t$
+y @= A\sin2\pi\left(\frac tT-\frac x\lambda\right)
+! 負の向きに進むときは、かっこの中が $+$ になる。
+= 位相の差 | ph-wave-phase
+\text{経路差}\ \Delta l\ \text{の位相差} @: \frac{2\pi\Delta l}\lambda
+= 重ね合わせと定常波 | ph-wave-standing
+y @= y_1+y_2
+\text{隣り合う節の間隔} @: \frac\lambda2
+\text{節と腹の間隔} @: \frac\lambda4
+fig: standing
+= 反射 | ph-wave-reflect
+\text{自由端} @: \text{位相は変わらない（端は腹）}
+\text{固定端} @: \text{位相が}\ \pi\ \text{ずれる（端は節）}
+fig: reflect
+= 2つの波源の干渉 | ph-wave-interfere
+? 同じ位相の波源、$m=0,1,2,\cdots$
+\text{強め合う} @: |l_1-l_2|=m\lambda
+\text{弱め合う} @: |l_1-l_2|=\left(m+\frac12\right)\lambda
+fig: interfere
+= 屈折の法則 | ph-wave-huygens
+\frac{\sin\theta_1}{\sin\theta_2} @= \frac{v_1}{v_2}=\frac{\lambda_1}{\lambda_2}
+! 振動数は変わらない。
+fig: refract
+
+## sound | 音 | 波
+= 音の速さ | ph-sound-basic
+? 気温 $t$ ℃の空気中（m/s）
+V @\fallingdotseq 331.5+0.6t
+= うなり | ph-sound-beat
+\text{1秒あたりの回数} @= |f_1-f_2|
+fig: beat
+= 弦の振動 | ph-sound-string
+? 張力 $S$、線密度 $\rho$、$m=1,2,3,\cdots$
+v @= \sqrt{\frac S\rho}
+\lambda_m @= \frac{2l}m
+f_m @= \frac m{2l}\sqrt{\frac S\rho}
+fig: string
+= 開管 | ph-sound-open
+? $m=1,2,3,\cdots$
+\lambda_m @= \frac{2l}m
+f_m @= \frac{mV}{2l}
+fig: openpipe
+= 閉管 | ph-sound-closed
+? $m=1,3,5,\cdots$（奇数だけ）
+\lambda_m @= \frac{4l}m
+f_m @= \frac{mV}{4l}
+fig: closedpipe
+= ドップラー効果 | ph-sound-doppler
+? 音源から観測者への向きを正。音源 $v_S$、観測者 $v_O$
+f' @= \frac{V-v_O}{V-v_S}f
+\lambda' @= \frac{V-v_S}f
+! 近づくと高く、遠ざかると低く聞こえる。
+fig: doppler
+
+## light | 光 | 波
+= 屈折率 | ph-light-refract
+? 真空中の光速 $c$、波長 $\lambda$
+v,\ \lambda' @= \frac cn,\ \frac\lambda n
+n_1\sin\theta_1 @= n_2\sin\theta_2
+fig: refract
+= 全反射 | ph-light-total
+? 屈折率 $n$ の物質から空気へ
+\sin\theta_0 @= \frac1n
+= 見かけの深さ | ph-light-apparent
+? 真上から見るとき
+h' @\fallingdotseq \frac hn
+= 光路長 | ph-light-optpath
+\text{光路長} @= nl
+= レンズの式 | ph-light-lens
+? 凸レンズ $f>0$、凹レンズ $f<0$。虚像は $b<0$
+\frac1a+\frac1b @= \frac1f
+\text{倍率} @: \left|\frac ba\right|
+fig: lens
+= ヤングの実験 | ph-light-young
+? 間隔 $d$、スクリーンまで $L$、$m=0,1,2,\cdots$
+\text{経路差} @\fallingdotseq \frac{dx}L
+\text{明線} @: x=\frac{mL\lambda}d
+\Delta x @= \frac{L\lambda}d
+fig: young
+= 回折格子 | ph-light-grating
+? 格子定数 $d$、$m=0,1,2,\cdots$
+\text{明線} @: d\sin\theta=m\lambda
+fig: grating
+= 薄膜の干渉 | ph-light-film
+? 厚さ $d$、屈折率 $n$、屈折角 $r$、反射の一方だけで位相が $\pi$ ずれる
+\text{明るい} @: 2nd\cos r=\left(m+\frac12\right)\lambda
+\text{暗い} @: 2nd\cos r=m\lambda
+! 屈折率の小さい側から大きい側に当たる反射で $\pi$ ずれる。
+fig: film
+= ニュートンリング | ph-light-wedge
+? 曲率半径 $R$、反射光を見る
+\text{空気層の厚さ} @\fallingdotseq \frac{r^2}{2R}
+\text{暗い環} @: \frac{r^2}R=m\lambda
+
+## elec | 電場・電位・コンデンサー | 電磁気
+= クーロンの法則 | ph-elec-coulomb
+F @= k\frac{|q_1q_2|}{r^2}
+k @= \frac1{4\pi\varepsilon_0}
+= 電場 | ph-elec-field
+\vec F @= q\vec E
+\text{点電荷} @: E=k\frac{|Q|}{r^2}
+fig: efield
+= 電位 | ph-elec-potential
+? 無限の遠くを基準にする
+\text{点電荷} @: V=k\frac Qr
+U @= qV
+W @= qV
+! 3つめは、電位差 $V$ を動くとき電場がする仕事。
+= 一様な電場 | ph-elec-uniform
+V @= Ed
+\text{加速された粒子} @: \frac12mv^2=qV
+fig: uniform
+= ガウスの法則 | ph-elec-gauss
+\text{電荷}\ Q\ \text{から出る電気力線} @: 4\pi kQ=\frac Q{\varepsilon_0}\ \text{本}
+= コンデンサー | ph-elec-cap
+Q @= CV
+C @= \varepsilon\frac Sd
+E @= \frac Vd
+fig: capacitor
+= 静電エネルギー | ph-elec-energy
+U @= \frac12QV=\frac12CV^2=\frac{Q^2}{2C}
+= コンデンサーの接続 | ph-elec-combine
+\text{並列} @: C=C_1+C_2
+\text{直列} @: \frac1C=\frac1{C_1}+\frac1{C_2}
+! 直列の式は、はじめの電荷が0のとき。
+fig: capconn
+= 極板間の引力 | ph-elec-plateforce
+F @= \frac12QE
+= 誘電体を入れる | ph-elec-dielec
+? 比誘電率 $\varepsilon_r$ で満たす
+C @= \varepsilon_rC_0
+
+## circuit | 直流回路 | 電磁気
+= 電流 | ph-circuit-ohm
+? 自由電子の数密度 $n$、断面積 $S$、平均の速さ $v$
+I @= \frac Qt
+I @= envS
+= オームの法則 | ph-circuit-ohm
+V @= RI
+R @= \rho\frac lS
+fig: resistor
+= 抵抗率の温度変化 | ph-circuit-temp
+\rho @= \rho_0(1+\alpha t)
+= 抵抗の接続 | ph-circuit-series
+\text{直列} @: R=R_1+R_2
+\text{並列} @: \frac1R=\frac1{R_1}+\frac1{R_2}
+fig: resconn
+= 電力とジュール熱 | ph-circuit-power
+P @= VI=RI^2=\frac{V^2}R
+Q @= VIt
+= 電池の内部抵抗 | ph-circuit-emf
+V @= E-rI
+fig: battery
+= キルヒホッフの法則 | ph-circuit-kirchhoff
+\text{第1（分かれ道）} @: \text{入る電流の和}=\text{出る電流の和}
+\text{第2（一周）} @: \text{起電力の和}=\text{電圧降下の和}
+fig: junction
+= ホイートストンブリッジ | ph-circuit-wheat
+? 検流計に電流が流れないとき
+\frac{R_1}{R_2} @= \frac{R_3}{R_4}
+fig: wheat
+= 分流器・倍率器 | ph-circuit-meter
+? 測れる範囲を $n$ 倍にする。内部抵抗 $r$
+\text{分流器（並列）} @: \frac r{n-1}
+\text{倍率器（直列）} @: (n-1)r
+
+## magnet | 電流と磁場 | 電磁気
+= 電流がつくる磁場 | ph-magnet-wire
+\text{直線} @: H=\frac I{2\pi r}
+\text{円形（中心、$N$ 回巻き）} @: H=\frac{NI}{2r}
+\text{ソレノイド（1 m あたり $n$ 回）} @: H=nI
+fig: wirefield
+= 磁束密度 | ph-magnet-wire
+B @= \mu H
+= 電流が受ける力 | ph-magnet-force
+? 電流と磁場のなす角 $\theta$
+F @= IBl\sin\theta
+! 左手の中指が電流、人差し指が磁場、親指が力。
+= 平行電流の力 | ph-magnet-parallel
+F @= \frac{\mu I_1I_2l}{2\pi r}
+! 同じ向きは引き合い、逆向きは反発する。
+= ローレンツ力 | ph-magnet-lorentz
+f @= |q|vB\sin\theta
+! 仕事をしない。速さは変わらない。
+= 磁場中の円運動 | ph-magnet-circular
+r @= \frac{mv}{qB}
+T @= \frac{2\pi m}{qB}
+! 周期は速さによらない。
+fig: cyclo
+= ホール効果 | ph-magnet-hall
+? 幅 $d$
+V @= vBd
+
+## induct | 電磁誘導と交流 | 電磁気
+= 磁束と誘導起電力 | ph-induct-flux
+\Phi @= BS
+V @= -N\frac{\Delta\Phi}{\Delta t}
+! 磁束の変化を妨げる向き。
+fig: induct
+= 導体棒の起電力 | ph-induct-rod
+? 磁場に垂直に動く
+V @= vBl
+fig: rod
+= 自己誘導 | ph-induct-self
+V @= -L\frac{\Delta I}{\Delta t}
+U @= \frac12LI^2
+= 相互誘導 | ph-induct-mutual
+V_2 @= -M\frac{\Delta I_1}{\Delta t}
+= 交流 | ph-induct-ac
+V @= V_0\sin\omega t
+V_e,\ I_e @= \frac{V_0}{\sqrt2},\ \frac{I_0}{\sqrt2}
+\overline P\ (\text{抵抗}) @= V_eI_e
+fig: ac
+= 変圧器 | ph-induct-transformer
+V_1:V_2 @= N_1:N_2
+V_1I_1 @= V_2I_2
+! 2つめは、エネルギーの損失がないとき。
+= リアクタンス | ph-induct-reactance
+\text{コイル} @: \omega L\ \ (\text{電流は}\ \frac\pi2\ \text{遅れる})
+\text{コンデンサー} @: \frac1{\omega C}\ \ (\text{電流は}\ \frac\pi2\ \text{進む})
+= RLC直列回路 | ph-induct-rlc
+Z @= \sqrt{R^2+\left(\omega L-\frac1{\omega C}\right)^2}
+\text{共振} @: f_0=\frac1{2\pi\sqrt{LC}}
+= 電気振動 | ph-induct-lc
+T @= 2\pi\sqrt{LC}
+\frac12CV^2+\frac12LI^2 @= \text{一定}
+= 電磁波 | ph-induct-emwave
+c @= \frac1{\sqrt{\varepsilon_0\mu_0}}
+c @= f\lambda
+
+## atom | 電子と光・原子と原子核 | 原子
+= 光子 | ph-atom-photon
+E @= h\nu=\frac{hc}\lambda
+p @= \frac{h\nu}c=\frac h\lambda
+= 光電効果 | ph-atom-photoelectric
+? 仕事関数 $W$、阻止電圧 $V_0$
+K_0 @= h\nu-W
+K_0 @= eV_0
+W @= h\nu_0
+! 光を強くすると、電子の数が増える。1個のエネルギーは変わらない。
+fig: photo
+= X線の最短波長 | ph-atom-xray
+? 加速電圧 $V$
+\lambda_0 @= \frac{hc}{eV}
+= ブラッグ反射 | ph-atom-bragg
+? 格子面の間隔 $d$、面とのなす角 $\theta$
+2d\sin\theta @= m\lambda
+fig: bragg
+= コンプトン効果 | ph-atom-compton
+\lambda'-\lambda @\fallingdotseq \frac h{mc}(1-\cos\theta)
+= 物質波 | ph-atom-debroglie
+\lambda @= \frac h{mv}
+= 水素原子 | ph-atom-bohr
+? 量子条件と振動数条件、$n=1,2,3,\cdots$
+mvr @= \frac{nh}{2\pi}
+E_n @= -\frac{13.6}{n^2}\ [\mathrm{eV}]
+h\nu @= E_n-E_{n'}
+\frac1\lambda @= R\left(\frac1{n'^2}-\frac1{n^2}\right)
+fig: bohr
+= 放射性崩壊 | ph-atom-decay
+\alpha\ \text{崩壊} @: \text{質量数}\ -4,\ \text{原子番号}\ -2
+\beta\ \text{崩壊} @: \text{質量数は同じ、原子番号}\ +1
+\gamma\ \text{崩壊} @: \text{どちらも変わらない}
+= 半減期 | ph-atom-halflife
+N @= N_0\left(\frac12\right)^{\frac tT}
+fig: halflife
+= 質量とエネルギー | ph-atom-massdefect
+E @= mc^2
+\Delta m @= Zm_p+(A-Z)m_n-M
+\text{結合エネルギー} @: \Delta mc^2

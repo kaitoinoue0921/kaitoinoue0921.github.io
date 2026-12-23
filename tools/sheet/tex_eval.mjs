@@ -28,7 +28,7 @@ export function evalTex(src,env={},sg=1){
     if(!n)throw new Skip('引数なし');return v}
   function name(base){ // 添字・プライムつきの名前
     let n=base;let pr=0;while(peek()==="'"){i++;pr++}
-    if(peek()==='_'){i++;n+='_'+group().join('');while(peek()==='{'&&T[i+1]==='}')i+=2}
+    if(peek()==='_'){i++;n+='_'+group().join('');while(peek()==='{'&&T[i+1]==='}')i+=2;while(peek()==="'"){i++;pr++}}
     return n+"'".repeat(pr)}
   function factor(){
     const c=T[i++];if(c===undefined)throw new Skip('終端');
@@ -52,7 +52,7 @@ export function evalTex(src,env={},sg=1){
     if(c==='\\lim'){eat('_');const g=group(),x=g[0],to=g.slice(2).join('');const inf=to==='\\infty',at=inf?0:sub(g.slice(2));const body=T.slice(i);i=T.length;
       const pts=inf?(x==='n'?[4000]:[200]):[1e-4,-1e-4];return pts.map(e=>evalTex(body.join(' '),{...env,[x]:inf?e:at+e},sg)).reduce((a,b)=>a+b)/pts.length}
     if(c==='_'){const n=sub(group());if(peek()==='\\mathrm'){i++;const k=group().join('');eat('_');const r=sub(group());return post(k==='P'?fact(n)/fact(n-r):k==='H'?nCr(n+r-1,r):nCr(n,r))}throw new Skip('添字')}
-    if(/^[a-zA-Z]$/.test(c)||/^\\(alpha|beta|gamma|theta|varphi|omega|sigma)$/.test(c)){
+    if(/^[a-zA-Z]$/.test(c)||/^\\(alpha|beta|gamma|theta|varphi|omega|sigma|lambda|mu|rho|nu|varepsilon)$/.test(c)){
       const nm=name(c);
       if(typeof env[nm]==='function'){if(peek()!=='('&&peek()!=='\\left')throw new Skip('関数');i++;const a=expr();eat(')');return post(env[nm](a))}
       if(nm==='e'&&!('e' in env))return post(Math.E);
