@@ -1,0 +1,5 @@
+[{"u":"/math/formulas/#trigfunc","o":"/tmp/s/a.png"},{"u":"/math/formulas/#coord","w":375,"h":740,"s":2,"touch":true,"o":"/tmp/s/b.png"},
+{"u":"/math/formulas/#integ2","dark":true,"o":"/tmp/s/c.png","js":"document.getElementById('t-hide').click()"},
+{"u":"/math/formulas/","w":1400,"h":900,"o":"/tmp/s/d.png","js":"document.getElementById('t-sheet').click()"},
+{"u":"/math/formulas/#quad","o":"/tmp/s/log-only.png","js":"(()=>{const bad=[];document.querySelectorAll('.ch').forEach(c=>{});return document.querySelectorAll('.katex-error').length})()"},
+{"u":"/math/formulas/","o":"/tmp/s/figs.png","w":1300,"h":1500,"js":"(()=>{const f=[...document.querySelectorAll('.fig')];document.body.innerHTML='<div class=\"figwall\" style=\"display:grid;grid-template-columns:repeat(9,1fr);gap:14px;padding:12px;background:#fff\"></div>';const w=document.body.firstChild;f.forEach(x=>{x.style.cssText='float:none;width:auto;margin:0';w.append(x)});document.documentElement.style.overflow='auto'})()"}]

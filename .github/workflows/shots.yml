@@ -1,0 +1,17 @@
+name: shots
+on: { push: { branches: ['claude/shots-math'] } }
+permissions: { contents: read }
+jobs:
+  shot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - run: |
+          sudo apt-get install -y -qq fonts-noto-cjk fonts-noto-cjk-extra >/dev/null
+          mkdir -p /tmp/pw /tmp/s && cd /tmp/pw && npm init -y >/dev/null && npm i playwright-core >/dev/null 2>&1
+          cd "$GITHUB_WORKSPACE" && (python3 -m http.server 8765 --bind 127.0.0.1 >/dev/null 2>&1 &) ; sleep 1
+          NODE_PATH=/tmp/pw/node_modules node shots/shot.cjs shots/jobs.json | tee /tmp/s/log.txt
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with: { name: shots, path: /tmp/s, retention-days: 1 }
