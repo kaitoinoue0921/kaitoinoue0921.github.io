@@ -1,0 +1,12 @@
+/tmp/s/d768.png {"o":[]}
+/tmp/s/d1024.png {"o":[]}
+/tmp/s/d390.png {"o":[]}
+/tmp/s/x390.png {"o":[]}
+/tmp/s/x1024.png {"o":[]}
+/tmp/s/x844.png {"o":[]}
+/tmp/s/x768.png {"o":[]}
+/tmp/s/x320.png {"o":[]}
+/tmp/s/x1600.png {"o":[]}
+/tmp/s/d1600.png {"o":[]}
+/tmp/s/d320.png {"o":[]}
+/tmp/s/d844.png {"o":[]}
