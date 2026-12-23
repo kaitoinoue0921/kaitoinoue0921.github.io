@@ -26,6 +26,7 @@ a{color:inherit}button,select{font:inherit;color:inherit}
 .lap .tally{display:flex;gap:3px;flex-wrap:wrap;justify-content:flex-end;max-width:112px}
 .lap svg .off{stroke:var(--line);stroke-width:1}
 .lapb{border:1px solid var(--ink);background:none;border-radius:4px;min-height:36px;padding:2px 10px;font-size:12px;cursor:pointer;white-space:nowrap}
+.more{margin:0;padding:8px 0;border-bottom:1px solid var(--line);font:600 14.5px/1.6 var(--min)}.more a{color:var(--hl);text-underline-offset:4px}
 /* 項目 */
 .it{display:flow-root;break-inside:avoid;padding:10px 0 11px;border-bottom:1px solid var(--line);position:relative}
 .it h3{font:700 14.5px/1.5 var(--goth);margin:0;display:flex;gap:8px;align-items:center;min-height:28px}
@@ -75,7 +76,7 @@ a{color:inherit}button,select{font:inherit;color:inherit}
 @media(prefers-reduced-motion:reduce){.flow,.ck::before{transition:none}}
 @media print{@page{size:A4;margin:11mm 10mm}
  :root,:root[data-theme=dark],:root:not([data-theme=light]){color-scheme:light;--paper:#fff;--page:#fff;--ink:#000;--sub:#333;--mute:#666;--line:#bbb;--tint:#eee;--hl:#8a3a00;--on:#999;--cover:#fff}
- html,body{font-size:9.6px}.bar,.foot,.it h3 a,.lapb{display:none!important}.book,.win,.flow{height:auto!important;overflow:visible!important;padding:0!important;transform:none!important}.book::after{display:none}
+ html,body{font-size:9.6px}.more,.bar,.foot,.it h3 a,.lapb{display:none!important}.book,.win,.flow{height:auto!important;overflow:visible!important;padding:0!important;transform:none!important}.book::after{display:none}
  .flow{columns:2!important;column-gap:8mm!important;column-fill:auto!important;column-rule:.3pt solid #999;width:auto!important}.ch{display:block!important;margin-bottom:4mm}
  .it{padding:1.3mm 0}.it h3{font-size:9.6px;min-height:0}.ck{width:14px;height:14px;margin:0}.ck::before{width:8px;height:8px}.cond,.note{font-size:8.4px;padding-left:16px}.ln{padding-left:16px;margin:.6mm 0}.ln .katex{font-size:1.06em}.fig{width:23mm}.ch-head h2{font-size:15px}.ch-head .no{font-size:22px}.ch-head{padding-bottom:1mm}.lap svg{width:14px;height:14px}
  .hide .ln .r:not(.open){background:none;border-bottom:.5pt dotted #777;border-radius:0}}
