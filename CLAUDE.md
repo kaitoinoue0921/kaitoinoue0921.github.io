@@ -22,6 +22,7 @@
 - 医学部受験ロードマップ（/igakubu-roadmap/）は別リポジトリ `~/igakubu-roadmap` から配信。このリポジトリにあった古い写しは2026-11-22に削除
 - `math/` 数学の星図（扉）・公式一覧・数学とは何か。HTML は**手で直さない**。`math/src/` を直して `node math/src/check.mjs`（検算）→ `node math/src/build.mjs`。部品は `tools/sheet/`（README あり、物理・化学と共通）。`math/kyotsu-2022-log/`（共通テスト2022の対数）は `math/src/log2022.mjs` から。答えの検算は `node math/src/log2022.check.mjs`。
 - `physics/` 物理の太陽系儀（扉）・公式一覧・物理とは何か。作り方は `math/` と同じ（`node physics/src/check.mjs` → `node physics/src/build.mjs`）。章の本文と問題は別リポジトリ physics-lab。
+- `chemistry/` 化学の地底図（扉）・公式と反応式の一覧・化学とは何か。作り方は同じ（`node chemistry/src/check.mjs` で原子の数と電荷のつり合いを確かめる → `node chemistry/src/build.mjs`）。
 - `works/{math,chem,physics,eng-grammar}-notes/index.html` 高校ノート。別の場所でビルドした1ファイル版（1〜2MB）。元のソースはこのリポジトリにない。
 - `works/*-notes/items/` ノートを1項目1ページに分けたもの。**手で直さない**。ノートを差し替えたら `python3 tools/build_note_pages.py` で作り直す（sitemap.xml の `/items/` 行も作り直される）。
 - `todai-math-map/n/` 受験数学マップを1ノード1ページにしたもの。**手で直さない**。`python3 tools/build_mathmap_pages.py` で作り直す（入試問題の本文 pastexams/kakomon は項目ページに載せない）。`~/todai-math-map/` で数学マップを作り直して app.html を差し替えたときは、`python3 tools/build_mathmap_pages.py` も実行してからコミットする。
