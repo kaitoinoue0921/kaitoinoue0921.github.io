@@ -6,7 +6,7 @@ const tex=makeTex(loadKatex(path.join(root,'assets/katex')));
 const COUNT='<script data-goatcounter="https://kaitoinoue.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>';
 // Physics Lab に図つきの章があるものはそこへ、まだのものは文字のノートへ
 const ready=JSON.parse(fs.readFileSync(path.join(here,'ready.json'),'utf8'));
-const r=sheetHtml({files:[path.join(here,'formulas.txt')],figs,tex,subject:'physics',assets:'/math/assets/',home:'../',homeName:'物理の天球儀',head:'<link rel="stylesheet" href="../theme.css">',
+const r=sheetHtml({files:[path.join(here,'formulas.txt')],figs,tex,subject:'physics',assets:'/math/assets/',home:'../',homeName:'物理の太陽系儀',head:'<link rel="stylesheet" href="../theme.css">',
   title:'高校物理の公式一覧',desc:'高校物理の公式を17章・見開きで。使える条件と小さな図つき。式を隠して思い出す、覚えた式に印をつける、何周したかを数える。印刷もできます。',
   canonical:'https://kaitoinoue0921.github.io/physics/formulas/',
   href:(l,c)=>!l?null:ready.includes(c.id)?[`/physics-lab/chapters/${c.id}.html#${l}`,'図と問題 →']:[`/works/physics-notes/items/${l}.html`,'例題 →'],foot:COUNT});

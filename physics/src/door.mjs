@@ -3,6 +3,7 @@ import fs from 'node:fs';import path from 'node:path';import {n,doorHtml,place,t
 const RINGS=[['kinem','proj','force','motion'],['energy','momentum','circ','shm'],['thermo','wave','sound','light'],['elec','circuit','magnet','induct'],['atom']];
 const SHORT={kinem:'等加速度運動',proj:'放物運動',force:'力とつりあい',motion:'運動方程式',energy:'仕事とエネルギー',momentum:'運動量と力積',circ:'円運動と万有引力',shm:'単振動',thermo:'熱と気体',wave:'波の性質',sound:'音',light:'光',elec:'電場とコンデンサー',circuit:'直流回路',magnet:'電流と磁場',induct:'電磁誘導と交流',atom:'原子と原子核'};
 const NAME=['力学 I','力学 II','熱と波','電磁気','原子'];
+const SAT=['wave','magnet','momentum'],MOON=['circ','thermo','force','atom'];
 const NO=Object.fromEntries(RINGS.flat().map((id,i)=>[id,i+1]));
 const WIDE={cls:'wide',w:1600,h:900,c:[800,486],rx:[262,384,500,612,718],k:.36,fs:21,r:[15,17,19,21,18],avoid:[[70,90,470,190],[690,440,220,118],[1290,815,290,60],[60,815,330,60],[740,585,120,280]],seed:11};
 const TALL={cls:'tall',w:390,h:900,c:[195,540],rx:[70,97,124,150,174],k:1.62,fs:12.5,r:[8,8.5,9.5,10.5,9],avoid:[[20,40,300,122],[24,166,342,52],[145,500,100,92]],seed:3};
@@ -10,7 +11,7 @@ const el=(cx,cy,rx,ry,c)=>`<ellipse class="${c}" cx="${n(cx)}" cy="${n(cy)}" rx=
 function plate(O,chs){
   const by=Object.fromEntries(chs.map(c=>[c.id,c])),big=O.cls==='wide',[cx,cy]=O.c,W=O.w,H=O.h,m=big?26:9;let sd=17;const rnd=()=>(sd=sd*48271%2147483647)/2147483647;
   const pos=(nd,t)=>[cx+O.rx[nd.ring]*Math.cos(t*Math.PI/180),cy+O.rx[nd.ring]*O.k*Math.sin(t*Math.PI/180)];
-  const nodes=RINGS.flatMap((l,ring)=>l.map(id=>({id,ring,r:O.r[ring],w:(SHORT[id].length+1.1)*O.fs*1.02})));
+  const nodes=RINGS.flatMap((l,ring)=>l.map(id=>({id,ring,r:O.r[ring],g:O.r[ring]*(SAT.includes(id)?1.75:MOON.includes(id)?1.5:1),w:(SHORT[id].length+1.1)*O.fs*1.02})));
   let bst=null;for(let s=O.seed;s<O.seed+6;s++){const q=place({nodes,fs:O.fs,W,H,avoid:O.avoid,pos,seed:s*7919,tries:26000,pad:big?8:3});if(!bst||q.cost<bst.cost)bst=q}const S=bst.S;if(bst.cost>1)console.log('名札の重なり',O.cls,bst.cost.toFixed(0));
   const P=Object.fromEntries(nodes.map((nd,i)=>[nd.id,{...S[i],...nd}]));
   let o=`<svg class="plate ${O.cls}" viewBox="0 0 ${W} ${H}" role="group" aria-label="物理の太陽系儀" data-c="${cx},${cy},${O.k}">`;
@@ -30,10 +31,10 @@ function plate(O,chs){
   // 小さな玉（ケプラーの第3法則の速さで回す：theme の orrery.js）
   RINGS.forEach((l,i)=>{const[x,y]=pos({ring:i},40+i*77);o+=`<circle class="bead" data-rx="${O.rx[i]}" data-t0="${40+i*77}" cx="${n(x)}" cy="${n(y)}" r="${big?3.4:2.2}"/>`});
   o+=`<a class="pole" href="what/"><circle class="hit" cx="${cx}" cy="${cy}" r="${big?64:36}"/>${Array.from({length:24},(_,i)=>{const a=i*Math.PI/12,r0=big?34:21,r1=r0+(i%2?(big?8:5):(big?17:10));return`<path class="ray" d="M${n(cx+r0*Math.cos(a))} ${n(cy+r0*Math.sin(a))}L${n(cx+r1*Math.cos(a))} ${n(cy+r1*Math.sin(a))}"/>`}).join('')}<circle class="pg" cx="${cx}" cy="${cy}" r="${big?27:17}"/><text class="pt" x="${cx}" y="${cy+(big?80:47)}">物理とは何か</text></a>`;
-  for(const id in P){const q=P[id],[x,y]=q.p,r=q.r,g=r+O.fs*.35,T={r:[x+g,y+O.fs*.36,'start'],l:[x-g,y+O.fs*.36,'end'],u:[x,y-g-O.fs*.22,'middle'],d:[x,y+g+O.fs*.98,'middle']}[q.s];
+  for(const id in P){const q=P[id],[x,y]=q.p,r=q.r,g=(q.s==='l'||q.s==='r'?q.g:r)+O.fs*.35,T={r:[x+g,y+O.fs*.36,'start'],l:[x-g,y+O.fs*.36,'end'],u:[x,y-g-O.fs*.22,'middle'],d:[x,y+g+O.fs*.98,'middle']}[q.s];
     // 惑星：濃淡の線を少しずつ変える
     const v=NO[id],tilt=(v*37)%60-30;let e='';for(const f of [[-.5,0,.45],[-.2,.35],[0,.55],[-.6,-.3,.1,.5]][v%4]){const w=r*Math.sqrt(1-f*f);e+=`M${n(-w)} ${n(r*f)}Q0 ${n(r*f+r*.28)} ${n(w)} ${n(r*f)}`}
-    const ring=['wave','magnet','momentum'].includes(id)?`<ellipse class="sr" cx="0" cy="0" rx="${n(r*1.75)}" ry="${n(r*.42)}"/>`:'',moon=['circ','thermo','force','atom'].includes(id)?`<circle class="mo" cx="${n(r*1.45)}" cy="${n(-r*.75)}" r="${n(r*.2)}"/>`:'';
+    const ring=SAT.includes(id)?`<ellipse class="sr" cx="0" cy="0" rx="${n(r*1.75)}" ry="${n(r*.42)}"/>`:'',moon=MOON.includes(id)?`<circle class="mo" cx="${n(r*1.45)}" cy="${n(-r*.75)}" r="${n(r*.2)}"/>`:'';
     o+=`<a class="st" href="formulas/#${id}" data-ch="${id}" data-n="${by[id].items.length}"><circle class="hit" cx="${n(x)}" cy="${n(y)}" r="${big?34:21}"/><circle class="co" data-r="1" cx="${n(x)}" cy="${n(y)}" r="${n(r)}"/><g class="en" transform="translate(${n(x)} ${n(y)}) rotate(${tilt})"><path d="${e}"/>${ring}${moon}</g><text class="lb" x="${n(T[0])}" y="${n(T[1])}" text-anchor="${T[2]}"><tspan class="gk">${v}</tspan><tspan dx="${big?7:4}">${SHORT[id]}</tspan></text></a>`}
   o+=`<rect class="fr" x="${m}" y="${m}" width="${W-2*m}" height="${H-2*m}"/><rect class="fr b" x="${m-(big?7:4)}" y="${m-(big?7:4)}" width="${W-2*m+(big?14:8)}" height="${H-2*m+(big?14:8)}"/>`;
   const L=['落ちるりんごと、めぐる月。','べつべつに見えた動きが、','一つの式で結ばれた。'];
