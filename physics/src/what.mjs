@@ -4,16 +4,16 @@ const MT='https://mathshistory.st-andrews.ac.uk/',SEP='https://plato.stanford.ed
 const {sin,cos,PI,sqrt,abs}=Math;const S=[];
 const arr=(x1,y1,x2,y2,c='h')=>{const a=Math.atan2(y2-y1,x2-x1),h=q=>[x2-10*cos(a+q),y2-10*sin(a+q)];return P([[x1,y1],[x2,y2]],c)+P([h(.42),[x2,y2],h(-.42)],c)};
 // 1 彗星：離心率 .84 の楕円（本物は .967 で細長すぎるので、図では太らせる）
-S.push({h:'まだ起きていないことを、なぜ言えるのか',fig:rings(118,220)+(()=>{const a=186,e=.84,b=a*sqrt(1-e*e),sx=118,cx=sx+a*e,pt=t=>[cx-a*cos(t),220-b*sin(t)];let o=P(Array.from({length:91},(_,i)=>pt(i*2*PI/90)),'d')+C(sx,220,13,'f');for(let i=0;i<16;i++){const q=i*PI/8;o+=P([[sx+18*cos(q),220+18*sin(q)],[sx+(i%2?23:28)*cos(q),220+(i%2?23:28)*sin(q)]],'h')}
+S.push({h:'起きる前に、なぜ言えるのか',fig:rings(118,220)+(()=>{const a=186,e=.84,b=a*sqrt(1-e*e),sx=118,cx=sx+a*e,pt=t=>[cx-a*cos(t),220-b*sin(t)];let o=P(Array.from({length:91},(_,i)=>pt(i*2*PI/90)),'d')+C(sx,220,13,'f');for(let i=0;i<16;i++){const q=i*PI/8;o+=P([[sx+18*cos(q),220+18*sin(q)],[sx+(i%2?23:28)*cos(q),220+(i%2?23:28)*sin(q)]],'h')}
  // 同じ時間ごとの位置
  for(let k=0;k<24;k++){const M=2*PI*k/24;let E=M;for(let j=0;j<60;j++)E=M+e*sin(E);const p=pt(E);o+=C(p[0],p[1],2.4,'fw')}
  const E=.95,[x,y]=pt(E),d=Math.atan2(y-220,x-sx);for(const w of [-.13,-.05,.04,.12])o+=P([[x,y],[x+76*cos(d+w),y+76*sin(d+w)]],'t');o+=C(x,y,6,'f');
- return o+C(sx,220,36,'t')+T(sx,284,'太陽','s')+T(196,86,'彗星','')+T(330,356,'点は、同じ時間ごとの位置','s')})(),
+ return o+C(sx,220,36,'t')+T(sx,284,'太陽','s')+T(172,122,'彗星','')+T(330,356,'点は、同じ時間ごとの位置','s')})(),
  b:`<p>1531年、1607年、1682年。よく似た道を通る明るい彗星の記録があった。ハレーは、ニュートンの重力の理論で軌道を計算し、これは同じ一つの彗星だと考えた。そして、1758年に戻ると予言した。</p><p>本人は1742年に亡くなった。彗星は、1758年の12月に見つかった。</p><p>決まりが分かれば、まだ見ていないことまで言える。物理は、その決まりを探している。</p>${src([['NASA「1P/Halley」','https://science.nasa.gov/solar-system/comets/1p-halley'],['Encyclopedia.com「Edmond Halley Successfully Predicts…」','https://encyclopedia.com/science/encyclopedias-almanacs-transcripts-and-maps/edmond-halley-successfully-predicts-return-great-comet-1682']])}`});
 // 2 羽根とハンマー
-S.push({h:'捨てると、見えてくる',fig:rings()+(()=>{const ham=(x,y)=>`<g transform="translate(${x} ${y.toFixed(1)})"><path d="M-4 -26V14M4 -26V14M-4 14H4M-17 -38H17V-25H-17Z"/></g>`,fe=(x,y)=>`<g transform="translate(${x} ${y.toFixed(1)}) rotate(18)"><path d="M0 16V-34M0 6Q-13 -8 0 -34Q13 -8 0 6" /><path class="t" d="M0 0L-7 -8M0 -8L-8 -16M0 -16L-7 -23M0 0L7 -8M0 -8L8 -16M0 -16L7 -23"/></g>`;let o='';
- const y=t=>92+15.4*t*t;for(let t=0;t<=4;t++){if(t)o+=P([[42,y(t)],[214,y(t)]],'d');o+=ham(84,y(t))+(t<4||1?fe(170,y(t)):'')}
- const yf=t=>92+34*t-8*(1-Math.exp(-t));for(let t=0;t<=4;t++){o+=ham(310,y(t));o+=fe(396+[0,9,-7,8,-4][t],yf(t))}
+S.push({h:'捨てると、見えてくる',fig:rings()+(()=>{const ham=(x,y)=>`<g transform="translate(${x} ${y.toFixed(1)}) scale(.62)"><path d="M-4 -26V14M4 -26V14M-4 14H4M-17 -38H17V-25H-17Z"/></g>`,fe=(x,y)=>`<g transform="translate(${x} ${y.toFixed(1)}) rotate(18) scale(.68)"><path d="M0 16V-34M0 6Q-13 -8 0 -34Q13 -8 0 6" /><path class="t" d="M0 0L-7 -8M0 -8L-8 -16M0 -16L-7 -23M0 0L7 -8M0 -8L8 -16M0 -16L7 -23"/></g>`;let o='';
+ const y=t=>80+16.4*t*t;for(let t=0;t<=4;t++){if(t)o+=P([[42,y(t)],[214,y(t)]],'d');o+=ham(84,y(t))+(t<4||1?fe(170,y(t)):'')}
+ const yf=t=>80+36*t-8*(1-Math.exp(-t));for(let t=0;t<=4;t++){o+=ham(310,y(t));o+=fe(396+[0,9,-7,8,-4][t],yf(t))}
  return o+P([[24,362],[232,362]],'')+P([[250,362],[458,362]],'')+P([[240,40],[240,392]],'t')+T(128,396,'空気がないとき','')+T(354,396,'空気があるとき','')})(),
  b:`<p>羽根はゆっくり、ハンマーはすぐに落ちる。けれど、遅れるのは空気が押し返すからだ。空気を捨てて考えると、軽いものも重いものも同じ速さで落ちる。</p><p>1971年、アポロ15号の飛行士が、空気のない月でハンマーと羽根を同時に放した。約1.6mの高さから、2つは同時に着いた。</p><p>いちばん単純な場合をつかまえて、捨てたものを一つずつ戻していく。これが、物理のものの見方である。</p>${src([['NASA「The Apollo 15 Hammer-Feather Drop」','https://nssdc.gsfc.nasa.gov/planetary/lunar/apollo_15_feather_drop.html']])}`});
 // 3 答えの幅
@@ -26,7 +26,7 @@ const tl=l=>rings()+(()=>{const p=l.map((_,i)=>[66+i*(348/(l.length-1)),i%2?130+
 S.push({h:'別々のものが、つながっていく',fig:tl(['1638','1687','1847','1865','1900','1905','1925']),
  b:`${years([['1638年','ガリレオ『新科学対話』。落下と放物運動を、数と図で表す。'],['1687年','ニュートン『プリンキピア』。地上の落下と天体の動きを、同じ法則で説明する。'],['1847年','ヘルムホルツ。熱も運動も含めて、エネルギーは保存すると定式化する。'],['1865年','マクスウェル。電気と磁気を一つの方程式にまとめ、光も電磁波だと考える。'],['1900年','プランク。エネルギーは、とびとびの量でやりとりされると仮定する。'],['1905年','アインシュタイン。特殊相対性理論と、光の粒で説明する光電効果を発表。'],['1925年','ハイゼンベルク。原子の世界の力学を、行列で書く。']])}<p>落下と月、熱と運動、電気と光。別々に見えたものが、そのたびに一つの決まりでつながった。</p>${src([['The Open University「Some highlights of physics」',OU],['MacTutor「A history of Quantum Mechanics」',MT+'HistTopics/The_Quantum_age_begins/']])}`});
 // 5 正しさ
-S.push({h:'何をもって「正しい」とするか',fig:truthFig(),b:`${truth('phys')}<p>水星の軌道は、100年に約5600秒角（1秒角は1°の3600分の1）ずつ向きを変える。ニュートンの理論で計算すると、43秒角たりない。このずれは、一般相対性理論で説明がついた。</p><p>それでも、ふだんの運動にはニュートンの式で足りる。理論は捨てられたのではなく、使える範囲がはっきりした。</p>${src([['カリフォルニア大学バークレー校の講義資料「Precession of the perihelion of Mercury」','https://aether.lbl.gov/www/classes/p10/gr/PrecessionperihelionMercury.htm']])}`});
+S.push({h:'何をもって「正しい」とするか',fig:truthFig(),b:`${truth('phys')}<p>水星の軌道は、100年に約5600秒角（1秒角は1°の3600分の1）ずつ向きを変える。ニュートンの理論で計算すると、43秒角たりない。このずれは、1915年にアインシュタインが一般相対性理論で説明した。</p><p>それでも、ふだんの運動にはニュートンの式で足りる。理論は捨てられたのではなく、使える範囲がはっきりした。</p>${src([['カリフォルニア大学バークレー校の講義資料「Precession of the perihelion of Mercury」','https://aether.lbl.gov/www/classes/p10/gr/PrecessionperihelionMercury.htm'],['MacTutor「General relativity」',MT+'HistTopics/General_relativity/']])}`});
 S.push(cup('phys'));
 // 7 MRI：首ふり運動と、場所で変わる磁場
 S.push({h:'体の中の、小さな磁石を聞く',fig:rings()+(()=>{let o=`<ellipse cx="240" cy="196" rx="168" ry="112" class="fb"/><ellipse cx="240" cy="196" rx="168" ry="112" class="fa"/>`;

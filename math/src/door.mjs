@@ -1,4 +1,5 @@
 // 扉「数学の星図」。22単元を7つの星座に置く。絵はすべて自作の線画
+import {TRIO,trio} from '../../tools/sheet/door.mjs';
 import fs from 'node:fs';import path from 'node:path';
 const n=v=>+v.toFixed(1),rad=d=>d*Math.PI/180;
 const pl=(p,c)=>`<path class="${c}" d="M${p.map(q=>n(q[0])+' '+n(q[1])).join('L')}"/>`;
@@ -69,7 +70,7 @@ function plate(O,chs){
   o+=big?`<a class="nx" href="formulas/"><text x="1516" y="846" text-anchor="end"><tspan class="nk">はじめの星　</tspan><tspan class="nn">数と式</tspan><tspan> →</tspan></text></a><g class="lg" transform="translate(86 846)"><text x="0" y="0">星の明るさ＝覚えた割合</text></g>`
    :`<a class="nx" href="formulas/"><rect x="26" y="172" width="338" height="42"/><text x="195" y="198" text-anchor="middle"><tspan class="nk">はじめの星　</tspan><tspan class="nn">数と式</tspan><tspan> →</tspan></text></a>`;
   return o+'</svg>'}
-export default function({out,chs,COUNT}){
+export default function({out,chs,COUNT,root}){
   const desc='高校数学の22単元を星座に見立てた入口。どの星からでも公式一覧と例題へ進めます。覚えた式が増えると星が明るくなり、1周すると線がつながります。';
   const groups=CON.map(c=>({c,chs:c.stars.map(([id])=>chs.find(x=>x.id===id))}));
   const html=`<!doctype html>
@@ -82,7 +83,7 @@ export default function({out,chs,COUNT}){
 <section class="idx" aria-labelledby="mokuji"><div class="wrap"><header class="ih"><h2 id="mokuji">星の目録</h2><nav aria-label="ほかの教材"><a href="what/">数学とは何か</a><a href="formulas/">公式一覧</a><a href="/works/math-patterns/">解き方の型</a><a href="/todai-math-map/">受験数学マップ</a><a href="/works/math-notes/">例題つきノート</a></nav></header>
 <div class="cols">${groups.map(({c,chs})=>`<section class="cg"><h3>${c.name}<small>${c.sub}</small></h3>${chs.map((h,i)=>`<div class="cc"><h4><a href="formulas/#${h.id}"><i>${G[i]}</i>${h.name}</a><span class="ct" data-ch="${h.id}" data-n="${h.items.length}"></span></h4><p>${h.items.map(t=>`<a href="formulas/#${t.id}">${t.title}</a>`).join('')}</p></div>`).join('')}</section>`).join('')}</div>
 <p class="own">星座の名前と絵、文章は、このページのために作ったものです。公式は書き起こして検算しています。記録はこの端末の中にだけ残ります。</p></div></section></main>
-<footer class="site-footer"><ul><li><a href="/">トップ</a></li><li><a href="/juken/">受験・学習</a></li><li><a href="/about/">運営者情報</a></li><li><a href="/contact/">お問い合わせ</a></li></ul></footer>
+<footer class="site-footer"><ul>${TRIO.filter(([k])=>k!=="math"&&trio(root).includes(k)).map(([k,t])=>`<li><a href="/${k}/">${t}</a></li>`).join("")}<li><a href="/">トップ</a></li><li><a href="/juken/">受験・学習</a></li><li><a href="/about/">運営者情報</a></li><li><a href="/contact/">お問い合わせ</a></li></ul></footer>
 <script src="assets/record.js"></script><script src="assets/door.js"></script>${COUNT}
 </body></html>
 `;fs.writeFileSync(path.join(out,'index.html'),html);console.log(`扉 ${(html.length/1024).toFixed(0)}KB`)}
