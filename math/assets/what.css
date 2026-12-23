@@ -1,0 +1,29 @@
+/* 「〜とは何か」の見開き。左に図版、右に言葉。教科ごとに --sky などを変える */
+:root{color-scheme:light;--sky:#0b2550;--sky2:#123a78;--wh:#eaf2fb;--art:#bcd4f2;--gold:#f6cf74;--paper:#f5f8fc;--ink:#12274a;--sub:#4a5d7d;--line:#cbd6e6;--hl:#b4530f;
+--min:"Hiragino Mincho ProN","Hiragino Mincho Pro","Yu Mincho",YuMincho,"Noto Serif CJK JP","Noto Serif JP",serif;--goth:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic UI","Yu Gothic","Noto Sans CJK JP",Meiryo,sans-serif;--foot:58px}
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:var(--paper);color:var(--ink);font:16px/1.95 var(--goth);-webkit-text-size-adjust:100%}
+a{color:inherit}button{font:inherit;color:inherit}:focus-visible{outline:2px solid var(--hl);outline-offset:3px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+main{height:calc(100dvh - var(--foot));min-height:480px}
+.sp{height:100%;display:grid;grid-template-columns:1fr 1fr}.sp[hidden]{display:none}
+.pl{margin:0;background:radial-gradient(ellipse 75% 70% at 50% 45%,var(--sky2),var(--sky) 85%);display:grid;place-items:center;padding:clamp(12px,3vw,44px);min-height:0;min-width:0;overflow:hidden;position:relative}
+.pl::after{content:"";position:absolute;inset:14px;border:1px solid var(--wh);opacity:.45;pointer-events:none}
+.pl svg{overflow:visible;width:100%;height:100%;max-height:640px;display:block;min-height:0}
+.pl path,.pl circle,.pl ellipse,.pl rect{fill:none;stroke:var(--wh);stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}
+.pl .t{stroke:var(--art);stroke-width:1;opacity:.6}.pl .g{stroke:var(--wh);opacity:.1;stroke-width:1}.pl .d{stroke:var(--art);stroke-width:1.1;stroke-dasharray:4 4;opacity:.8}.pl .h{stroke:var(--gold);stroke-width:2.2}.pl .f{fill:var(--gold);stroke:none}.pl .fw{fill:var(--wh);stroke:none}.pl .fb{fill:var(--sky);stroke:var(--wh)}.pl .fa{fill:var(--art);fill-opacity:.18;stroke:none}.pl .fg{fill:var(--gold);fill-opacity:.2;stroke:var(--gold)}
+.pl text{fill:var(--wh);font:15px var(--min);text-anchor:middle}.pl .s{font-size:12.5px;fill:var(--art)}.pl .m{font:italic 17px KaTeX_Math,Georgia,serif}.pl .n{font:17px KaTeX_Main,Georgia,serif}.pl .au{fill:var(--gold)}.pl .st{text-anchor:start}.pl .en{text-anchor:end}
+.tx{overflow-y:auto;padding:clamp(20px,4vw,60px) clamp(20px,4.4vw,72px);display:flex;flex-direction:column}
+.tx>div{margin:auto 0;max-width:35em}
+.tx h2{font:600 clamp(23px,2.35vw,33px)/1.55 var(--min);margin:0 0 .7em;letter-spacing:.03em;text-wrap:balance}
+.tx p{margin:0 0 1em}.src{font-size:12.5px;line-height:1.7;color:var(--sub);margin-top:1.5em!important}.src a{text-underline-offset:3px}
+.tx dl{margin:0 0 1em}.tx dt{font:600 17px/1.6 var(--min);border-top:1px solid var(--line);padding-top:9px}.tx dt small{font:12.5px var(--goth);color:var(--sub);margin-left:10px}.tx dd{margin:0 0 9px;font-size:15px;line-height:1.75}
+.yr{display:grid;grid-template-columns:5.6em 1fr;gap:0 14px;margin:0 0 1em}.yr dt{border-top:1px solid var(--line);padding-top:7px;font:16px/1.7 KaTeX_Main,var(--min)}.yr dd{border-top:1px solid var(--line);padding:7px 0;margin:0;font-size:14.5px;line-height:1.7}
+.tx table{border-collapse:collapse;width:100%;font-size:14.5px;line-height:1.7;margin:0 0 1.2em}.tx th,.tx td{border-top:1px solid var(--line);text-align:left;vertical-align:top;padding:9px 10px 9px 0;font-weight:400}.tx thead th{font-size:12.5px;color:var(--sub);border:0;padding-bottom:3px}.tx tbody th{font:600 17px/1.6 var(--min);white-space:nowrap}.tx tr.me th,.tx tr.me td{border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)}
+.eyes{display:flex;gap:8px;margin:0 0 1.1em;flex-wrap:wrap}.eyes button{min-height:44px;padding:4px 18px;border:1px solid var(--ink);background:none;border-radius:4px;cursor:pointer;font:600 16px var(--min)}.eyes button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+[data-eye]{display:none}[data-now=math] [data-eye=math],[data-now=phys] [data-eye=phys],[data-now=chem] [data-eye=chem]{display:block}
+.go{display:grid;gap:0;margin:1.2em 0 0}.go a{display:flex;justify-content:space-between;padding:13px 2px;border-top:1px solid var(--line);text-decoration:none;font:600 18px/1.6 var(--min)}.go a:last-child{border-bottom:1px solid var(--line)}.go a::after{content:"→"}.go a:hover{color:var(--hl)}
+.foot{height:var(--foot);display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 16px;border-top:1px solid var(--line);background:var(--paper)}
+.foot button,.foot a.b{min-height:42px;border:1px solid var(--line);border-radius:4px;background:#fff;color:var(--ink);cursor:pointer;font-size:14px;padding:6px 16px;text-decoration:none;white-space:nowrap}.foot button:disabled{opacity:.35;cursor:default}
+.foot .r{display:flex;gap:8px}.pg{font-size:13px;color:var(--sub)}
+@media(max-width:820px){main{height:auto;min-height:calc(100dvh - var(--foot))}.sp{height:auto;grid-template-columns:1fr;grid-template-rows:auto auto}.pl{height:min(92vw,46dvh);min-height:270px;padding:20px}.pl::after{inset:9px}.tx{padding:24px 20px 34px;overflow:visible}.tx h2{font-size:23px}.foot{position:sticky;bottom:0}.foot button,.foot a.b{padding:6px 12px}.tx table{font-size:13px}.tx th,.tx td{padding-right:7px}.tx tbody th{font-size:15px}}
+@media print{.foot{display:none}.sp,.sp[hidden]{display:grid!important;height:auto;break-inside:avoid;break-after:page}main{height:auto}[data-eye]{display:block!important}}

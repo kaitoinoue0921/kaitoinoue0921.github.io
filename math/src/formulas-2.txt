@@ -1,0 +1,516 @@
+## explog | 指数関数・対数関数 | 数学II
+= 指数の拡張 | explog-law
+? $a>0$、$m,n$ は正の整数
+a^0 @= 1
+a^{-n} @= \frac1{a^n}
+a^{\frac mn} @= \sqrt[n]{a^m}
+= 指数法則 | explog-law
+? $a>0,\ b>0$、$r,s$ は実数
+a^ra^s @= a^{r+s}
+\frac{a^r}{a^s} @= a^{r-s}
+(a^r)^s @= a^{rs}
+(ab)^r @= a^rb^r
+= 累乗根 | explog-law
+? $a>0,\ b>0$、$m,n$ は正の整数
+\sqrt[n]a\,\sqrt[n]b @= \sqrt[n]{ab}
+\frac{\sqrt[n]a}{\sqrt[n]b} @= \sqrt[n]{\frac ab}
+(\sqrt[n]a)^m @= \sqrt[n]{a^m}
+\sqrt[m]{\sqrt[n]a} @= \sqrt[mn]a
+= 対数の定義 | explog-logrule
+? $a>0,\ a\neq1,\ M>0$
+a^p=M @\iff p=\log_aM
+a^{\log_aM} @= M
+\log_aa,\ \log_a1 @= 1,\ 0
+= 対数の性質 | explog-logrule
+? $a>0,\ a\neq1,\ M>0,\ N>0$、$k$ は実数
+\log_aMN @= \log_aM+\log_aN
+\log_a\frac MN @= \log_aM-\log_aN
+\log_aM^k @= k\log_aM
+= 底の変換 | explog-logrule
+? $a,b,c$ は1でない正の数
+\log_ab @= \frac{\log_cb}{\log_ca}
+\log_ab @= \frac1{\log_ba}
+= グラフ | explog-base
+? $a>1$ のとき増加、$0<a<1$ のとき減少
+y=a^x @: \text{点}(0,1)\text{を通り、}x\text{軸が漸近線}
+y=\log_ax @: \text{点}(1,0)\text{を通り、}y\text{軸が漸近線}
+! 2つのグラフは直線 $y=x$ について対称。
+fig: explog
+= 大小関係 | explog-compare
+a>1:\ a^p<a^q @\iff p<q
+0<a<1:\ a^p<a^q @\iff p>q
+= 桁数 | explog-digits
+N\ \text{が}\ n\ \text{桁} @\iff n-1\leqq\log_{10}N<n
+\text{小数第}\,n\,\text{位に初めて0以外} @\iff -n\leqq\log_{10}N<-n+1
+= aˣ + a⁻ˣ の置き換え | explog-expmax
+? $t=a^x+a^{-x}$、$a>0$
+a^{2x}+a^{-2x} @= t^2-2
+t\ \text{の範囲} @: t\geqq2
+
+## diff2 | 微分法 | 数学II
+= 微分係数と導関数 | diff2-def
+f'(a) @= \lim_{h\to0}\frac{f(a+h)-f(a)}h
+f'(x) @= \lim_{h\to0}\frac{f(x+h)-f(x)}h
+fig: tangent
+= 微分の公式 | diff2-deriv
+? $n$ は正の整数、$c$ は定数
+(x^n)' @= nx^{n-1}
+(c)' @= 0
+\{(ax+b)^n\}' @= na(ax+b)^{n-1}
+= 接線・法線 | diff2-tangent
+? 接点 $(a,f(a))$、法線は $f'(a)\neq0$ のとき
+\text{接線} @: y-f(a)=f'(a)(x-a)
+\text{法線} @: y-f(a)=-\frac1{f'(a)}(x-a)
+= 増減と極値 | diff2-incdec
+f'(x)>0 @\implies \text{増加}
+f'(x)<0 @\implies \text{減少}
+f'\ \text{が正から負} @\implies \text{極大}
+f'\ \text{が負から正} @\implies \text{極小}
+fig: cubic
+= 3次関数が極値をもつ条件 | diff2-extcond
+? $f(x)=ax^3+bx^2+cx+d$、$a\neq0$
+\text{極値をもつ} @\iff b^2-3ac>0
+! $f'(x)=0$ が異なる2つの実数解をもつ条件。
+= 極値の差 | diff2-sym
+? 3次の係数 $a$、$x=\alpha,\beta\ (\alpha<\beta)$ で極値
+|f(\alpha)-f(\beta)| @= \frac{|a|}2(\beta-\alpha)^3
+= グラフの対称の中心 | diff2-cubic-graph
+? $f(x)=ax^3+bx^2+cx+d$
+\text{中心の}\ x\ \text{座標} @: -\frac b{3a}
+= 実数解の個数 | diff2-roots
+f(x)=k\ \text{の実数解} @: y=f(x)\ \text{と}\ y=k\ \text{の共有点の}\ x
+\text{3次方程式の実数解が3個} @\iff (\text{極大値})(\text{極小値})<0
+= 2曲線が接する条件 | diff2-common
+? $x=p$ で共通の接線をもつ
+\text{接する} @\iff f(p)=g(p),\ f'(p)=g'(p)
+
+## integ2 | 積分法 | 数学II
+= 不定積分 | integ2-indef
+? $C$ は積分定数、$n$ は0以上の整数、$a\neq0$
+\int x^n\,dx @= \frac{x^{n+1}}{n+1}+C
+\int(ax+b)^n\,dx @= \frac{(ax+b)^{n+1}}{a(n+1)}+C
+= 定積分 | integ2-def
+? $F'(x)=f(x)$
+\int_a^bf(x)\,dx @= F(b)-F(a)
+\int_b^af(x)\,dx @= -\int_a^bf(x)\,dx
+\int_a^cf(x)\,dx+\int_c^bf(x)\,dx @= \int_a^bf(x)\,dx
+= 偶関数・奇関数 | integ2-def
+\text{偶関数}\ \int_{-a}^af(x)\,dx @= 2\int_0^af(x)\,dx
+\text{奇関数}\ \int_{-a}^af(x)\,dx @= 0
+fig: evenodd
+= 微分と積分の関係 | integ2-varlimit
+\frac d{dx}\int_a^xf(t)\,dt @= f(x)
+= 積分の中に x がある | integ2-varlimit-x
+\int_a^x(x-t)f(t)\,dt @= x\int_a^xf(t)\,dt-\int_a^xtf(t)\,dt
+= 面積 | integ2-area-basic
+? $a\leqq x\leqq b$ で $f(x)\geqq g(x)$
+S @= \int_a^b\{f(x)-g(x)\}\,dx
+fig: area
+= 1/6 の公式 | integ2-sixth
+\int_\alpha^\beta(x-\alpha)(x-\beta)\,dx @= -\frac16(\beta-\alpha)^3
+\text{放物線と直線の面積} @= \frac{|a|}6(\beta-\alpha)^3
+! $a$ は $x^2$ の係数。放物線どうしなら係数の差。
+fig: sixth
+= 放物線と接線 | integ2-tangent-area
+? $x^2$ の係数 $a$、接点 $x=\alpha$、直線 $x=\beta\ (\alpha<\beta)$
+\text{放物線・接線・}x=\beta @: \frac{|a|}3(\beta-\alpha)^3
+\text{放物線と}\ \alpha,\beta\ \text{での2接線} @: \frac{|a|}{12}(\beta-\alpha)^3
+= 3次関数と接線 | integ2-cubic-area
+? $x^3$ の係数 $a$、接点 $\alpha$、もう1つの交点 $\beta$
+S @= \frac{|a|}{12}(\beta-\alpha)^4
+= 4次関数と2点で接する直線 | integ2-thirtieth
+? $x^4$ の係数 $a$、接点 $\alpha<\beta$
+S @= \frac{|a|}{30}(\beta-\alpha)^5
+
+## seq | 数列 | 数学B
+= 等差数列 | seq-arith
+? 初項 $a$、公差 $d$、末項 $l$
+a_n @= a+(n-1)d
+S_n @= \frac12n(a+l)=\frac12n\{2a+(n-1)d\}
+a,b,c\ \text{が等差} @\iff 2b=a+c
+fig: arith
+= 等比数列 | seq-geo
+? 初項 $a$、公比 $r$、$r\neq1$
+a_n @= ar^{n-1}
+S_n @= \frac{a(1-r^n)}{1-r}=\frac{a(r^n-1)}{r-1}
+a,b,c\ \text{が等比} @\implies b^2=ac
+! $r=1$ のときは $S_n=na$。
+= Σ の公式 | seq-sigma
+\sum_{k=1}^nk @= \frac12n(n+1)
+\sum_{k=1}^nk^2 @= \frac16n(n+1)(2n+1)
+\sum_{k=1}^nk^3 @= \left\{\frac12n(n+1)\right\}^2
+\sum_{k=1}^nr^{k-1} @= \frac{1-r^n}{1-r}\ \ (r\neq1)
+= 階差数列 | seq-diff
+? $b_n=a_{n+1}-a_n$、$n\geqq2$
+a_n @= a_1+\sum_{k=1}^{n-1}b_k
+! $n=1$ でも成り立つかを確かめる。
+= 和から一般項 | seq-diff
+a_1 @= S_1
+a_n @= S_n-S_{n-1}\ \ (n\geqq2)
+= 差の形で消す | seq-telescope
+\frac1{k(k+1)} @= \frac1k-\frac1{k+1}
+\sum_{k=1}^n\frac1{k(k+1)} @= \frac n{n+1}
+= （等差）×（等比）の和 | seq-agp
+S=\sum(\text{等差})(\text{等比}) @\to S-rS\ \text{を計算する}
+fig: shift
+= 漸化式 pa+q 型 | seq-rec-basic
+? $a_{n+1}=pa_n+q\ (p\neq1)$、$\alpha=p\alpha+q$
+a_{n+1}-\alpha @= p(a_n-\alpha)
+a_n @= \alpha+(a_1-\alpha)p^{n-1}
+= 漸化式 rⁿ 型 | seq-rec-n
+? $a_{n+1}=pa_n+r^n$、両辺を $r^{n+1}$ で割る
+\frac{a_{n+1}}{r^{n+1}} @= \frac pr\cdot\frac{a_n}{r^n}+\frac1r
+= 漸化式 分数型 | seq-rec-recip
+? $a_{n+1}=\dfrac{a_n}{pa_n+q}$、$a_n\neq0$
+\frac1{a_{n+1}} @= \frac q{a_n}+p
+= 3項間漸化式 | seq-rec-3term
+? $a_{n+2}=pa_{n+1}+qa_n$、$x^2=px+q$ の解 $\alpha,\beta$
+a_{n+2}-\alpha a_{n+1} @= \beta(a_{n+1}-\alpha a_n)
+= 数学的帰納法 | seq-induction
+[1] @: n=1\ \text{のとき成り立つ}
+[2] @: n=k\ \text{を仮定して}\ n=k+1\ \text{を示す}
+fig: domino
+
+## stat | 統計的な推測 | 数学B
+= 期待値と分散 | stat-var
+? $X$ が $x_k$ をとる確率 $p_k$
+E(X) @= \sum_{k=1}^nx_kp_k
+V(X) @= E(X^2)-\{E(X)\}^2
+\sigma(X) @= \sqrt{V(X)}
+= aX+b | stat-linear
+E(aX+b) @= aE(X)+b
+V(aX+b) @= a^2V(X)
+\sigma(aX+b) @= |a|\sigma(X)
+= 和と積 | stat-sum
+E(X+Y) @= E(X)+E(Y)
+\text{独立なら}\ E(XY) @= E(X)E(Y)
+\text{独立なら}\ V(X+Y) @= V(X)+V(Y)
+! 1つめは独立でなくても成り立つ。
+= 二項分布 B(n, p) | stat-binom
+P(X=r) @= {}_n\mathrm{C}_r\,p^r(1-p)^{n-r}
+E(X) @= np
+V(X) @= np(1-p)
+= 連続型確率変数 | stat-continuous
+? 確率密度関数 $f(x)$、とりうる範囲 $\alpha\leqq x\leqq\beta$
+P(a\leqq X\leqq b) @= \int_a^bf(x)\,dx
+\int_\alpha^\beta f(x)\,dx @= 1
+E(X) @= \int_\alpha^\beta xf(x)\,dx
+= 正規分布と標準化 | stat-normal
+? $X$ が $N(m,\sigma^2)$ に従う
+Z=\frac{X-m}\sigma @\to N(0,1)\ \text{に従う}
+P(-1.96\leqq Z\leqq1.96) @= 0.95
+fig: normal
+= 二項分布の近似 | stat-binom-normal
+? $n$ が大きいとき
+B(n,p) @\fallingdotseq N(np,\ np(1-p))
+= 標本平均 | stat-sample-mean
+? 母平均 $m$、母標準偏差 $\sigma$、標本の大きさ $n$
+E(\overline X) @= m
+\sigma(\overline X) @= \frac\sigma{\sqrt n}
+= 推定（信頼度95%） | stat-estimate
+\text{母平均} @: \overline X-1.96\frac\sigma{\sqrt n}\leqq m\leqq\overline X+1.96\frac\sigma{\sqrt n}
+\text{母比率}\ (\text{標本比率}\,R) @: R\pm1.96\sqrt{\frac{R(1-R)}n}
+= 仮説検定（両側5%） | stat-test
+\text{仮説を棄却} @\iff |z|\geqq1.96
+! 棄却できないことは、仮説が正しいことの証明ではない。
+fig: reject
+
+## vector | ベクトル | 数学C
+= 成分と大きさ | vector-basic
+? $\vec a=(a_1,a_2)$
+|\vec a| @= \sqrt{a_1{}^2+a_2{}^2}
+\overrightarrow{AB} @= \overrightarrow{OB}-\overrightarrow{OA}
+\vec a\parallel\vec b\ (\neq\vec0) @\iff \vec b=k\vec a\iff a_1b_2-a_2b_1=0
+fig: vecsub
+= 内分・外分・重心 | vector-division
+? $AB$ を $m:n$ に分ける
+\text{内分} @: \frac{n\vec a+m\vec b}{m+n}
+\text{外分} @: \frac{-n\vec a+m\vec b}{m-n}
+\text{重心} @: \frac{\vec a+\vec b+\vec c}3
+= 内積 | vector-dot
+\vec a\cdot\vec b @= |\vec a||\vec b|\cos\theta
+\vec a\cdot\vec b @= a_1b_1+a_2b_2
+\vec a\perp\vec b\ (\neq\vec0) @\iff \vec a\cdot\vec b=0
+fig: dot
+= 大きさの2乗を開く | vector-dot-figure
+|\vec a+\vec b|^2 @= |\vec a|^2+2\vec a\cdot\vec b+|\vec b|^2
+|\vec a-\vec b|^2 @= |\vec a|^2-2\vec a\cdot\vec b+|\vec b|^2
+= 三角形の面積 | vector-area
+S @= \frac12\sqrt{|\vec a|^2|\vec b|^2-(\vec a\cdot\vec b)^2}
+S @= \frac12|a_1b_2-a_2b_1|
+= 直線・三角形の範囲 | vector-region
+? $\overrightarrow{OP}=s\overrightarrow{OA}+t\overrightarrow{OB}$
+\text{直線}\ AB @\iff s+t=1
+\text{線分}\ AB @\iff s+t=1,\ s\geqq0,\ t\geqq0
+\triangle OAB\ \text{の周と内部} @\iff s\geqq0,\ t\geqq0,\ s+t\leqq1
+fig: region
+= 垂線の足 | vector-foot
+? $B$ から直線 $OA$ に下ろした垂線の足 $H$
+\overrightarrow{OH} @= \frac{\vec a\cdot\vec b}{|\vec a|^2}\,\vec a
+fig: foot
+= ベクトル方程式 | vector-eq
+\text{点}\,A\text{を通り}\ \vec d\ \text{に平行} @: \vec p=\vec a+t\vec d
+\text{点}\,A\text{を通り}\ \vec n\ \text{に垂直} @: \vec n\cdot(\vec p-\vec a)=0
+\text{中心}\,C,\ \text{半径}\,r @: |\vec p-\vec c|=r
+\text{直径}\ AB\ \text{の円} @: (\vec p-\vec a)\cdot(\vec p-\vec b)=0
+= 同じ平面の上にある条件 | vector-coplanar
+? $\overrightarrow{OP}=s\overrightarrow{OA}+t\overrightarrow{OB}+u\overrightarrow{OC}$、$O,A,B,C$ は同一平面上にない
+P\ \text{が平面}\ ABC\ \text{上} @\iff s+t+u=1
+= 空間の内積 | vector-space-basic
+\vec a\cdot\vec b @= a_1b_1+a_2b_2+a_3b_3
+\cos\theta @= \frac{\vec a\cdot\vec b}{|\vec a||\vec b|}
+= 平面の方程式 | vector-plane-eq
+? 点 $(x_0,y_0,z_0)$ を通り $\vec n=(a,b,c)$ に垂直
+\text{平面} @: a(x-x_0)+b(y-y_0)+c(z-z_0)=0
+\text{点}(x_1,y_1,z_1)\text{との距離} @: \frac{|ax_1+by_1+cz_1+d|}{\sqrt{a^2+b^2+c^2}}
+! 距離の式は、平面を $ax+by+cz+d=0$ と書いたとき。
+= 球面 | vector-sphere
+\text{中心}(a,b,c),\ \text{半径}\,r @: (x-a)^2+(y-b)^2+(z-c)^2=r^2
+
+## cplane | 複素数平面 | 数学C
+= 共役と絶対値 | cplane-basic
+? $z=a+bi$
+|z| @= \sqrt{a^2+b^2}
+z\overline z @= |z|^2
+\overline{z+w},\ \overline{zw} @= \overline z+\overline w,\ \ \overline z\,\overline w
+z\ \text{が実数} @\iff \overline z=z
+z\ \text{が純虚数} @\iff \overline z=-z,\ z\neq0
+fig: conj
+= 極形式 | cplane-polar
+? $r=|z|,\ \theta=\arg z$
+z @= r(\cos\theta+i\sin\theta)
+fig: polarform
+= 積と商 | cplane-polar
+|z_1z_2|,\ \arg z_1z_2 @= |z_1||z_2|,\ \arg z_1+\arg z_2
+\left|\frac{z_1}{z_2}\right|,\ \arg\frac{z_1}{z_2} @= \frac{|z_1|}{|z_2|},\ \arg z_1-\arg z_2
+! 掛け算は「拡大して回す」。
+= ド・モアブルの定理 | cplane-demoivre
+? $n$ は整数
+(\cos\theta+i\sin\theta)^n @= \cos n\theta+i\sin n\theta
+= 回転 | cplane-rotation
+? 点 $\alpha$ のまわりに $z$ を $\theta$ だけ回した点 $w$
+w-\alpha @= (\cos\theta+i\sin\theta)(z-\alpha)
+fig: rotate
+= 1の n 乗根 | cplane-roots
+? $k=0,1,\cdots,n-1$
+z^n=1 @\iff z=\cos\frac{2k\pi}n+i\sin\frac{2k\pi}n
+fig: roots
+= 円と直線 | cplane-locus
+|z-\alpha|=r @: \text{中心}\ \alpha,\ \text{半径}\ r\ \text{の円}
+|z-\alpha|=|z-\beta| @: \text{線分}\ \alpha\beta\ \text{の垂直二等分線}
+= 3点の位置関係 | cplane-angle
+\angle\beta\alpha\gamma @= \arg\frac{\gamma-\alpha}{\beta-\alpha}
+\text{3点が一直線上} @\iff \frac{\gamma-\alpha}{\beta-\alpha}\ \text{が実数}
+\alpha\beta\perp\alpha\gamma @\iff \frac{\gamma-\alpha}{\beta-\alpha}\ \text{が純虚数}
+= 単位円の上の点 | cplane-unit
+|z|=1 @\iff \overline z=\frac1z
+= 正三角形の条件 | cplane-triangle-shape
+? 異なる3点 $\alpha,\beta,\gamma$
+\text{正三角形} @\iff \alpha^2+\beta^2+\gamma^2=\alpha\beta+\beta\gamma+\gamma\alpha
+
+## curve | 式と曲線 | 数学C
+= 放物線 | curve-parabola
+? $y^2=4px\ (p\neq0)$
+\text{焦点・準線} @: (p,0),\ \ x=-p
+\text{定義} @: \text{焦点と準線から等距離}
+fig: parab2
+= 楕円 | curve-ellipse
+? $\dfrac{x^2}{a^2}+\dfrac{y^2}{b^2}=1\ (a>b>0)$
+\text{焦点} @: (\pm\sqrt{a^2-b^2},\ 0)
+\text{定義} @: \text{2つの焦点からの距離の和が}\ 2a
+fig: ellipse
+= 双曲線 | curve-hyperbola
+? $\dfrac{x^2}{a^2}-\dfrac{y^2}{b^2}=1\ (a>0,\ b>0)$
+\text{焦点} @: (\pm\sqrt{a^2+b^2},\ 0)
+\text{漸近線} @: y=\pm\frac bax
+\text{定義} @: \text{2つの焦点からの距離の差が}\ 2a
+fig: hyperbola
+= 2次曲線の接線 | curve-tangent
+? 接点 $(x_1,y_1)$
+y^2=4px @: y_1y=2p(x+x_1)
+\frac{x^2}{a^2}+\frac{y^2}{b^2}=1 @: \frac{x_1x}{a^2}+\frac{y_1y}{b^2}=1
+\frac{x^2}{a^2}-\frac{y^2}{b^2}=1 @: \frac{x_1x}{a^2}-\frac{y_1y}{b^2}=1
+= 媒介変数表示 | curve-param
+\text{楕円} @: x=a\cos\theta,\ \ y=b\sin\theta
+\text{双曲線} @: x=\frac a{\cos\theta},\ \ y=b\tan\theta
+\text{放物線}\ y^2=4px @: x=pt^2,\ \ y=2pt
+= サイクロイド | curve-cycloid
+\text{半径}\ a\ \text{の円が転がる} @: x=a(\theta-\sin\theta),\ \ y=a(1-\cos\theta)
+fig: cycloid
+= 極座標 | curve-polar
+x,\ y @= r\cos\theta,\ r\sin\theta
+r @= \sqrt{x^2+y^2}
+fig: polarform
+= 極方程式 | curve-polar-eq
+\text{中心}(a,0),\ \text{半径}\ a\ \text{の円} @: r=2a\cos\theta
+\text{極から垂線の足}(p,\alpha)\text{の直線} @: r\cos(\theta-\alpha)=p
+= 離心率 | curve-eccentricity
+? 焦点を極、準線を $x=d\ (d>0)$、$PF:PH=e:1$
+r @= \frac{ed}{1+e\cos\theta}
+0<e<1,\ \ e=1,\ \ e>1 @: \text{楕円、放物線、双曲線}
+= 平行移動 | curve-shift
+? $x$ 方向に $p$、$y$ 方向に $q$
+F(x,y)=0 @\to F(x-p,\ y-q)=0
+
+## limit | 極限 | 数学III
+= rⁿ の極限 | limit-geom
+r>1 @\to \infty
+r=1 @\to 1
+|r|<1 @\to 0
+r\leqq-1 @\to \text{振動（極限なし）}
+= 無限等比級数 | limit-geom-series
+? $a\neq0$
+|r|<1:\ \sum_{n=1}^\infty ar^{n-1} @= \frac a{1-r}
+|r|\geqq1 @\implies \text{発散}
+fig: halves
+= 級数の収束 | limit-paren
+\sum a_n\ \text{が収束} @\implies \lim_{n\to\infty}a_n=0
+! 逆は成り立たない（例 $\sum\frac1n$）。
+= はさみうちの原理 | limit-squeeze
+a_n\leqq c_n\leqq b_n,\ \ a_n,b_n\to\alpha @\implies c_n\to\alpha
+fig: squeeze
+= 三角関数の極限 | limit-sinx
+\lim_{x\to0}\frac{\sin x}x @= 1
+\lim_{x\to0}\frac{\tan x}x @= 1
+\lim_{x\to0}\frac{1-\cos x}{x^2} @= \frac12
+fig: sinx
+= e の定義 | limit-e
+\lim_{h\to0}(1+h)^{\frac1h} @= e
+\lim_{n\to\infty}\left(1+\frac1n\right)^n @= e
+\lim_{x\to0}\frac{e^x-1}x @= 1
+\lim_{x\to0}\frac{\log(1+x)}x @= 1
+= 強さ比べ | map:m3-l12-growth
+? $k>0$
+\lim_{x\to\infty}\frac{x^k}{e^x} @= 0
+\lim_{x\to\infty}\frac{\log x}{x^k} @= 0
+! 対数 < べき < 指数 の順に強い。
+= 漸化式の極限 | limit-recur
+? $0\leqq r<1$
+|a_{n+1}-\alpha|\leqq r|a_n-\alpha| @\implies \lim_{n\to\infty}a_n=\alpha
+= 係数を決める | limit-coeff
+\frac{f(x)}{g(x)}\ \text{が収束},\ g(x)\to0 @\implies f(x)\to0
+= 連続と中間値の定理 | limit-ivt
+f\ \text{が}\ x=a\ \text{で連続} @\iff \lim_{x\to a}f(x)=f(a)
+\text{連続で}\ f(a)f(b)<0 @\implies a,b\ \text{の間に}\ f(c)=0
+fig: ivt
+
+## diff3 | 微分法 | 数学III
+= 積・商の微分 | diff3-product
+\{f(x)g(x)\}' @= f'(x)g(x)+f(x)g'(x)
+\left\{\frac{f(x)}{g(x)}\right\}' @= \frac{f'(x)g(x)-f(x)g'(x)}{\{g(x)\}^2}
+= 合成関数・逆関数 | diff3-chain
+\{f(g(x))\}' @= f'(g(x))\,g'(x)
+\frac{dy}{dx} @= \frac1{\ \dfrac{dx}{dy}\ }
+= 三角関数の微分 | diff3-elementary
+(\sin x)' @= \cos x
+(\cos x)' @= -\sin x
+(\tan x)' @= \frac1{\cos^2x}
+= 指数・対数・べきの微分 | diff3-elementary
+? $a>0,\ a\neq1$、$\alpha$ は実数
+(e^x)' @= e^x
+(a^x)' @= a^x\log a
+(\log|x|)' @= \frac1x
+(\log_a|x|)' @= \frac1{x\log a}
+(x^\alpha)' @= \alpha x^{\alpha-1}
+= 対数微分法 | diff3-logdiff
+\frac{y'}y @= (\log|y|)'
+= 媒介変数表示の微分 | diff3-param
+? $x=f(t),\ y=g(t)$
+\frac{dy}{dx} @= \frac{g'(t)}{f'(t)}
+= 陰関数の微分 | diff3-implicit
+\frac d{dx}y^2 @= 2y\frac{dy}{dx}
+! $y$ の式を $x$ で微分したら、最後に $\frac{dy}{dx}$ を掛ける。
+= 平均値の定理 | diff3-mvt
+? $[a,b]$ で連続、$(a,b)$ で微分可能。$a<c<b$
+\frac{f(b)-f(a)}{b-a} @= f'(c)\ \text{となる}\ c\ \text{がある}
+fig: mvt
+= 凹凸と変曲点 | diff3-concave
+f''(x)>0 @\implies \text{下に凸}
+f''(x)<0 @\implies \text{上に凸}
+f''\ \text{の符号が変わる点} @: \text{変曲点}
+fig: inflection
+= 斜めの漸近線 | diff3-concave
+? 漸近線 $y=ax+b$（$x\to\infty$）
+a @= \lim_{x\to\infty}\frac{f(x)}x
+b @= \lim_{x\to\infty}\{f(x)-ax\}
+= 速度と加速度 | diff3-velocity-approx
+? 時刻 $t$ の位置 $(x,y)$
+|\vec v| @= \sqrt{\left(\frac{dx}{dt}\right)^2+\left(\frac{dy}{dt}\right)^2}
+\vec\alpha @= \left(\frac{d^2x}{dt^2},\ \frac{d^2y}{dt^2}\right)
+= 近似式 | diff3-velocity-approx
+? $|h|,|x|$ が0に近いとき
+f(a+h) @\fallingdotseq f(a)+f'(a)h
+(1+x)^p @\fallingdotseq 1+px
+= よく使う不等式 | diff3-inequality
+e^x @\geqq 1+x
+\log x @\leqq x-1\ \ (x>0)
+fig: expline
+= ロピタルの定理 | diff3-lhopital
+? $\frac00$ または $\frac\infty\infty$ の形で、右辺の極限が存在するとき
+\lim_{x\to a}\frac{f(x)}{g(x)} @= \lim_{x\to a}\frac{f'(x)}{g'(x)}
+! 記述では使える条件の確認を書く。検算向き。
+
+## integ3 | 積分法 | 数学III
+= べきと指数の積分 | integ3-basic
+? $C$ は省略、$\alpha\neq-1$、$a>0,\ a\neq1$
+\int x^\alpha\,dx @= \frac{x^{\alpha+1}}{\alpha+1}
+\int\frac1x\,dx @= \log|x|
+\int e^x\,dx @= e^x
+\int a^x\,dx @= \frac{a^x}{\log a}
+= 三角関数の積分 | integ3-basic
+? $C$ は省略
+\int\sin x\,dx @= -\cos x
+\int\cos x\,dx @= \sin x
+\int\frac1{\cos^2x}\,dx @= \tan x
+\int\frac1{\sin^2x}\,dx @= -\frac1{\tan x}
+\int\tan x\,dx @= -\log|\cos x|
+= f(ax+b) の積分 | integ3-linear
+? $F'(x)=f(x)$、$a\neq0$、$C$ は省略
+\int f(ax+b)\,dx @= \frac1aF(ax+b)
+= 置換積分 | integ3-subst
+? $x=g(t)$、$a=g(\alpha),\ b=g(\beta)$
+\int_a^bf(x)\,dx @= \int_\alpha^\beta f(g(t))g'(t)\,dt
+= 置換を書かない形 | integ3-fprime
+? $C$ は省略、$n\neq-1$
+\int\frac{f'(x)}{f(x)}\,dx @= \log|f(x)|
+\int\{f(x)\}^nf'(x)\,dx @= \frac{\{f(x)\}^{n+1}}{n+1}
+= 部分積分 | integ3-parts
+\int f(x)g'(x)\,dx @= f(x)g(x)-\int f'(x)g(x)\,dx
+\int\log x\,dx @= x\log x-x+C
+= 次数を下げる | integ3-trig
+\sin^2x @= \frac{1-\cos2x}2
+\cos^2x @= \frac{1+\cos2x}2
+\sin x\cos x @= \frac12\sin2x
+= 三角関数に置く形 | integ3-subst
+? $a>0$
+\sqrt{a^2-x^2} @\to x=a\sin\theta
+\frac1{x^2+a^2} @\to x=a\tan\theta
+\int_0^a\sqrt{a^2-x^2}\,dx @= \frac{\pi a^2}4
+\int_0^a\frac1{x^2+a^2}\,dx @= \frac\pi{4a}
+= 区間を裏返す | map:m3-i06-king
+\int_a^bf(x)\,dx @= \int_a^bf(a+b-x)\,dx
+= 積分で表された関数 | integ3-ftc
+\frac d{dx}\int_a^xf(t)\,dt @= f(x)
+\frac d{dx}\int_{g(x)}^{h(x)}f(t)\,dt @= f(h(x))h'(x)-f(g(x))g'(x)
+= 区分求積法 | integ3-riemann
+\lim_{n\to\infty}\frac1n\sum_{k=1}^nf\left(\frac kn\right) @= \int_0^1f(x)\,dx
+fig: riemann
+= 積分と不等式 | integ3-ineq
+? $a<b$、連続な関数
+f(x)\geqq g(x) @\implies \int_a^bf(x)\,dx\geqq\int_a^bg(x)\,dx
+= 媒介変数で表された面積 | integ3-param-area
+? $x=f(t),\ y=g(t)\geqq0$、$a=f(\alpha),\ b=f(\beta)$
+S=\int_a^by\,dx @= \int_\alpha^\beta g(t)f'(t)\,dt
+= 体積 | integ3-volume
+? $S(x)$ は $x$ 軸に垂直な断面の面積
+V @= \int_a^bS(x)\,dx
+x\text{軸まわり} @: \pi\int_a^b\{f(x)\}^2\,dx
+fig: volume
+= y軸まわりの体積 | integ3-shell
+? $0\leqq a<b$、$f(x)\geqq0$
+y\text{軸まわり} @: 2\pi\int_a^bxf(x)\,dx
+fig: shell
+= 曲線の長さ・道のり | integ3-length
+y=f(x) @: \int_a^b\sqrt{1+\{f'(x)\}^2}\,dx
+\text{媒介変数} @: \int_\alpha^\beta\sqrt{\left(\frac{dx}{dt}\right)^2+\left(\frac{dy}{dt}\right)^2}\,dt
+\text{道のり} @: \int_{t_1}^{t_2}|\vec v|\,dt

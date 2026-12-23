@@ -1,0 +1,81 @@
+/* 公式一覧（見開き）。数学・物理・化学で共通。色は :root の変数だけ変える */
+:root{color-scheme:light;--paper:#f5f8fc;--page:#fff;--ink:#12274a;--sub:#4a5d7d;--mute:#6a7a95;--line:#cbd6e6;--tint:#e6edf7;--hl:#b4530f;--on:#c98a1b;--cover:#d5e0ef;
+--min:"Hiragino Mincho ProN","Hiragino Mincho Pro","Yu Mincho",YuMincho,"Noto Serif CJK JP","Noto Serif JP",serif;--goth:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic UI","Yu Gothic","Noto Sans CJK JP",Meiryo,sans-serif;--bar:52px;--foot:56px}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--paper:#0a1a36;--page:#0e2346;--ink:#e8effa;--sub:#b9c8e0;--mute:#93a6c6;--line:#2b4470;--tint:#16305c;--hl:#f3b063;--on:#f3c969;--cover:#234074}}
+:root[data-theme=dark]{color-scheme:dark;--paper:#0a1a36;--page:#0e2346;--ink:#e8effa;--sub:#b9c8e0;--mute:#93a6c6;--line:#2b4470;--tint:#16305c;--hl:#f3b063;--on:#f3c969;--cover:#234074}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.7 var(--goth);-webkit-text-size-adjust:100%}
+a{color:inherit}button,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--hl);outline-offset:2px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* 上の帯 */
+.bar{height:var(--bar);display:flex;align-items:center;gap:10px;padding:0 16px;border-bottom:1px solid var(--line);background:var(--paper)}
+.bar .home{font:600 15px/1 var(--min);text-decoration:none;white-space:nowrap;padding:12px 4px 12px 0}
+.bar select{min-height:38px;max-width:min(46vw,300px);border:1px solid var(--line);border-radius:4px;background:var(--page);padding:4px 8px;font-size:16px}
+.tools{margin-left:auto;display:flex;gap:6px}
+.tb{min-height:38px;border:1px solid var(--line);border-radius:4px;background:var(--page);padding:4px 12px;font-size:13px;white-space:nowrap;cursor:pointer}
+.tb[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+/* 章 */
+.ch{padding:0}
+.ch-head{display:flex;gap:14px;align-items:flex-end;padding:0 0 10px;margin:0 0 4px;border-bottom:2px solid var(--ink);break-inside:avoid;break-after:avoid}
+.ch-head .no{font:italic 400 40px/.9 KaTeX_Main,Georgia,serif;color:var(--hl);min-width:1.1em}
+.ch-head h2{font:600 23px/1.35 var(--min);margin:0;letter-spacing:.02em}
+.ch-head .gp{display:block;font:400 12px/1.4 var(--goth);color:var(--mute);letter-spacing:0}
+.lap{margin-left:auto;display:flex;align-items:center;gap:8px;text-align:right}
+.lap svg{height:24px;width:24px;stroke:var(--ink);stroke-width:2;fill:none;stroke-linecap:round}
+.lap .tally{display:flex;gap:3px;flex-wrap:wrap;justify-content:flex-end;max-width:112px}
+.lap svg .off{stroke:var(--line);stroke-width:1}
+.lapb{border:1px solid var(--ink);background:none;border-radius:4px;min-height:36px;padding:2px 10px;font-size:12px;cursor:pointer;white-space:nowrap}
+/* 項目 */
+.it{display:flow-root;break-inside:avoid;padding:10px 0 11px;border-bottom:1px solid var(--line);position:relative}
+.it h3{font:700 14.5px/1.5 var(--goth);margin:0;display:flex;gap:8px;align-items:center;min-height:28px}
+.it h3 a{margin-left:auto;font-weight:400;font-size:12px;color:var(--mute);text-decoration:none;white-space:nowrap;padding:6px 0 6px 10px}
+.it h3 a:hover{color:var(--hl);text-decoration:underline}
+.ck{flex:none;width:28px;height:28px;margin:0 -3px 0 -6px;padding:0;border:0;background:none;cursor:pointer;display:grid;place-items:center}
+.ck::before{content:"";width:13px;height:13px;border-radius:50%;border:1.6px solid var(--mute);transition:background .15s,box-shadow .15s}
+.ck[aria-checked=true]::before{background:var(--on);border-color:var(--on);box-shadow:0 0 0 3px color-mix(in srgb,var(--on) 26%,transparent)}
+.cond,.note{font-size:12.5px;line-height:1.65;color:var(--sub);margin:0 0 2px;padding-left:22px}
+.note{margin:4px 0 0}
+.fig{float:right;width:138px;margin:0 0 4px 12px}
+.fig svg{display:block;width:100%;height:auto;overflow:visible}
+.fig .k{fill:none;stroke:var(--ink);stroke-width:1.5}.fig .t{fill:none;stroke:var(--mute);stroke-width:.9}.fig .d{fill:none;stroke:var(--mute);stroke-width:.9;stroke-dasharray:3 2.4}.fig .h{fill:none;stroke:var(--hl);stroke-width:1.9}
+.fig .a{fill:var(--tint);stroke:none}.fig .ak{fill:var(--tint);stroke:var(--ink);stroke-width:1.2}.fig .ah{fill:color-mix(in srgb,var(--hl) 18%,transparent);stroke:var(--hl);stroke-width:1.4}.fig .fh{fill:var(--hl)}.fig .fw{fill:var(--tint);stroke:var(--ink);stroke-width:1.5}.fig .w{fill:var(--page)}
+.fig .p{fill:var(--ink)}.fig .ph{fill:var(--hl)}.fig .o{fill:var(--page);stroke:var(--ink);stroke-width:1.4}
+.fig .x{fill:var(--ink);font:11.5px KaTeX_Main,Georgia,serif}.fig .i{font-family:KaTeX_Math,Georgia,serif;font-style:italic}.fig .s{font-size:9.5px}.fig .j{font:9.5px var(--goth)}.fig .n{font-size:13px}.fig .hx{fill:var(--hl)}
+.ln{padding-left:22px;margin:5px 0;line-height:1.5}
+.ln .cjk_fallback,.cond .cjk_fallback,.note .cjk_fallback{font:.84em var(--goth)}
+.cond .katex,.note .katex{font-size:1.08em}
+.ln>span{display:inline-block;vertical-align:baseline;max-width:100%}
+.ln .e{margin:0 .34em;color:var(--mute)}
+.ln .katex{font-size:1.1em;white-space:nowrap}
+.ln .r{border-radius:3px}
+.hide .ln .r:not(.open){background:var(--cover);cursor:pointer;color:transparent;min-width:44px}
+.hide .ln .r:not(.open) *{color:transparent!important;border-color:transparent!important}
+.hide .ln .r.open{cursor:pointer}
+.todo .it.done{display:none}
+.empty{display:none;color:var(--sub);padding:20px 0}
+.todo .ch.all .empty{display:block}
+/* 見開き */
+.book{position:relative;height:calc(100dvh - var(--bar) - var(--foot));min-height:430px;padding:18px clamp(16px,3vw,44px) 14px;overflow:hidden;background:var(--page)}
+.book::after{content:"";position:absolute;top:18px;bottom:14px;left:50%;border-left:1px solid var(--line);pointer-events:none}
+.win{height:100%;overflow:hidden}
+.flow{position:relative;height:100%;column-fill:auto;transition:transform .28s ease}
+.foot{height:var(--foot);display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 16px;border-top:1px solid var(--line);background:var(--paper)}
+.foot button{min-width:112px;min-height:42px;border:1px solid var(--line);border-radius:4px;background:var(--page);cursor:pointer;font-size:14px}
+.foot button:disabled{opacity:.35;cursor:default}
+.pos{font-size:13px;color:var(--sub);text-align:center;line-height:1.4}
+/* 一覧（全部を並べる） */
+.sheet .book{height:auto;overflow:visible}.sheet .book::after{display:none}.sheet .win{height:auto;overflow:visible}
+.sheet .flow{height:auto;columns:340px auto;column-gap:34px;column-rule:1px solid var(--line);transform:none!important;transition:none;column-fill:balance}
+.sheet .ch{margin-bottom:26px}.sheet .foot{display:none}
+.sheet{font-size:13.5px}.sheet .it{padding:7px 0 8px}.sheet .fig{width:92px}.sheet .ln .katex{font-size:1.04em}
+.sheet .ch,.sheet .it{scroll-margin-top:62px}
+.sheet .bar{position:sticky;top:0;z-index:5}
+@media(max-width:820px){.book::after{display:none}.book{padding:12px 16px 8px}.bar{padding:0 10px;gap:8px}.bar .home span{display:none}.bar select{flex:1;width:0;min-width:0;max-width:none}.tools{gap:5px;margin:0}.tb{padding:4px 8px}.tb.wide{display:none}.ch-head h2{font-size:20px}.ch-head .no{font-size:32px}.fig{width:104px}.foot button{min-width:88px}}
+@media(prefers-reduced-motion:reduce){.flow,.ck::before{transition:none}}
+@media print{@page{size:A4;margin:11mm 10mm}
+ :root,:root[data-theme=dark],:root:not([data-theme=light]){color-scheme:light;--paper:#fff;--page:#fff;--ink:#000;--sub:#333;--mute:#666;--line:#bbb;--tint:#eee;--hl:#8a3a00;--on:#999;--cover:#fff}
+ html,body{font-size:9.6px}.bar,.foot,.it h3 a,.lapb{display:none!important}.book,.win,.flow{height:auto!important;overflow:visible!important;padding:0!important;transform:none!important}.book::after{display:none}
+ .flow{columns:2!important;column-gap:8mm!important;column-fill:auto!important;column-rule:.3pt solid #999;width:auto!important}.ch{display:block!important;margin-bottom:4mm}
+ .it{padding:1.3mm 0}.it h3{font-size:9.6px;min-height:0}.ck{width:14px;height:14px;margin:0}.ck::before{width:8px;height:8px}.cond,.note{font-size:8.4px;padding-left:16px}.ln{padding-left:16px;margin:.6mm 0}.ln .katex{font-size:1.06em}.fig{width:23mm}.ch-head h2{font-size:15px}.ch-head .no{font-size:22px}.ch-head{padding-bottom:1mm}.lap svg{width:14px;height:14px}
+ .hide .ln .r:not(.open){background:none;border-bottom:.5pt dotted #777;border-radius:0}}
