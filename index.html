@@ -444,6 +444,14 @@
   }
   .row:active{ background: var(--line-ghost); }
 
+  .notes-sub{ font-family:var(--serif); font-weight:600; font-size:17px; color:var(--ink); letter-spacing:.04em; margin:32px 0 0; }
+  .notes-sub + .rows{ margin-top:12px; }
+  .row-kind{ display:inline-block; font-size:11px; line-height:1; letter-spacing:.06em; color:var(--ink-soft); border:1px solid var(--line-faint); padding:4px 7px; margin:5px 0 3px; }
+  .news-list{ list-style:none; margin:0; padding:0; border-top:1px solid var(--line-faint); }
+  .news-list li{ display:flex; gap:16px; padding:10px 2px; border-bottom:1px solid var(--line-faint); font-size:13.5px; line-height:1.8; }
+  .news-list time{ flex:none; font-family:var(--mono); font-size:12px; line-height:2.05; color:var(--ink-faint); }
+  .news-list a{ color:var(--ink); text-underline-offset:3px; }
+
   /* ---------- f-hole divider ---------- */
   .divider{
     display: flex;
@@ -557,7 +565,7 @@
         <p class="tagline">自分がつまずいたところから始めて、小さく作って試しています。うまくいったものも、途中のものも、ここに置いておきます。</p>
         <p class="operator">運営　<a href="./about/">運営者情報</a></p>
         <nav class="home-nav" aria-label="ページ内メニュー">
-          <a href="#apps">アプリ</a><a href="#experiments">公開作品</a><a href="#notes">学習教材</a><a href="#campus">学内・部活</a><a href="#reading">読み物</a><a href="#shelf">その他</a>
+          <a href="#news">新しい情報</a><a href="#apps">アプリ</a><a href="#experiments">公開作品</a><a href="#notes">学習教材</a><a href="#campus">学内・部活</a><a href="#reading">読み物</a><a href="#shelf">その他</a>
         </nav>
         <a class="owner-entry" href="https://kaito-private-apps.kaito-inoue0921.workers.dev/" rel="noreferrer" referrerpolicy="no-referrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>運営者用ログイン</a>
       </header>
@@ -569,6 +577,17 @@
         <input class="finder-input" id="finderInput" type="search" placeholder="例: 数学、地図、英語" autocomplete="off" enterkeyhint="search">
         <ul class="finder-results" id="finderResults" hidden></ul>
       </div>
+
+        <section class="section news" id="news" aria-labelledby="news-title">
+          <p class="section-label">NEW</p>
+          <h2 class="section-title" id="news-title">新しい情報</h2>
+          <ul class="news-list">
+            <li><time datetime="2026-12-23">12.23</time><span>トップと一覧の説明を実物に合わせ、<a href="#notes">学習教材</a>を科目ごとに並べ直しました。</span></li>
+            <li><time datetime="2026-12-21">12.21</time><span><a href="./todai-math-map/">受験数学マップ</a>に23項目を足し、236項目になりました。</span></li>
+            <li><time datetime="2026-12-11">12.11</time><span>数学・英文法・化学・物理の<a href="#notes">パターン図鑑</a>を公開しました。</span></li>
+            <li><time datetime="2026-12-10">12.10</time><span>漢方を仕組みから学ぶ<a href="./kampo-lab/">Kampo Lab</a>を試作公開しました。</span></li>
+          </ul>
+        </section>
 
         <section class="section" id="apps" aria-labelledby="apps-title">
           <p class="section-label">APPS</p>
@@ -600,8 +619,8 @@
               <span class="exp-head"><span class="exp-no">01</span><span class="exp-status is-live">公開中</span></span>
               <span class="exp-q">参考書を渡り歩かずに、数学をやる順番を地図で決められないか。</span>
               <span class="exp-made">受験数学マップ</span>
-              <span class="exp-desc">中学から東大レベルまでの175項目を「これが分からないとこれが分からない」のつながりで並べました。</span>
-              <span class="exp-how">まず単元どうしのつながりを地図にして公開し、半月後に、いまの実力を測る診断テストと解説36項目を足しました。</span>
+              <span class="exp-desc">中学から東大レベルまでの236項目を「これが分からないとこれが分からない」のつながりで並べました。</span>
+              <span class="exp-how">まず単元どうしのつながりを地図にして公開し、半月後に、いまの実力を測る診断テストを足しました。項目はいまも少しずつ増やしています。</span>
               <img class="exp-shot" src="./assets/shots/todai-math-map.jpg" alt="" width="390" height="280" loading="lazy">
               <svg class="exp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8 H13 M9 4 L13 8 L9 12" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </a></li>
@@ -609,7 +628,7 @@
               <span class="exp-head"><span class="exp-no">02</span><span class="exp-status is-live">公開中</span></span>
               <span class="exp-q">図書館や公民館が勉強に使えるか、行く前に分かるようにできないか。</span>
               <span class="exp-made">スタディスポットMAP</span>
-              <span class="exp-desc">静音性・電源・Wi-Fiなど8つの軸で採点して、地図に並べています。栃木県から始めて、いまは全国に広げています。</span>
+              <span class="exp-desc">静音性・座席・空調など5つの軸で採点し、電源やWi-Fiの有無と一緒に地図に並べています。栃木県から始めて、いまは全国に広げています。</span>
               <span class="exp-how">最初は仮のデータで地図を作り、翌日、県内の施設を一件ずつ確かめた記録に入れ替えました。設備の事実と、自分の主観の点数は分けて載せています。</span>
               <img class="exp-shot" src="./assets/shots/study-map.jpg" alt="" width="390" height="280" loading="lazy">
               <svg class="exp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8 H13 M9 4 L13 8 L9 12" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -633,10 +652,10 @@
               <svg class="exp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8 H13 M9 4 L13 8 L9 12" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </a></li>
             <li><a class="exp" href="./blue-note/">
-              <span class="exp-head"><span class="exp-no">05</span><span class="exp-status is-live">公開中</span></span>
+              <span class="exp-head"><span class="exp-no">05</span><span class="exp-status is-live">試作公開</span></span>
               <span class="exp-q">国試の範囲を、自分の手で一枚にまとめられないか。</span>
               <span class="exp-made">国試対策 ブルーノート</span>
-              <span class="exp-desc">全科目と公衆衛生を、問題解説と結びつけて整理している学習マップです。</span>
+              <span class="exp-desc">国試の知識マップと、間隔反復で解く演習アプリの試作です。演習はまだ見本のデータで動いています。</span>
               <span class="exp-how">Ankiの間隔反復をもとに一日で骨組みを作り、翌日、厚生労働省の出題基準に沿った知識マップを足しました。</span>
               <svg class="exp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8 H13 M9 4 L13 8 L9 12" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </a></li>
@@ -645,12 +664,12 @@
               <span class="exp-q">漢方薬を、名前ではなく仕組みから理解できないか。</span>
               <span class="exp-made">漢方医学 Kampo Lab</span>
               <span class="exp-desc">虚実・寒熱・気血水から代表処方、生薬の作用・副作用までをつなげて学ぶサイト。処方の鑑別と症例演習も収録。</span>
-              <span class="exp-how">初版は代表的な12処方と8生薬、10問の演習で構成。専門家レビュー前の学習用試作版として公開しています。</span>
+              <span class="exp-how">12処方から始めて、いまは30処方です。専門家の確認を受ける前の、学習用の試作版です。</span>
               <svg class="exp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8 H13 M9 4 L13 8 L9 12" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </a></li>
             <li><a class="exp" href="/tochimasu/">
               <span class="exp-head"><span class="exp-no">07</span><span class="exp-status is-live">公開中</span></span>
-              <span class="exp-q">栃木の高校入試の数学を、過去問だけで一歩ずつ練習できないか。</span>
+              <span class="exp-q">栃木の高校入試の数学を、過去問で一歩ずつ練習できないか。</span>
               <span class="exp-made">とちます！（栃木県公立入試 数学）</span>
               <span class="exp-desc">令和3〜7年度の栃木県立高校入試の数学を、小問ごとに一歩ずつ解いていく練習サイトです。私立の宇都宮短大附属の問題も入れています。</span>
               <span class="exp-how">家庭教師で教える中学生のために作りました。令和5年度は全29小問を公式の正答と照らし合わせています。</span>
@@ -674,55 +693,80 @@
               <img class="exp-shot" src="./assets/shots/roadmap.jpg" alt="" width="390" height="280" loading="lazy">
               <svg class="exp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8 H13 M9 4 L13 8 L9 12" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </a></li>
+            <li><a class="exp" href="./works/medical-visual-atlas/">
+              <span class="exp-head"><span class="exp-no">10</span><span class="exp-status is-live">試作公開</span></span>
+              <span class="exp-q">病気の成り立ちを、文章ではなく図の流れで覚えられないか。</span>
+              <span class="exp-made">Medical Visual Atlas</span>
+              <span class="exp-desc">医学の知識を、病態の流れ・比較図・確認問題で整理しています。</span>
+              <span class="exp-how">公開されている医学資料をもとに、テーマごとに作り足しています。医師による監修は受けていません。</span>
+              <svg class="exp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8 H13 M9 4 L13 8 L9 12" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a></li>
           </ol>
         </section>
 
         <section class="section" id="notes" aria-labelledby="notes-title">
           <p class="section-label">STUDY</p>
           <h2 class="section-title" id="notes-title">学習教材</h2>
+          <p class="section-text">「調べる」はノート、「解き方を引く」は問題文の合図から探す図鑑、「解く」は演習です。</p>
+          <h3 class="notes-sub">まずここから</h3>
           <ul class="rows">
             <li><a class="row" href="/juken/guide/">
-              <span class="row-text"><span class="row-title">受験の解法ガイド</span><span class="row-desc">科目や単元から一問を選び、解き方を学んで復習できます。無料・広告なし・登録不要。</span></span>
-              <svg class="row-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8 H13 M9 4 L13 8 L9 12" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </a></li>
-            <li><a class="row" href="./works/math-notes/">
-              <span class="row-text"><span class="row-title">高校数学ノート</span><span class="row-desc">公式と解き方の型を例題つきで。ネットがなくても開けます。</span></span>
-              <svg class="row-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8 H13 M9 4 L13 8 L9 12" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </a></li>
-            <li><a class="row" href="./works/math-patterns/">
-              <span class="row-text"><span class="row-title">高校数学 パターン図鑑</span><span class="row-desc">2次関数からベクトルまで 8 単元・60 パターン。問題文の合図から解き方を引き、グラフで根本から。</span></span>
-              <svg class="row-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8 H13 M9 4 L13 8 L9 12" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </a></li>
-            <li><a class="row" href="./works/eng-grammar-notes/">
-              <span class="row-text"><span class="row-title">英文法ノート</span><span class="row-desc">用法の表・例文・確認問題で高校英文法をひととおり。</span></span>
-              <svg class="row-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8 H13 M9 4 L13 8 L9 12" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </a></li>
-            <li><a class="row" href="./works/eng-patterns/">
-              <span class="row-text"><span class="row-title">高校英文法 パターン図鑑</span><span class="row-desc">文型から接続詞・前置詞まで 8 単元・56 パターン。S・V・O・C の色ブロックや時間の線の図で、問題の合図から解き方を引く。</span></span>
-              <svg class="row-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8 H13 M9 4 L13 8 L9 12" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </a></li>
-            <li><a class="row" href="./chem-lab/">
-              <span class="row-text"><span class="row-title">共通テスト化学</span><span class="row-desc">解き終わったあとに引く用。分野別・用語・問題文の合図から、知識ノートと解き方パターン、出題マップへ。</span></span>
-              <svg class="row-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8 H13 M9 4 L13 8 L9 12" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </a></li>
-            <li><a class="row" href="/chem-lab/patterns/">
-              <span class="row-text"><span class="row-title">高校化学 パターン図鑑</span><span class="row-desc">計算問題を、根本原理とビーカーの中の図から 7 単元・43 パターンに。</span></span>
+              <span class="row-text"><span class="row-title">受験の解法ガイド</span><span class="row-kind">解く</span><span class="row-desc">科目や単元から一問を選び、解き方を学んで復習できます。無料・広告なし・登録不要。</span></span>
               <svg class="row-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8 H13 M9 4 L13 8 L9 12" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </a></li>
             <li><a class="row" href="./juken/kyotsu/">
-              <span class="row-text"><span class="row-title">共通テスト演習 2027</span><span class="row-desc">数学・生物・化学・物理基礎・英語の出題分析と新作問題。</span></span>
+              <span class="row-text"><span class="row-title">共通テスト演習 2027</span><span class="row-kind">解く</span><span class="row-desc">数学・生物・化学・物理基礎・英語の出題分析と新作問題。</span></span>
               <svg class="row-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8 H13 M9 4 L13 8 L9 12" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </a></li>
+          </ul>
+          <h3 class="notes-sub">数学</h3>
+          <ul class="rows">
+            <li><a class="row" href="./works/math-notes/">
+              <span class="row-text"><span class="row-title">高校数学ノート</span><span class="row-kind">調べる</span><span class="row-desc">公式と解き方の型を例題つきで。ネットがなくても開けます。</span></span>
+              <svg class="row-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8 H13 M9 4 L13 8 L9 12" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a></li>
+            <li><a class="row" href="./works/math-patterns/">
+              <span class="row-text"><span class="row-title">高校数学 パターン図鑑</span><span class="row-kind">解き方を引く</span><span class="row-desc">2次関数からベクトルまで8単元・60パターン。問題文の合図から、グラフで。</span></span>
+              <svg class="row-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8 H13 M9 4 L13 8 L9 12" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a></li>
+          </ul>
+          <h3 class="notes-sub">英語</h3>
+          <ul class="rows">
+            <li><a class="row" href="./works/eng-grammar-notes/">
+              <span class="row-text"><span class="row-title">英文法ノート</span><span class="row-kind">調べる</span><span class="row-desc">用法の表・例文・確認問題で高校英文法をひととおり。</span></span>
+              <svg class="row-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8 H13 M9 4 L13 8 L9 12" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a></li>
+            <li><a class="row" href="./works/eng-patterns/">
+              <span class="row-text"><span class="row-title">高校英文法 パターン図鑑</span><span class="row-kind">解き方を引く</span><span class="row-desc">文型から接続詞・前置詞まで8単元・56パターン。色ブロックと時間の線の図で。</span></span>
+              <svg class="row-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8 H13 M9 4 L13 8 L9 12" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a></li>
+          </ul>
+          <h3 class="notes-sub">化学</h3>
+          <ul class="rows">
+            <li><a class="row" href="./chem-lab/">
+              <span class="row-text"><span class="row-title">共通テスト化学</span><span class="row-kind">調べる</span><span class="row-desc">分野別・用語・問題文の合図から、知識ノートと解き方、出題マップへ。</span></span>
+              <svg class="row-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8 H13 M9 4 L13 8 L9 12" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a></li>
+            <li><a class="row" href="/chem-lab/patterns/">
+              <span class="row-text"><span class="row-title">高校化学 パターン図鑑</span><span class="row-kind">解き方を引く</span><span class="row-desc">計算問題を、根本原理とビーカーの中の図から7単元・43パターンに。</span></span>
+              <svg class="row-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8 H13 M9 4 L13 8 L9 12" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a></li>
+          </ul>
+          <h3 class="notes-sub">物理</h3>
+          <ul class="rows">
             <li><a class="row" href="./works/physics-notes/">
-              <span class="row-text"><span class="row-title">高校物理ノート</span><span class="row-desc">物理基礎・物理の要点と解き方を単元ごとに。</span></span>
+              <span class="row-text"><span class="row-title">高校物理ノート</span><span class="row-kind">調べる</span><span class="row-desc">物理基礎・物理の要点と解き方を単元ごとに。</span></span>
               <svg class="row-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8 H13 M9 4 L13 8 L9 12" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </a></li>
             <li><a class="row" href="./works/physics-patterns/">
-              <span class="row-text"><span class="row-title">高校物理 パターン図鑑</span><span class="row-desc">等加速度運動から電気回路まで 8 単元・55 パターン。問題文の合図から解き方を引き、力やグラフの図で根本から。</span></span>
+              <span class="row-text"><span class="row-title">高校物理 パターン図鑑</span><span class="row-kind">解き方を引く</span><span class="row-desc">等加速度運動から電気回路まで8単元・55パターン。力やグラフの図で。</span></span>
               <svg class="row-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8 H13 M9 4 L13 8 L9 12" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </a></li>
+          </ul>
+          <h3 class="notes-sub">ほかの教材</h3>
+          <ul class="rows">
             <li><a class="row" href="/juken/">
-              <span class="row-text"><span class="row-title">受験教材の一覧</span><span class="row-desc">過去問、志望校別の対策、分野別の教材を探せます。</span></span>
+              <span class="row-text"><span class="row-title">受験教材の一覧</span><span class="row-desc">中学数学、英検、過去問、志望校別の対策も探せます。</span></span>
               <svg class="row-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8 H13 M9 4 L13 8 L9 12" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </a></li>
           </ul>
@@ -858,6 +902,8 @@
       var t = a.querySelector('.exp-made, .row-title, .app-name'), d = a.querySelector('.exp-desc, .row-desc, .app-desc'), q = a.querySelector('.exp-q');
       add(t ? t.textContent : a.textContent, (d ? d.textContent : '') + (q ? ' ' + q.textContent : ''), a.getAttribute('href'), a.target === '_blank');
     });
+    /* ひらがなで打っても見つかるように、よく使う語の読みを足す */
+    var YOMI = { '数学':'すうがく', '英語':'えいご', '英文法':'えいぶんぽう えいご 英語', '英和':'えいわ えいご', '化学':'かがく ばけがく', '物理':'ぶつり', '生物':'せいぶつ', '医学':'いがく', '国試':'こくし', '漢方':'かんぽう', '地図':'ちず', '受験':'じゅけん', '入試':'にゅうし', '過去問':'かこもん', '家紋':'かもん', 'お経':'おきょう', '栃木':'とちぎ', '共通てすと':'きょうつうてすと', '埼玉':'さいたま', '図書館':'としょかん', '自習':'じしゅう', '辞書':'じしょ', '薬':'くすり' };
     var loaded = false;
     var loadWorks = function(){
       if (loaded || !window.fetch || !window.DOMParser) return;
@@ -880,6 +926,7 @@
       if (!words.length){ finderResults.hidden = true; return; }
       var hits = items.filter(function(it){
         var hay = norm(it.title + ' ' + it.desc);
+        for (var k in YOMI){ if (hay.indexOf(k) >= 0) hay += ' ' + YOMI[k]; }
         return words.every(function(w){ return hay.indexOf(w) >= 0; });
       }).sort(function(a, b){
         return (norm(b.title).indexOf(words[0]) >= 0) - (norm(a.title).indexOf(words[0]) >= 0);
