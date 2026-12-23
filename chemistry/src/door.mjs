@@ -38,8 +38,8 @@ function plate(O,chs){
   o+=`<path class="gd" d="${a}"/><circle class="gd" cx="${n(fx)}" cy="${n(ty-80*u)}" r="${9*u}"/>`;
   // 坑道
   const pts=[[fx,ty],[fx,P.b1a[1]]].concat(ALL.map(id=>P[id])),tun=(p,q)=>{if(Math.abs(p[1]-q[1])<(big?30:14)||p[0]===q[0])return`M${n(p[0])} ${n(p[1])}Q${n((p[0]+q[0])/2)} ${n((p[1]+q[1])/2+(big?6:3))} ${n(q[0])} ${n(q[1])}`;return`M${n(p[0])} ${n(p[1])}C${n(p[0]+(q[0]>=p[0]?1:-1)*(big?40:10))} ${n((p[1]*.4+q[1]*.6))} ${n(q[0])} ${n(p[1]*.55+q[1]*.45)} ${n(q[0])} ${n(q[1])}`};
-  o+=`<path class="tn" d="M${n(fx)} ${n(ty)}V${n(P.b1a[1])}H${n(P.b1a[0])}"/>`;let lad='';for(let y=ty+(big?10:6);y<P.b1a[1]-4;y+=big?10:6)lad+=`M${n(fx-5*u-1)} ${n(y)}h${n(10*u+2)}`;
-  const Q=[];for(let i=1;i<ALL.length;i++)Q.push([ALL[i-1],ALL[i],tun(P[ALL[i-1]],P[ALL[i]])]);const last=P.c4d,end=big?[cx-112,O.pole[1]-8]:[cx-40,O.pole[1]-44];const tail=big?`M${n(last[0])} ${n(last[1])}Q${n(last[0]+60)} ${n(last[1]+42)} ${end[0]} ${end[1]}`:`M${n(last[0])} ${n(last[1])}Q${n(last[0]-4)} ${n(last[1]+60)} ${end[0]} ${end[1]}`;
+  o+=`<path class="tn" d="M${n(fx)} ${n(ty+(big?13:7))}V${n(P.b1a[1])}H${n(P.b1a[0])}"/>`;let lad='';for(let y=ty+(big?10:6);y<P.b1a[1]-4;y+=big?10:6)lad+=`M${n(fx-5*u-1)} ${n(y)}h${n(10*u+2)}`;
+  const Q=[];for(let i=1;i<ALL.length;i++)Q.push([ALL[i-1],ALL[i],tun(P[ALL[i-1]],P[ALL[i]])]);const last=P.c4d,end=big?[cx-34,O.pole[1]-18]:[cx-22,O.pole[1]-30];const tail=big?`M${n(last[0])} ${n(last[1])}Q${n(last[0]+90)} ${n(last[1]+44)} ${end[0]} ${end[1]}`:`M${n(last[0])} ${n(last[1])}Q${n(last[0]-4)} ${n(last[1]+60)} ${end[0]} ${end[1]}`;
   o+=Q.map(q=>`<path class="tn" d="${q[2]}"/>`).join('')+`<path class="tn" d="${tail}"/><path class="gd" d="${lad}"/><path class="cl" d="M${n(fx)} ${n(ty)}V${n(P.b1a[1])}H${n(P.b1a[0])}" data-a="b1a" data-b="b1a"/>`+Q.map(q=>`<path class="cl" data-a="${q[0]}" data-b="${q[1]}" d="${q[2]}"/>`).join('')+`<path class="cl" data-a="c4d" data-b="c4d" d="${tail}"/></g>`;
   // 地層の名前
   const nm=big?[['化学基礎',O.rows[0][0]+6],['理論化学',446],['無機・有機',656],['高分子',758]]:[['化学基礎',O.surf+20],['理論化学',440],['無機化学',676],['有機化学',760],['高分子',844]];
