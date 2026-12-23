@@ -1,0 +1,5 @@
+/* 物理の色。黒板の深い緑に、白墨の線と真ちゅうの惑星 */
+@media screen{
+:root{--paper:#f4f8f5;--ink:#0f322b;--sub:#46635b;--mute:#647f77;--line:#c6d8d0;--tint:#e2eee8;--hl:#a8481a;--on:#b98a1f;--cover:#d0e2da;--sky:#0a2f29;--sky2:#14564a;--wh:#ecf6f1;--art:#b7dacd;--gold:#f2c66b}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]):has(body[data-subject]){--paper:#07211d;--page:#0b2e28;--ink:#e6f3ee;--sub:#b4d0c6;--mute:#8cb0a4;--line:#24554b;--tint:#123f37;--hl:#f2ad67;--on:#f0c766;--cover:#1c4d44}}
+}
