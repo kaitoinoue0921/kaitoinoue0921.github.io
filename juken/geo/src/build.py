@@ -5,7 +5,10 @@ import json, re, sys
 from pathlib import Path
 sys.dont_write_bytecode = True
 H = Path(__file__).parent; sys.path.insert(0, str(H))
-from questions import ST, TYPES, Q
+from html import escape
+from questions import ST, TYPES, Q, KAKO, KNOW, MAP, PROFN, FIG
+from knowledge import K as KN, PRODUCTS, POWER, PAST
+MP = json.load(open(H/"maps.json"))
 CL = json.load(open(H/"climate.json")); S = json.load(open(H/"stats.json")); WB = S["wb"]; OW = S["owid"]
 JP = dict(JPN="日本",KOR="韓国",CHN="中国",IND="インド",THA="タイ",SGP="シンガポール",BGD="バングラデシュ",ARE="アラブ首長国連邦",EGY="エジプト",NGA="ナイジェリア",GBR="イギリス",FRA="フランス",DEU="ドイツ",SWE="スウェーデン",NOR="ノルウェー",POL="ポーランド",USA="アメリカ合衆国",CAN="カナダ",BRA="ブラジル",AUS="オーストラリア",
  RUS="ロシア",IDN="インドネシア",VNM="ベトナム",ARG="アルゼンチン",COL="コロンビア",ETH="エチオピア",CIV="コートジボワール",GHA="ガーナ",ECU="エクアドル",SAU="サウジアラビア",IRN="イラン",ESP="スペイン",UKR="ウクライナ",UZB="ウズベキスタン")
@@ -32,7 +35,10 @@ def koppen(x):
 for k,(n,name,want) in ST.items():
     got=koppen(CL[n])
     if want and not got.startswith(want): sys.exit(f"気候区分が合わない {name}: {want} / 計算 {got}")
-def panel(kind,o):
+def panel(kind,o,qid=None,opts=None):
+    if kind=="map": n,sub=MAP[o]; return {"name":n,"sub":sub,"img":o,"wh":MP["size"][o]},{}
+    if kind=="prof": return {"name":PROFN[o],"h":MP["prof"][FIG[qid][0][0][:-2]][o]["h"]},{}
+    if kind=="text": return {"name":"","txt":opts[o]},{k:str(v) for k,v in MP["pts"].get(FIG[qid][0][0],{}).items()} if qid in FIG else {}
     if kind=="climate":
         n,name,_=ST[o]; x=CL[n]; t,p=x["t"],x["p"]; g=lambda f,a:a.index(f(a)); m=lambda i:f"{i+1}月"
         la=re.search(r"([\d.]+)([NS])",x["lat"]); place=f"{'北' if la[2]=='N' else '南'}緯{float(la[1]):.0f}度、標高{re.search(r'[0-9]+',x['alt'])[0]}m"
@@ -48,19 +54,51 @@ for i,(qid,ty,kind,text,opts,ans,steps,why) in enumerate(Q):
     assert ans in opts and set(why)==set(opts),qid
     ps=[]
     for o in opts:
-        p,tok=panel(kind,o); w=re.sub(r"\{(\w+)\}",lambda m:str(tok[m[1]]),why[o]).replace("-","−"); assert "{" not in w; p["why"]=w; ps.append(p)
-    a=opts.index(ans); pos[a]=pos.get(a,0)+1
-    out.append({"id":qid,"type":ty,"kind":kind,"q":text,"a":a,"steps":steps,"p":ps})
+        p,tok=panel(kind,o,qid,opts); w=re.sub(r"\{(\w+)\}",lambda m:str(tok[m[1]]),why[o]).replace("-","−"); assert "{" not in w; p["why"]=w; ps.append(p)
+    a=list(opts).index(ans); pos[a]=pos.get(a,0)+1
+    out.append({"id":qid,"type":ty,"kind":kind,"q":text,"a":a,"steps":steps,"p":ps,**({"fig":[[i,c,MP["size"][i]] for i,c in FIG[qid]]} if qid in FIG else {})})
 assert len({q["id"] for q in out})==len(out) and {q["type"] for q in out}=={t["id"] for t in TYPES}
+# 標高で答えが決まる問題は、取ってきた標高と合うか確かめる
+def pt(q,f): v=MP["pts"][FIG[q][0][0]]; return f(v,key=v.get)
+A={q[0]:q[5] for q in Q}
+assert A["risk-1"]==pt("risk-1",min) and A["risk-2"]==pt("risk-2",max),"標高と正解が合わない"
+used={o for q in Q if q[2]=="map" for o in q[4]}|{i for f in FIG.values() for i,_ in f}
+assert used==set(MP["size"]) and all((H.parent/"img"/f"{i}.webp").exists() for i in used),used^set(MP["size"])
 print(len(out),"問 正解の位置",dict(sorted(pos.items())))
 yr=lambda k:max(v[1] for v in WB[k].values())
 SRC={"climate":"平年値（1991〜2020年）。気象庁の世界の天候データツールの値を加工して作図。","elec":f"{elec('FRA')[1]}年の発電量の割合。Our World in Data（Ember、Energy Institute）の値を加工。","rank":"上位5か国が世界に占める割合。農畜産物は2024年（FAO）、エネルギーは2025年（Energy Institute）。Our World in Data の値を加工。"}
+GSI="国土地理院の地理院タイルを切り抜いて作成。"
+SRC.update({"map":GSI+"地図ごとに縮尺は違う。","prof":GSI+"線と記号を書き加えた。断面は標高タイルから計算。","text":""})
 for k,c in COLS.items(): SRC[k]="世界銀行 World Development Indicators。"+"、".join(f"{n}{yr(i)}年" for i,n,_ in c)+"。"
-D={"types":TYPES,"q":out,"cols":{k:[[n,u] for _,n,u in v] for k,v in COLS.items()},"src":SRC}
+D={"know":KNOW,"types":TYPES,"q":out,"cols":{k:[[n,u] for _,n,u in v] for k,v in COLS.items()},"src":SRC}
+def past(x): return f'<p class="fine muted">似た形の過去問：{x}</p>' if x else ""
 def tcard(t):
     n=sum(q["type"]==t["id"] for q in out)
-    return f'<article class="pane type" id="{t["id"]}"><p class="fine muted">{t["area"]}</p><h3>{t["name"]}</h3><p>{t["point"]}</p><details><summary>読む順番</summary><ol>{"".join(f"<li>{r}</li>" for r in t["read"])}</ol></details><p class="act"><button class="secondary" data-start="{t["id"]}">{n}問を解く</button><span class="fine muted" data-prog="{t["id"]}"></span></p></article>'
+    return f'<article class="pane type" id="{t["id"]}"><p class="fine muted">{t["area"]}</p><h3>{t["name"]}</h3><p>{t["point"]}</p><details><summary>読む順番</summary><ol>{"".join(f"<li>{r}</li>" for r in t["read"])}</ol></details>{past(KAKO.get(t["id"]))}<p class="fine"><a href="/juken/geo/chishiki/#{KNOW[t["id"]]}">この型の知識の整理</a></p><p class="act"><button class="secondary" data-start="{t["id"]}">{n}問を解く</button><span class="fine muted" data-prog="{t["id"]}"></span></p></article>'
 def sec(a): return f'<section aria-labelledby="h-{a}"><h2 id="h-{a}">{a}</h2><div class="types">{"".join(tcard(t) for t in TYPES if t["area"]==a)}</div></section>'
 html=(H/"template.html").read_text()
-html=html.replace("%%N%%",str(len(out))).replace("%%T%%",str(len(TYPES))).replace("%%TYPES%%",sec("気候")+sec("統計")).replace("%%DATA%%",json.dumps(D,ensure_ascii=False,separators=(",",":")).replace("</","<\\/"))
+html=html.replace("%%N%%",str(len(out))).replace("%%T%%",str(len(TYPES))).replace("%%TYPES%%",sec("気候")+sec("統計")+sec("地形図・地域調査")).replace("%%DATA%%",json.dumps(D,ensure_ascii=False,separators=(",",":")).replace("</","<\\/"))
 (H.parent/"index.html").write_text(html)
+
+# ---- 知識の整理
+secs=[list(x) for x in KN]
+def top(k): return "、".join(f"{JP[a[1]]} {a[4]:.0f}％" for a in OW[RANK[k][0]]["top"][:5])
+def pw(c):
+    d,_=elec(c); n=dict(coal="石炭",gas="天然ガス",oil="石油",nuclear="原子力",hydro="水力",wind="風力",solar="太陽光",other="バイオ燃料など")
+    return "、".join(f"{n[k]} {v:.0f}％" for k,v in sorted(d.items(),key=lambda x:-x[1])[:2])
+i=[x[0] for x in secs].index("industry")+1
+secs[i:i]=[["products","人口・産業","生産の上位の国","上位5か国が世界に占める割合。3位より下と、とびぬけた1位で見分ける。",["品目","上位5か国","見分け方"],[[RANK[k][1],top(k),w] for k,w in PRODUCTS]],
+ ["energy","人口・産業","発電の柱","割合の大きい2つと、その理由を結びつける。",["国","大きい順に2つ","理由"],[[JP[c],pw(c),w] for c,w in POWER]]]
+ids=[x[0] for x in secs]; assert len(set(ids))==len(ids) and set(KNOW.values())<=set(ids) and set(PAST)<=set(ids)
+def ksec(x):
+    i,_,name,lead,cols,rows=x; assert all(len(r)==len(cols) for r in rows),i
+    ty=[t for t in TYPES if KNOW[t["id"]]==i]
+    link=" ／ ".join(f'<a href="/juken/geo/#{t["id"]}">{t["name"]}</a>' for t in ty)
+    body="".join("<tr><th scope=\"row\">"+escape(r[0])+"</th>"+"".join(f'<td data-l="{escape(c)}"><span class="k">{escape(v)}</span></td>' for c,v in zip(cols[1:],r[1:]))+"</tr>" for r in rows)
+    return f'<section class="pane" id="{i}"><h3>{name}</h3><p>{lead}</p><table><thead><tr>{"".join(f"<th scope=col>{c}</th>" for c in cols)}</tr></thead><tbody>{body}</tbody></table>'+past(PAST.get(i))+(f'<p class="fine">この知識を使う練習：{link}</p>' if link else "")+"</section>"
+areas=list(dict.fromkeys(x[1] for x in secs))
+nav="".join(f'<li><b>{a}</b>'+"".join(f'<a href="#{x[0]}">{x[2]}</a>' for x in secs if x[1]==a)+"</li>" for a in areas)
+main="".join(f"<h2>{a}</h2>"+"".join(ksec(x) for x in secs if x[1]==a) for a in areas)
+(H.parent/"chishiki").mkdir(exist_ok=True)
+(H.parent/"chishiki"/"index.html").write_text((H/"knowledge.html").read_text().replace("%%NAV%%",nav).replace("%%MAIN%%",main).replace("%%N%%",str(len(secs))).replace("%%ROWS%%",str(sum(len(x[5]) for x in secs))))
+print("知識の整理",len(secs),"表",sum(len(x[5]) for x in secs),"行")
