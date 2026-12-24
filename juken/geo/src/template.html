@@ -4,12 +4,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>共通テスト地理 資料の読み取りドリル｜雨温図・統計の判別</title>
-<meta name="description" content="共通テスト地理の、雨温図と統計から地点や国を判別する練習。%%T%%の型と自作%%N%%問。どこから見て何を消すか、順番つきで解説します。無料、登録不要、広告なし。">
+<title>共通テスト地理 資料の読み取りドリル｜雨温図・統計・地形図</title>
+<meta name="description" content="共通テスト地理の、雨温図、統計、地形図の読み取りを練習します。%%T%%の型と自作%%N%%問。どこから見て何を消すか、順番つきで解説します。無料、登録不要、広告なし。">
 <link rel="canonical" href="https://kaitoinoue0921.github.io/juken/geo/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="共通テスト地理 資料の読み取りドリル">
-<meta property="og:description" content="雨温図と統計から、地点や国を順番に絞り込む練習。自作%%N%%問。">
+<meta property="og:description" content="雨温図、統計、地形図から、順番に絞り込む練習。自作%%N%%問。">
 <meta property="og:url" content="https://kaitoinoue0921.github.io/juken/geo/">
 <meta property="og:image" content="https://kaitoinoue0921.github.io/ogp.png">
 <link rel="icon" href="/favicon.png">
@@ -36,6 +36,7 @@ summary{cursor:pointer;min-height:44px;display:list-item;padding:8px 0;color:var
 svg{display:block;width:100%;height:auto}svg text{font-size:11px;fill:#4e5868}
 .vals{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px 10px;margin-top:4px}.vals>span{display:flex!important;flex-direction:column;justify-content:space-between;line-height:1.4}.vals span{display:block}.vals .v{font-variant-numeric:tabular-nums;font-weight:700;font-size:1.08rem}
 .stack{display:flex;height:34px;border-radius:4px;overflow:hidden;gap:1px;margin:6px 0}.stack i{font-style:normal;font-size:.8rem;display:flex;align-items:center;justify-content:center;overflow:hidden;white-space:nowrap}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:12px;margin-bottom:14px}.figs:empty{display:none}figure{margin:0;max-width:680px}figure img,.opt img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:4px}.opt img{margin-top:6px}.opts.prof{max-width:760px}.txt{display:inline}
 .legend{display:flex;flex-wrap:wrap;gap:4px 14px;margin-bottom:12px}.legend i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:5px;vertical-align:-1px}
 .rk{display:grid;grid-template-columns:minmax(0,7.5em) minmax(0,1fr) 3.6em;gap:2px 8px;align-items:center;font-size:.9rem}.rk u{display:block;height:12px;background:var(--accent);opacity:.75;border-radius:2px}.rk em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums}
 .ans{padding:18px 20px;margin-top:16px}.ans h3{margin:14px 0 4px}.ans h3:first-of-type{margin-top:8px}.verdict{font-weight:700;font-size:1.1rem}.why{list-style:none;padding:0}.why li{display:grid;grid-template-columns:1.4em 1fr;gap:6px}.nav{margin-top:16px}
@@ -45,16 +46,17 @@ footer{border-top:1px solid var(--line);padding:22px 0 36px}
 </style>
 </head>
 <body>
-<header><div class="shell"><a class="brand" href="/juken/geo/">地理 資料の読み取り</a><nav class="fine"><a href="/juken/">受験・学習</a>　<a href="/juken/guide/geography/">地理の解法</a></nav></div></header>
+<header><div class="shell"><a class="brand" href="/juken/geo/">地理 資料の読み取り</a><nav class="fine"><a href="/juken/geo/chishiki/">知識の整理</a>　<a href="/juken/">受験・学習</a>　<a href="/juken/guide/geography/">地理の解法</a></nav></div></header>
 <main class="shell">
 <div id="home">
 <h1><span>共通テスト地理</span> <span>資料の読み取りドリル</span></h1>
-<p class="lead">雨温図や統計を見て、どの地点か、どの国かを当てる練習です。答えのあとに、どこから見て何を消すかを順番に示します。用語の暗記は扱いません。</p>
+<p class="lead">雨温図、統計、地形図を読んで答えを絞り込む練習です。答えのあとに、どこから見て何を消すかを順番に示します。覚えることは<a href="/juken/geo/chishiki/">知識の整理</a>にまとめました。</p>
 <div class="starts"><button class="primary" id="go"></button><button class="secondary" id="wrong" hidden></button></div>
 <p class="fine muted" id="stat" style="margin-top:8px"></p>
 %%TYPES%%
 <section><h2>使っているデータ</h2>
-<p class="fine">気候：<a href="https://www.data.jma.go.jp/cpd/monitor/climatview/frame.php">気象庁 世界の天候データツール</a>の平年値を加工して作図。人口・産業・土地：<a href="https://data.worldbank.org/">世界銀行 World Development Indicators</a>（CC BY 4.0）。生産と発電：<a href="https://ourworldindata.org/">Our World in Data</a>（CC BY 4.0。元の資料は FAO、Energy Institute、Ember）。年や集計のしかたが違うため、教科書や統計集の数値とは少しずれます。</p>
+<p class="fine">気候：<a href="https://www.data.jma.go.jp/cpd/monitor/climatview/frame.php">気象庁 世界の天候データツール</a>の平年値を加工して作図。人口・産業・土地：<a href="https://data.worldbank.org/">世界銀行 World Development Indicators</a>（CC BY 4.0）。生産と発電：<a href="https://ourworldindata.org/">Our World in Data</a>（CC BY 4.0。元の資料は FAO、Energy Institute、Ember）。地図・空中写真・標高：<a href="https://maps.gsi.go.jp/development/ichiran.html">国土地理院の地理院タイル</a>を切り抜き、線と記号を加えて作成。年や集計のしかたが違うため、教科書や統計集の数値とは少しずれます。</p>
+<p class="fine" style="margin-top:8px">型ごとの「似た形の過去問」は、設問を読んで選んだ目安です。問題文は載せていないので、<a href="https://www.dnc.ac.jp/kyotsu/kakomondai/">大学入試センターの過去問題</a>などで確かめてください。2024年までは科目名が「地理B」です。</p>
 <p class="fine muted" style="margin-top:8px"><button class="secondary" id="reset">記録を消す</button></p></section>
 </div>
 <div id="drill" hidden>
@@ -62,6 +64,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 36px}
 <div class="bar"><i id="barfill"></i></div>
 <h2 id="qtext" tabindex="-1"></h2>
 <p id="hy" style="margin-bottom:10px"><button class="secondary" id="mode" aria-pressed="false">ハイサーグラフで見る</button></p>
+<div id="fig" class="figs"></div>
 <div class="legend fine" id="legend"></div>
 <div class="opts" id="opts"></div>
 <p class="fine muted" id="src" style="margin-top:8px"></p>
@@ -94,25 +97,32 @@ function chart(x,s){
     [0,3,6,9].forEach(i=>{g+=`<text x="${L+b*(i+.5)}" y="${H-7}" text-anchor="middle">${i+1}月</text>`})}
   const d=x.t.map((t,i)=>`${i+1}月 ${t}℃ ${x.p[i]}mm`).join('、');
   return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${d}">${g}</svg>`}
+function prof(q,x){const a=q.p.flatMap(p=>p.h),lo=Math.floor(Math.min(...a)/50)*50,hi=Math.ceil(Math.max(...a)/50)*50,W=240,H=130,L=34,T=10,B=20,y=v=>T+(H-T-B)*(hi-v)/(hi-lo),px=i=>L+(W-L-8)*i/(x.h.length-1);
+  const p=x.h.map((v,i)=>px(i).toFixed(1)+','+y(v).toFixed(1)).join(' '),t=[lo,(lo+hi)/2,hi];
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="左端から順に${[0,10,20,30,40,50,60,70,80].map(i=>Math.round(x.h[i])+'m').join('、')}">${t.map(v=>`<line x1="${L}" x2="${W-8}" y1="${y(v)}" y2="${y(v)}" stroke="#e3e7ed"/><text x="${L-4}" y="${y(v)+4}" text-anchor="end">${v}</text>`).join('')}<polygon points="${L},${y(lo)} ${p} ${W-8},${y(lo)}" fill="#dfe6f3"/><polyline points="${p}" fill="none" stroke="#2445a0" stroke-width="2"/><text x="${L}" y="${H-5}">P</text><text x="${W-8}" y="${H-5}" text-anchor="end">Q</text><text x="${(W+L)/2}" y="${H-5}" text-anchor="middle">標高（m）</text></svg>`}
 function body(q,x,s){
   if(q.kind==='climate')return chart(x,s);
+  if(q.kind==='map')return `<img src="img/${x.img}.webp" width="${x.wh[0]}" height="${x.wh[1]}" alt="選択肢の地図">`;
+  if(q.kind==='text')return ` <span class="txt">${x.txt}</span>`;
+  if(q.kind==='prof')return prof(q,x);
   if(q.kind==='elec')return `<span class="stack" role="img" aria-label="${Object.keys(E).map(k=>E[k][0]+x.e[k]+'％').join('、')}">${Object.keys(E).map(k=>x.e[k]>=.5?`<i style="width:${x.e[k]}%;background:${E[k][1]};color:${E[k][2]}">${x.e[k]>=9?Math.round(x.e[k]):''}</i>`:'').join('')}</span>`;
   if(q.kind==='rank'){const m=Math.max(...q.p.map(p=>p.r[0][1]));return `<span class="rk">${x.r.map(r=>`<span>${r[0]}</span><u style="width:${r[1]/m*100}%"></u><em>${r[1].toFixed(1)}％</em>`).join('')}</span>`}
   return `<span class="vals">${D.cols[q.kind].map((c,i)=>`<span><span class="fine muted">${c[0]}${c[1]?`<br>（${c[1]}）`:''}</span><span class="v">${x.c[i]}</span></span>`).join('')}</span>`}
 function paint(){const q=list[n],s=q.kind==='climate'?scale(q):0,o=$('opts');
-  o.className='opts '+(q.kind==='climate'?'climate':q.kind==='rank'?'rank':'list');
-  o.innerHTML=q.p.map((x,i)=>{const c=done?(i===q.a?' ok':i===picked?' ng':''):'';return `<button class="opt${c}" data-i="${i}" ${done?'disabled':''}><b>${K[i]}</b>${done?` <span class="nm">${x.name}</span> <span class="mk">${i===q.a?'○':'×'}</span>${x.sub?`<br><span class="fine muted">${x.sub}</span>`:''}`:''}${body(q,x,s)}</button>`}).join('')}
+  o.className='opts '+(q.kind==='climate'?'climate':q.kind==='rank'||q.kind==='map'?'rank':q.kind==='prof'?'prof':'list');
+  o.innerHTML=q.p.map((x,i)=>{const c=done?(i===q.a?' ok':i===picked?' ng':''):'';return `<button class="opt${c}" data-i="${i}" ${done?'disabled':''}><b>${K[i]}</b>${done?`${x.name?` <span class="nm">${x.name}</span>`:''} <span class="mk">${i===q.a?'○':'×'}</span>${x.sub?`<br><span class="fine muted">${x.sub}</span>`:''}`:''}${body(q,x,s)}</button>`}).join('')}
 function show(){const q=list[n],t=D.types.find(t=>t.id===q.type);done=false;picked=-1;
   $('where').textContent=`${n+1} / ${list.length}問　${t.name}`;$('barfill').style.width=n/list.length*100+'%';$('qtext').textContent=q.q;
-  $('hy').hidden=q.kind!=='climate';$('src').textContent=D.src[q.kind];
+  $('hy').hidden=q.kind!=='climate';$('src').textContent=q.kind==='text'&&q.fig?'国土地理院の地理院タイルを切り抜き、必要な記号を書き加えて作成。':D.src[q.kind];
+  $('fig').innerHTML=(q.fig||[]).map(f=>`<figure><a href="img/${f[0]}.webp" target="_blank" rel="noopener"><img src="img/${f[0]}.webp" width="${f[2][0]}" height="${f[2][1]}" alt="${f[1]}"></a><figcaption class="fine muted">${f[1]}</figcaption></figure>`).join('');
   $('legend').innerHTML=q.kind==='elec'?Object.values(E).map(e=>`<span><i style="background:${e[1]}"></i>${e[0]}</span>`).join(''):'';
   $('ans').hidden=true;paint();scrollTo(0,0);$('qtext').focus({preventScroll:true})}
 function answer(i){if(done)return;const q=list[n],t=D.types.find(t=>t.id===q.type);done=true;picked=i;const ok=i===q.a;score+=ok;S[q.id]=ok?1:0;save();paint();
   $('barfill').style.width=(n+1)/list.length*100+'%';
-  $('ans').innerHTML=`<p class="verdict" style="color:var(--${ok?'good':'bad'})">${ok?'正解':'不正解'}。答えは${K[q.a]}</p><h3>絞り込みの順番</h3><ol>${q.steps.map(x=>`<li>${x}</li>`).join('')}</ol><h3>選択肢ごとの判断</h3><ul class="why">${q.p.map((x,j)=>`<li><b>${j===q.a?'○':'×'}</b><span>${K[j]}は${x.name}。${x.why}</span></li>`).join('')}</ul><h3>この型で見る所</h3><p>${t.point}</p><div class="nav"><button class="primary" id="next">${n+1<list.length?'次の問題':'結果を見る'}</button></div>`;
+  $('ans').innerHTML=`<p class="verdict" style="color:var(--${ok?'good':'bad'})">${ok?'正解':'不正解'}。答えは${K[q.a]}</p><h3>絞り込みの順番</h3><ol>${q.steps.map(x=>`<li>${x}</li>`).join('')}</ol><h3>選択肢ごとの判断</h3><ul class="why">${q.p.map((x,j)=>`<li><b>${j===q.a?'○':'×'}</b><span>${K[j]}${x.name?`は${x.name}。`:'　'}${x.why}</span></li>`).join('')}</ul><h3>この型で見る所</h3><p>${t.point}<br><a href="/juken/geo/chishiki/#${D.know[t.id]}" target="_blank" rel="noopener">知識の整理を開く</a></p><div class="nav"><button class="primary" id="next">${n+1<list.length?'次の問題':'結果を見る'}</button></div>`;
   $('ans').hidden=false;$('next').onclick=()=>{n++;n<list.length?show():finish()};$('next').focus({preventScroll:true});$('ans').scrollIntoView({block:'nearest'})}
 function finish(){const miss=list.filter(q=>S[q.id]===0);
-  $('hy').hidden=true;$('legend').innerHTML='';$('opts').innerHTML='';$('src').textContent='';$('where').textContent='';$('qtext').textContent=`${list.length}問中 ${score}問 正解`;
+  $('hy').hidden=true;$('fig').innerHTML='';$('legend').innerHTML='';$('opts').innerHTML='';$('src').textContent='';$('where').textContent='';$('qtext').textContent=`${list.length}問中 ${score}問 正解`;
   $('ans').innerHTML=`<p>${miss.length?'間違えた問題は、間違えた問題だけを解く欄に残ります。':'すべて正解です。'}</p><div class="nav">${miss.length?'<button class="primary" id="again">間違えた問題だけ解き直す</button>':''}<button class="secondary" id="back">一覧へ戻る</button></div>`;$('ans').hidden=false;
   if(miss.length)$('again').onclick=()=>start(miss);$('back').onclick=home;scrollTo(0,0);$('qtext').focus({preventScroll:true})}
 function start(l){list=l;n=0;score=0;$('home').hidden=true;$('drill').hidden=false;show()}
