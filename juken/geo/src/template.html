@@ -59,7 +59,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 36px}
 <p class="fine muted" id="stat" style="margin-top:8px"></p>
 %%TYPES%%
 <section><h2>使っているデータ</h2>
-<p class="fine">気候：<a href="https://www.data.jma.go.jp/cpd/monitor/climatview/frame.php">気象庁 世界の天候データツール</a>の平年値を加工して作図。人口・産業・土地：<a href="https://data.worldbank.org/">世界銀行 World Development Indicators</a>（CC BY 4.0）。生産と発電：<a href="https://ourworldindata.org/">Our World in Data</a>（CC BY 4.0。元の資料は FAO、Energy Institute、Ember）。地図・空中写真・標高：<a href="https://maps.gsi.go.jp/development/ichiran.html">国土地理院の地理院タイル</a>を切り抜き、線と記号を加えて作成。年や集計のしかたが違うため、教科書や統計集の数値とは少しずれます。</p>
+<p class="fine">気候：<a href="https://www.data.jma.go.jp/cpd/monitor/climatview/frame.php">気象庁 世界の天候データツール</a>の平年値を加工して作図。人口・産業・土地・輸出品の割合：<a href="https://data.worldbank.org/">世界銀行 World Development Indicators</a>（CC BY 4.0）。生産と発電：<a href="https://ourworldindata.org/">Our World in Data</a>（CC BY 4.0。元の資料は FAO、Energy Institute、Ember）。日本の輸入相手国：<a href="https://comtradeplus.un.org/">国連 Comtrade</a>の値から割合を計算。地図・空中写真・標高：<a href="https://maps.gsi.go.jp/development/ichiran.html">国土地理院の地理院タイル</a>を切り抜き、線と記号を加えて作成。年や集計のしかたが違うため、教科書や統計集の数値とは少しずれます。</p>
 <p class="fine" style="margin-top:8px">型ごとの「似た形の過去問」は、設問を読んで選んだ目安です。問題文は載せていないので、<a href="https://www.dnc.ac.jp/kyotsu/kakomondai/">大学入試センターの過去問題</a>などで確かめてください。2024年までは科目名が「地理B」です。</p>
 <p class="fine muted" style="margin-top:8px"><button class="secondary" id="reset">記録を消す</button></p></section>
 </div>
@@ -84,6 +84,8 @@ let S={};try{S=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch{}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
 let list=[],n=0,hy=false,done=false,picked=-1,score=0;
 const E={coal:['石炭','#4a4f59','#fff'],gas:['天然ガス','#d9a441','#18202d'],oil:['石油','#96603a','#fff'],nuclear:['原子力','#7a4fa3','#fff'],hydro:['水力','#2f6fb5','#fff'],wind:['風力','#8cc9c0','#18202d'],solar:['太陽光','#f3d95b','#18202d'],other:['バイオ燃料など','#7a9a4e','#18202d']};
+const X={xfood:['食料品','#d9a441','#18202d'],xagri:['農産物の原料','#7a9a4e','#18202d'],xfuel:['燃料','#4a4f59','#fff'],xmmtl:['鉱石と金属','#b8431f','#fff'],xmanf:['工業製品','#2f6fb5','#fff'],xother:['その他','#cfd5de','#18202d']};
+const C=q=>q.kind==='elec'?E:X;
 function scale(q){const t=q.p.flatMap(x=>x.t),p=q.p.flatMap(x=>x.p);return{lo:Math.min(0,Math.floor(Math.min(...t)/10)*10),hi:Math.ceil(Math.max(...t)/10)*10,mx:Math.max(100,Math.ceil(Math.max(...p)/100)*100)}}
 function chart(x,s){
   const W=220,H=210,L=28,R=hy?10:30,T=20,B=24,w=W-L-R,h=H-T-B,ty=v=>T+h*(s.hi-v)/(s.hi-s.lo);let g='';
@@ -110,8 +112,8 @@ function body(q,x,s){
   if(q.kind==='map')return `<img src="img/${x.img}.webp" width="${x.wh[0]}" height="${x.wh[1]}" alt="選択肢の地図">`;
   if(q.kind==='text')return ` <span class="txt">${x.txt}</span>`;
   if(q.kind==='prof')return prof(q,x);
-  if(q.kind==='elec')return `<span class="stack" role="img" aria-label="${Object.keys(E).map(k=>E[k][0]+x.e[k]+'％').join('、')}">${Object.keys(E).map(k=>x.e[k]>=.5?`<i style="width:${x.e[k]}%;background:${E[k][1]};color:${E[k][2]}">${x.e[k]>=9?Math.round(x.e[k]):''}</i>`:'').join('')}</span>`;
-  if(q.kind==='rank'){const m=Math.max(...q.p.map(p=>p.r[0][1]));return `<span class="rk">${x.r.map(r=>`<span>${r[0]}</span><u style="width:${r[1]/m*100}%"></u><em>${r[1].toFixed(1)}％</em>`).join('')}</span>`}
+  if(q.kind==='elec'||q.kind==='expo')return `<span class="stack" role="img" aria-label="${Object.keys(C(q)).map(k=>C(q)[k][0]+x.e[k]+'％').join('、')}">${Object.keys(C(q)).map(k=>x.e[k]>=.5?`<i style="width:${x.e[k]}%;background:${C(q)[k][1]};color:${C(q)[k][2]}">${x.e[k]>=9?Math.round(x.e[k]):''}</i>`:'').join('')}</span>`;
+  if(q.kind==='rank'||q.kind==='imp'){const m=Math.max(...q.p.map(p=>p.r[0][1]));return `<span class="rk">${x.r.map(r=>`<span>${r[0]}</span><u style="width:${r[1]/m*100}%"></u><em>${r[1].toFixed(1)}％</em>`).join('')}</span>`}
   return `<span class="vals">${D.cols[q.kind].map((c,i)=>`<span><span class="fine muted">${c[0]}${c[1]?`<br>（${c[1]}）`:''}</span><span class="v">${x.c[i]}</span></span>`).join('')}</span>`}
 const lab=(q,i)=>q.m?'①②③④⑤⑥'[i]:K[i];
 function material(q,s){const m=q.m,nm=x=>done?` <span class="nm">${x.name}</span>${x.sub?`<br><span class="fine muted">${x.sub}</span>`:''}`:'';
@@ -120,13 +122,13 @@ function material(q,s){const m=q.m,nm=x=>done?` <span class="nm">${x.name}</span
 function paint(){const q=list[n],s=q.kind==='climate'?scale(q):0,o=$('opts');
   $('mat').innerHTML=q.m?material(q,s):'';
   if(q.m){o.className='opts combo';o.innerHTML=q.m.o.map((c,i)=>`<button class="opt${done?(i===q.a?' ok':i===picked?' ng':''):''}" data-i="${i}" ${done?'disabled':''}><b>${lab(q,i)}</b><span class="pair">${q.m.xy?`<span>${c[0]}と${c[1]}</span>`:c.map((v,j)=>`<span>${K[j]}−${v}</span>`).join('')}</span>${done?` <span class="mk">${i===q.a?'○':'×'}</span>`:''}</button>`).join('');return}
-  o.className='opts '+(q.kind==='climate'?'climate':q.kind==='rank'||q.kind==='map'?'rank':q.kind==='prof'?'prof':'list');
+  o.className='opts '+(q.kind==='climate'?'climate':q.kind==='rank'||q.kind==='imp'||q.kind==='map'?'rank':q.kind==='prof'?'prof':'list');
   o.innerHTML=q.p.map((x,i)=>{const c=done?(i===q.a?' ok':i===picked?' ng':''):'';return `<button class="opt${c}" data-i="${i}" ${done?'disabled':''}><b>${K[i]}</b>${done?`${x.name?` <span class="nm">${x.name}</span>`:''} <span class="mk">${i===q.a?'○':'×'}</span>${x.sub?`<br><span class="fine muted">${x.sub}</span>`:''}`:''}${body(q,x,s)}</button>`}).join('')}
 function show(){const q=list[n],t=D.types.find(t=>t.id===q.type);done=false;picked=-1;
   $('where').textContent=`${n+1} / ${list.length}問　${t.name}`;$('barfill').style.width=n/list.length*100+'%';$('qtext').textContent=q.q;
   $('hy').hidden=q.kind!=='climate';$('src').textContent=q.kind==='text'&&q.fig?'国土地理院の地理院タイルを切り抜き、必要な記号を書き加えて作成。':q.m&&q.m.src||D.src[q.kind];
   $('fig').innerHTML=(q.fig||[]).map(f=>`<figure><a href="img/${f[0]}.webp" target="_blank" rel="noopener"><img src="img/${f[0]}.webp" width="${f[2][0]}" height="${f[2][1]}" alt="${f[1]}"></a><figcaption class="fine muted">${f[1]}</figcaption></figure>`).join('');
-  $('legend').innerHTML=q.kind==='elec'?Object.values(E).map(e=>`<span><i style="background:${e[1]}"></i>${e[0]}</span>`).join(''):'';
+  $('legend').innerHTML=q.kind==='elec'||q.kind==='expo'?Object.values(C(q)).map(e=>`<span><i style="background:${e[1]}"></i>${e[0]}</span>`).join(''):'';
   $('ans').hidden=true;paint();scrollTo(0,0);$('qtext').focus({preventScroll:true})}
 function answer(i){if(done)return;const q=list[n],t=D.types.find(t=>t.id===q.type);done=true;picked=i;const ok=i===q.a;score+=ok;S[q.id]=ok?1:0;save();paint();
   $('barfill').style.width=(n+1)/list.length*100+'%';
