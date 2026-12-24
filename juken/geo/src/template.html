@@ -1,0 +1,131 @@
+<!doctype html>
+<!-- 自動生成。直すのは juken/geo/src/ → python3 juken/geo/src/build.py -->
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>共通テスト地理 資料の読み取りドリル｜雨温図・統計の判別</title>
+<meta name="description" content="共通テスト地理の、雨温図と統計から地点や国を判別する練習。%%T%%の型と自作%%N%%問。どこから見て何を消すか、順番つきで解説します。無料、登録不要、広告なし。">
+<link rel="canonical" href="https://kaitoinoue0921.github.io/juken/geo/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="共通テスト地理 資料の読み取りドリル">
+<meta property="og:description" content="雨温図と統計から、地点や国を順番に絞り込む練習。自作%%N%%問。">
+<meta property="og:url" content="https://kaitoinoue0921.github.io/juken/geo/">
+<meta property="og:image" content="https://kaitoinoue0921.github.io/ogp.png">
+<link rel="icon" href="/favicon.png">
+<style>
+:root{color-scheme:light;--bg:#f6f7f9;--surface:#fff;--text:#18202d;--muted:#4e5868;--line:#dce1e8;--accent:#2445a0;--accent-strong:#163482;--soft:#eef2fc;--good:#18623f;--bad:#9a3f20;--hot:#b8431f;--rain:#7fa6d8}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.75 system-ui,"Hiragino Sans","Yu Gothic",sans-serif}
+button{font:inherit;color:inherit;cursor:pointer}a{color:var(--accent-strong);text-underline-offset:.2em}
+button:focus-visible,a:focus-visible,summary:focus-visible,h2:focus-visible{outline:3px solid #4f69ce;outline-offset:3px}
+.shell{width:min(100% - 32px,1080px);margin:0 auto}
+header{background:var(--surface);border-bottom:1px solid var(--line)}header .shell{min-height:60px;display:flex;flex-wrap:wrap;align-items:center;gap:0 20px}header a{min-height:44px;display:inline-flex;align-items:center}.brand{font-weight:700;margin-right:auto;color:var(--text);text-decoration:none}
+main{padding:32px 0 48px}h1,h2,h3,p{margin:0}h1{font-size:clamp(1.55rem,4.5vw,2.3rem);line-height:1.35;text-wrap:balance}h1 span{display:inline-block}h2{font-size:1.2rem;margin:34px 0 12px}h3{font-size:1.05rem}
+.muted{color:var(--muted)}.fine{font-size:.88rem}.lead{margin-top:10px;max-width:44em}
+.pane{background:var(--surface);border:1px solid var(--line);border-radius:10px}
+.starts,.act,.nav{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.starts{margin-top:20px}
+.primary,.secondary{min-height:44px;border-radius:6px;padding:.45rem 1.1rem;font-weight:700}.primary{border:1px solid var(--accent);background:var(--accent);color:#fff}.primary:hover{background:var(--accent-strong)}.secondary{border:1px solid #aeb9cd;background:#fff;color:var(--accent-strong)}.secondary:hover{background:var(--soft)}
+.types{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}.type{padding:16px 18px;display:flex;flex-direction:column;gap:6px}.type .act{margin-top:auto;padding-top:6px}
+summary{cursor:pointer;min-height:44px;display:list-item;padding:8px 0;color:var(--accent-strong)}ol{margin:4px 0 8px;padding-left:1.5em}li+li{margin-top:5px}
+.bar{height:6px;background:var(--line);border-radius:3px;margin:10px 0 18px;overflow:hidden}.bar i{display:block;height:100%;background:var(--accent)}
+.qhead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;align-items:center}#qtext{font-size:1.25rem;margin:0 0 14px;line-height:1.5}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.opts.climate{grid-template-columns:repeat(4,minmax(0,1fr))}.opts.list{grid-template-columns:1fr}
+.opt{position:relative;text-align:left;background:#fff;border:2px solid var(--line);border-radius:10px;padding:10px 12px;min-width:0;width:100%}.opt:not(:disabled):hover{border-color:var(--accent)}.opt:disabled{cursor:default;color:inherit}
+.opt b{font-size:1.05rem}.opt.ok{border-color:var(--good);background:#f3faf6}.opt.ng{border-color:var(--bad);background:#fdf6f3}.opt .nm{font-weight:700}.ok .mk{color:var(--good)}.ng .mk{color:var(--bad)}
+svg{display:block;width:100%;height:auto}svg text{font-size:11px;fill:#4e5868}
+.vals{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px 10px;margin-top:4px}.vals>span{display:flex!important;flex-direction:column;justify-content:space-between;line-height:1.4}.vals span{display:block}.vals .v{font-variant-numeric:tabular-nums;font-weight:700;font-size:1.08rem}
+.stack{display:flex;height:34px;border-radius:4px;overflow:hidden;gap:1px;margin:6px 0}.stack i{font-style:normal;font-size:.8rem;display:flex;align-items:center;justify-content:center;overflow:hidden;white-space:nowrap}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;margin-bottom:12px}.legend i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.rk{display:grid;grid-template-columns:minmax(0,7.5em) minmax(0,1fr) 3.6em;gap:2px 8px;align-items:center;font-size:.9rem}.rk u{display:block;height:12px;background:var(--accent);opacity:.75;border-radius:2px}.rk em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums}
+.ans{padding:18px 20px;margin-top:16px}.ans h3{margin:14px 0 4px}.ans h3:first-of-type{margin-top:8px}.verdict{font-weight:700;font-size:1.1rem}.why{list-style:none;padding:0}.why li{display:grid;grid-template-columns:1.4em 1fr;gap:6px}.nav{margin-top:16px}
+footer{border-top:1px solid var(--line);padding:22px 0 36px}
+@media(max-width:860px){.opts.climate{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.opts.rank{grid-template-columns:1fr}.opts{gap:8px}.opt{padding:8px}main{padding-top:22px}svg text{font-size:13px}.ans{padding:14px}.vals .fine{font-size:.76rem}.vals .v{font-size:1rem}}
+</style>
+</head>
+<body>
+<header><div class="shell"><a class="brand" href="/juken/geo/">地理 資料の読み取り</a><nav class="fine"><a href="/juken/">受験・学習</a>　<a href="/juken/guide/geography/">地理の解法</a></nav></div></header>
+<main class="shell">
+<div id="home">
+<h1><span>共通テスト地理</span> <span>資料の読み取りドリル</span></h1>
+<p class="lead">雨温図や統計を見て、どの地点か、どの国かを当てる練習です。答えのあとに、どこから見て何を消すかを順番に示します。用語の暗記は扱いません。</p>
+<div class="starts"><button class="primary" id="go"></button><button class="secondary" id="wrong" hidden></button></div>
+<p class="fine muted" id="stat" style="margin-top:8px"></p>
+%%TYPES%%
+<section><h2>使っているデータ</h2>
+<p class="fine">気候：<a href="https://www.data.jma.go.jp/cpd/monitor/climatview/frame.php">気象庁 世界の天候データツール</a>の平年値を加工して作図。人口・産業・土地：<a href="https://data.worldbank.org/">世界銀行 World Development Indicators</a>（CC BY 4.0）。生産と発電：<a href="https://ourworldindata.org/">Our World in Data</a>（CC BY 4.0。元の資料は FAO、Energy Institute、Ember）。年や集計のしかたが違うため、教科書や統計集の数値とは少しずれます。</p>
+<p class="fine muted" style="margin-top:8px"><button class="secondary" id="reset">記録を消す</button></p></section>
+</div>
+<div id="drill" hidden>
+<div class="qhead"><span class="fine muted" id="where"></span><button class="secondary" id="quit">一覧へ戻る</button></div>
+<div class="bar"><i id="barfill"></i></div>
+<h2 id="qtext" tabindex="-1"></h2>
+<p id="hy" style="margin-bottom:10px"><button class="secondary" id="mode" aria-pressed="false">ハイサーグラフで見る</button></p>
+<div class="legend fine" id="legend"></div>
+<div class="opts" id="opts"></div>
+<p class="fine muted" id="src" style="margin-top:8px"></p>
+<div class="pane ans" id="ans" hidden aria-live="polite"></div>
+</div>
+</main>
+<footer class="site-footer"><div class="shell fine"><a href="/">小さな実験室</a> ／ <a href="/juken/">受験・学習</a> ／ <a href="/contact/">お問い合わせ</a><br>問題はすべて自作で、過去問は載せていません。回答の記録はこのブラウザの中だけに保存します。</div></footer>
+<script>
+const D=%%DATA%%;
+const $=i=>document.getElementById(i),KEY='juken-geo-v1',K='アイウエ';
+let S={};try{S=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch{}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+let list=[],n=0,hy=false,done=false,picked=-1,score=0;
+const E={coal:['石炭','#4a4f59','#fff'],gas:['天然ガス','#d9a441','#18202d'],oil:['石油','#96603a','#fff'],nuclear:['原子力','#7a4fa3','#fff'],hydro:['水力','#2f6fb5','#fff'],wind:['風力','#8cc9c0','#18202d'],solar:['太陽光','#f3d95b','#18202d'],other:['バイオ燃料など','#7a9a4e','#18202d']};
+function scale(q){const t=q.p.flatMap(x=>x.t),p=q.p.flatMap(x=>x.p);return{lo:Math.min(0,Math.floor(Math.min(...t)/10)*10),hi:Math.ceil(Math.max(...t)/10)*10,mx:Math.max(100,Math.ceil(Math.max(...p)/100)*100)}}
+function chart(x,s){
+  const W=220,H=210,L=28,R=hy?10:30,T=20,B=24,w=W-L-R,h=H-T-B,ty=v=>T+h*(s.hi-v)/(s.hi-s.lo);let g='';
+  const st=s.hi-s.lo>50?20:10;
+  for(let v=Math.ceil(s.lo/st)*st;v<=s.hi;v+=st)g+=`<line x1="${L}" x2="${W-R}" y1="${ty(v)}" y2="${ty(v)}" stroke="${v===0?'#8b95a5':'#e3e7ed'}"/><text x="${L-4}" y="${ty(v)+4}" text-anchor="end">${v<0?'−'+-v:v}</text>`;
+  g+=`<text x="2" y="12">℃</text>`;
+  if(hy){const px=v=>L+w*v/s.mx;
+    for(let v=0;v<=s.mx;v+=s.mx/2)g+=`<line y1="${T}" y2="${H-B}" x1="${px(v)}" x2="${px(v)}" stroke="#e3e7ed"/><text x="${px(v)}" y="${H-7}" text-anchor="${v===s.mx?'end':'middle'}">${v}${v===s.mx?'mm':''}</text>`;
+    g+=`<polygon points="${x.t.map((t,i)=>px(x.p[i])+','+ty(t)).join(' ')}" fill="none" stroke="#2445a0" stroke-width="1.8"/>`;
+    x.t.forEach((t,i)=>{g+=`<circle cx="${px(x.p[i])}" cy="${ty(t)}" r="3" fill="#2445a0"/>`;if([0,3,6,9].includes(i))g+=`<text x="${px(x.p[i])+5}" y="${ty(t)-5}" style="font-weight:700;fill:#18202d;paint-order:stroke;stroke:#fff;stroke-width:3px">${i+1}</text>`})
+  }else{const b=w/12;
+    x.p.forEach((p,i)=>{const z=h*p/s.mx;g+=`<rect x="${L+b*i+1.5}" y="${H-B-z}" width="${b-3}" height="${z}" fill="#7fa6d8"/>`});
+    for(let v=0;v<=s.mx;v+=s.mx/2)g+=`<text x="${W-R+4}" y="${H-B-h*v/s.mx+4}">${v}</text>`;
+    g+=`<text x="${W-2}" y="12" text-anchor="end">mm</text><polyline points="${x.t.map((t,i)=>(L+b*(i+.5))+','+ty(t)).join(' ')}" fill="none" stroke="#b8431f" stroke-width="2.4"/>`;
+    x.t.forEach((t,i)=>{g+=`<circle cx="${L+b*(i+.5)}" cy="${ty(t)}" r="2.4" fill="#b8431f"/>`});
+    [0,3,6,9].forEach(i=>{g+=`<text x="${L+b*(i+.5)}" y="${H-7}" text-anchor="middle">${i+1}月</text>`})}
+  const d=x.t.map((t,i)=>`${i+1}月 ${t}℃ ${x.p[i]}mm`).join('、');
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${d}">${g}</svg>`}
+function body(q,x,s){
+  if(q.kind==='climate')return chart(x,s);
+  if(q.kind==='elec')return `<span class="stack" role="img" aria-label="${Object.keys(E).map(k=>E[k][0]+x.e[k]+'％').join('、')}">${Object.keys(E).map(k=>x.e[k]>=.5?`<i style="width:${x.e[k]}%;background:${E[k][1]};color:${E[k][2]}">${x.e[k]>=9?Math.round(x.e[k]):''}</i>`:'').join('')}</span>`;
+  if(q.kind==='rank'){const m=Math.max(...q.p.map(p=>p.r[0][1]));return `<span class="rk">${x.r.map(r=>`<span>${r[0]}</span><u style="width:${r[1]/m*100}%"></u><em>${r[1].toFixed(1)}％</em>`).join('')}</span>`}
+  return `<span class="vals">${D.cols[q.kind].map((c,i)=>`<span><span class="fine muted">${c[0]}${c[1]?`<br>（${c[1]}）`:''}</span><span class="v">${x.c[i]}</span></span>`).join('')}</span>`}
+function paint(){const q=list[n],s=q.kind==='climate'?scale(q):0,o=$('opts');
+  o.className='opts '+(q.kind==='climate'?'climate':q.kind==='rank'?'rank':'list');
+  o.innerHTML=q.p.map((x,i)=>{const c=done?(i===q.a?' ok':i===picked?' ng':''):'';return `<button class="opt${c}" data-i="${i}" ${done?'disabled':''}><b>${K[i]}</b>${done?` <span class="nm">${x.name}</span> <span class="mk">${i===q.a?'○':'×'}</span>${x.sub?`<br><span class="fine muted">${x.sub}</span>`:''}`:''}${body(q,x,s)}</button>`}).join('')}
+function show(){const q=list[n],t=D.types.find(t=>t.id===q.type);done=false;picked=-1;
+  $('where').textContent=`${n+1} / ${list.length}問　${t.name}`;$('barfill').style.width=n/list.length*100+'%';$('qtext').textContent=q.q;
+  $('hy').hidden=q.kind!=='climate';$('src').textContent=D.src[q.kind];
+  $('legend').innerHTML=q.kind==='elec'?Object.values(E).map(e=>`<span><i style="background:${e[1]}"></i>${e[0]}</span>`).join(''):'';
+  $('ans').hidden=true;paint();scrollTo(0,0);$('qtext').focus({preventScroll:true})}
+function answer(i){if(done)return;const q=list[n],t=D.types.find(t=>t.id===q.type);done=true;picked=i;const ok=i===q.a;score+=ok;S[q.id]=ok?1:0;save();paint();
+  $('barfill').style.width=(n+1)/list.length*100+'%';
+  $('ans').innerHTML=`<p class="verdict" style="color:var(--${ok?'good':'bad'})">${ok?'正解':'不正解'}。答えは${K[q.a]}</p><h3>絞り込みの順番</h3><ol>${q.steps.map(x=>`<li>${x}</li>`).join('')}</ol><h3>選択肢ごとの判断</h3><ul class="why">${q.p.map((x,j)=>`<li><b>${j===q.a?'○':'×'}</b><span>${K[j]}は${x.name}。${x.why}</span></li>`).join('')}</ul><h3>この型で見る所</h3><p>${t.point}</p><div class="nav"><button class="primary" id="next">${n+1<list.length?'次の問題':'結果を見る'}</button></div>`;
+  $('ans').hidden=false;$('next').onclick=()=>{n++;n<list.length?show():finish()};$('next').focus({preventScroll:true});$('ans').scrollIntoView({block:'nearest'})}
+function finish(){const miss=list.filter(q=>S[q.id]===0);
+  $('hy').hidden=true;$('legend').innerHTML='';$('opts').innerHTML='';$('src').textContent='';$('where').textContent='';$('qtext').textContent=`${list.length}問中 ${score}問 正解`;
+  $('ans').innerHTML=`<p>${miss.length?'間違えた問題は、間違えた問題だけを解く欄に残ります。':'すべて正解です。'}</p><div class="nav">${miss.length?'<button class="primary" id="again">間違えた問題だけ解き直す</button>':''}<button class="secondary" id="back">一覧へ戻る</button></div>`;$('ans').hidden=false;
+  if(miss.length)$('again').onclick=()=>start(miss);$('back').onclick=home;scrollTo(0,0);$('qtext').focus({preventScroll:true})}
+function start(l){list=l;n=0;score=0;$('home').hidden=true;$('drill').hidden=false;show()}
+function home(){$('home').hidden=false;$('drill').hidden=true;const a=D.q.filter(q=>q.id in S),w=D.q.filter(q=>S[q.id]===0),rest=D.q.filter(q=>!(q.id in S));
+  $('go').textContent=!a.length?`はじめから解く（${D.q.length}問）`:rest.length?`続きから解く（残り${rest.length}問）`:`もう一度すべて解く`;$('go').onclick=()=>start(rest.length?rest:D.q);
+  $('wrong').hidden=!w.length;$('wrong').textContent=`間違えた${w.length}問だけ解く`;$('wrong').onclick=()=>start(w);
+  $('stat').textContent=a.length?`${D.q.length}問中 ${a.length}問を解いて、${a.length-w.length}問が正解。`:'';$('reset').hidden=!a.length;
+  document.querySelectorAll('[data-prog]').forEach(e=>{const l=D.q.filter(q=>q.type===e.dataset.prog),k=l.filter(q=>S[q.id]===1).length;e.textContent=l.some(q=>q.id in S)?`正解 ${k}/${l.length}`:''});scrollTo(0,0)}
+document.addEventListener('click',e=>{const o=e.target.closest('.opt'),s=e.target.closest('[data-start]');if(o)answer(+o.dataset.i);if(s)start(D.q.filter(q=>q.type===s.dataset.start))});
+$('mode').onclick=()=>{hy=!hy;$('mode').textContent=hy?'雨温図で見る':'ハイサーグラフで見る';$('mode').setAttribute('aria-pressed',hy);paint()};
+$('quit').onclick=home;$('reset').onclick=()=>{if(confirm('このドリルの記録を消しますか？')){S={};save();home()}};
+home();
+</script>
+<script data-goatcounter="https://kaitoinoue.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
