@@ -19,7 +19,7 @@
 - `index.html` トップ / `works/` 作ったもの一覧 / `juken/` 受験・学習 / `about/` 運営者情報 / `support/` 寄付（Stripe）
 - 受験の入口・解法ガイド・共通テスト形式の演習・高校ノート・受験数学マップは広告なし。解法ガイドは閲覧計測も行わない。
 - juken/guide/content/*.json に自作の教材を追加し、python3 tools/build_study_guide.py を実行する。科目別HTML・検索索引・オフライン版・sitemap.xml が更新される。過去問は公式公開先と書誌情報を使う。
-- `juken/geo/` 地理 資料の読み取りドリル。index.html は**手で直さない**。問題と解説は `juken/geo/src/questions.py`、画面は `template.html` を直して `python3 juken/geo/src/build.py`（気候区分などの検算つき）。データの取り直しは同じ場所で `python3 fetch_climate.py`・`fetch_stats.py`。地図は `fetch_maps.py`（国土地理院のタイルを切り抜く。要 Pillow）、`juken/geo/chishiki/` 知識の整理は `knowledge.py` を直して同じ build.py。組み合わせ形式の問題は questions.py の `M`（選択肢6つと選択肢ごとの○×は build.py が作る）。過去問は年度と問題番号だけを示し、問題文や図は載せない。
+- `juken/geo/` 地理 資料の読み取りドリル。index.html は**手で直さない**。問題と解説は `juken/geo/src/questions.py`、画面は `template.html` を直して `python3 juken/geo/src/build.py`（気候区分などの検算つき）。データの取り直しは同じ場所で `python3 fetch_climate.py`・`fetch_stats.py`・`fetch_trade.py`（貿易）。地図は `fetch_maps.py`（国土地理院のタイルを切り抜く。要 Pillow）、`juken/geo/chishiki/` 知識の整理は `knowledge.py` を直して同じ build.py。組み合わせ形式の問題は questions.py の `M`（選択肢6つと選択肢ごとの○×は build.py が作る）。過去問は年度と問題番号だけを示し、問題文や図は載せない。
 - 医学部受験ロードマップ（/igakubu-roadmap/）は別リポジトリ `~/igakubu-roadmap` から配信。このリポジトリにあった古い写しは2026-11-22に削除
 - `math/` 数学の星図（扉）・公式一覧・数学とは何か。HTML は**手で直さない**。`math/src/` を直して `node math/src/check.mjs`（検算）→ `node math/src/build.mjs`。部品は `tools/sheet/`（README あり、物理・化学と共通）。`math/kyotsu-2022-log/`（共通テスト2022の対数）は `math/src/log2022.mjs` から。答えの検算は `node math/src/log2022.check.mjs`。
 - `physics/` 物理の太陽系儀（扉）・公式一覧・物理とは何か。作り方は `math/` と同じ（`node physics/src/check.mjs` → `node physics/src/build.mjs`）。章の本文と問題は別リポジトリ physics-lab。

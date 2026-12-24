@@ -7,11 +7,19 @@ sys.dont_write_bytecode = True
 H = Path(__file__).parent; sys.path.insert(0, str(H))
 from html import escape
 from questions import ST, TYPES, Q, KAKO, KNOW, MAP, PROFN, FIG, M, XY
-from knowledge import K as KN, PRODUCTS, POWER, PAST
+from knowledge import K as KN, PRODUCTS, POWER, PAST, IMPORTS, EXPORTS
 MP = json.load(open(H/"maps.json"))
 CL = json.load(open(H/"climate.json")); S = json.load(open(H/"stats.json")); WB = S["wb"]; OW = S["owid"]
+TR = json.load(open(H/"trade.json")); WB.update(TR["wb"])
 JP = dict(JPN="日本",KOR="韓国",CHN="中国",IND="インド",THA="タイ",SGP="シンガポール",BGD="バングラデシュ",ARE="アラブ首長国連邦",EGY="エジプト",NGA="ナイジェリア",GBR="イギリス",FRA="フランス",DEU="ドイツ",SWE="スウェーデン",NOR="ノルウェー",POL="ポーランド",USA="アメリカ合衆国",CAN="カナダ",BRA="ブラジル",AUS="オーストラリア",
- RUS="ロシア",IDN="インドネシア",VNM="ベトナム",ARG="アルゼンチン",COL="コロンビア",ETH="エチオピア",CIV="コートジボワール",GHA="ガーナ",ECU="エクアドル",SAU="サウジアラビア",IRN="イラン",ESP="スペイン",UKR="ウクライナ",UZB="ウズベキスタン")
+ RUS="ロシア",IDN="インドネシア",VNM="ベトナム",ARG="アルゼンチン",COL="コロンビア",ETH="エチオピア",CIV="コートジボワール",GHA="ガーナ",ECU="エクアドル",SAU="サウジアラビア",IRN="イラン",ESP="スペイン",UKR="ウクライナ",UZB="ウズベキスタン",
+ CHL="チリ",NZL="ニュージーランド",MEX="メキシコ",ZAF="南アフリカ共和国",PER="ペルー",PNG="パプアニューギニア",MYS="マレーシア",KWT="クウェート",QAT="カタール",PHL="フィリピン",KHM="カンボジア",MMR="ミャンマー",GTM="グアテマラ",FIN="フィンランド",ZMB="ザンビア")
+IMP = dict(coal="石炭",crude="原油",lng="液化天然ガス",iron="鉄鉱石",copper="銅鉱",wheat="小麦",maize="トウモロコシ",soy="大豆",banana="バナナ",coffee="コーヒー豆",beef="牛肉",cloth="衣類",wood="木材")
+XP = dict(xfood="食料品",xagri="農産物の原料",xfuel="燃料",xmmtl="鉱石と金属",xmanf="工業製品")
+def expo(c):
+    d={k:WB[k][c][0] for k in XP}; assert len({WB[k][c][1] for k in XP})==1,c
+    d["xother"]=max(0,round(100-sum(d.values()),2)); assert d["xother"]<30,c; return d
+def imports(k): return [[JP[c],v] for c,v in TR["imp"][k] if v>=.5]
 RANK = {"wheat":("wheat-production","小麦の生産量"),"barley":("barley-production","大麦の生産量"),"rice":("rice-production","米の生産量"),"potato":("potato-production","ジャガイモの生産量"),"coffee":("coffee-bean-production","コーヒー豆の生産量"),"cocoa":("cocoa-bean-production","カカオ豆の生産量"),"banana":("banana-production","バナナの生産量"),"soy":("soybean-production","大豆の生産量"),"pig":("pig-livestock-count-heads","豚の飼育頭数"),"cattle":("cattle-livestock-count-heads","牛の飼育頭数"),"coal":("coal-production-by-country","石炭の生産量"),"oil":("oil-production-by-country","原油の生産量"),"gas":("gas-production-by-country","天然ガスの生産量")}
 COLS = {"pop":[("birth","出生率","‰"),("death","死亡率","‰"),("tfr","合計特殊出生率",""),("old","65歳以上","％")],
  "work":[("agri","第1次産業","％"),("ind","第2次産業","％"),("serv","第3次産業","％"),("gni","1人当たりGNI","ドル")],
@@ -45,6 +53,10 @@ def panel(kind,o,qid=None,opts=None):
         return {"name":name,"sub":place,"t":t,"p":p}, dict(hot=max(t),cold=min(t),hotm=m(g(max,t)),coldm=m(g(min,t)),rng=f"{max(t)-min(t):.1f}",yr=f"{sum(p):,.0f}",wet=f"{max(p):.0f}",dry=f"{min(p):.0f}",wetm=m(g(max,p)),drym=m(g(min,p)))
     if kind=="elec":
         d,_=elec(o); return {"name":JP[o],"e":{k:round(v,1) for k,v in d.items()}},{k:f"{v:.0f}" for k,v in d.items()}
+    if kind=="expo":
+        d=expo(o); return {"name":JP[o],"e":{k:round(v,1) for k,v in d.items()}},{k:f"{v:.0f}" for k,v in d.items()}
+    if kind=="imp":
+        r=imports(o); return {"name":IMP[o],"r":r},{str(i+1):f"{a}（{b}％）" for i,(a,b) in enumerate(r)}
     if kind=="rank":
         top=OW[RANK[o][0]]["top"][:5]; r=[[JP[a[1]],a[4]] for a in top]
         return {"name":RANK[o][1],"r":r},{str(i+1):f"{a}（{b}％）" for i,(a,b) in enumerate(r)}
@@ -100,10 +112,13 @@ print(len(out),"問 正解の位置",dict(sorted(pos.items())))
 yr=lambda k:max(v[1] for v in WB[k].values())
 SRC={"climate":"平年値（1991〜2020年）。気象庁の世界の天候データツールの値を加工して作図。","elec":f"{elec('FRA')[1]}年の発電量の割合。Our World in Data（Ember、Energy Institute）の値を加工。","rank":"上位5か国が世界に占める割合。農畜産物は2024年（FAO）、エネルギーは2025年（Energy Institute）。Our World in Data の値を加工。"}
 GSI="国土地理院の地理院タイルを切り抜いて作成。"
+yrs={WB["xmanf"][o][1] for q in Q+M if q[2]=="expo" for o in q[4]}; assert len(yrs)==1,yrs
+SRC["expo"]=f"輸出額に占める割合、{yrs.pop()}年。世界銀行 World Development Indicators（国連 Comtrade）の値を加工。その他は、金や分類できない品目など。"
+SRC["imp"]=f"日本の輸入額に占める割合の上位5か国（0.5％未満は省く）、{TR['year']}年。国連 Comtrade の値を加工。"
 SRC.update({"map":GSI+"地図ごとに縮尺は違う。","prof":GSI+"線と記号を書き加えた。断面は標高タイルから計算。","text":""})
 for k,c in COLS.items(): SRC[k]="世界銀行 World Development Indicators。"+"、".join(f"{n}{yr(i)}年" for i,n,_ in c)+"。"
 for q in out:
-    if q.get("m",{}).get("src")=="xy-wb": ks=next(x[5][:2] for x in M if x[0]==q["id"]); q["m"]["src"]="世界銀行 World Development Indicators。"+"、".join(f"{XY[k][1]}{yr(k)}年" for k in sorted(ks))+"。"
+    if q.get("m",{}).get("src")=="xy-wb": it,ks=next((x[4],x[5][:2]) for x in M if x[0]==q["id"]); yy=lambda k:"〜".join(dict.fromkeys(f([WB[k][c][1] for c in it]) for f in (min,max))); q["m"]["src"]="世界銀行 World Development Indicators。"+"、".join(f"{XY[k][1]}{yy(k)}年" for k in sorted(ks))+"。"+("輸出額は、モノとサービスの合計。" if "export" in ks else "")
     elif q.get("m",{}).get("src"): q["m"]["src"]=SRC[q["m"]["src"]]
 D={"know":KNOW,"types":TYPES,"q":out,"cols":{k:[[n,u] for _,n,u in v] for k,v in COLS.items()},"src":SRC}
 def past(x): return f'<p class="fine muted">似た形の過去問：{x}</p>' if x else ""
@@ -124,6 +139,10 @@ def pw(c):
 i=[x[0] for x in secs].index("industry")+1
 secs[i:i]=[["products","人口・産業","生産の上位の国","上位5か国が世界に占める割合。3位より下と、とびぬけた1位で見分ける。",["品目","上位5か国","見分け方"],[[RANK[k][1],top(k),w] for k,w in PRODUCTS]],
  ["energy","人口・産業","発電の柱","割合の大きい2つと、その理由を結びつける。",["国","大きい順に2つ","理由"],[[JP[c],pw(c),w] for c,w in POWER]]]
+i=[x[0] for x in secs].index("energy")+1
+def ex(c): return "、".join(f"{XP[k]} {v:.0f}％" for k,v in sorted(((k,v) for k,v in expo(c).items() if k!="xother"),key=lambda x:-x[1])[:2])
+secs[i:i]=[["imports","人口・産業","日本の輸入相手国",f"{TR['year']}年の輸入額に占める割合。オーストラリアとアメリカ合衆国は何にでも出るので、一緒に並ぶ国で見分ける。",["品目","上位の国","見分け方"],[[IMP[k],"、".join(f"{a} {b:.0f}％" for a,b in imports(k)[:4]),w] for k,w in IMPORTS]],
+ ["exports","人口・産業","輸出品の割合と国の型","輸出額に占める割合の大きい2つと、その中身を結びつける。",["国","大きい順に2つ","中身と理由"],[[JP[c],ex(c),w] for c,w in EXPORTS]]]
 ids=[x[0] for x in secs]; assert len(set(ids))==len(ids) and set(KNOW.values())<=set(ids) and set(PAST)<=set(ids)
 def ksec(x):
     i,_,name,lead,cols,rows=x; assert all(len(r)==len(cols) for r in rows),i
