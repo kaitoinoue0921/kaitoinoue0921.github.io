@@ -6,7 +6,7 @@ from pathlib import Path
 sys.dont_write_bytecode = True
 H = Path(__file__).parent; sys.path.insert(0, str(H))
 from html import escape
-from questions import ST, TYPES, Q, KAKO, KNOW, MAP, PROFN, FIG
+from questions import ST, TYPES, Q, KAKO, KNOW, MAP, PROFN, FIG, M, XY
 from knowledge import K as KN, PRODUCTS, POWER, PAST
 MP = json.load(open(H/"maps.json"))
 CL = json.load(open(H/"climate.json")); S = json.load(open(H/"stats.json")); WB = S["wb"]; OW = S["owid"]
@@ -57,12 +57,44 @@ for i,(qid,ty,kind,text,opts,ans,steps,why) in enumerate(Q):
         p,tok=panel(kind,o,qid,opts); w=re.sub(r"\{(\w+)\}",lambda m:str(tok[m[1]]),why[o]).replace("-","−"); assert "{" not in w; p["why"]=w; ps.append(p)
     a=list(opts).index(ans); pos[a]=pos.get(a,0)+1
     out.append({"id":qid,"type":ty,"kind":kind,"q":text,"a":a,"steps":steps,"p":ps,**({"fig":[[i,c,MP["size"][i]] for i,c in FIG[qid]]} if qid in FIG else {})})
+# 組み合わせ
+from itertools import permutations
+def fill(w,tok): w=re.sub(r"\{(\w+)\}",lambda m:str(tok[m[1]]),w).replace("-","−"); assert "{" not in w,w; return w
+def xyval(k,o):
+    if k in("jan","jul"): return f"{CL[ST[o][0]]['p'][0 if k=='jan' else 6]:.0f}"
+    return f"{elec(o)[0][k]:.0f}" if XY[k][0]=="elec" else num(k,WB[k][o][0])
+mpos={}
+for qid,ty,kind,text,items,key,steps,why in M:
+    assert len(items)==3==len(set(items)) and set(why)==set(items),qid
+    ps=[]; m={}
+    for o in items:
+        if kind=="xy":
+            v=[xyval(k,o) for k in key[:2]]; p={"name":ST[o][1] if o in ST else JP[o],"v":v}; tok=dict(x=v[0],y=v[1])
+        else: p,tok=panel(kind,o,qid,items)
+        p["why"]=fill(why[o],tok); ps.append(p)
+    if kind=="xy":
+        kx,ky,who,what=key; assert XY[kx][2]==XY[ky][2] and what in(kx,ky)
+        opts=[(i,j) for i in range(3) for j in range(2)]; a=opts.index((items.index(who),(kx,ky).index(what)))
+        m["xy"]=[XY[kx][1],XY[ky][1]]; m["unit"]=XY[kx][2]; m["o"]=[["アイウ"[i],"XY"[j]] for i,j in opts]; good=ps[items.index(who)]["name"]
+        m["w"]=[("" if i==a else "、".join(([f"{'アイウ'[x]}は{ps[x]['name']}"] if items[x]!=who else [])+([f"{'XY'[y]}は{XY[key[y]][1]}"] if key[y]!=what else []))+"。") or f"{good}と{XY[what][1]}で合う。" for i,(x,y) in enumerate(opts)]
+    else:
+        assert list(key)==list("XYZ") and {v[0] for v in key.values()}==set(items),qid
+        opts=list(permutations("XYZ")); right=tuple(next(k for k,v in key.items() if v[0]==o) for o in items); a=opts.index(right)
+        m["s"]=[v[1] for v in key.values()]; m["to"]=["アイウ"[items.index(v[0])] for v in key.values()]; m["o"]=[list(o) for o in opts]
+        def judge(o):
+            bad=["アイウ"[i] for i in range(3) if o[i]!=right[i]]
+            return "3つとも合う。" if not bad else "3つとも違う。" if len(bad)==3 else f"{next(c for c in 'アイウ' if c not in bad)}は合うが、{bad[0]}と{bad[1]}が逆。"
+        m["w"]=[judge(o) for o in opts]
+    mpos[a]=mpos.get(a,0)+1
+    if kind=="xy": m["src"]={"wb":"xy-wb","elec":"elec","climate":"climate"}[XY[key[0]][0]]
+    out.append({"id":qid,"type":ty,"kind":kind,"q":text,"a":a,"steps":steps,"p":ps,"m":m})
+print("組み合わせ",len(M),"問 正解の位置",dict(sorted(mpos.items()))); assert max(mpos.values())<=3
 assert len({q["id"] for q in out})==len(out) and {q["type"] for q in out}=={t["id"] for t in TYPES}
 # 標高で答えが決まる問題は、取ってきた標高と合うか確かめる
 def pt(q,f): v=MP["pts"][FIG[q][0][0]]; return f(v,key=v.get)
 A={q[0]:q[5] for q in Q}
 assert A["risk-1"]==pt("risk-1",min) and A["risk-2"]==pt("risk-2",max),"標高と正解が合わない"
-used={o for q in Q if q[2]=="map" for o in q[4]}|{i for f in FIG.values() for i,_ in f}
+used={o for q in Q if q[2]=="map" for o in q[4]}|{o for q in M if q[2]=="map" for o in q[4]}|{i for f in FIG.values() for i,_ in f}
 assert used==set(MP["size"]) and all((H.parent/"img"/f"{i}.webp").exists() for i in used),used^set(MP["size"])
 print(len(out),"問 正解の位置",dict(sorted(pos.items())))
 yr=lambda k:max(v[1] for v in WB[k].values())
@@ -70,6 +102,9 @@ SRC={"climate":"平年値（1991〜2020年）。気象庁の世界の天候デ�
 GSI="国土地理院の地理院タイルを切り抜いて作成。"
 SRC.update({"map":GSI+"地図ごとに縮尺は違う。","prof":GSI+"線と記号を書き加えた。断面は標高タイルから計算。","text":""})
 for k,c in COLS.items(): SRC[k]="世界銀行 World Development Indicators。"+"、".join(f"{n}{yr(i)}年" for i,n,_ in c)+"。"
+for q in out:
+    if q.get("m",{}).get("src")=="xy-wb": ks=next(x[5][:2] for x in M if x[0]==q["id"]); q["m"]["src"]="世界銀行 World Development Indicators。"+"、".join(f"{XY[k][1]}{yr(k)}年" for k in sorted(ks))+"。"
+    elif q.get("m",{}).get("src"): q["m"]["src"]=SRC[q["m"]["src"]]
 D={"know":KNOW,"types":TYPES,"q":out,"cols":{k:[[n,u] for _,n,u in v] for k,v in COLS.items()},"src":SRC}
 def past(x): return f'<p class="fine muted">似た形の過去問：{x}</p>' if x else ""
 def tcard(t):
@@ -77,7 +112,7 @@ def tcard(t):
     return f'<article class="pane type" id="{t["id"]}"><p class="fine muted">{t["area"]}</p><h3>{t["name"]}</h3><p>{t["point"]}</p><details><summary>読む順番</summary><ol>{"".join(f"<li>{r}</li>" for r in t["read"])}</ol></details>{past(KAKO.get(t["id"]))}<p class="fine"><a href="/juken/geo/chishiki/#{KNOW[t["id"]]}">この型の知識の整理</a></p><p class="act"><button class="secondary" data-start="{t["id"]}">{n}問を解く</button><span class="fine muted" data-prog="{t["id"]}"></span></p></article>'
 def sec(a): return f'<section aria-labelledby="h-{a}"><h2 id="h-{a}">{a}</h2><div class="types">{"".join(tcard(t) for t in TYPES if t["area"]==a)}</div></section>'
 html=(H/"template.html").read_text()
-html=html.replace("%%N%%",str(len(out))).replace("%%T%%",str(len(TYPES))).replace("%%TYPES%%",sec("気候")+sec("統計")+sec("地形図・地域調査")).replace("%%DATA%%",json.dumps(D,ensure_ascii=False,separators=(",",":")).replace("</","<\\/"))
+html=html.replace("%%N%%",str(len(out))).replace("%%T%%",str(len(TYPES))).replace("%%TYPES%%",sec("気候")+sec("統計")+sec("地形図・地域調査")+sec("組み合わせ")).replace("%%DATA%%",json.dumps(D,ensure_ascii=False,separators=(",",":")).replace("</","<\\/"))
 (H.parent/"index.html").write_text(html)
 
 # ---- 知識の整理

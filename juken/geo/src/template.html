@@ -37,12 +37,16 @@ svg{display:block;width:100%;height:auto}svg text{font-size:11px;fill:#4e5868}
 .vals{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px 10px;margin-top:4px}.vals>span{display:flex!important;flex-direction:column;justify-content:space-between;line-height:1.4}.vals span{display:block}.vals .v{font-variant-numeric:tabular-nums;font-weight:700;font-size:1.08rem}
 .stack{display:flex;height:34px;border-radius:4px;overflow:hidden;gap:1px;margin:6px 0}.stack i{font-style:normal;font-size:.8rem;display:flex;align-items:center;justify-content:center;overflow:hidden;white-space:nowrap}
 .figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:12px;margin-bottom:14px}.figs:empty{display:none}figure{margin:0;max-width:680px}figure img,.opt img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:4px}.opt img{margin-top:6px}.opts.prof{max-width:760px}.txt{display:inline}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:12px}.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-width:0}.card img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:4px;margin-top:6px}.card .nm{font-weight:700}
+.stm{list-style:none;padding:12px 16px;margin:0 0 14px}.stm li{display:grid;grid-template-columns:1.4em 1fr;gap:6px}.stm em{font-style:normal;font-weight:700;color:var(--good)}
+.xy{width:100%;border-collapse:collapse;margin:0 0 14px;max-width:680px;background:#fff}.xy th,.xy td{border:1px solid var(--line);padding:8px 10px;text-align:right;font-variant-numeric:tabular-nums}.xy tr>:first-child{text-align:left}
+.opts.combo{grid-template-columns:repeat(3,minmax(0,1fr))}.combo .opt{min-height:48px}.pair{display:inline-flex;flex-wrap:wrap;gap:0 12px;margin-left:8px}.pair span{white-space:nowrap}
 .legend{display:flex;flex-wrap:wrap;gap:4px 14px;margin-bottom:12px}.legend i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:5px;vertical-align:-1px}
 .rk{display:grid;grid-template-columns:minmax(0,7.5em) minmax(0,1fr) 3.6em;gap:2px 8px;align-items:center;font-size:.9rem}.rk u{display:block;height:12px;background:var(--accent);opacity:.75;border-radius:2px}.rk em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums}
 .ans{padding:18px 20px;margin-top:16px}.ans h3{margin:14px 0 4px}.ans h3:first-of-type{margin-top:8px}.verdict{font-weight:700;font-size:1.1rem}.why{list-style:none;padding:0}.why li{display:grid;grid-template-columns:1.4em 1fr;gap:6px}.nav{margin-top:16px}
 footer{border-top:1px solid var(--line);padding:22px 0 36px}
 @media(max-width:860px){.opts.climate{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){.opts.rank{grid-template-columns:1fr}.opts{gap:8px}.opt{padding:8px}main{padding-top:22px}svg text{font-size:13px}.ans{padding:14px}.vals .fine{font-size:.76rem}.vals .v{font-size:1rem}}
+@media(max-width:560px){.trio{grid-template-columns:1fr}.trio.climate{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.trio.climate .card{padding:8px}.opts.combo{grid-template-columns:repeat(2,minmax(0,1fr))}.pair{margin-left:4px;gap:0 8px}.opts.rank{grid-template-columns:1fr}.opts{gap:8px}.opt{padding:8px}main{padding-top:22px}svg text{font-size:13px}.ans{padding:14px}.vals .fine{font-size:.76rem}.vals .v{font-size:1rem}}
 </style>
 </head>
 <body>
@@ -65,6 +69,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 36px}
 <h2 id="qtext" tabindex="-1"></h2>
 <p id="hy" style="margin-bottom:10px"><button class="secondary" id="mode" aria-pressed="false">ハイサーグラフで見る</button></p>
 <div id="fig" class="figs"></div>
+<div id="mat"></div>
 <div class="legend fine" id="legend"></div>
 <div class="opts" id="opts"></div>
 <p class="fine muted" id="src" style="margin-top:8px"></p>
@@ -108,21 +113,27 @@ function body(q,x,s){
   if(q.kind==='elec')return `<span class="stack" role="img" aria-label="${Object.keys(E).map(k=>E[k][0]+x.e[k]+'％').join('、')}">${Object.keys(E).map(k=>x.e[k]>=.5?`<i style="width:${x.e[k]}%;background:${E[k][1]};color:${E[k][2]}">${x.e[k]>=9?Math.round(x.e[k]):''}</i>`:'').join('')}</span>`;
   if(q.kind==='rank'){const m=Math.max(...q.p.map(p=>p.r[0][1]));return `<span class="rk">${x.r.map(r=>`<span>${r[0]}</span><u style="width:${r[1]/m*100}%"></u><em>${r[1].toFixed(1)}％</em>`).join('')}</span>`}
   return `<span class="vals">${D.cols[q.kind].map((c,i)=>`<span><span class="fine muted">${c[0]}${c[1]?`<br>（${c[1]}）`:''}</span><span class="v">${x.c[i]}</span></span>`).join('')}</span>`}
+const lab=(q,i)=>q.m?'①②③④⑤⑥'[i]:K[i];
+function material(q,s){const m=q.m,nm=x=>done?` <span class="nm">${x.name}</span>${x.sub?`<br><span class="fine muted">${x.sub}</span>`:''}`:'';
+  if(m.xy)return `<table class="xy"><thead><tr><th scope="col">単位：${m.unit}</th>${m.xy.map((c,i)=>`<th scope="col">${'XY'[i]}${done?`<br><span class="fine">${c}</span>`:''}</th>`).join('')}</tr></thead><tbody>${q.p.map((x,i)=>`<tr><th scope="row">${K[i]}${nm(x)}</th>${x.v.map(v=>`<td>${v}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+  return `<div class="trio ${q.kind}">${q.p.map((x,i)=>`<div class="card"><b>${K[i]}</b>${nm(x)}${body(q,x,s)}</div>`).join('')}</div><ul class="stm pane">${m.s.map((t,i)=>`<li><b>${'XYZ'[i]}</b><span>${t}${done?` <em>→ ${m.to[i]}</em>`:''}</span></li>`).join('')}</ul>`}
 function paint(){const q=list[n],s=q.kind==='climate'?scale(q):0,o=$('opts');
+  $('mat').innerHTML=q.m?material(q,s):'';
+  if(q.m){o.className='opts combo';o.innerHTML=q.m.o.map((c,i)=>`<button class="opt${done?(i===q.a?' ok':i===picked?' ng':''):''}" data-i="${i}" ${done?'disabled':''}><b>${lab(q,i)}</b><span class="pair">${q.m.xy?`<span>${c[0]}と${c[1]}</span>`:c.map((v,j)=>`<span>${K[j]}−${v}</span>`).join('')}</span>${done?` <span class="mk">${i===q.a?'○':'×'}</span>`:''}</button>`).join('');return}
   o.className='opts '+(q.kind==='climate'?'climate':q.kind==='rank'||q.kind==='map'?'rank':q.kind==='prof'?'prof':'list');
   o.innerHTML=q.p.map((x,i)=>{const c=done?(i===q.a?' ok':i===picked?' ng':''):'';return `<button class="opt${c}" data-i="${i}" ${done?'disabled':''}><b>${K[i]}</b>${done?`${x.name?` <span class="nm">${x.name}</span>`:''} <span class="mk">${i===q.a?'○':'×'}</span>${x.sub?`<br><span class="fine muted">${x.sub}</span>`:''}`:''}${body(q,x,s)}</button>`}).join('')}
 function show(){const q=list[n],t=D.types.find(t=>t.id===q.type);done=false;picked=-1;
   $('where').textContent=`${n+1} / ${list.length}問　${t.name}`;$('barfill').style.width=n/list.length*100+'%';$('qtext').textContent=q.q;
-  $('hy').hidden=q.kind!=='climate';$('src').textContent=q.kind==='text'&&q.fig?'国土地理院の地理院タイルを切り抜き、必要な記号を書き加えて作成。':D.src[q.kind];
+  $('hy').hidden=q.kind!=='climate';$('src').textContent=q.kind==='text'&&q.fig?'国土地理院の地理院タイルを切り抜き、必要な記号を書き加えて作成。':q.m&&q.m.src||D.src[q.kind];
   $('fig').innerHTML=(q.fig||[]).map(f=>`<figure><a href="img/${f[0]}.webp" target="_blank" rel="noopener"><img src="img/${f[0]}.webp" width="${f[2][0]}" height="${f[2][1]}" alt="${f[1]}"></a><figcaption class="fine muted">${f[1]}</figcaption></figure>`).join('');
   $('legend').innerHTML=q.kind==='elec'?Object.values(E).map(e=>`<span><i style="background:${e[1]}"></i>${e[0]}</span>`).join(''):'';
   $('ans').hidden=true;paint();scrollTo(0,0);$('qtext').focus({preventScroll:true})}
 function answer(i){if(done)return;const q=list[n],t=D.types.find(t=>t.id===q.type);done=true;picked=i;const ok=i===q.a;score+=ok;S[q.id]=ok?1:0;save();paint();
   $('barfill').style.width=(n+1)/list.length*100+'%';
-  $('ans').innerHTML=`<p class="verdict" style="color:var(--${ok?'good':'bad'})">${ok?'正解':'不正解'}。答えは${K[q.a]}</p><h3>絞り込みの順番</h3><ol>${q.steps.map(x=>`<li>${x}</li>`).join('')}</ol><h3>選択肢ごとの判断</h3><ul class="why">${q.p.map((x,j)=>`<li><b>${j===q.a?'○':'×'}</b><span>${K[j]}${x.name?`は${x.name}。`:'　'}${x.why}</span></li>`).join('')}</ul><h3>この型で見る所</h3><p>${t.point}<br><a href="/juken/geo/chishiki/#${D.know[t.id]}" target="_blank" rel="noopener">知識の整理を開く</a></p><div class="nav"><button class="primary" id="next">${n+1<list.length?'次の問題':'結果を見る'}</button></div>`;
+  $('ans').innerHTML=`<p class="verdict" style="color:var(--${ok?'good':'bad'})">${ok?'正解':'不正解'}。答えは${lab(q,q.a)}</p><h3>絞り込みの順番</h3><ol>${q.steps.map(x=>`<li>${x}</li>`).join('')}</ol>${q.m?`<h3>${q.m.xy?'ア〜ウの正体':'図ごとの判断'}</h3><ul class="why">${q.p.map((x,j)=>`<li><b>${K[j]}</b><span>${x.name}。${x.why}</span></li>`).join('')}</ul>`:''}<h3>選択肢ごとの判断</h3><ul class="why">${q.m?q.m.w.map((w,j)=>`<li><b>${j===q.a?'○':'×'}</b><span>${lab(q,j)}　${w}</span></li>`).join(''):q.p.map((x,j)=>`<li><b>${j===q.a?'○':'×'}</b><span>${K[j]}${x.name?`は${x.name}。`:'　'}${x.why}</span></li>`).join('')}</ul><h3>この型で見る所</h3><p>${t.point}<br><a href="/juken/geo/chishiki/#${D.know[t.id]}" target="_blank" rel="noopener">知識の整理を開く</a></p><div class="nav"><button class="primary" id="next">${n+1<list.length?'次の問題':'結果を見る'}</button></div>`;
   $('ans').hidden=false;$('next').onclick=()=>{n++;n<list.length?show():finish()};$('next').focus({preventScroll:true});$('ans').scrollIntoView({block:'nearest'})}
 function finish(){const miss=list.filter(q=>S[q.id]===0);
-  $('hy').hidden=true;$('fig').innerHTML='';$('legend').innerHTML='';$('opts').innerHTML='';$('src').textContent='';$('where').textContent='';$('qtext').textContent=`${list.length}問中 ${score}問 正解`;
+  $('hy').hidden=true;$('fig').innerHTML='';$('mat').innerHTML='';$('legend').innerHTML='';$('opts').innerHTML='';$('src').textContent='';$('where').textContent='';$('qtext').textContent=`${list.length}問中 ${score}問 正解`;
   $('ans').innerHTML=`<p>${miss.length?'間違えた問題は、間違えた問題だけを解く欄に残ります。':'すべて正解です。'}</p><div class="nav">${miss.length?'<button class="primary" id="again">間違えた問題だけ解き直す</button>':''}<button class="secondary" id="back">一覧へ戻る</button></div>`;$('ans').hidden=false;
   if(miss.length)$('again').onclick=()=>start(miss);$('back').onclick=home;scrollTo(0,0);$('qtext').focus({preventScroll:true})}
 function start(l){list=l;n=0;score=0;$('home').hidden=true;$('drill').hidden=false;show()}
