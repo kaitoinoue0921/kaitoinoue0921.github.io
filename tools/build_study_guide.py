@@ -2,6 +2,7 @@
 """Generate the ad-free exam guide from its original lesson data."""
 import json
 import re
+import sys
 from collections import Counter
 from html import escape
 from pathlib import Path
@@ -10,6 +11,10 @@ from xml.sax.saxutils import escape as xml_escape
 
 ROOT = Path(__file__).resolve().parents[1]
 GUIDE = ROOT / 'juken/guide'
+sys.path.insert(0, str(ROOT / 'juken/geo/src'))
+from units import SITES as GEO_SITES, UNITS as GEO_UNITS  # 地理の全体マップとの対応表
+GEO_MAP = '/juken/geo/'
+GEO_BACK = {href: (unit[0], unit[2]) for unit in GEO_UNITS for href, _, _ in GEO_SITES.get(unit[0], [])}
 BASE = '/juken/guide/'
 SITE = 'https://kaitoinoue0921.github.io'
 LEVEL = {'foundation': '基本', 'standard': '標準', 'mixed': '融合'}
@@ -34,6 +39,7 @@ SKILLS = {
     'structure': ('構造を見抜く', '文の骨格や、図・式の対応する部分をつかむ。', '▤'),
 }
 NOTES = {
+    'geography': [('出題範囲の全体マップ', GEO_MAP + '#map'), ('資料の読み取りドリル', GEO_MAP), ('地理 知識の整理', GEO_MAP + 'chishiki/')],
     'math': [('高校数学ノート', '/works/math-notes/items/'), ('受験数学マップ', '/todai-math-map/')],
     'english': [('英文法ノート', '/works/eng-grammar-notes/items/'), ('埼玉大英語の学習チェック', '/works/saitama-english/')],
     'physics': [('高校物理ノート', '/works/physics-notes/items/')],
@@ -417,11 +423,14 @@ def lesson_page(item, catalog, practice):
     jumps = [(entry['title'], lesson_href(entry)) for entry in (previous, following) if entry]
     unit_links = ((subject_title + 'の例題一覧', BASE + subject + '/'), ('解法を探す', BASE + '#find'))
     next_links = f'<section class="more-topic"><h2>同じ科目の例題</h2><div class="quick-links">{links(jumps)}</div></section>' if jumps and practice is None else ''
+    back = GEO_BACK.get(lesson_href(item))
+    geo_link = (f'<section class="more-topic"><h2>地理の全体マップ</h2><div class="quick-links">'
+                f'{link("「" + back[1] + "」の問題とつながる項目を見る", GEO_MAP + "#u-" + back[0])}</div></section>' if back else '')
     body = f"""<div class="lesson-page">
 <nav class="lesson-nav" aria-label="教材の階層">{links(unit_links)}
 <button class="button" type="button" data-lesson-print hidden>この例題を印刷</button></nav>
 {lesson(item, catalog, heading="h1", practice=practice)}
-{next_links}
+{geo_link}{next_links}
 </div>"""
     return page(item['title'] + '｜' + item['unit'] + '｜受験の解法ガイド', item['cue'], lesson_href(item), body,
                 scripts=f'<link rel="stylesheet" href="{BASE}review/practice.css"><script src="{BASE}practice.js" defer></script>')
