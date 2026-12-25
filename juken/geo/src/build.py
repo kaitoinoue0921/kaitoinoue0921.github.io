@@ -8,6 +8,7 @@ H = Path(__file__).parent; sys.path.insert(0, str(H))
 from html import escape
 from questions import ST, TYPES, Q, KAKO, KNOW, MAP, PROFN, FIG, M, XY
 from knowledge import K as KN, PRODUCTS, POWER, PAST, IMPORTS, EXPORTS, PICS, REGMAP
+from units import AREAS, UNITS, LINKS
 MP = json.load(open(H/"maps.json")); CT = json.load(open(H/"city.json")); MP["size"].update(CT["size"]); PH=json.load(open(H/"photos.json")); MP["size"].update({k:[720,480] for k in PH})
 RG=json.load(open(H/"regions.json")); MP["size"].update(RG["size"]); MP["prof"].update(RG["prof"])
 MAP.update(REGMAP); MAP.update({k:(v["name"],v["place"]) for k,v in PH.items()})
@@ -130,15 +131,21 @@ for q in out:
     if q.get("m",{}).get("src")=="xy-wb": it,ks=next((x[4],x[5][:2]) for x in M if x[0]==q["id"]); yy=lambda k:"〜".join(dict.fromkeys(f([WB[k][c][1] for c in it]) for f in (min,max))); q["m"]["src"]="世界銀行 World Development Indicators。"+"、".join(f"{XY[k][1]}{yy(k)}年" for k in sorted(ks))+"。"+("輸出額は、モノとサービスの合計。" if "export" in ks else "")
     elif q.get("m",{}).get("src"): q["m"]["src"]=SRC[q["m"]["src"]]
 D={"know":KNOW,"types":TYPES,"q":out,"cols":{k:[[n,u] for _,n,u in v] for k,v in COLS.items()},"src":SRC}
+# 単元の地図
+def uq(keys):
+    r=[q["id"] for q in out if q["type"] in keys or q["id"] in keys]; assert all(any(k in(q["type"],q["id"]) for q in out) for k in keys),keys; return r
+D["units"]={u[0]:{"name":u[2],"what":u[3],"q":uq(u[4]),"know":u[5],"gap":u[6]} for u in UNITS}; D["links"]=LINKS
+assert {q["id"] for q in out}=={i for u in D["units"].values() for i in u["q"]} and {u[1] for u in UNITS}==set(AREAS)
+assert all(a in D["units"] and b in D["units"] for a,b,_ in LINKS) and {x for l in LINKS for x in l[:2]}==set(D["units"])
+def unode(u):
+    n=len(D["units"][u[0]]["q"]); sub=f"{n}問" if n else "準備中"
+    return f'<li><button class="unit{"" if n else " none"}" data-unit="{u[0]}" aria-pressed="false"><b>{u[2]}</b><span class="fine muted">{sub}</span><span class="ub" aria-hidden="true"></span></button></li>'
+UMAP="".join(f'<section class="lane"><h3>{a}</h3><ul>{"".join(unode(u) for u in UNITS if u[1]==a)}</ul></section>' for a in AREAS)
 def past(x): return f'<p class="fine muted">似た形の過去問：{x}</p>' if x else ""
 def tcard(t):
     n=sum(q["type"]==t["id"] for q in out)
     return f'<article class="pane type" id="{t["id"]}"><p class="fine muted">{t["area"]}</p><h3>{t["name"]}</h3><p>{t["point"]}</p><details><summary>読む順番</summary><ol>{"".join(f"<li>{r}</li>" for r in t["read"])}</ol></details>{past(KAKO.get(t["id"]))}<p class="fine"><a href="/juken/geo/chishiki/#{KNOW[t["id"]]}">この型の知識の整理</a></p><p class="act"><button class="secondary" data-start="{t["id"]}">{n}問を解く</button><span class="fine muted" data-prog="{t["id"]}"></span></p></article>'
 def sec(a): return f'<section aria-labelledby="h-{a}"><h2 id="h-{a}">{a}</h2><div class="types">{"".join(tcard(t) for t in TYPES if t["area"]==a)}</div></section>'
-html=(H/"template.html").read_text()
-html=html.replace("%%N%%",str(len(out))).replace("%%T%%",str(len(TYPES))).replace("%%TYPES%%",sec("気候")+sec("統計")+sec("地形図・地域調査")+sec("都市・景観写真")+sec("地誌")+sec("組み合わせ")).replace("%%DATA%%",json.dumps(D,ensure_ascii=False,separators=(",",":")).replace("</","<\\/"))
-(H.parent/"index.html").write_text(html)
-
 # ---- 知識の整理
 secs=[list(x) for x in KN]
 def top(k): return "、".join(f"{JP[a[1]]} {a[4]:.0f}％" for a in OW[RANK[k][0]]["top"][:5])
@@ -153,6 +160,10 @@ def ex(c): return "、".join(f"{XP[k]} {v:.0f}％" for k,v in sorted(((k,v) for 
 secs[i:i]=[["imports","人口・産業","日本の輸入相手国",f"{TR['year']}年の輸入額に占める割合。オーストラリアとアメリカ合衆国は何にでも出るので、一緒に並ぶ国で見分ける。",["品目","上位の国","見分け方"],[[IMP[k],"、".join(f"{a} {b:.0f}％" for a,b in imports(k)[:4]),w] for k,w in IMPORTS]],
  ["exports","人口・産業","輸出品の割合と国の型","輸出額に占める割合の大きい2つと、その中身を結びつける。",["国","大きい順に2つ","中身と理由"],[[JP[c],ex(c),w] for c,w in EXPORTS]]]
 ids=[x[0] for x in secs]; assert len(set(ids))==len(ids) and set(KNOW.values())<=set(ids) and set(PAST)<=set(ids)
+D["tables"]={x[0]:x[2] for x in secs}; assert set(D["tables"])=={k for u in D["units"].values() for k in u["know"]}
+html=(H/"template.html").read_text()
+html=html.replace("%%N%%",str(len(out))).replace("%%T%%",str(len(TYPES))).replace("%%KN%%",str(len(secs))).replace("%%UMAP%%",UMAP).replace("%%TYPES%%",sec("気候")+sec("統計")+sec("地形図・地域調査")+sec("都市・景観写真")+sec("地誌")+sec("組み合わせ")).replace("%%DATA%%",json.dumps(D,ensure_ascii=False,separators=(",",":")).replace("</","<\\/"))
+(H.parent/"index.html").write_text(html)
 cap=lambda n,p:f'<figcaption class="fine"><span class="k">{escape(n)}</span><span class="muted">{escape(p)}</span></figcaption>'
 def pics(i):
     r=PICS.get(i,[])
@@ -174,3 +185,6 @@ cred="".join(f'<li>{escape(v["name"])}（{escape(v["place"])}）：{escape(v["by
 (H.parent/"chishiki").mkdir(exist_ok=True)
 (H.parent/"chishiki"/"index.html").write_text((H/"knowledge.html").read_text().replace("%%NAV%%",nav).replace("%%CRED%%",cred).replace("%%MAIN%%",main).replace("%%N%%",str(len(secs))).replace("%%ROWS%%",str(sum(len(x[5]) for x in secs))))
 print("知識の整理",len(secs),"表",sum(len(x[5]) for x in secs),"行")
+# ---- 使い方
+(H.parent/"tsukaikata").mkdir(exist_ok=True)
+(H.parent/"tsukaikata"/"index.html").write_text((H/"howto.html").read_text().replace("%%N%%",str(len(out))).replace("%%T%%",str(len(TYPES))).replace("%%U%%",str(len(UNITS))).replace("%%KN%%",str(len(secs))).replace("%%GAP%%","、".join(u[2] for u in UNITS if not D["units"][u[0]]["q"])))

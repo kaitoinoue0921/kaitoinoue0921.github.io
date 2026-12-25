@@ -49,21 +49,33 @@ footer{border-top:1px solid var(--line);padding:22px 0 36px}
 .opts.pic{grid-template-columns:repeat(2,minmax(0,1fr))}
 @media(max-width:560px){.opts.pic{grid-template-columns:1fr}.trio{grid-template-columns:1fr}.trio.climate{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.trio.climate .card{padding:8px}.opts.combo{grid-template-columns:repeat(2,minmax(0,1fr))}.pair{margin-left:4px;gap:0 8px}.opts.rank{grid-template-columns:1fr}.opts{gap:8px}.opt{padding:8px}main{padding-top:22px}svg text{font-size:13px}.ans{padding:14px}.vals .fine{font-size:.76rem}.vals .v{font-size:1rem}}
 .type .thumb{display:block;width:100%;border:0;background:none;padding:0;pointer-events:none}.type .thumb img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:6px}.type .thumb svg{max-height:190px}
+.umap{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 40px;margin-top:10px}.ulines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.ulines path{fill:none;stroke:var(--accent);stroke-width:2.5}
+.lane{position:relative;min-width:0}.lane h3{font-size:.95rem;margin-bottom:8px}.lane ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}.lane li+li{margin:0}
+.unit{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 8px;width:100%;height:100%;min-height:52px;text-align:left;background:#fff;border:2px solid #aeb9cd;border-radius:8px;padding:6px 10px 8px;line-height:1.35}.unit:hover{border-color:var(--accent)}.unit.none{border-style:dashed;background:var(--bg)}.unit.near{border-color:var(--accent);background:var(--soft)}.unit[aria-pressed=true]{border-color:var(--accent);background:var(--accent);color:#fff}.unit[aria-pressed=true] .muted{color:#fff}
+.ub{display:flex;height:6px;border-radius:3px;overflow:hidden;background:var(--line);width:100%}.none .ub{display:none}.ub i{background:var(--good)}.ub i+i{background:#d98a5f}
+.upanel{position:relative;grid-column:1/-1;padding:16px 18px}.upanel h4{margin:12px 0 2px;font-size:.95rem}.upanel ul{margin:0;padding:0;list-style:none}.upanel li+li{margin:0}.upanel .tabs{display:flex;flex-wrap:wrap;gap:0 18px}.upanel .tabs a{display:inline-flex;align-items:center;min-height:44px}.upanel .act{margin-top:10px}.near-l li{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:4px 12px;align-items:center;border-top:1px solid var(--line);padding:4px 0}.near-l button{border:0;background:none;padding:0;min-height:44px;text-align:left;color:var(--accent-strong);text-decoration:underline;text-underline-offset:.2em}
+.ukey{display:flex;align-items:center;flex-wrap:wrap;gap:0 16px;margin-top:10px}.ukey i{display:inline-block;width:12px;height:6px;border-radius:3px;margin-right:5px;vertical-align:2px}.doors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:20px}.doors a{display:flex;flex-direction:column;min-height:60px;justify-content:center;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 14px;text-decoration:none;line-height:1.45}.doors a:hover{border-color:var(--accent)}.up{display:inline-flex;align-items:center;min-height:44px}.plain{border:0;background:none;padding:0;margin-left:auto;min-height:44px;color:var(--accent-strong);text-decoration:underline;text-underline-offset:.2em}
+@media(max-width:760px){.umap{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 10px}.doors{gap:8px;margin-top:14px}.doors a{padding:6px 8px;min-height:48px;align-items:center;font-size:.95rem}.doors .fine{display:none}.lane ul{gap:6px}.lane h3{margin-bottom:4px}.unit{padding:4px 8px;font-size:.92rem;min-height:48px;gap:0 6px;align-items:center}.unit b{width:100%}.unit .ub{width:auto;flex:1;order:1}.unit>.fine{order:2;font-size:.8rem}.near-l li{grid-template-columns:minmax(0,1fr);gap:0;padding-bottom:8px}.near-l button{min-height:40px}}
 </style>
 </head>
 <body>
-<header><div class="shell"><a class="brand" href="/juken/geo/">地理 資料の読み取り</a><nav class="fine"><a href="/juken/geo/chishiki/">知識の整理</a>　<a href="/juken/">受験・学習</a>　<a href="/juken/guide/geography/">地理の解法</a></nav></div></header>
+<header><div class="shell"><a class="brand" href="/juken/geo/">地理 資料の読み取り</a><nav class="fine"><a href="/juken/geo/tsukaikata/">使い方</a>　<a href="/juken/geo/chishiki/">知識の整理</a>　<a href="/juken/">受験・学習</a></nav></div></header>
 <main class="shell">
 <div id="home">
 <h1><span>共通テスト地理</span> <span>資料の読み取りドリル</span></h1>
-<p class="lead">雨温図、統計、地形図、写真を読んで答えを絞り込む練習です。答えのあとに、どこから見て何を消すかを順番に示します。覚えることは<a href="/juken/geo/chishiki/">知識の整理</a>にまとめました。</p>
-<div class="starts"><button class="primary" id="go"></button><button class="secondary" id="wrong" hidden></button></div>
-<p class="fine muted" id="stat" style="margin-top:8px"></p>
+<p class="lead">雨温図、統計、地形図、写真を読んで、答えを絞り込む練習です。</p>
+<div class="starts"><button class="primary" id="go"></button><button class="secondary" id="wrong" hidden></button><span class="fine muted" id="stat"></span></div>
+<nav class="doors" aria-label="このサイトの中"><a href="/juken/geo/tsukaikata/"><b>使い方</b><span class="fine muted">はじめての人はここから</span></a><a href="#kata"><b>型から選ぶ</b><span class="fine muted">問題の型 %%T%%種類</span></a><a href="/juken/geo/chishiki/"><b>知識の整理</b><span class="fine muted">覚えることの表 %%KN%%枚</span></a></nav>
+<section id="map" aria-labelledby="h-map"><h2 id="h-map">単元の地図</h2>
+<p class="fine muted">単元を押すと、問題と知識の表、つながる単元が出ます。</p>
+<div class="umap"><svg class="ulines" aria-hidden="true"></svg>%%UMAP%%<div class="pane upanel" id="upanel" hidden tabindex="-1" aria-live="polite"></div></div>
+<p class="fine muted ukey"><span><i style="background:var(--good)"></i>正解</span><span><i style="background:#d98a5f"></i>間違い</span><span><i style="background:var(--line)"></i>まだ</span><button class="plain" id="reset">記録を消す</button></p></section>
+</div>
+<div id="kata" hidden>
+<p><a href="/juken/geo/" class="up">地理の入口へ戻る</a></p>
+<h1 tabindex="-1">問題の型から選ぶ</h1>
+<p class="lead">同じ読み方をする問題を、%%T%%の型に分けました。苦手な型だけを続けて解けます。</p>
 %%TYPES%%
-<section><h2>使っているデータ</h2>
-<p class="fine">気候：<a href="https://www.data.jma.go.jp/cpd/monitor/climatview/frame.php">気象庁 世界の天候データツール</a>の平年値を加工して作図。人口・産業・土地・輸出品の割合：<a href="https://data.worldbank.org/">世界銀行 World Development Indicators</a>（CC BY 4.0）。生産と発電：<a href="https://ourworldindata.org/">Our World in Data</a>（CC BY 4.0。元の資料は FAO、Energy Institute、Ember）。日本の輸入相手国：<a href="https://comtradeplus.un.org/">国連 Comtrade</a>の値から割合を計算。地図・空中写真・標高：<a href="https://maps.gsi.go.jp/development/ichiran.html">国土地理院の地理院タイル</a>を切り抜き、線と記号を加えて作成。大陸の地図と断面：標高は<a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md">Terrain Tiles</a>（Mapzen。ETOPO1、GMTED2010、SRTM など）、海岸線・国境・川は<a href="https://www.naturalearthdata.com/">Natural Earth</a>。都市の街路：<a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>（ODbL）の道路データから作図。景観写真：Wikimedia Commons（<a href="/juken/geo/chishiki/#credits">撮影者とライセンスの一覧</a>）。年や集計のしかたが違うため、教科書や統計集の数値とは少しずれます。</p>
-<p class="fine" style="margin-top:8px">型ごとの「似た形の過去問」は、設問を読んで選んだ目安です。問題文は載せていないので、<a href="https://www.dnc.ac.jp/kyotsu/kakomondai/">大学入試センターの過去問題</a>などで確かめてください。2024年までは科目名が「地理B」です。</p>
-<p class="fine muted" style="margin-top:8px"><button class="secondary" id="reset">記録を消す</button></p></section>
 </div>
 <div id="drill" hidden>
 <div class="qhead"><span class="fine muted" id="where"></span><button class="secondary" id="quit">一覧へ戻る</button></div>
@@ -78,7 +90,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 36px}
 <div class="pane ans" id="ans" hidden aria-live="polite"></div>
 </div>
 </main>
-<footer class="site-footer"><div class="shell fine"><a href="/">小さな実験室</a> ／ <a href="/juken/">受験・学習</a> ／ <a href="/contact/">お問い合わせ</a><br>問題はすべて自作で、過去問は載せていません。回答の記録はこのブラウザの中だけに保存します。</div></footer>
+<footer class="site-footer"><div class="shell fine"><a href="/">小さな実験室</a> ／ <a href="/juken/">受験・学習</a> ／ <a href="/contact/">お問い合わせ</a><br><a href="/juken/guide/geography/">地理の解法</a> ／ <a href="/juken/geo/tsukaikata/#data">使っているデータ</a><br>問題はすべて自作で、過去問は載せていません。回答の記録はこのブラウザの中だけに保存します。</div></footer>
 <script>
 const D=%%DATA%%;
 const $=i=>document.getElementById(i),KEY='juken-geo-v1',K='アイウエ';
@@ -143,12 +155,31 @@ function finish(){const miss=list.filter(q=>S[q.id]===0);
   $('hy').hidden=true;$('fig').innerHTML='';$('mat').innerHTML='';$('legend').innerHTML='';$('opts').innerHTML='';$('src').textContent='';$('where').textContent='';$('qtext').textContent=`${list.length}問中 ${score}問 正解`;
   $('ans').innerHTML=`<p>${miss.length?'間違えた問題は、間違えた問題だけを解く欄に残ります。':'すべて正解です。'}</p><div class="nav">${miss.length?'<button class="primary" id="again">間違えた問題だけ解き直す</button>':''}<button class="secondary" id="back">一覧へ戻る</button></div>`;$('ans').hidden=false;
   if(miss.length)$('again').onclick=()=>start(miss);$('back').onclick=home;scrollTo(0,0);$('qtext').focus({preventScroll:true})}
-function start(l){list=l;n=0;score=0;$('home').hidden=true;$('drill').hidden=false;show()}
-function home(){$('home').hidden=false;$('drill').hidden=true;const a=D.q.filter(q=>q.id in S),w=D.q.filter(q=>S[q.id]===0),rest=D.q.filter(q=>!(q.id in S));
+let backY=0;const hash=()=>location.hash.slice(1),card=()=>{const e=hash()&&document.getElementById(hash());return e&&e.classList.contains('type')?e:null},isKata=()=>hash()==='kata'||!!card();
+function start(l){if($('drill').hidden)backY=scrollY;list=l;n=0;score=0;$('home').hidden=$('kata').hidden=true;$('drill').hidden=false;show()}
+// 単元の地図
+let cur='';const U=[...document.querySelectorAll('.unit')],panel=$('upanel'),umap=document.querySelector('.umap'),uqs=u=>D.units[u].q.map(i=>D.q.find(q=>q.id===i));
+const nears=u=>D.links.filter(l=>l[0]===u||l[1]===u).map(l=>[l[0]===u?l[1]:l[0],l[2]]);
+function lines(){const b=umap.getBoundingClientRect();if(!b.width)return;const R={};U.forEach(e=>{const r=e.getBoundingClientRect();R[e.dataset.unit]=[r.left-b.left,r.top-b.top,r.width,r.height]});
+  const path=(a,c)=>{let p=R[a],q=R[c];if(p[0]>q[0])[p,q]=[q,p];const y1=p[1]+p[3]/2,y2=q[1]+q[3]/2;
+    if(q[0]-p[0]<p[2]/2){const x=p[0]+p[2],d=Math.min(18,8+Math.abs(y2-y1)/40);return `M${x} ${y1}C${x+d} ${y1} ${x+d} ${y2} ${x} ${y2}`}
+    const x1=p[0]+p[2],x2=q[0],m=(x1+x2)/2;if(x2-x1>p[2]){const g=20,y=q[1]-4;return `M${x1} ${y1}H${x1+g}V${y}H${x2-g}V${y2}H${x2}`}return `M${x1} ${y1}C${m} ${y1} ${m} ${y2} ${x2} ${y2}`};
+  document.querySelector('.ulines').innerHTML=(innerWidth<=760?[]:D.links.filter(l=>l[0]===cur||l[1]===cur)).map(l=>`<path d="${path(l[0],l[1])}"/>`).join('')}
+function umark(){U.forEach(e=>{const l=uqs(e.dataset.unit),k=l.filter(q=>S[q.id]===1).length,w=l.filter(q=>S[q.id]===0).length;e.querySelector('.ub').innerHTML=l.length?`<i style="width:${k/l.length*100}%"></i><i style="width:${w/l.length*100}%"></i>`:'';e.setAttribute('aria-pressed',e.dataset.unit===cur);e.classList.toggle('near',nears(cur).some(x=>x[0]===e.dataset.unit))});
+  panel.hidden=!cur;if(cur){const u=D.units[cur],l=uqs(cur),k=l.filter(q=>S[q.id]===1).length,w=l.filter(q=>S[q.id]===0);
+    panel.innerHTML=`<h3>${u.name}</h3><p>${u.what}</p>${l.length?`<p class="act"><button class="primary" id="ugo">この単元の${l.length}問を解く</button>${w.length?`<button class="secondary" id="umiss">間違えた${w.length}問だけ解く</button>`:''}<span class="fine muted">${k+w.length?`正解 ${k}/${l.length}`:''}</span></p>`:''}${u.know.length?`<h4>知識の表</h4><ul class="tabs">${u.know.map(t=>`<li><a href="/juken/geo/chishiki/#${t}">${D.tables[t]}</a></li>`).join('')}</ul>`:''}<h4>つながる単元</h4><ul class="near-l">${nears(cur).map(x=>`<li><button data-unit="${x[0]}">${D.units[x[0]].name}</button><span>${x[1]}</span></li>`).join('')}</ul>${u.gap?`<p class="fine muted" style="margin-top:8px">まだ無いもの：${u.gap}</p>`:''}`;
+    if(l.length)$('ugo').onclick=()=>start(l);if(w.length)$('umiss').onclick=()=>start(w);
+    if(innerWidth<=760){const L=[...umap.querySelectorAll('.lane')],i=L.findIndex(x=>x.querySelector(`[data-unit="${cur}"]`));L[i|1].after(panel)}else umap.append(panel)}
+  lines()}
+umap.addEventListener('click',e=>{const b=e.target.closest('[data-unit]');if(!b)return;const link=panel.contains(b);cur=!link&&cur===b.dataset.unit?'':b.dataset.unit;umark();if(cur){if(link)U.find(x=>x.dataset.unit===cur).focus({preventScroll:true});panel.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}});
+new ResizeObserver(lines).observe(umap);addEventListener('resize',()=>{if(cur)umark()});
+function home(){const k=isKata();$('home').hidden=k;$('kata').hidden=!k;$('drill').hidden=true;const a=D.q.filter(q=>q.id in S),w=D.q.filter(q=>S[q.id]===0),rest=D.q.filter(q=>!(q.id in S));
   $('go').textContent=!a.length?`はじめから解く（${D.q.length}問）`:rest.length?`続きから解く（残り${rest.length}問）`:`もう一度すべて解く`;$('go').onclick=()=>start(rest.length?rest:D.q);
   $('wrong').hidden=!w.length;$('wrong').textContent=`間違えた${w.length}問だけ解く`;$('wrong').onclick=()=>start(w);
   $('stat').textContent=a.length?`${D.q.length}問中 ${a.length}問を解いて、${a.length-w.length}問が正解。`:'';$('reset').hidden=!a.length;
-  document.querySelectorAll('[data-prog]').forEach(e=>{const l=D.q.filter(q=>q.type===e.dataset.prog),k=l.filter(q=>S[q.id]===1).length;e.textContent=l.some(q=>q.id in S)?`正解 ${k}/${l.length}`:''});scrollTo(0,0)}
+  document.querySelectorAll('[data-prog]').forEach(e=>{const l=D.q.filter(q=>q.type===e.dataset.prog),k=l.filter(q=>S[q.id]===1).length;e.textContent=l.some(q=>q.id in S)?`正解 ${k}/${l.length}`:''});umark();scrollTo(0,backY)}
+function route(){backY=0;home();const c=card();if(c)c.scrollIntoView();else if(isKata())$('kata').querySelector('h1').focus({preventScroll:true})}
+addEventListener('hashchange',route);
 // 型の一覧に、その型の最初の図を見本として出す
 document.querySelectorAll('.type').forEach(e=>{const l=D.q.filter(q=>q.type===e.id),q=l.find(q=>q.fig||!(q.kind==='text'||q.m&&q.m.xy));if(!q)return;
   const d=document.createElement('div');d.className='thumb';d.setAttribute('aria-hidden','true');
@@ -157,7 +188,7 @@ document.querySelectorAll('.type').forEach(e=>{const l=D.q.filter(q=>q.type===e.
 document.addEventListener('click',e=>{const o=e.target.closest('.opt'),s=e.target.closest('[data-start]');if(o)answer(+o.dataset.i);if(s)start(D.q.filter(q=>q.type===s.dataset.start))});
 $('mode').onclick=()=>{hy=!hy;$('mode').textContent=hy?'雨温図で見る':'ハイサーグラフで見る';$('mode').setAttribute('aria-pressed',hy);paint()};
 $('quit').onclick=home;$('reset').onclick=()=>{if(confirm('このドリルの記録を消しますか？')){S={};save();home()}};
-home();
+route();
 </script>
 <script data-goatcounter="https://kaitoinoue.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
