@@ -143,7 +143,7 @@ function paint(){const q=list[n],s=q.kind==='climate'?scale(q):0,o=$('opts');
   o.innerHTML=q.p.map((x,i)=>{const c=done?(i===q.a?' ok':i===picked?' ng':''):'';return `<button class="opt${c}" data-i="${i}" ${done?'disabled':''}><b>${K[i]}</b>${done?`${x.name?` <span class="nm">${x.name}</span>`:''} <span class="mk">${i===q.a?'○':'×'}</span>${x.sub?`<br><span class="fine muted">${x.sub}</span>`:''}`:''}${body(q,x,s)}</button>`}).join('')}
 function show(){const q=list[n],t=D.types.find(t=>t.id===q.type);done=false;picked=-1;
   $('where').textContent=`${n+1} / ${list.length}問　${t.name}`;$('barfill').style.width=n/list.length*100+'%';$('qtext').textContent=q.q;
-  $('hy').hidden=q.kind!=='climate';$('src').innerHTML=q.fig&&/^(r|sec)-/.test(q.fig[0][0])?(q.kind==='prof'?'':D.src[q.kind])+D.src.reg:q.kind==='text'&&q.fig?q.fig[0][0].startsWith('p-')?D.src.pfig:'国土地理院の地理院タイルを切り抜き、必要な記号を書き加えて作成。':q.m&&q.m.src||D.src[q.kind];
+  $('hy').hidden=q.kind!=='climate';$('src').innerHTML=q.fig&&/^(r|sec)-/.test(q.fig[0][0])?(q.kind==='prof'?'':D.src[q.kind])+D.src.reg:q.kind==='text'&&q.fig?q.fig[0][0].startsWith('p-')?D.src.pfig:q.fig[0][0]==='g-sea'?'':q.fig[0][0].startsWith('g-')?D.src.gfig:'国土地理院の地理院タイルを切り抜き、必要な記号を書き加えて作成。':q.m&&q.m.src||D.src[q.kind];
   $('fig').innerHTML=(q.fig||[]).map(f=>`<figure><a href="img/${f[0]}.webp" target="_blank" rel="noopener"><img src="img/${f[0]}.webp" width="${f[2][0]}" height="${f[2][1]}" alt="${f[1]}"></a><figcaption class="fine muted">${f[1]}</figcaption></figure>`).join('');
   $('legend').innerHTML=q.kind==='elec'||q.kind==='expo'?Object.values(C(q)).map(e=>`<span><i style="background:${e[1]}"></i>${e[0]}</span>`).join(''):'';
   $('ans').hidden=true;paint();scrollTo(0,0);$('qtext').focus({preventScroll:true})}
