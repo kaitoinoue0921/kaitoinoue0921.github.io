@@ -63,7 +63,7 @@ P = {
  "p-alp": ("3434 - View from Fiescheralp.JPG", "山の上の夏の牧場", "スイス、アルプス山脈"),
  "p-olive": ("Olivares en Jaén.jpg", "オリーブ畑", "スペイン、アンダルシア地方"),
  "p-basil": ("Храм Василия Блаженного (20221104151613).jpg", "正教会の聖堂", "ロシア、モスクワ"),
- "p-ganga": ("Varanasi, India, Ghats, Cremation ceremony in progress.jpg", "ガンジス川の沐浴場", "インド、ヴァラナシ"),
+ "p-ganga": ("Varanasi, India, Ghats, Cremation ceremony in progress.jpg", "ガンジス川の岸の火葬場", "インド、ヴァラナシ"),
  "p-borobudur": ("Pradaksina.jpg", "仏教の遺跡", "インドネシア、ボロブドゥール"),
  "p-angkor": ("Angkor Wat.jpg", "石造りの寺院", "カンボジア、アンコールワット"),
  "p-pagoda": ("Shwedagon Pagoda 2017.jpg", "上座仏教の仏塔", "ミャンマー、ヤンゴン"),
