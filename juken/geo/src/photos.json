@@ -1,0 +1,344 @@
+{
+ "p-fjord": {
+  "file": "Geirangerfjord .jpg",
+  "name": "フィヨルド",
+  "place": "ノルウェー、ガイランゲルフィヨルド",
+  "by": "Andreas Trepte",
+  "lic": "CC BY-SA 2.5",
+  "licurl": "https://creativecommons.org/licenses/by-sa/2.5",
+  "page": "https://commons.wikimedia.org/wiki/File:Geirangerfjord_.jpg"
+ },
+ "p-ria": {
+  "file": "Sydney(from air) V2.jpg",
+  "name": "リアス海岸",
+  "place": "オーストラリア、シドニーの湾",
+  "by": "No machine-readable author provided. Merbabu~commonswiki assumed (based on copyright claims).",
+  "lic": "Public domain",
+  "licurl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:Sydney(from_air)_V2.jpg"
+ },
+ "p-hashidate": {
+  "file": "Amanohashidate aerial view 2026.jpg",
+  "name": "砂州",
+  "place": "京都府、天橋立",
+  "by": "808PhatBeats",
+  "lic": "CC0",
+  "licurl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "page": "https://commons.wikimedia.org/wiki/File:Amanohashidate_aerial_view_2026.jpg"
+ },
+ "p-atoll": {
+  "file": "Tetiaroa from sky.JPG",
+  "name": "環礁",
+  "place": "フランス領ポリネシア、テティアロア",
+  "by": "Supertoff",
+  "lic": "CC BY-SA 3.0",
+  "licurl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Tetiaroa_from_sky.JPG"
+ },
+ "p-reef": {
+  "file": "ISS-45 StoryOfWater, Great Barrier Reef, Australia.jpg",
+  "name": "堡礁",
+  "place": "オーストラリア、グレートバリアリーフ（宇宙から）",
+  "by": "NASA/Kjell Lindgren",
+  "lic": "Public domain",
+  "licurl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:ISS-45_StoryOfWater,_Great_Barrier_Reef,_Australia.jpg"
+ },
+ "p-cirque": {
+  "file": "Circosabisko.jpg",
+  "name": "カール",
+  "place": "スウェーデン、アビスコ",
+  "by": "Dentren",
+  "lic": "CC BY-SA 3.0",
+  "licurl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Circosabisko.jpg"
+ },
+ "p-uvalley": {
+  "file": "Распадок. Алтай 2011-08авг.JPG",
+  "name": "U字谷",
+  "place": "ロシア、アルタイ山脈",
+  "by": "Anvacher",
+  "lic": "CC BY-SA 3.0",
+  "licurl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:%D0%A0%D0%B0%D1%81%D0%BF%D0%B0%D0%B4%D0%BE%D0%BA._%D0%90%D0%BB%D1%82%D0%B0%D0%B9_2011-08%D0%B0%D0%B2%D0%B3.JPG"
+ },
+ "p-moraine": {
+  "file": "Manang site (54).JPG",
+  "name": "モレーンと氷河湖",
+  "place": "ネパール、マナン",
+  "by": "Bijaya2043",
+  "lic": "CC BY-SA 3.0",
+  "licurl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Manang_site_(54).JPG"
+ },
+ "p-karst": {
+  "file": "87318-Li-River.jpg",
+  "name": "タワーカルスト",
+  "place": "中国、コイリンの漓江",
+  "by": "xiquinhosilva",
+  "lic": "CC BY 2.0",
+  "licurl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:87318-Li-River.jpg"
+ },
+ "p-glacier": {
+  "file": "Perito Moreno Glacier 2023.jpg",
+  "name": "氷河の末端",
+  "place": "アルゼンチン、ペリトモレノ氷河",
+  "by": "Fernando",
+  "lic": "CC BY-SA 4.0",
+  "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Perito_Moreno_Glacier_2023.jpg"
+ },
+ "p-fault": {
+  "file": "Aerial-SanAndreas-CarrizoPlain.jpg",
+  "name": "ずれる境界の断層",
+  "place": "アメリカ合衆国、サンアンドレアス断層",
+  "by": "John Wiley User:Jw4nvc - Santa Barbara, California",
+  "lic": "CC BY 3.0",
+  "licurl": "https://creativecommons.org/licenses/by/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Aerial-SanAndreas-CarrizoPlain.jpg"
+ },
+ "p-rift": {
+  "file": "Þingvellir from the information centre.JPG",
+  "name": "広がる境界の地溝",
+  "place": "アイスランド、シングヴェトリル",
+  "by": "Ivan Sabljak",
+  "lic": "CC BY-SA 3.0",
+  "licurl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:%C3%9Eingvellir_from_the_information_centre.JPG"
+ },
+ "p-fan": {
+  "file": "Alluvial fan 01.JPG",
+  "name": "扇状地",
+  "place": "フランス、ピレネー山脈",
+  "by": "en:user:Mikenorton",
+  "lic": "CC BY-SA 3.0",
+  "licurl": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Alluvial_fan_01.JPG"
+ },
+ "p-sahara": {
+  "file": "Merzouga Dunes 2011.jpg",
+  "name": "亜熱帯高圧帯の砂漠",
+  "place": "モロッコ、サハラ砂漠",
+  "by": "Bjørn Christian Tørrissen",
+  "lic": "CC BY-SA 3.0",
+  "licurl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Merzouga_Dunes_2011.jpg"
+ },
+ "p-takla": {
+  "file": "Taklamakan desert.jpg",
+  "name": "内陸の砂漠",
+  "place": "中国、タクラマカン砂漠",
+  "by": "Pravit",
+  "lic": "CC BY-SA 4.0",
+  "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Taklamakan_desert.jpg"
+ },
+ "p-loess": {
+  "file": "Loess landscape china.jpg",
+  "name": "黄土の積もった高原",
+  "place": "中国、シャンシー省（山西省）",
+  "by": "Till Niermann (User:Till.niermann)",
+  "lic": "CC BY-SA 3.0",
+  "licurl": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Loess_landscape_china.jpg"
+ },
+ "p-rainforest": {
+  "file": "Aerial view of the Amazon Rainforest.jpg",
+  "name": "熱帯雨林",
+  "place": "ブラジル、アマゾン川の流域",
+  "by": "lubasi",
+  "lic": "CC BY-SA 2.0",
+  "licurl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_the_Amazon_Rainforest.jpg"
+ },
+ "p-savanna": {
+  "file": "Tarangire-Natpark800600.jpg",
+  "name": "サバナ",
+  "place": "タンザニア、タランギーレ国立公園",
+  "by": "ProfessorX",
+  "lic": "Public domain",
+  "licurl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:Tarangire-Natpark800600.jpg"
+ },
+ "p-steppe": {
+  "file": "Grasslands-menggu.JPG",
+  "name": "ステップ",
+  "place": "中国、モンゴル高原の草原",
+  "by": "User Shizhao on zh.wikipedia",
+  "lic": "CC BY-SA 3.0",
+  "licurl": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Grasslands-menggu.JPG"
+ },
+ "p-taiga": {
+  "file": "Jack London Lake by bartosh.jpg",
+  "name": "冷帯の針葉樹林",
+  "place": "ロシア、コルイマ地方",
+  "by": "Bartosh Dmytro, Ukraine, Kiev. http://fotostudio.com.ua",
+  "lic": "CC BY 3.0",
+  "licurl": "https://creativecommons.org/licenses/by/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Jack_London_Lake_by_bartosh.jpg"
+ },
+ "p-tundra": {
+  "file": "Greenland scoresby-sydkapp2 hg.jpg",
+  "name": "ツンドラ",
+  "place": "グリーンランド東部",
+  "by": "Hannes Grobe, AWI",
+  "lic": "CC BY-SA 2.5",
+  "licurl": "https://creativecommons.org/licenses/by-sa/2.5",
+  "page": "https://commons.wikimedia.org/wiki/File:Greenland_scoresby-sydkapp2_hg.jpg"
+ },
+ "p-terrace": {
+  "file": "Banaue-terrace.JPG",
+  "name": "棚田",
+  "place": "フィリピン、ルソン島",
+  "by": "User: (WT-shared) Roundtheworld at wts wikivoyage",
+  "lic": "Public domain",
+  "licurl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:Banaue-terrace.JPG"
+ },
+ "p-pivot": {
+  "file": "Crops Kansas AST 20010624.jpg",
+  "name": "センターピボット",
+  "place": "アメリカ合衆国、カンザス州（宇宙から）",
+  "by": "NASA",
+  "lic": "Public domain",
+  "licurl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:Crops_Kansas_AST_20010624.jpg"
+ },
+ "p-palm": {
+  "file": "Oilpalm malaysia.jpg",
+  "name": "油やしの農園",
+  "place": "マレーシア",
+  "by": "Craig",
+  "lic": "Public domain",
+  "licurl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:Oilpalm_malaysia.jpg"
+ },
+ "p-tea": {
+  "file": "Tea plantation Haputale.jpg",
+  "name": "茶の農園",
+  "place": "スリランカ、ハプタレ",
+  "by": "Adbar",
+  "lic": "CC BY-SA 3.0",
+  "licurl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Tea_plantation_Haputale.jpg"
+ },
+ "p-coffee": {
+  "file": "Fazenda Da Lagoa.jpg",
+  "name": "コーヒーの農園",
+  "place": "ブラジル、ミナスジェライス州",
+  "by": "Knase",
+  "lic": "CC BY 3.0 de",
+  "licurl": "https://creativecommons.org/licenses/by/3.0/de/deed.en",
+  "page": "https://commons.wikimedia.org/wiki/File:Fazenda_Da_Lagoa.jpg"
+ },
+ "p-feedlot": {
+  "file": "Feedlot-1.jpg",
+  "name": "フィードロット",
+  "place": "アメリカ合衆国、テキサス州",
+  "by": "H20",
+  "lic": "CC BY-SA 3.0",
+  "licurl": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Feedlot-1.jpg"
+ },
+ "p-vine": {
+  "file": "Vineyards in Burgundy France.jpg",
+  "name": "ぶどう畑",
+  "place": "フランス、ブルゴーニュ",
+  "by": "FrogsLegs71",
+  "lic": "CC BY-SA 3.0",
+  "licurl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Vineyards_in_Burgundy_France.jpg"
+ },
+ "p-oasis": {
+  "file": "ISS-64 Jubba with Nefud Desert, Saudi Arabia.jpg",
+  "name": "オアシスの町と農地",
+  "place": "サウジアラビア、ジュッバ（宇宙から）",
+  "by": "NASA",
+  "lic": "Public domain",
+  "licurl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:ISS-64_Jubba_with_Nefud_Desert,_Saudi_Arabia.jpg"
+ },
+ "p-adobe": {
+  "file": "Ksar Aït Benhaddou, Marocco (أيت بن حدو، المغرب, ⴰⵢⵜ ⵃⴰⴷⴷⵓ).jpg",
+  "name": "日干しれんがの住居",
+  "place": "モロッコ、アイットベンハドゥ",
+  "by": "Petar Milošević",
+  "lic": "CC BY-SA 4.0",
+  "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Ksar_A%C3%AFt_Benhaddou,_Marocco_(%D8%A3%D9%8A%D8%AA_%D8%A8%D9%86_%D8%AD%D8%AF%D9%88%D8%8C_%D8%A7%D9%84%D9%85%D8%BA%D8%B1%D8%A8,_%E2%B4%B0%E2%B5%A2%E2%B5%9C_%E2%B5%83%E2%B4%B0%E2%B4%B7%E2%B4%B7%E2%B5%93).jpg"
+ },
+ "p-yurt": {
+  "file": "SK yurt camp (1 of 1)-8.jpg",
+  "name": "移動式の住居",
+  "place": "キルギス、ソンクル湖のほとり",
+  "by": "Myrzabek Ozubekov",
+  "lic": "CC BY-SA 4.0",
+  "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:SK_yurt_camp_(1_of_1)-8.jpg"
+ },
+ "p-mine": {
+  "file": "This was once Mount Whaleback, iron mine.jpg",
+  "name": "鉄鉱石の露天掘り",
+  "place": "オーストラリア、マウントホエールバック",
+  "by": "Graeme Churchard from Bristol (51.4414, -2.5242), UK",
+  "lic": "CC BY 2.0",
+  "licurl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:This_was_once_Mount_Whaleback,_iron_mine.jpg"
+ },
+ "p-itaipu": {
+  "file": "Itaipu geral.jpg",
+  "name": "水力発電のダム",
+  "place": "ブラジルとパラグアイの国境、イタイプダム",
+  "by": "Jonas de Carvalho",
+  "lic": "CC BY-SA 2.0",
+  "licurl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Itaipu_geral.jpg"
+ },
+ "p-defense": {
+  "file": "La Défense Juin 2025.jpg",
+  "name": "都心の外に造られた副都心",
+  "place": "フランス、パリ西郊のラ・デファンス",
+  "by": "Vincevinss",
+  "lic": "CC BY 4.0",
+  "licurl": "https://creativecommons.org/licenses/by/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:La_D%C3%A9fense_Juin_2025.jpg"
+ },
+ "p-docks": {
+  "file": "Canary Wharf from entrance to Limehouse Basin - 2022-04-03.jpg",
+  "name": "再開発された港湾地区",
+  "place": "イギリス、ロンドンのドックランズ",
+  "by": "The wub",
+  "lic": "CC BY-SA 4.0",
+  "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Canary_Wharf_from_entrance_to_Limehouse_Basin_-_2022-04-03.jpg"
+ },
+ "p-slum": {
+  "file": "Dharavi India.jpg",
+  "name": "大都市のスラム",
+  "place": "インド、ムンバイのダーラーヴィー",
+  "by": "YGLvoices",
+  "lic": "CC BY 2.0",
+  "licurl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Dharavi_India.jpg"
+ },
+ "p-favela": {
+  "file": "Rocinha 1 by Diego Baravelli.jpg",
+  "name": "斜面に広がるファベーラ",
+  "place": "ブラジル、リオデジャネイロのロシーニャ",
+  "by": "Diego Baravelli",
+  "lic": "CC BY-SA 4.0",
+  "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Rocinha_1_by_Diego_Baravelli.jpg"
+ },
+ "p-gentri": {
+  "file": "Gentrification with an old and a new home side by side in Old East Dallas.jpg",
+  "name": "古い家と建て替えられた家",
+  "place": "アメリカ合衆国、ダラス",
+  "by": "Matthew T Rader",
+  "lic": "CC BY-SA 4.0",
+  "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Gentrification_with_an_old_and_a_new_home_side_by_side_in_Old_East_Dallas.jpg"
+ }
+}
