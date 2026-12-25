@@ -25,6 +25,7 @@
 - `physics/` 物理の太陽系儀（扉）・公式一覧・物理とは何か。作り方は `math/` と同じ（`node physics/src/check.mjs` → `node physics/src/build.mjs`）。章の本文と問題は別リポジトリ physics-lab。
 - `chemistry/` 化学の地底図（扉）・公式と反応式の一覧・化学とは何か。作り方は同じ（`node chemistry/src/check.mjs` で原子の数と電荷のつり合いを確かめる → `node chemistry/src/build.mjs`）。
 - `works/{math,chem,physics,eng-grammar}-notes/index.html` 高校ノート。別の場所でビルドした1ファイル版（1〜2MB）。元のソースはこのリポジトリにない。
+- `tools/links/` 数学・物理・化学の全体マップの章と、ノート・パターン図鑑・解法ガイド・受験数学マップの対応表（units.json）。両側のリンクはここから作る。直し方は README。
 - `works/*-notes/items/` ノートを1項目1ページに分けたもの。**手で直さない**。ノートを差し替えたら `python3 tools/build_note_pages.py` で作り直す（sitemap.xml の `/items/` 行も作り直される）。
 - `todai-math-map/n/` 受験数学マップを1ノード1ページにしたもの。**手で直さない**。`python3 tools/build_mathmap_pages.py` で作り直す（入試問題の本文 pastexams/kakomon は項目ページに載せない）。`~/todai-math-map/` で数学マップを作り直して app.html を差し替えたときは、`python3 tools/build_mathmap_pages.py` も実行してからコミットする。
 - `assets/katex/` 項目ページ用の KaTeX（ノートから抜き出したもの）

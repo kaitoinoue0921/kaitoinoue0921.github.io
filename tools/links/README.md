@@ -1,0 +1,13 @@
+# 全体マップと既存ページの対応表
+
+`units.json` が、数学の星図・物理の太陽系儀・化学の地底図の章と、ほかのページの対応を持つ。章idは `*/src/formulas*.txt` と同じ。
+- `pattern` パターン図鑑（[ファイル, 一部の型だけのときの名前]）、`guide` 解法ガイドの例題、`set`/`setItems` 類題セット、`map` 受験数学マップの単元名
+- 合うものが無い章には何も書かない。
+
+直したら次の順に実行する。
+1. `node math/src/build.mjs`、`node physics/src/build.mjs`、`node chemistry/src/build.mjs`（マップ → 各ページ）
+2. `python3 tools/build_study_guide.py`、`python3 tools/build_mathmap_pages.py`（例題・数学マップ → 章）
+3. `python3 tools/links/back_links.py`（ノートの項目ページ・パターン図鑑 → 章）。ノートを作り直したときも実行する。
+4. `python3 tools/links/check.py`（リンク切れの検査）
+
+章は `/math/#u-vector` の形で直接開ける。化学のパターン図鑑は別リポジトリ chem-lab にあり、`python3 tools/links/back_links.py ../chem-lab` で同じ戻るリンクが付く。

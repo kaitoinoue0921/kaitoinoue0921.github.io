@@ -163,6 +163,18 @@ def paras(text):
     return ''.join(f'<p>{esc(t)}</p>' for t in text.split('\n') if t.strip())
 
 
+LINKS = json.loads((ROOT / 'tools/links/units.json').read_text(encoding='utf-8'))['math']
+CH_NAME = {m[1]: m[2].strip() for f in sorted((ROOT / 'math/src').glob('formulas-*.txt'))
+           for m in re.finditer(r'^## (\S+) \| ([^|]+)', f.read_text(encoding='utf-8'), re.M)}
+
+
+def chapter(n):
+    """ノードに対応する、数学の星図の章id（中学・メタ技能などは None）"""
+    if n['unit'] == '微分積分':
+        return 'integ2' if n['id'].startswith(('m2-int', 'm2-i')) else 'diff2'
+    return next((c for c, t in LINKS.items() if n['unit'] in t['map']), None)
+
+
 def main():
     nodes, lessons = load()
     byid = {n['id']: n for n in nodes}
@@ -230,7 +242,7 @@ def main():
 <h1>{esc(n['title'])}</h1>
 <p class="meta">{meta}</p>
 <p><a class="open" href="../app.html">アプリで開く →</a><br><span class="open-note">進み具合を記録できるアプリ版です（ノード単位の直リンクはありません）</span></p>
-{''.join(parts)}{NOTE_LINE}
+{''.join(parts)}{f'<p class="back">この単元のほかの教材：<a href="/math/#u-{ch}">数学の星図の「{CH_NAME[ch]}」</a></p>' if (ch := chapter(n)) else ''}{NOTE_LINE}
 <p class="back"><a href="./">ノード一覧</a> ・ <a href="../">{SITE_NAME}について</a></p>
 </main>"""
         (OUT / f'{n["id"]}.html').write_text(page(
@@ -241,6 +253,7 @@ def main():
 
     # 一覧: 分野（field）→ 単元（unit）の順
     blocks = []
+    seen = set()
     fields = sorted({n['field'] for n in nodes}, key=lambda f: FIELD_ORDER.index(f) if f in FIELD_ORDER else 99)
     for f in fields:
         blocks.append(f'<p class="grp">{esc(f)}</p>')
@@ -250,7 +263,12 @@ def main():
                 units.append(n['unit'])
         for u in units:
             items = [m for m in by_unit[u] if m['field'] == f]
-            blocks.append(f'<h2>{esc(u)}</h2><ul class="links">' + ''.join(
+            anchor = ''
+            for c in dict.fromkeys(filter(None, map(chapter, items))):
+                if c not in seen:
+                    seen.add(c)
+                    anchor += f'<span id="u-{c}"></span>'
+            blocks.append(f'<h2>{anchor}{esc(u)}</h2><ul class="links">' + ''.join(
                 f'<li><a href="{m["id"]}.html">{esc(m["title"])}</a></li>' for m in items) + '</ul>')
     lead = 'つながり図で構造化した受験数学の全ノードを、1ノード1ページで読めます。中学数学から東大数学まで。'
     title = f'ノード一覧（全{len(nodes)}項目）｜{SITE_NAME}'

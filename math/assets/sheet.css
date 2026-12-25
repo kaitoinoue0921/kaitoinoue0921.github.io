@@ -26,7 +26,7 @@ a{color:inherit}button,select{font:inherit;color:inherit}
 .lap .tally{display:flex;gap:3px;flex-wrap:wrap;justify-content:flex-end;max-width:112px}
 .lap svg .off{stroke:var(--line);stroke-width:1}
 .lapb{border:1px solid var(--ink);background:none;border-radius:4px;min-height:36px;padding:2px 10px;font-size:12px;cursor:pointer;white-space:nowrap}
-.more{margin:0;padding:8px 0;border-bottom:1px solid var(--line);font:600 14.5px/1.6 var(--min)}.more a{color:var(--hl);text-underline-offset:4px}
+.more{margin:0;padding:8px 0;border-bottom:1px solid var(--line);font:600 14.5px/1.6 var(--min)}.more a{color:var(--hl);text-underline-offset:4px;display:inline-block;margin-right:16px}
 /* 項目 */
 .it{display:flow-root;break-inside:avoid;padding:10px 0 11px;border-bottom:1px solid var(--line);position:relative}
 .it h3{font:700 14.5px/1.5 var(--goth);margin:0;display:flex;gap:8px;align-items:center;min-height:28px}
