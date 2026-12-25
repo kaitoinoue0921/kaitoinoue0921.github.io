@@ -134,13 +134,13 @@ D={"know":KNOW,"types":TYPES,"q":out,"cols":{k:[[n,u] for _,n,u in v] for k,v in
 # 単元の地図
 def uq(keys):
     r=[q["id"] for q in out if q["type"] in keys or q["id"] in keys]; assert all(any(k in(q["type"],q["id"]) for q in out) for k in keys),keys; return r
-D["units"]={u[0]:{"name":u[2],"what":u[3],"q":uq(u[4]),"know":u[5],"gap":u[6]} for u in UNITS}; D["links"]=LINKS
-assert {q["id"] for q in out}=={i for u in D["units"].values() for i in u["q"]} and {u[1] for u in UNITS}==set(AREAS)
+D["units"]={u[0]:{"name":u[2],"what":u[3],"q":uq(u[4]),"know":u[5],"gap":u[6],"area":next(a[2] for a in AREAS if a[0]==u[1])} for u in UNITS}; D["links"]=LINKS
+assert {q["id"] for q in out}=={i for u in D["units"].values() for i in u["q"]} and {u[1] for u in UNITS}=={a[0] for a in AREAS}
 assert all(a in D["units"] and b in D["units"] for a,b,_ in LINKS) and {x for l in LINKS for x in l[:2]}==set(D["units"])
 def unode(u):
-    n=len(D["units"][u[0]]["q"]); sub=f"{n}問" if n else "準備中"
+    n=len(D["units"][u[0]]["q"]); sub=f"{n}問" if n else "表だけ" if u[5] else "準備中"
     return f'<li><button class="unit{"" if n else " none"}" data-unit="{u[0]}" aria-pressed="false"><b>{u[2]}</b><span class="fine muted">{sub}</span><span class="ub" aria-hidden="true"></span></button></li>'
-UMAP="".join(f'<section class="lane"><h3>{a}</h3><ul>{"".join(unode(u) for u in UNITS if u[1]==a)}</ul></section>' for a in AREAS)
+UMAP="".join(f'<section class="lane"><h3><span class="no">{i}</span>{a[0]}</h3><p class="code">{a[1]}</p><ul>{"".join(unode(u) for u in UNITS if u[1]==a[0])}</ul></section>' for i,a in enumerate(AREAS,1))
 def past(x): return f'<p class="fine muted">似た形の過去問：{x}</p>' if x else ""
 def tcard(t):
     n=sum(q["type"]==t["id"] for q in out)
@@ -162,7 +162,7 @@ secs[i:i]=[["imports","人口・産業","日本の輸入相手国",f"{TR['year']
 ids=[x[0] for x in secs]; assert len(set(ids))==len(ids) and set(KNOW.values())<=set(ids) and set(PAST)<=set(ids)
 D["tables"]={x[0]:x[2] for x in secs}; assert set(D["tables"])=={k for u in D["units"].values() for k in u["know"]}
 html=(H/"template.html").read_text()
-html=html.replace("%%N%%",str(len(out))).replace("%%T%%",str(len(TYPES))).replace("%%KN%%",str(len(secs))).replace("%%UMAP%%",UMAP).replace("%%TYPES%%",sec("気候")+sec("統計")+sec("地形図・地域調査")+sec("都市・景観写真")+sec("地誌")+sec("組み合わせ")).replace("%%DATA%%",json.dumps(D,ensure_ascii=False,separators=(",",":")).replace("</","<\\/"))
+html=html.replace("%%N%%",str(len(out))).replace("%%T%%",str(len(TYPES))).replace("%%KN%%",str(len(secs))).replace("%%U%%",str(len(UNITS))).replace("%%UQ%%",str(sum(bool(D["units"][u[0]]["q"]) for u in UNITS))).replace("%%UMAP%%",UMAP).replace("%%TYPES%%",sec("気候")+sec("統計")+sec("地形図・地域調査")+sec("都市・景観写真")+sec("地誌")+sec("組み合わせ")).replace("%%DATA%%",json.dumps(D,ensure_ascii=False,separators=(",",":")).replace("</","<\\/"))
 (H.parent/"index.html").write_text(html)
 cap=lambda n,p:f'<figcaption class="fine"><span class="k">{escape(n)}</span><span class="muted">{escape(p)}</span></figcaption>'
 def pics(i):
