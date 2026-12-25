@@ -1,5 +1,5 @@
 // 扉「数学の星図」。22単元を7つの星座に置く。絵はすべて自作の線画
-import {TRIO,trio} from '../../tools/sheet/door.mjs';
+import {weakHtml} from '../../tools/links/more.mjs';import {TRIO,trio} from '../../tools/sheet/door.mjs';
 import fs from 'node:fs';import path from 'node:path';
 const n=v=>+v.toFixed(1),rad=d=>d*Math.PI/180;
 const pl=(p,c)=>`<path class="${c}" d="M${p.map(q=>n(q[0])+' '+n(q[1])).join('L')}"/>`;
@@ -81,9 +81,10 @@ export default function({out,chs,COUNT,root,more={}}){
 <body><main><h1 class="vh">数学の星図</h1><p class="vh">高校数学の22単元の入口。</p>
 <div class="sky">${plate(WIDE,chs)}${plate(TALL,chs)}</div>
 <section class="idx" aria-labelledby="mokuji"><div class="wrap"><header class="ih"><h2 id="mokuji">星の目録</h2><nav aria-label="ほかの教材"><a href="what/">数学とは何か</a><a href="formulas/">公式一覧</a><a href="/works/math-patterns/">解き方の型</a><a href="/todai-math-map/">受験数学マップ</a><a href="/works/math-notes/">例題つきノート</a></nav></header>
+${weakHtml('math')}
 <div class="cols">${groups.map(({c,chs})=>`<section class="cg"><h3>${c.name}<small>${c.sub}</small></h3>${chs.map((h,i)=>`<div class="cc" id="u-${h.id}"><h4><a href="formulas/#${h.id}"><i>${G[i]}</i>${h.name}</a><span class="ct" data-ch="${h.id}" data-n="${h.items.length}"></span></h4><p>${h.items.map(t=>`<a href="formulas/#${t.id}">${t.title}</a>`).join('')}</p>${(more[h.id]||[]).length?`<div class="mr">${more[h.id].map(([u,t])=>`<a href="${u}">${t}</a>`).join('')}</div>`:''}</div>`).join('')}</section>`).join('')}</div>
 <p class="own">星座の名前と絵、文章は、このページのために作ったものです。公式は書き起こして検算しています。記録はこの端末の中にだけ残ります。</p></div></section></main>
 <footer class="site-footer"><ul>${TRIO.filter(([k])=>k!=="math"&&trio(root).includes(k)).map(([k,t])=>`<li><a href="/${k}/">${t}</a></li>`).join("")}<li><a href="/">トップ</a></li><li><a href="/juken/">受験・学習</a></li><li><a href="/about/">運営者情報</a></li><li><a href="/contact/">お問い合わせ</a></li></ul></footer>
-<script src="assets/record.js"></script><script src="assets/door.js"></script>${COUNT}
+<script src="assets/record.js"></script><script src="assets/door.js"></script><script src="assets/weak.js"></script>${COUNT}
 </body></html>
 `;fs.writeFileSync(path.join(out,'index.html'),html);console.log(`扉 ${(html.length/1024).toFixed(0)}KB`)}

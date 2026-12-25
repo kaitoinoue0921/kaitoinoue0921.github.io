@@ -14,3 +14,9 @@ export function moreFor(subject,extra={}){
     if(t.set)L.push([`/juken/guide/challenge/#${t.set}`,'類題セット']);
     if(t.map)L.push([`/todai-math-map/n/#u-${id}`,'つながりと前提（受験数学マップ）']);
     return [id,[...L,...(extra[id]||[])]]}))}
+// 章ごとの、解法ガイドの例題 {章id:[[例題id,題]]}。扉の「もう一度やる所」（math/assets/weak.js）で使う
+const EMPTY={math:'解法ガイドの例題で「詰まった」を押した所と、下の章の「苦手」を押した所が、ここに集まります。',physics:'解法ガイドの例題で「詰まった」を押した所と、下の章の「苦手」を押した所が、ここに集まります。',chemistry:'図鑑の短問で「わからない」「解説で理解」とした所、解法ガイドの例題で「詰まった」を押した所、下の章の「苦手」を押した所が、ここに集まります。'};
+export function weakHtml(subject){
+  const T=JSON.parse(fs.readFileSync(path.join(here,'units.json'),'utf8'))[subject],name=Object.fromEntries(JSON.parse(fs.readFileSync(path.join(root,'juken/guide/search-index.json'),'utf8')).map(x=>[x.href,x.title]));
+  const L=Object.fromEntries(Object.entries(T).map(([c,t])=>[c,[...(t.guide||[]),...(t.setItems||[])].map(g=>{const n=name[`/juken/guide/${subject}/${g}/`];if(!n)throw Error('例題がない '+g);return [g,n]})]).filter(([,v])=>v.length));
+  return `<section class="weak" id="weak" aria-labelledby="h-weak" data-empty="${EMPTY[subject]}"><h3 id="h-weak">もう一度やる所</h3><div class="wb" aria-live="polite"></div></section><script type="application/json" id="weak-data">${JSON.stringify(L).replace(/</g,'\\u003c')}</script>`}

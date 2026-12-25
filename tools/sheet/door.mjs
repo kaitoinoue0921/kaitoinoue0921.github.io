@@ -1,5 +1,5 @@
 // 扉のページ（物理・化学で共通）。絵（plate）は各教科の src/door.mjs が作る。色は各教科の theme.css
-import fs from 'node:fs';import path from 'node:path';
+import {weakHtml} from '../links/more.mjs';import fs from 'node:fs';import path from 'node:path';
 export const n=v=>+v.toFixed(1);
 export const TRIO=[['math','数学の星図'],['physics','物理の太陽系儀'],['chemistry','化学の地底図']];
 export function doorHtml(o){ // {subject,title,desc,unit,what,index,plates,groups:[{name,sub,chs}],mark,links,own,theme,foot}
@@ -12,10 +12,11 @@ export function doorHtml(o){ // {subject,title,desc,unit,what,index,plates,group
 <body data-subject="${o.subject}" data-unit="${o.unit}" class="door"><main><h1 class="vh">${o.title}</h1><p class="vh">${o.sub}の入口。</p>
 <div class="sky">${o.plates}</div>
 <section class="idx" aria-labelledby="mokuji"><div class="wrap"><header class="ih"><h2 id="mokuji">${o.index}</h2><nav aria-label="ほかの教材"><a href="what/">${o.what}</a><a href="formulas/">公式一覧</a>${o.links.map(([t,u])=>`<a href="${u}">${t}</a>`).join('')}</nav></header>
+${weakHtml(o.subject)}
 <div class="cols">${o.groups.map(g=>`<section class="cg"><h3>${g.name}<small>${g.sub}</small></h3>${g.chs.map(h=>`<div class="cc" id="u-${h.id}"><h4><a href="formulas/#${h.id}"><i>${o.mark(h)}</i>${h.name}</a><span class="ct" data-ch="${h.id}" data-n="${h.items.length}"></span></h4><p>${h.items.map(t=>`<a href="formulas/#${t.id}">${t.title}</a>`).join('')}</p>${(o.more?.[h.id]||[]).length?`<div class="mr">${o.more[h.id].map(([u,t])=>`<a href="${u}">${t}</a>`).join('')}</div>`:''}</div>`).join('')}</section>`).join('')}</div>
 <p class="own">${o.own}</p></div></section></main>
 <footer class="site-footer"><ul>${TRIO.filter(([k])=>k!==o.subject&&ready.includes(k)).map(([k,t])=>`<li><a href="/${k}/">${t}</a></li>`).join('')}<li><a href="/">トップ</a></li><li><a href="/juken/">受験・学習</a></li><li><a href="/about/">運営者情報</a></li><li><a href="/contact/">お問い合わせ</a></li></ul></footer>
-<script src="/math/assets/record.js"></script><script src="/math/assets/door.js"></script>${o.foot||''}
+<script src="/math/assets/record.js"></script><script src="/math/assets/door.js"></script><script src="/math/assets/weak.js"></script>${o.foot||''}
 </body></html>
 `}
 export const trio=root=>TRIO.map(([k])=>k).filter(k=>fs.existsSync(path.join(root,k,'index.html'))||fs.existsSync(path.join(root,k,'src/door.mjs')));

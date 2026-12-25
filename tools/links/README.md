@@ -11,3 +11,8 @@
 4. `python3 tools/links/check.py`（リンク切れの検査）
 
 章は `/math/#u-vector` の形で直接開ける。化学のパターン図鑑は別リポジトリ chem-lab にあり、`python3 tools/links/back_links.py ../chem-lab` で同じ戻るリンクが付く。
+
+## もう一度やる所
+3つのマップの `math/assets/weak.js` が、解法ガイドで「詰まった」とした例題、化学の図鑑で「わからない」「解説で理解」とした短問、章の「苦手」の印を集めて出す。
+化学の図鑑に項目や短問を足したら `python3 tools/links/chem_items.py ../chem-lab` で `chemistry/items.json` を作り直す。
+パターン図鑑・ノート・Physics Lab は「できた」しか記録しないので、集めていない。
