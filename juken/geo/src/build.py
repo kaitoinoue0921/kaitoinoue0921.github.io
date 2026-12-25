@@ -12,8 +12,9 @@ from units import AREAS, UNITS, LINKS, SITES
 MP = json.load(open(H/"maps.json")); CT = json.load(open(H/"city.json")); MP["size"].update(CT["size"]); PH=json.load(open(H/"photos.json")); MP["size"].update({k:[720,480] for k in PH})
 RG=json.load(open(H/"regions.json")); MP["size"].update(RG["size"]); MP["prof"].update(RG["prof"])
 MAP.update(REGMAP); MAP.update({k:(v["name"],v["place"]) for k,v in PH.items()})
+WO = json.load(open(H/"world.json")); MP["size"].update(WO["size"])
 CL = json.load(open(H/"climate.json")); S = json.load(open(H/"stats.json")); WB = S["wb"]; OW = S["owid"]
-TR = json.load(open(H/"trade.json")); WB.update(TR["wb"]); WB["prim"]=CT["prim"]
+TR = json.load(open(H/"trade.json")); WB.update(TR["wb"]); WB["prim"]=CT["prim"]; WB.update({k:{c:[v[i],WO["year"]] for c,v in WO["co2"].items()} for i,k in enumerate(("co2","co2pc"))})
 JP = dict(JPN="日本",KOR="韓国",CHN="中国",IND="インド",THA="タイ",SGP="シンガポール",BGD="バングラデシュ",ARE="アラブ首長国連邦",EGY="エジプト",NGA="ナイジェリア",GBR="イギリス",FRA="フランス",DEU="ドイツ",SWE="スウェーデン",NOR="ノルウェー",POL="ポーランド",USA="アメリカ合衆国",CAN="カナダ",BRA="ブラジル",AUS="オーストラリア",
  RUS="ロシア",IDN="インドネシア",VNM="ベトナム",ARG="アルゼンチン",COL="コロンビア",ETH="エチオピア",CIV="コートジボワール",GHA="ガーナ",ECU="エクアドル",SAU="サウジアラビア",IRN="イラン",ESP="スペイン",UKR="ウクライナ",UZB="ウズベキスタン",
  CHL="チリ",NZL="ニュージーランド",MEX="メキシコ",ZAF="南アフリカ共和国",PER="ペルー",PNG="パプアニューギニア",MYS="マレーシア",KWT="クウェート",QAT="カタール",PHL="フィリピン",KHM="カンボジア",MMR="ミャンマー",GTM="グアテマラ",FIN="フィンランド",ZMB="ザンビア")
@@ -27,6 +28,7 @@ RANK = {"wheat":("wheat-production","小麦の生産量"),"barley":("barley-prod
 COLS = {"pop":[("birth","出生率","‰"),("death","死亡率","‰"),("tfr","合計特殊出生率",""),("old","65歳以上","％")],
  "work":[("agri","第1次産業","％"),("ind","第2次産業","％"),("serv","第3次産業","％"),("gni","1人当たりGNI","ドル")],
  "city":[("agri","第1次産業","％"),("urban","都市人口率","％"),("gni","1人当たりGNI","ドル")],
+ "co2":[("co2","国全体の排出量","億t"),("co2pc","1人当たりの排出量","t")],
  "land":[("arable","耕地率","％"),("dens","人口密度","人/km²")]}
 EL = dict(coal="Coal",gas="Gas",oil="Oil",nuclear="Nuclear",hydro="Hydropower",wind="Wind",solar="Solar")
 def elec(c):
@@ -50,6 +52,8 @@ def panel(kind,o,qid=None,opts=None):
     if kind in("map","road","photo"): n,sub=MAP[o]; return {"name":n,"sub":sub,"img":o,"wh":MP["size"][o]},{}
     if kind=="prof": x=MP["prof"][FIG[qid][0][0][:-2]][o]; return {"name":x.get("name") or PROFN[o],"h":x["h"]},{}
     if kind=="loc": return {"name":o},{}
+    if kind=="text" and qid in FIG and FIG[qid][0][0]=="g-azim": return {"name":"","txt":opts[o]},{k+s:f"{v[i]:,}" if i else v[0] for k,v in WO["azim"].items() for i,s in enumerate(("","k","d"))}
+    if kind=="text" and qid in FIG and FIG[qid][0][0]=="g-strait": return {"name":"","txt":opts[o]},WO["strait"]
     if kind=="text": return {"name":"","txt":opts[o]},{k:str(v) for k,v in MP["pts"].get(FIG[qid][0][0],{}).items()} if qid in FIG else {}
     if kind=="climate":
         n,name,_=ST[o]; x=CL[n]; t,p=x["t"],x["p"]; g=lambda f,a:a.index(f(a)); m=lambda i:f"{i+1}月"
@@ -112,6 +116,12 @@ assert len({q["id"] for q in out})==len(out) and {q["type"] for q in out}=={t["i
 def pt(q,f): v=MP["pts"][FIG[q][0][0]]; return f(v,key=v.get)
 A={q[0]:q[5] for q in Q}
 assert A["risk-1"]==pt("risk-1",min) and A["risk-2"]==pt("risk-2",max),"標高と正解が合わない"
+# 方位・時差・排出量の順位が、解説の言い方と合うか確かめる
+AZ=WO["azim"]; assert min(AZ,key=lambda k:abs(AZ[k][2]-90))==A["globe-3"] and abs(AZ["D"][2]-270)<10 and 45<=AZ["A"][2]<67 and abs(AZ["C"][2]-180)<=10 and 10500<AZ["D"][1]<11500
+from datetime import datetime as DT, timedelta as TD
+o={q[0]:q[4] for q in Q}; ja=lambda t:f"{t.month}月{t.day}日{'午前' if t.hour<12 else '午後'}{t.hour%12}時"+(f"{t.minute}分" if t.minute else "")
+assert o["globe-1"][A["globe-1"]]==ja(DT(2026,1,10,9)-TD(hours=(135+75)/15)) and o["globe-2"][A["globe-2"]]==ja(DT(2026,1,10,11)-TD(hours=135/15)+TD(hours=12.5))
+assert WO["rank"][:3]==["CHN","USA","IND"] and WO["co2"]["IND"][1]*3<WO["co2"]["JPN"][1] and WO["co2"]["JPN"][0]==min(WO["co2"][c][0] for c in("USA","JPN","CHN","IND")) and WO["co2"]["USA"][1]==max(v[1] for v in WO["co2"].values())
 used={o for q in Q if q[2] in("map","road","photo") for o in q[4]}|{o for q in M if q[2] in("map","road","photo") for o in q[4]}|{i for f in FIG.values() for i,_ in f}
 used|=set(REGMAP)
 assert set(FIG)<={q["id"] for q in out} and used|set(PH)==set(MP["size"]) and all((H.parent/"img"/f"{i}.webp").exists() for i in MP["size"]),used^set(MP["size"])
@@ -127,6 +137,8 @@ SRC["road"]="道路は OpenStreetMap（© OpenStreetMap contributors、ODbL）�
 SRC["line"]=f"都市人口率（％）、1960〜{CT['last']}年。世界銀行 World Development Indicators の値から作図。都市の決め方は国によって違う。"
 SRC.update({"map":GSI+"地図ごとに縮尺は違う。","prof":GSI+"線と記号を書き加えた。断面は標高タイルから計算。","text":"","loc":"","reg":"地図と断面の標高は Terrain Tiles（Mapzen。ETOPO1、GMTED2010、SRTM など）、海岸線・国境・川は Natural Earth から作図し、印と線を書き加えた。"})
 for k,c in COLS.items(): SRC[k]="世界銀行 World Development Indicators。"+"、".join(f"{n}{yr(i)}年" for i,n,_ in c)+"。"
+SRC["co2"]=f"化石燃料とセメントから出た量、{WO['year']}年。森林の減少などによる分は含まない。Our World in Data（元の資料は Global Carbon Project）の値を加工。"
+SRC["gfig"]="陸の形は Natural Earth から作図。"
 for q in out:
     if q.get("m",{}).get("src")=="xy-wb": it,ks=next((x[4],x[5][:2]) for x in M if x[0]==q["id"]); yy=lambda k:"〜".join(dict.fromkeys(f([WB[k][c][1] for c in it]) for f in (min,max))); q["m"]["src"]="世界銀行 World Development Indicators。"+"、".join(f"{XY[k][1]}{yy(k)}年" for k in sorted(ks))+"。"+("輸出額は、モノとサービスの合計。" if "export" in ks else "")
     elif q.get("m",{}).get("src"): q["m"]["src"]=SRC[q["m"]["src"]]
@@ -168,13 +180,13 @@ secs[i:i]=[["imports","人口・産業","日本の輸入相手国",f"{TR['year']
 ids=[x[0] for x in secs]; assert len(set(ids))==len(ids) and set(KNOW.values())<=set(ids) and set(PAST)<=set(ids)
 D["tables"]={x[0]:x[2] for x in secs}; assert set(D["tables"])=={k for u in D["units"].values() for k in u["know"]}
 html=(H/"template.html").read_text()
-html=html.replace("%%N%%",str(len(out))).replace("%%T%%",str(len(TYPES))).replace("%%KN%%",str(len(secs))).replace("%%U%%",str(len(UNITS))).replace("%%UQ%%",str(sum(bool(D["units"][u[0]]["q"]) for u in UNITS))).replace("%%UMAP%%",UMAP).replace("%%TYPES%%",sec("気候")+sec("統計")+sec("地形図・地域調査")+sec("都市・景観写真")+sec("地誌")+sec("組み合わせ")).replace("%%DATA%%",json.dumps(D,ensure_ascii=False,separators=(",",":")).replace("</","<\\/"))
+html=html.replace("%%N%%",str(len(out))).replace("%%T%%",str(len(TYPES))).replace("%%KN%%",str(len(secs))).replace("%%U%%",str(len(UNITS))).replace("%%UQ%%",str(sum(bool(D["units"][u[0]]["q"]) for u in UNITS))).replace("%%UMAP%%",UMAP).replace("%%TYPES%%",sec("気候")+sec("統計")+sec("地形図・地域調査")+sec("都市・景観写真")+sec("地誌")+sec("地図・時差")+sec("世界の結び付き")+sec("課題と国土像")+sec("組み合わせ")).replace("%%DATA%%",json.dumps(D,ensure_ascii=False,separators=(",",":")).replace("</","<\\/"))
 (H.parent/"index.html").write_text(html)
 cap=lambda n,p:f'<figcaption class="fine"><span class="k">{escape(n)}</span><span class="muted">{escape(p)}</span></figcaption>'
 def pics(i):
     r=PICS.get(i,[])
     for k in r: assert k in MAP and k in MP["size"],k
-    wide="".join(f'<figure class="wide"><a href="/juken/geo/img/{k}.webp" target="_blank" rel="noopener"><img src="/juken/geo/img/{k}.webp" width="{MP["size"][k][0]}" height="{MP["size"][k][1]}" loading="lazy" alt="{escape(MAP[k][0])}"></a><figcaption class="fine muted">{escape(MAP[k][1])}</figcaption></figure>' for k in r if k in REGMAP)
+    wide="".join(f'<figure class="wide"><a href="/juken/geo/img/{k}.webp" target="_blank" rel="noopener"><img src="/juken/geo/img/{k}.webp" width="{MP["size"][k][0]}" height="{MP["size"][k][1]}" style="aspect-ratio:{MP["size"][k][0]}/{MP["size"][k][1]}" loading="lazy" alt="{escape(MAP[k][0])}"></a><figcaption class="fine muted">{escape(MAP[k][1])}</figcaption></figure>' for k in r if k in REGMAP)
     return '<div class="pics">'+wide+"".join(f'<figure><img src="/juken/geo/img/{k}.webp" width="{MP["size"][k][0]}" height="{MP["size"][k][1]}" loading="lazy" alt="{escape(MAP[k][0])}の{"写真" if k in PH else "図"}">{cap(*MAP[k])}</figure>' for k in r if k not in REGMAP)+"</div>" if r else ""
 def ksec(x):
     i,_,name,lead,cols,rows=x; assert all(len(r)==len(cols) for r in rows),i
