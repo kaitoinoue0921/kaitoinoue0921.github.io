@@ -340,5 +340,239 @@
   "lic": "CC BY-SA 4.0",
   "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Gentrification_with_an_old_and_a_new_home_side_by_side_in_Old_East_Dallas.jpg"
+ },
+ "p-llama": {
+  "file": "Caravana de llamas, Quetena Grande, Bolivia - panoramio.jpg",
+  "name": "高原のリャマの放牧",
+  "place": "ボリビア、アンデス山脈の高原",
+  "by": "rodoluca",
+  "lic": "CC BY-SA 3.0",
+  "licurl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Caravana_de_llamas,_Quetena_Grande,_Bolivia_-_panoramio.jpg"
+ },
+ "p-uyuni": {
+  "file": "03-Salar de Uyuni-nX-17.jpg",
+  "name": "塩湖",
+  "place": "ボリビア、ウユニ塩原",
+  "by": "PsamatheM",
+  "lic": "CC BY-SA 4.0",
+  "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:03-Salar_de_Uyuni-nX-17.jpg"
+ },
+ "p-machu": {
+  "file": "Machu Picchu, 2023 (012).jpg",
+  "name": "インカ帝国の遺跡",
+  "place": "ペルー、マチュピチュ",
+  "by": "Draceane",
+  "lic": "CC BY-SA 4.0",
+  "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Machu_Picchu,_2023_(012).jpg"
+ },
+ "p-copper": {
+  "file": "Mina de Chuquicamata, Calama, Chile, 2016-02-01, DD 110-112 PAN.JPG",
+  "name": "銅の露天掘り",
+  "place": "チリ、チュキカマタ",
+  "by": "Diego Delso",
+  "lic": "CC BY-SA 4.0",
+  "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Mina_de_Chuquicamata,_Calama,_Chile,_2016-02-01,_DD_110-112_PAN.JPG"
+ },
+ "p-dubai": {
+  "file": "Burj Khalifa @ Yellow Boats Tour @ Dubai (15876740342).jpg",
+  "name": "砂漠の沿岸の高層ビル",
+  "place": "アラブ首長国連邦、ドバイ",
+  "by": "Guilhem Vellut from Annecy, France",
+  "lic": "CC BY 2.0",
+  "licurl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Burj_Khalifa_@_Yellow_Boats_Tour_@_Dubai_(15876740342).jpg"
+ },
+ "p-rub": {
+  "file": "Rub al Khali 002.JPG",
+  "name": "砂丘の広がる砂漠",
+  "place": "アラビア半島、ルブアルハリ砂漠",
+  "by": "Nepenthes",
+  "lic": "CC BY-SA 3.0",
+  "licurl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Rub_al_Khali_002.JPG"
+ },
+ "p-iranfan": {
+  "file": "Alluvial fan in Iran.jpg",
+  "name": "乾燥地域の扇状地と畑",
+  "place": "イラン（宇宙から）",
+  "by": "NASA image created by Jesse Allen, using data from NASA/GSFC/METI/ERSDAC/JAROS, and the U.S./Japan ASTER Science Team. Caption by Rebecca Lindsey, based on interpretation provided on the ASTER Project Science Imagery Gallery Website.",
+  "lic": "Public domain",
+  "licurl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:Alluvial_fan_in_Iran.jpg"
+ },
+ "p-aral": {
+  "file": "Aral Sea 1964 vs. August 25, 2026.png",
+  "name": "縮んだアラル海",
+  "place": "左が1964年、右が2026年（宇宙から）",
+  "by": "National Aeronautics and Space Administration (NASA), collage by Dylan240.",
+  "lic": "Public domain",
+  "licurl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:Aral_Sea_1964_vs._August_25,_2026.png"
+ },
+ "p-suez": {
+  "file": "Iss016e019375.jpg",
+  "name": "スエズ運河",
+  "place": "エジプト（宇宙から）",
+  "by": "NASA",
+  "lic": "Public domain",
+  "licurl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:Iss016e019375.jpg"
+ },
+ "p-kili": {
+  "file": "Kilimanjaro from Amboseli.jpg",
+  "name": "高い山とサバナ",
+  "place": "ケニアから見たキリマンジャロ山",
+  "by": "Sergey Pesterev",
+  "lic": "CC BY-SA 4.0",
+  "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Kilimanjaro_from_Amboseli.jpg"
+ },
+ "p-cacao": {
+  "file": "Cocoa Pods.JPG",
+  "name": "カカオの実",
+  "place": "熱帯の低地で育つ木。ハワイの植物園で撮影",
+  "by": "Photo by Medicaster.",
+  "lic": "Public domain",
+  "licurl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:Cocoa_Pods.JPG"
+ },
+ "p-sahelmosque": {
+  "file": "Mud Mosque - Bani - Sahel Region - Burkina Faso - 02.jpg",
+  "name": "日干しれんがのモスク",
+  "place": "ブルキナファソ、サヘル地方",
+  "by": "Adam Jones, Ph.D.",
+  "lic": "CC BY-SA 3.0",
+  "licurl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Mud_Mosque_-_Bani_-_Sahel_Region_-_Burkina_Faso_-_02.jpg"
+ },
+ "p-polder": {
+  "file": "KinderdijkMolens02.jpg",
+  "name": "干拓地の風車",
+  "place": "オランダ、キンデルダイク",
+  "by": "Lucas Hirschegger",
+  "lic": "CC BY-SA 3.0",
+  "licurl": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:KinderdijkMolens02.jpg"
+ },
+ "p-alp": {
+  "file": "3434 - View from Fiescheralp.JPG",
+  "name": "山の上の夏の牧場",
+  "place": "スイス、アルプス山脈",
+  "by": "Andrew Bossi",
+  "lic": "CC BY-SA 2.5",
+  "licurl": "https://creativecommons.org/licenses/by-sa/2.5",
+  "page": "https://commons.wikimedia.org/wiki/File:3434_-_View_from_Fiescheralp.JPG"
+ },
+ "p-olive": {
+  "file": "Olivares en Jaén.jpg",
+  "name": "オリーブ畑",
+  "place": "スペイン、アンダルシア地方",
+  "by": "Allie_Caulfield",
+  "lic": "CC BY 2.0",
+  "licurl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Olivares_en_Ja%C3%A9n.jpg"
+ },
+ "p-basil": {
+  "file": "Храм Василия Блаженного (20221104151613).jpg",
+  "name": "正教会の聖堂",
+  "place": "ロシア、モスクワ",
+  "by": "MikSed",
+  "lic": "CC BY-SA 4.0",
+  "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:%D0%A5%D1%80%D0%B0%D0%BC_%D0%92%D0%B0%D1%81%D0%B8%D0%BB%D0%B8%D1%8F_%D0%91%D0%BB%D0%B0%D0%B6%D0%B5%D0%BD%D0%BD%D0%BE%D0%B3%D0%BE_(20221104151613).jpg"
+ },
+ "p-ganga": {
+  "file": "Varanasi, India, Ghats, Cremation ceremony in progress.jpg",
+  "name": "ガンジス川の沐浴場",
+  "place": "インド、ヴァラナシ",
+  "by": "Vyacheslav Argenberg",
+  "lic": "CC BY 4.0",
+  "licurl": "https://creativecommons.org/licenses/by/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Varanasi,_India,_Ghats,_Cremation_ceremony_in_progress.jpg"
+ },
+ "p-borobudur": {
+  "file": "Pradaksina.jpg",
+  "name": "仏教の遺跡",
+  "place": "インドネシア、ボロブドゥール",
+  "by": "Heri nugroho",
+  "lic": "CC BY-SA 4.0",
+  "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Pradaksina.jpg"
+ },
+ "p-angkor": {
+  "file": "Angkor Wat.jpg",
+  "name": "石造りの寺院",
+  "place": "カンボジア、アンコールワット",
+  "by": "Bjørn Christian Tørrissen",
+  "lic": "CC BY-SA 4.0",
+  "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Angkor_Wat.jpg"
+ },
+ "p-pagoda": {
+  "file": "Shwedagon Pagoda 2017.jpg",
+  "name": "上座仏教の仏塔",
+  "place": "ミャンマー、ヤンゴン",
+  "by": "Bjørn Christian Tørrissen",
+  "lic": "CC BY-SA 4.0",
+  "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Shwedagon_Pagoda_2017.jpg"
+ },
+ "p-mosque": {
+  "file": "Istanbul (34223582516) (cropped).jpg",
+  "name": "イスラム教のモスク",
+  "place": "トルコ、イスタンブール",
+  "by": "Pedro Szekely from Los Angeles, USA",
+  "lic": "CC BY-SA 2.0",
+  "licurl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Istanbul_(34223582516)_(cropped).jpg"
+ },
+ "p-shenzhen": {
+  "file": "Commercial area of futian to east2020.jpg",
+  "name": "経済特区の都市",
+  "place": "中国、シェンチェン",
+  "by": "Charlie fong",
+  "lic": "CC BY-SA 4.0",
+  "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Commercial_area_of_futian_to_east2020.jpg"
+ },
+ "p-silicon": {
+  "file": "Silicon Valley, facing southward towards Downtown San Jose, 2014 (cropped).jpg",
+  "name": "シリコンヴァレー",
+  "place": "アメリカ合衆国、カリフォルニア州",
+  "by": "Coolcaesar",
+  "lic": "CC BY-SA 3.0",
+  "licurl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Silicon_Valley,_facing_southward_towards_Downtown_San_Jose,_2014_(cropped).jpg"
+ },
+ "p-glades": {
+  "file": "Everglades Pa-Hay-Oke Swamp.jpg",
+  "name": "低い湿地",
+  "place": "アメリカ合衆国、フロリダ半島",
+  "by": "Daniel Kraft",
+  "lic": "CC BY-SA 3.0",
+  "licurl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Everglades_Pa-Hay-Oke_Swamp.jpg"
+ },
+ "p-uluru": {
+  "file": "ULURU.jpg",
+  "name": "乾燥した内陸の一枚岩",
+  "place": "オーストラリア、ウルル",
+  "by": "Ek2030372672",
+  "lic": "CC BY-SA 4.0",
+  "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:ULURU.jpg"
+ },
+ "p-sheep": {
+  "file": "EMC Sheep.jpg",
+  "name": "羊の放牧",
+  "place": "ニュージーランド",
+  "by": "Experience Mid Canterbury",
+  "lic": "CC BY 4.0",
+  "licurl": "https://creativecommons.org/licenses/by/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:EMC_Sheep.jpg"
  }
 }

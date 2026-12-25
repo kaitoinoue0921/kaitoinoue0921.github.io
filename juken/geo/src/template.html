@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>共通テスト地理 資料の読み取りドリル｜雨温図・統計・地形図・都市</title>
-<meta name="description" content="共通テスト地理の、雨温図、統計、地形図、都市の街路、空中写真、景観写真の読み取りを練習します。%%T%%の型と自作%%N%%問。どこから見て何を消すか、順番つきで解説します。無料、登録不要、広告なし。">
+<meta name="description" content="共通テスト地理の、雨温図、統計、地形図、都市の街路、空中写真、景観写真、世界の地域の地図の読み取りを練習します。%%T%%の型と自作%%N%%問。どこから見て何を消すか、順番つきで解説します。無料、登録不要、広告なし。">
 <link rel="canonical" href="https://kaitoinoue0921.github.io/juken/geo/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="共通テスト地理 資料の読み取りドリル">
@@ -61,7 +61,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 36px}
 <p class="fine muted" id="stat" style="margin-top:8px"></p>
 %%TYPES%%
 <section><h2>使っているデータ</h2>
-<p class="fine">気候：<a href="https://www.data.jma.go.jp/cpd/monitor/climatview/frame.php">気象庁 世界の天候データツール</a>の平年値を加工して作図。人口・産業・土地・輸出品の割合：<a href="https://data.worldbank.org/">世界銀行 World Development Indicators</a>（CC BY 4.0）。生産と発電：<a href="https://ourworldindata.org/">Our World in Data</a>（CC BY 4.0。元の資料は FAO、Energy Institute、Ember）。日本の輸入相手国：<a href="https://comtradeplus.un.org/">国連 Comtrade</a>の値から割合を計算。地図・空中写真・標高：<a href="https://maps.gsi.go.jp/development/ichiran.html">国土地理院の地理院タイル</a>を切り抜き、線と記号を加えて作成。都市の街路：<a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>（ODbL）の道路データから作図。景観写真：Wikimedia Commons（<a href="/juken/geo/chishiki/#credits">撮影者とライセンスの一覧</a>）。年や集計のしかたが違うため、教科書や統計集の数値とは少しずれます。</p>
+<p class="fine">気候：<a href="https://www.data.jma.go.jp/cpd/monitor/climatview/frame.php">気象庁 世界の天候データツール</a>の平年値を加工して作図。人口・産業・土地・輸出品の割合：<a href="https://data.worldbank.org/">世界銀行 World Development Indicators</a>（CC BY 4.0）。生産と発電：<a href="https://ourworldindata.org/">Our World in Data</a>（CC BY 4.0。元の資料は FAO、Energy Institute、Ember）。日本の輸入相手国：<a href="https://comtradeplus.un.org/">国連 Comtrade</a>の値から割合を計算。地図・空中写真・標高：<a href="https://maps.gsi.go.jp/development/ichiran.html">国土地理院の地理院タイル</a>を切り抜き、線と記号を加えて作成。大陸の地図と断面：標高は<a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md">Terrain Tiles</a>（Mapzen。ETOPO1、GMTED2010、SRTM など）、海岸線・国境・川は<a href="https://www.naturalearthdata.com/">Natural Earth</a>。都市の街路：<a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>（ODbL）の道路データから作図。景観写真：Wikimedia Commons（<a href="/juken/geo/chishiki/#credits">撮影者とライセンスの一覧</a>）。年や集計のしかたが違うため、教科書や統計集の数値とは少しずれます。</p>
 <p class="fine" style="margin-top:8px">型ごとの「似た形の過去問」は、設問を読んで選んだ目安です。問題文は載せていないので、<a href="https://www.dnc.ac.jp/kyotsu/kakomondai/">大学入試センターの過去問題</a>などで確かめてください。2024年までは科目名が「地理B」です。</p>
 <p class="fine muted" style="margin-top:8px"><button class="secondary" id="reset">記録を消す</button></p></section>
 </div>
@@ -106,9 +106,9 @@ function chart(x,s){
     [0,3,6,9].forEach(i=>{g+=`<text x="${L+b*(i+.5)}" y="${H-7}" text-anchor="middle">${i+1}月</text>`})}
   const d=x.t.map((t,i)=>`${i+1}月 ${t}℃ ${x.p[i]}mm`).join('、');
   return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${d}">${g}</svg>`}
-function prof(q,x){const a=q.p.flatMap(p=>p.h),lo=Math.floor(Math.min(...a)/50)*50,hi=Math.ceil(Math.max(...a)/50)*50,W=240,H=130,L=34,T=10,B=20,y=v=>T+(H-T-B)*(hi-v)/(hi-lo),px=i=>L+(W-L-8)*i/(x.h.length-1);
-  const p=x.h.map((v,i)=>px(i).toFixed(1)+','+y(v).toFixed(1)).join(' '),t=[lo,(lo+hi)/2,hi];
-  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="左端から順に${[0,10,20,30,40,50,60,70,80].map(i=>Math.round(x.h[i])+'m').join('、')}">${t.map(v=>`<line x1="${L}" x2="${W-8}" y1="${y(v)}" y2="${y(v)}" stroke="#e3e7ed"/><text x="${L-4}" y="${y(v)+4}" text-anchor="end">${v}</text>`).join('')}<polygon points="${L},${y(lo)} ${p} ${W-8},${y(lo)}" fill="#dfe6f3"/><polyline points="${p}" fill="none" stroke="#2445a0" stroke-width="2"/><text x="${L}" y="${H-5}">P</text><text x="${W-8}" y="${H-5}" text-anchor="end">Q</text><text x="${(W+L)/2}" y="${H-5}" text-anchor="middle">標高（m）</text></svg>`}
+function prof(q,x){const a=q.p.flatMap(p=>p.h),r=Math.max(...a)-Math.min(...a),u=r>5000?2000:r>1000?1000:50,lo=Math.floor(Math.min(...a)/u)*u,hi=Math.ceil(Math.max(...a)/u)*u,W=240,H=130,L=u>50?48:34,T=10,B=20,y=v=>T+(H-T-B)*(hi-v)/(hi-lo),px=i=>L+(W-L-8)*i/(x.h.length-1);
+  const p=x.h.map((v,i)=>px(i).toFixed(1)+','+y(v).toFixed(1)).join(' '),t=u>50?Array.from({length:(hi-lo)/u+1},(_,i)=>lo+i*u):[lo,(lo+hi)/2,hi];
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="左端から順に${[0,10,20,30,40,50,60,70,80].map(i=>Math.round(x.h[i])+'m').join('、')}">${t.map(v=>`<line x1="${L}" x2="${W-8}" y1="${y(v)}" y2="${y(v)}" stroke="#e3e7ed"/><text x="${L-4}" y="${y(v)+4}" text-anchor="end">${String(v).replace('-','−')}</text>`).join('')}<polygon points="${L},${y(lo)} ${p} ${W-8},${y(lo)}" fill="#dfe6f3"/><polyline points="${p}" fill="none" stroke="#2445a0" stroke-width="2"/><text x="${L}" y="${H-5}">P</text><text x="${W-8}" y="${H-5}" text-anchor="end">Q</text><text x="${(W+L)/2}" y="${H-5}" text-anchor="middle">標高（m）</text></svg>`}
 function line(x){const W=220,H=150,L=28,R=10,T=8,B=22,n=x.l.length-1,px=i=>L+(W-L-R)*i/n,y=v=>T+(H-T-B)*(100-v)/100;
   return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${x.l.map((v,i)=>i%10?'':1960+i+'年 '+v+'％').filter(Boolean).join('、')}">${[0,50,100].map(v=>`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="#e3e7ed"/><text x="${L-4}" y="${y(v)+4}" text-anchor="end">${v}</text>`).join('')}${[0,20,40,60].map(i=>`<text x="${px(i)}" y="${H-6}" text-anchor="middle">${1960+i}</text>`).join('')}<polyline points="${x.l.map((v,i)=>px(i).toFixed(1)+','+y(v).toFixed(1)).join(' ')}" fill="none" stroke="#2445a0" stroke-width="2.4"/></svg>`}
 function body(q,x,s){
@@ -123,7 +123,7 @@ function body(q,x,s){
 const lab=(q,i)=>q.m?'①②③④⑤⑥'[i]:K[i];
 function material(q,s){const m=q.m,nm=x=>done?` <span class="nm">${x.name}</span>${x.sub?`<br><span class="fine muted">${x.sub}</span>`:''}`:'';
   if(m.xy)return `<table class="xy"><thead><tr><th scope="col">単位：${m.unit}</th>${m.xy.map((c,i)=>`<th scope="col">${'XY'[i]}${done?`<br><span class="fine">${c}</span>`:''}</th>`).join('')}</tr></thead><tbody>${q.p.map((x,i)=>`<tr><th scope="row">${K[i]}${nm(x)}</th>${x.v.map(v=>`<td>${v}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
-  return `<div class="trio ${q.kind}">${q.p.map((x,i)=>`<div class="card"><b>${K[i]}</b>${nm(x)}${body(q,x,s)}</div>`).join('')}</div><ul class="stm pane">${m.s.map((t,i)=>`<li><b>${'XYZ'[i]}</b><span>${t}${done?` <em>→ ${m.to[i]}</em>`:''}</span></li>`).join('')}</ul>`}
+  return `${q.kind==='loc'?'':`<div class="trio ${q.kind}">${q.p.map((x,i)=>`<div class="card"><b>${K[i]}</b>${nm(x)}${body(q,x,s)}</div>`).join('')}</div>`}<ul class="stm pane">${m.s.map((t,i)=>`<li><b>${'XYZ'[i]}</b><span>${t}${done?` <em>→ ${m.to[i]}</em>`:''}</span></li>`).join('')}</ul>`}
 function paint(){const q=list[n],s=q.kind==='climate'?scale(q):0,o=$('opts');
   $('mat').innerHTML=q.m?material(q,s):'';
   if(q.m){o.className='opts combo';o.innerHTML=q.m.o.map((c,i)=>`<button class="opt${done?(i===q.a?' ok':i===picked?' ng':''):''}" data-i="${i}" ${done?'disabled':''}><b>${lab(q,i)}</b><span class="pair">${q.m.xy?`<span>${c[0]}と${c[1]}</span>`:c.map((v,j)=>`<span>${K[j]}−${v}</span>`).join('')}</span>${done?` <span class="mk">${i===q.a?'○':'×'}</span>`:''}</button>`).join('');return}
@@ -131,7 +131,7 @@ function paint(){const q=list[n],s=q.kind==='climate'?scale(q):0,o=$('opts');
   o.innerHTML=q.p.map((x,i)=>{const c=done?(i===q.a?' ok':i===picked?' ng':''):'';return `<button class="opt${c}" data-i="${i}" ${done?'disabled':''}><b>${K[i]}</b>${done?`${x.name?` <span class="nm">${x.name}</span>`:''} <span class="mk">${i===q.a?'○':'×'}</span>${x.sub?`<br><span class="fine muted">${x.sub}</span>`:''}`:''}${body(q,x,s)}</button>`}).join('')}
 function show(){const q=list[n],t=D.types.find(t=>t.id===q.type);done=false;picked=-1;
   $('where').textContent=`${n+1} / ${list.length}問　${t.name}`;$('barfill').style.width=n/list.length*100+'%';$('qtext').textContent=q.q;
-  $('hy').hidden=q.kind!=='climate';$('src').innerHTML=q.kind==='text'&&q.fig?q.fig[0][0].startsWith('p-')?D.src.pfig:'国土地理院の地理院タイルを切り抜き、必要な記号を書き加えて作成。':q.m&&q.m.src||D.src[q.kind];
+  $('hy').hidden=q.kind!=='climate';$('src').innerHTML=q.fig&&/^(r|sec)-/.test(q.fig[0][0])?(q.kind==='prof'?'':D.src[q.kind])+D.src.reg:q.kind==='text'&&q.fig?q.fig[0][0].startsWith('p-')?D.src.pfig:'国土地理院の地理院タイルを切り抜き、必要な記号を書き加えて作成。':q.m&&q.m.src||D.src[q.kind];
   $('fig').innerHTML=(q.fig||[]).map(f=>`<figure><a href="img/${f[0]}.webp" target="_blank" rel="noopener"><img src="img/${f[0]}.webp" width="${f[2][0]}" height="${f[2][1]}" alt="${f[1]}"></a><figcaption class="fine muted">${f[1]}</figcaption></figure>`).join('');
   $('legend').innerHTML=q.kind==='elec'||q.kind==='expo'?Object.values(C(q)).map(e=>`<span><i style="background:${e[1]}"></i>${e[0]}</span>`).join(''):'';
   $('ans').hidden=true;paint();scrollTo(0,0);$('qtext').focus({preventScroll:true})}

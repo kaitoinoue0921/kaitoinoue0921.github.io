@@ -46,6 +46,33 @@ P = {
  "p-slum": ("Dharavi India.jpg", "大都市のスラム", "インド、ムンバイのダーラーヴィー"),
  "p-favela": ("Rocinha 1 by Diego Baravelli.jpg", "斜面に広がるファベーラ", "ブラジル、リオデジャネイロのロシーニャ"),
  "p-gentri": ("", "古い家と建て替えられた家", "アメリカ合衆国、ダラス"),
+ # 地誌
+ "p-llama": ("Caravana de llamas, Quetena Grande, Bolivia - panoramio.jpg", "高原のリャマの放牧", "ボリビア、アンデス山脈の高原"),
+ "p-uyuni": ("03-Salar de Uyuni-nX-17.jpg", "塩湖", "ボリビア、ウユニ塩原"),
+ "p-machu": ("Machu Picchu, 2023 (012).jpg", "インカ帝国の遺跡", "ペルー、マチュピチュ"),
+ "p-copper": ("Mina de Chuquicamata, Calama, Chile, 2016-02-01, DD 110-112 PAN.JPG", "銅の露天掘り", "チリ、チュキカマタ"),
+ "p-dubai": ("Burj Khalifa @ Yellow Boats Tour @ Dubai (15876740342).jpg", "砂漠の沿岸の高層ビル", "アラブ首長国連邦、ドバイ"),
+ "p-rub": ("Rub al Khali 002.JPG", "砂丘の広がる砂漠", "アラビア半島、ルブアルハリ砂漠"),
+ "p-iranfan": ("Alluvial fan in Iran.jpg", "乾燥地域の扇状地と畑", "イラン（宇宙から）"),
+ "p-aral": ("Aral Sea 1964 vs. August 25, 2026.png", "縮んだアラル海", "左が1964年、右が2026年（宇宙から）"),
+ "p-suez": ("Iss016e019375.jpg", "スエズ運河", "エジプト（宇宙から）"),
+ "p-kili": ("Kilimanjaro from Amboseli.jpg", "高い山とサバナ", "ケニアから見たキリマンジャロ山"),
+ "p-cacao": ("Cocoa Pods.JPG", "カカオの実", "熱帯の低地で育つ木。ハワイの植物園で撮影"),
+ "p-sahelmosque": ("Mud Mosque - Bani - Sahel Region - Burkina Faso - 02.jpg", "日干しれんがのモスク", "ブルキナファソ、サヘル地方"),
+ "p-polder": ("KinderdijkMolens02.jpg", "干拓地の風車", "オランダ、キンデルダイク"),
+ "p-alp": ("3434 - View from Fiescheralp.JPG", "山の上の夏の牧場", "スイス、アルプス山脈"),
+ "p-olive": ("Olivares en Jaén.jpg", "オリーブ畑", "スペイン、アンダルシア地方"),
+ "p-basil": ("Храм Василия Блаженного (20221104151613).jpg", "正教会の聖堂", "ロシア、モスクワ"),
+ "p-ganga": ("Varanasi, India, Ghats, Cremation ceremony in progress.jpg", "ガンジス川の沐浴場", "インド、ヴァラナシ"),
+ "p-borobudur": ("Pradaksina.jpg", "仏教の遺跡", "インドネシア、ボロブドゥール"),
+ "p-angkor": ("Angkor Wat.jpg", "石造りの寺院", "カンボジア、アンコールワット"),
+ "p-pagoda": ("Shwedagon Pagoda 2017.jpg", "上座仏教の仏塔", "ミャンマー、ヤンゴン"),
+ "p-mosque": ("Istanbul (34223582516) (cropped).jpg", "イスラム教のモスク", "トルコ、イスタンブール"),
+ "p-shenzhen": ("Commercial area of futian to east2020.jpg", "経済特区の都市", "中国、シェンチェン"),
+ "p-silicon": ("Silicon Valley, facing southward towards Downtown San Jose, 2014 (cropped).jpg", "シリコンヴァレー", "アメリカ合衆国、カリフォルニア州"),
+ "p-glades": ("Everglades Pa-Hay-Oke Swamp.jpg", "低い湿地", "アメリカ合衆国、フロリダ半島"),
+ "p-uluru": ("ULURU.jpg", "乾燥した内陸の一枚岩", "オーストラリア、ウルル"),
+ "p-sheep": ("EMC Sheep.jpg", "羊の放牧", "ニュージーランド"),
 }
 # 長い名前や特殊な文字のあるもの
 P["p-adobe"] = ("@Aït Benhaddou",)+P["p-adobe"][1:]; P["p-docks"] = ("@Canary Wharf",)+P["p-docks"][1:]; P["p-gentri"] = ("@Gentrification",)+P["p-gentri"][1:]
@@ -62,7 +89,9 @@ def main():
     if art:
         q = api("en.wikipedia.org", titles="|".join(art), prop="pageimages", piprop="name", redirects="1"); a = {p["title"]: p["pageimage"].replace("_", " ") for p in q["pages"].values()}
         name = {k: a[n[1:]] if n[0] == "@" else n for k, n in name.items()}
-    q = api("commons.wikimedia.org", titles="|".join("File:"+n for n in name.values()), prop="imageinfo", iiprop="url|size|extmetadata", iiurlwidth="1280")
+    # 1回に聞けるのは50件まで
+    fs = ["File:"+n for n in name.values()]; q = {"pages": {}}
+    for j in range(0, len(fs), 50): q["pages"].update(api("commons.wikimedia.org", titles="|".join(fs[j:j+50]), prop="imageinfo", iiprop="url|size|extmetadata", iiurlwidth="1280")["pages"])
     info = {p["title"][5:]: p["imageinfo"][0] for p in q["pages"].values() if "imageinfo" in p}; out = {}
     for k, n in name.items():
         i = info.get(n) or sys.exit(f"見つからない {k} {n}"); g = lambda x: re.sub(r"\s+", " ", html.unescape(re.sub("<[^>]+>", "", i["extmetadata"].get(x, {}).get("value", "")))).strip()
