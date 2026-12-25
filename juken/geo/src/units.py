@@ -1,7 +1,8 @@
 """出題範囲の全体マップ（ドリルの入口）。直すのはこのファイル。
 AREAS: (まとまりの名前, 地図に出す項目番号, 指導要領の項目名)。並びは高等学校学習指導要領（平成30年告示）の地理総合・地理探究の項目をまとめたもの。
 UNITS: (id, まとまり, 名前, 範囲の中身, 問題(型の id か問題の id), 知識の表の id, まだ無いもの)
-同じ問題や表が2つの項目に入ってもよい。どの項目にも入らない問題があると build.py が止まる。"""
+同じ問題や表が2つの項目に入ってもよい。どの項目にも入らない問題があると build.py が止まる。
+SITES: 項目 → サイト内のほかのページ (URL, 題, 何の役に立つか)。解法ガイドの例題は、tools/build_study_guide.py がこの表を読んで、例題の側にも項目へ戻るリンクを付ける。"""
 AREAS = [
  ("地図と地域調査", "総合A・C(2)", "地理総合A「地図や地理情報システムで捉える現代世界」、地理総合C(2)「生活圏の調査と地域の展望」"),
  ("自然環境と防災", "総合C(1)・探究A(1)", "地理総合C(1)「自然環境と防災」、地理探究A(1)「自然環境」"),
@@ -58,3 +59,16 @@ LINKS = [
  ("life", "ethnic", "食べ物や服装の決まりは、宗教と結び付くことが多い"), ("ethnic", "nation", "民族の分布と国境がずれると、対立が起きやすい"), ("ethnic", "divide", "宗教と言語の分布が、地域を分ける目印になる"), ("nation", "coop", "国を越えた結び付きが、協力の土台になる"),
  ("divide", "asia", "季節風の雨の多い所と、乾いた内陸に分けられる"), ("divide", "mideast", "乾いた気候とイスラム教の広がりが、共通の目印になる"), ("divide", "europe", "言語と宗教の分布で、北西、南、東に分けられる"), ("divide", "america", "言語と開拓の歴史で、北と南に分けられる"), ("divide", "oceania", "大陸と太平洋の島々に分けられる"), ("env", "coop", "国境を越える問題なので、一国だけでは解決できない"), ("food", "coop", "農業の技術と食料の援助が、協力の柱になる"), ("hazard", "japan", "災害の多い国土に、どう住むかを考える"),
 ]
+G = "/juken/guide/"
+SITES = {
+ "topo": [(G+"geography/geography-map-scale/", "縮尺を現地の距離に戻す", "地図上の長さから、実際の距離を出す例題")],
+ "survey": [(G+"geography-history-mix/geo-history-public-data/", "分野が変わっても資料の範囲を確かめる", "地図、日記、アンケートから言える範囲を決める例題")],
+ "gis": [(G+"world-history/world-history-map-and-claim/", "地図の変化から言える範囲を決める", "時期の違う地図を比べる例題（歴史総合）")],
+ "plates": [(G+"earth-science/earth-science-seafloor-rate/", "海嶺の片側の速さと両側の広がりを分ける", "プレートが広がる速さを出す例題（地学）")],
+ "hazard": [(G+"earth-science/earth-science-ps-time/", "到着時刻の差を速さの違いで説明する", "地震の波から震源までの距離を出す例題（地学基礎）")],
+ "climate": [(G+"geography/geography-climate-season/", "気温の山と雨の季節を重ねる", "雨温図から半球と乾季を決める例題"), (G+"earth-science/earth-science-adiabatic-cloud/", "空気の上昇から雲までの順をつなぐ", "山の風上に雨が降る理由につながる例題（地学基礎）")],
+ "veg": [(G+"biology/biology-succession-conditions/", "環境の変化と次に育つ植物をつなぐ", "光や土が変わると植物が入れ替わる例題（生物基礎）")],
+ "industry": [(G+"geography/geography-industry-location/", "何をどこまで運ぶか比べる", "工場の立つ場所を輸送費から決める例題"), (G+"world-history/world-history-industrial-cause/", "技術から生産の変化を説明する", "蒸気機関で工場の場所が変わる例題（世界史）")],
+ "trade": [(G+"world-history/world-history-trade-directions/", "航路に品物と移動方向を書く", "品物の流れを矢印で整理する例題（世界史）")],
+ "people": [(G+"geography/geography-population-pyramid/", "人口ピラミッドの幅と単位を見る", "割合と人数を分けて比べる例題")],
+}

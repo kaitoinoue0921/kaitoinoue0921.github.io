@@ -8,7 +8,7 @@ H = Path(__file__).parent; sys.path.insert(0, str(H))
 from html import escape
 from questions import ST, TYPES, Q, KAKO, KNOW, MAP, PROFN, FIG, M, XY
 from knowledge import K as KN, PRODUCTS, POWER, PAST, IMPORTS, EXPORTS, PICS, REGMAP
-from units import AREAS, UNITS, LINKS
+from units import AREAS, UNITS, LINKS, SITES
 MP = json.load(open(H/"maps.json")); CT = json.load(open(H/"city.json")); MP["size"].update(CT["size"]); PH=json.load(open(H/"photos.json")); MP["size"].update({k:[720,480] for k in PH})
 RG=json.load(open(H/"regions.json")); MP["size"].update(RG["size"]); MP["prof"].update(RG["prof"])
 MAP.update(REGMAP); MAP.update({k:(v["name"],v["place"]) for k,v in PH.items()})
@@ -137,6 +137,12 @@ def uq(keys):
 D["units"]={u[0]:{"name":u[2],"what":u[3],"q":uq(u[4]),"know":u[5],"gap":u[6],"area":next(a[2] for a in AREAS if a[0]==u[1])} for u in UNITS}; D["links"]=LINKS
 assert {q["id"] for q in out}=={i for u in D["units"].values() for i in u["q"]} and {u[1] for u in UNITS}=={a[0] for a in AREAS}
 assert all(a in D["units"] and b in D["units"] for a,b,_ in LINKS) and {x for l in LINKS for x in l[:2]}==set(D["units"])
+for k,v in SITES.items():
+    assert k in D["units"],k
+    for href,_,_ in v: assert (H.parents[2]/href.strip("/")/"index.html").is_file(),href
+D["sites"]=SITES; UOF={}
+for u in UNITS:
+    for t in u[5]: UOF.setdefault(t,[]).append(u)
 def unode(u):
     n=len(D["units"][u[0]]["q"]); sub=f"{n}問" if n else "表だけ" if u[5] else "準備中"
     return f'<li><button class="unit{"" if n else " none"}" data-unit="{u[0]}" aria-pressed="false"><b>{u[2]}</b><span class="fine muted">{sub}</span><span class="ub" aria-hidden="true"></span></button></li>'
@@ -175,7 +181,7 @@ def ksec(x):
     ty=[t for t in TYPES if KNOW[t["id"]]==i]
     link=" ／ ".join(f'<a href="/juken/geo/#{t["id"]}">{t["name"]}</a>' for t in ty)
     body="".join("<tr><th scope=\"row\">"+escape(r[0])+"</th>"+"".join(f'<td data-l="{escape(c)}"><span class="k">{escape(v)}</span></td>' for c,v in zip(cols[1:],r[1:]))+"</tr>" for r in rows)
-    return f'<section class="pane" id="{i}"><h3>{name}</h3><p>{lead}</p>{pics(i)}<table><thead><tr>{"".join(f"<th scope=col>{c}</th>" for c in cols)}</tr></thead><tbody>{body}</tbody></table>'+past(PAST.get(i))+(f'<p class="fine">この知識を使う練習：{link}</p>' if link else "")+"</section>"
+    return f'<section class="pane" id="{i}"><h3>{name}</h3><p>{lead}</p>{pics(i)}<table><thead><tr>{"".join(f"<th scope=col>{c}</th>" for c in cols)}</tr></thead><tbody>{body}</tbody></table>'+past(PAST.get(i))+(f'<p class="fine">この知識を使う練習：{link}</p>' if link else "")+'<p class="fine">全体マップの項目：'+" ／ ".join(f'<a href="/juken/geo/#u-{u[0]}">{u[2]}</a>' for u in UOF[i])+"</p></section>"
 areas=list(dict.fromkeys(x[1] for x in secs))
 nav="".join(f'<li><b>{a}</b>'+"".join(f'<a href="#{x[0]}">{x[2]}</a>' for x in secs if x[1]==a)+"</li>" for a in areas)
 main="".join(f"<h2>{a}</h2>"+"".join(ksec(x) for x in secs if x[1]==a) for a in areas)
