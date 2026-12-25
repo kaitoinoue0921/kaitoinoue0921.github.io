@@ -41,9 +41,9 @@ function plate(O,chs){
   o+=big?`<text class="ti" x="84" y="150">物理の太陽系儀</text>${L.map((s,i)=>`<text class="ld" x="86" y="${196+30*i}">${s}</text>`).join('')}<g class="lg"><text x="86" y="846">惑星の色＝覚えた割合</text></g><a class="nx" href="formulas/"><text x="1516" y="846" text-anchor="end"><tspan class="nk">はじめの惑星　</tspan><tspan class="nn">等加速度直線運動・落体</tspan><tspan> →</tspan></text></a>`
    :`<text class="ti" x="26" y="76">物理の太陽系儀</text>${L.map((s,i)=>`<text class="ld" x="27" y="${110+21*i}">${s}</text>`).join('')}<a class="nx" href="formulas/"><rect x="26" y="172" width="338" height="42"/><text x="195" y="198" text-anchor="middle"><tspan class="nk">はじめの惑星　</tspan><tspan class="nn">等加速度直線運動・落体</tspan><tspan> →</tspan></text></a>`;
   return o+'</svg>'}
-export default function({out,chs,COUNT,root}){
+export default function({out,chs,COUNT,root,more}){
   const g=[['力学','内側の2つの軌道',[...RINGS[0],...RINGS[1]]],['熱','',['thermo']],['波','',['wave','sound','light']],['電磁気','',RINGS[3]],['原子','',RINGS[4]]].map(([name,sub,l])=>({name,sub,chs:l.map(id=>chs.find(c=>c.id===id))}));
-  const html=doorHtml({subject:'physics',title:'物理の太陽系儀',sub:'高校物理の17章',desc:'高校物理の17章を、太陽のまわりを回る惑星に見立てた入口。どの惑星からでも公式一覧と図つきの章へ進めます。覚えた式が増えると惑星が明るくなります。',color:'#0a2f29',unit:'惑星',what:'物理とは何か',index:'惑星の目録',plates:plate(WIDE,chs)+plate(TALL,chs),groups:g,mark:h=>NO[h.id],
+  const html=doorHtml({more,subject:'physics',title:'物理の太陽系儀',sub:'高校物理の17章',desc:'高校物理の17章を、太陽のまわりを回る惑星に見立てた入口。どの惑星からでも公式一覧と図つきの章へ進めます。覚えた式が増えると惑星が明るくなります。',color:'#0a2f29',unit:'惑星',what:'物理とは何か',index:'惑星の目録',plates:plate(WIDE,chs)+plate(TALL,chs),groups:g,mark:h=>NO[h.id],
     links:[['図と問題の見開き','/physics-lab/'],['解き方の型','/works/physics-patterns/'],['例題つきノート','/works/physics-notes/']],trio:trio(root),
     own:'小さな玉は、外側ほど遅く回ります。周期の2乗が半径の3乗に比例する、ケプラーの第3法則のとおりの速さです。惑星の絵と文章はこのページのために作ったもので、公式は書き起こして検算しています。記録はこの端末の中にだけ残ります。',foot:'<script src="orrery.js"></script>'+COUNT});
   fs.writeFileSync(path.join(out,'index.html'),html);console.log(`扉 ${(html.length/1024).toFixed(0)}KB`)}

@@ -53,9 +53,9 @@ function plate(O,chs){
   o+=big?`<text class="ti" x="84" y="140">化学の地底図</text>${L.map((s,i)=>`<text class="ld" x="560" y="${96+28*i}">${s}</text>`).join('')}<g class="lg"><text x="56" y="850">灯りの明るさ＝覚えた割合</text></g><a class="nx" href="formulas/"><text x="1544" y="850" text-anchor="end"><tspan class="nk">はじめの部屋　</tspan><tspan class="nn">物質の分離と三態</tspan><tspan> →</tspan></text></a>`
    :`<text class="ti" x="26" y="72">化学の地底図</text>${L.map((s,i)=>`<text class="ld" x="27" y="${102+21*i}">${s}</text>`).join('')}<a class="nx" href="formulas/"><rect x="26" y="160" width="338" height="42"/><text x="195" y="186" text-anchor="middle"><tspan class="nk">はじめの部屋　</tspan><tspan class="nn">物質の分離と三態</tspan><tspan> →</tspan></text></a>`;
   return o+'</svg>'}
-export default function({out,chs,COUNT,root}){
+export default function({out,chs,COUNT,root,more}){
   const g=LAY.map(([name,sub,l])=>({name,sub,chs:l.map(id=>chs.find(c=>c.id===id))}));
-  const html=doorHtml({subject:'chemistry',title:'化学の地底図',sub:'高校化学の21章',desc:'高校化学の21章を、地層と坑道に見立てた入口。どの部屋からでも公式・反応式の一覧と解説へ進めます。覚えた式が増えると、部屋の灯りが明るくなります。',color:'#260f0a',unit:'部屋',what:'化学とは何か',index:'部屋の目録',plates:plate(WIDE,chs)+plate(TALL,chs),groups:g,mark:h=>NO[h.id],
+  const html=doorHtml({more,subject:'chemistry',title:'化学の地底図',sub:'高校化学の21章',desc:'高校化学の21章を、地層と坑道に見立てた入口。どの部屋からでも公式・反応式の一覧と解説へ進めます。覚えた式が増えると、部屋の灯りが明るくなります。',color:'#260f0a',unit:'部屋',what:'化学とは何か',index:'部屋の目録',plates:plate(WIDE,chs)+plate(TALL,chs),groups:g,mark:h=>NO[h.id],
     links:[['化学の図鑑（解説）','/chem-lab/atlas/'],['解き方の型','/chem-lab/patterns/'],['共通テストの問われ方','/chem-lab/patterns/kyotsu.html']],trio:trio(root),
     own:'地底図の絵と文章はこのページのために作ったものです。公式と反応式は書き起こし、反応式は原子の数と電荷のつり合いを確かめています。記録はこの端末の中にだけ残ります。',foot:COUNT});
   fs.writeFileSync(path.join(out,'index.html'),html);console.log(`扉 ${(html.length/1024).toFixed(0)}KB ${/NaN|undefined/.test(html)?'NG':''}`)}

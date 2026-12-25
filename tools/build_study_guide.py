@@ -38,12 +38,18 @@ SKILLS = {
     'timeline': ('時間順に整理する', '出来事や値を、変化が起きた順に並べる。', '⋯'),
     'structure': ('構造を見抜く', '文の骨格や、図・式の対応する部分をつかむ。', '▤'),
 }
+UNIT_LINKS = json.loads((ROOT / 'tools/links/units.json').read_text())  # 数学・物理・化学の全体マップとの対応表
+UNIT_MAPS = {'math': '数学の星図', 'physics': '物理の太陽系儀', 'chemistry': '化学の地底図'}
+UNIT_NAME = {(s, m[1]): m[2].strip() for s in UNIT_MAPS for f in sorted((ROOT / s / 'src').glob('formulas*.txt'))
+             for m in re.finditer(r'^## (\S+) \| ([^|]+)', f.read_text(), re.M)}
+UNIT_BACK = {f'{BASE}{s}/{i}/': (s, c) for s, t in UNIT_LINKS.items() for c, v in t.items()
+             for i in v.get('guide', []) + v.get('setItems', [])}
 NOTES = {
     'geography': [('出題範囲の全体マップ', GEO_MAP + '#map'), ('資料の読み取りドリル', GEO_MAP), ('地理 知識の整理', GEO_MAP + 'chishiki/')],
-    'math': [('高校数学ノート', '/works/math-notes/items/'), ('受験数学マップ', '/todai-math-map/')],
+    'math': [('数学の星図', '/math/'), ('高校数学ノート', '/works/math-notes/items/'), ('受験数学マップ', '/todai-math-map/')],
     'english': [('英文法ノート', '/works/eng-grammar-notes/items/'), ('埼玉大英語の学習チェック', '/works/saitama-english/')],
-    'physics': [('高校物理ノート', '/works/physics-notes/items/')],
-    'chemistry': [('高校化学ノート', '/works/chem-notes/items/')],
+    'physics': [('物理の太陽系儀', '/physics/'), ('Physics Lab', '/physics-lab/'), ('高校物理ノート', '/works/physics-notes/items/')],
+    'chemistry': [('化学の地底図', '/chemistry/'), ('Chemistry Atlas', '/chem-lab/atlas/')],
     'biology': [('埼玉大理科の学習チェック', '/works/saitama-science/')],
 }
 CURRICULUM = 'https://www.dnc.ac.jp/kyotsu/shiken_jouhou/r9/'
@@ -426,6 +432,10 @@ def lesson_page(item, catalog, practice):
     back = GEO_BACK.get(lesson_href(item))
     geo_link = (f'<section class="more-topic"><h2>地理の全体マップ</h2><div class="quick-links">'
                 f'{link("「" + back[1] + "」の問題とつながる項目を見る", GEO_MAP + "#u-" + back[0])}</div></section>' if back else '')
+    if lesson_href(item) in UNIT_BACK:
+        s, c = UNIT_BACK[lesson_href(item)]
+        geo_link = (f'<section class="more-topic"><h2>この単元のほかの教材</h2><div class="quick-links">'
+                    f'{link(UNIT_MAPS[s] + "の「" + UNIT_NAME[s, c] + "」を見る", f"/{s}/#u-{c}")}</div></section>')
     body = f"""<div class="lesson-page">
 <nav class="lesson-nav" aria-label="教材の階層">{links(unit_links)}
 <button class="button" type="button" data-lesson-print hidden>この例題を印刷</button></nav>
