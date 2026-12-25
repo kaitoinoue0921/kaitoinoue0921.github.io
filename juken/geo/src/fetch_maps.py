@@ -31,7 +31,7 @@ def get(url, f):
         if r.returncode not in (0, 22, 56): raise SystemExit(f"取得できない: {url}")
         f.write_bytes(r.stdout)
     return f.read_bytes()
-def tile(l, z, x, y): return get(f"https://cyberjapandata.gsi.go.jp/xyz/{l}/{z}/{x}/{y}.png", f"{l}_{z}_{x}_{y}.png")
+def tile(l, z, x, y): e = "jpg" if l == "seamlessphoto" else "png"; return get(f"https://cyberjapandata.gsi.go.jp/xyz/{l}/{z}/{x}/{y}.{e}", f"{l}_{z}_{x}_{y}.{e}")
 def origin(la, lo, z, wh):
     n = 256*2**z; s = math.radians(la)
     return round((lo+180)/360*n-wh[0]/2), round((1-math.asinh(math.tan(s))/math.pi)/2*n-wh[1]/2)

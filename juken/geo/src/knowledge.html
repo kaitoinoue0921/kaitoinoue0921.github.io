@@ -31,21 +31,24 @@ table{width:100%;border-collapse:collapse;margin-top:10px}th,td{text-align:left;
 footer{border-top:1px solid var(--line);padding:22px 0 36px}
 @media(max-width:640px){.pane{padding:14px}thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}table,tbody,tr,th,td{display:block}tbody th{width:auto;padding:12px 0 2px}tbody td{border:0;padding:2px 0 4px}td[data-l]:not([data-l=""])::before{content:attr(data-l);display:block;font-size:.8rem;color:var(--muted)}tr:last-child{padding-bottom:4px}.toc b{width:100%;padding-top:8px}}
 @media print{.tool,header,footer,.toc{display:none}.pane{break-inside:avoid;border:0}}
+.pics{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:12px;margin:14px 0 6px}figure{margin:0}.pics img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:6px;background:var(--soft)}figcaption{display:flex;flex-direction:column;align-items:flex-start;line-height:1.5;margin-top:5px}figcaption .k{font-weight:700}.cred{padding-left:1.3em}.cred a{overflow-wrap:anywhere}.cred li{overflow-wrap:anywhere}
 </style>
 </head>
 <body>
 <header><div class="shell"><a class="brand" href="/juken/geo/">地理 資料の読み取り</a><nav class="fine"><a href="/juken/geo/">ドリル</a>　<a href="/juken/">受験・学習</a></nav></div></header>
 <main class="shell">
 <h1>地理 知識の整理</h1>
-<p class="lead">雨温図、統計、地形図を読むときに使う知識を、%%N%%の表にまとめました。「答えを隠す」を押すと、左の列だけを見て右を思い出す練習になります。隠れた所は、押すと見えます。</p>
+<p class="lead">雨温図、統計、地形図を読むときに使う知識を、%%N%%の表と写真にまとめました。「答えを隠す」を押すと、左の列だけを見て右を思い出す練習になります。隠れた所は、押すと見えます。</p>
 <div class="tool"><button id="hide" aria-pressed="false">答えを隠す</button></div>
 <nav class="pane toc" aria-label="目次"><ul>%%NAV%%</ul></nav>
 %%MAIN%%
 <h2>この表について</h2>
 <p class="fine">生産の上位国と発電の割合は、<a href="https://ourworldindata.org/">Our World in Data</a>（CC BY 4.0。元の資料は FAO、Energy Institute、Ember）の値です。日本の輸入相手国は<a href="https://comtradeplus.un.org/">国連 Comtrade</a>、輸出品の割合は<a href="https://data.worldbank.org/">世界銀行</a>（CC BY 4.0）の値から計算しました。年によって順位が入れ替わるので、教科書や統計集と少し違うことがあります。似た形の過去問は、年度と問題番号だけを示しています。問題は<a href="https://www.dnc.ac.jp/kyotsu/kakomondai/">大学入試センター</a>などで確かめてください。</p>
+<details class="pane" id="credits" style="margin-top:14px"><summary style="min-height:44px;cursor:pointer">写真の出典</summary><p class="fine">景観写真は <a href="https://commons.wikimedia.org/">Wikimedia Commons</a> から取り、3:2に切り抜いて縮めました。CC BY-SA の写真は、切り抜いた画像も同じライセンスで使えます。</p><ul class="fine cred">%%CRED%%</ul><p class="fine">地図と空中写真は<a href="https://maps.gsi.go.jp/development/ichiran.html">国土地理院の地理院タイル</a>を切り抜いて作成。街路の図は <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>（ODbL）のデータから作図。</p></details>
 </main>
 <footer class="site-footer"><div class="shell fine"><a href="/">小さな実験室</a> ／ <a href="/juken/">受験・学習</a> ／ <a href="/contact/">お問い合わせ</a></div></footer>
 <script>
+const cr=()=>{if(location.hash==='#credits')document.getElementById('credits').open=true};cr();addEventListener('hashchange',cr);
 const b=document.getElementById('hide'),ks=document.querySelectorAll('.k');
 const set=(k,on)=>{k.classList.toggle('on',on);k.setAttribute('aria-label',on?k.textContent:'隠れています。押すと見えます')};
 b.onclick=()=>{const h=document.body.classList.toggle('hide');b.textContent=h?'すべて見せる':'答えを隠す';b.setAttribute('aria-pressed',h);
