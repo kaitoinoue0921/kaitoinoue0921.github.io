@@ -6,6 +6,7 @@ export function moreFor(subject,extra={}){
   const T=JSON.parse(fs.readFileSync(path.join(here,'units.json'),'utf8'))[subject];
   const idx=JSON.parse(fs.readFileSync(path.join(root,'juken/guide/search-index.json'),'utf8')),name=Object.fromEntries(idx.map(x=>[x.href,x.title]));
   return Object.fromEntries(Object.entries(T).map(([id,t])=>{const L=[];
+    if(t.page)return [id,[[t.page,'単元のページ（公式・型・例題）'],...(extra[id]||[])]];
     if(subject==='math')L.push([`/works/math-notes/items/#${id}`,'ノート']);
     if(subject==='physics')L.push([`/physics-lab/chapters/${id}.html`,'図と問題'],[`/works/physics-notes/items/#ph-${id}`,'ノート']);
     if(subject==='chemistry')L.push([`/chem-lab/atlas/#u=${id}`,'図鑑の解説']);
