@@ -176,7 +176,7 @@ secs[i:i]=[["products","人口・産業","生産の上位の国","上位5か国�
 i=[x[0] for x in secs].index("energy")+1
 def ex(c): return "、".join(f"{XP[k]} {v:.0f}％" for k,v in sorted(((k,v) for k,v in expo(c).items() if k!="xother"),key=lambda x:-x[1])[:2])
 secs[i:i]=[["imports","人口・産業","日本の輸入相手国",f"{TR['year']}年の輸入額に占める割合。オーストラリアとアメリカ合衆国は何にでも出るので、一緒に並ぶ国で見分ける。",["品目","上位の国","見分け方"],[[IMP[k],"、".join(f"{a} {b:.0f}％" for a,b in imports(k)[:4]),w] for k,w in IMPORTS]],
- ["exports","人口・産業","輸出品の割合と国の型","輸出額に占める割合の大きい2つと、その中身を結びつける。",["国","大きい順に2つ","中身と理由"],[[JP[c],ex(c),w] for c,w in EXPORTS]]]
+ ["exports","人口・産業","輸出品の割合と国の型","輸出額に占める割合の大きい2つ（「その他」を除く）と、その中身を結びつける。",["国","大きい順に2つ","中身と理由"],[[JP[c],ex(c),w] for c,w in EXPORTS]]]
 ids=[x[0] for x in secs]; assert len(set(ids))==len(ids) and set(KNOW.values())<=set(ids) and set(PAST)<=set(ids)
 D["tables"]={x[0]:x[2] for x in secs}; assert set(D["tables"])=={k for u in D["units"].values() for k in u["know"]}
 html=(H/"template.html").read_text()
