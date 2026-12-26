@@ -13,9 +13,11 @@ MP = json.load(open(H/"maps.json")); CT = json.load(open(H/"city.json")); MP["si
 RG=json.load(open(H/"regions.json")); MP["size"].update(RG["size"]); MP["prof"].update(RG["prof"])
 MAP.update(REGMAP); MAP.update({k:(v["name"],v["place"]) for k,v in PH.items()})
 WO = json.load(open(H/"world.json")); MP["size"].update(WO["size"])
+HZ = json.load(open(H/"hazard.json")); MP["size"].update(HZ["size"]); MP["pts"]["h-hz"]={k:v[0] for k,v in HZ["hz"].items()}
 CL = json.load(open(H/"climate.json")); S = json.load(open(H/"stats.json")); WB = S["wb"]; OW = S["owid"]
 TR = json.load(open(H/"trade.json")); WB.update(TR["wb"]); WB["prim"]=CT["prim"]; WB.update({k:{c:[v[i],WO["year"]] for c,v in WO["co2"].items()} for i,k in enumerate(("co2","co2pc"))})
-JP = dict(JPN="日本",KOR="韓国",CHN="中国",IND="インド",THA="タイ",SGP="シンガポール",BGD="バングラデシュ",ARE="アラブ首長国連邦",EGY="エジプト",NGA="ナイジェリア",GBR="イギリス",FRA="フランス",DEU="ドイツ",SWE="スウェーデン",NOR="ノルウェー",POL="ポーランド",USA="アメリカ合衆国",CAN="カナダ",BRA="ブラジル",AUS="オーストラリア",
+WB.update({k:{c:[x,HZ["span"]] for c,x in v.items()} for k,v in HZ["st"].items()})
+JP = dict(HTI="ハイチ",TUR="トルコ",JPN="日本",KOR="韓国",CHN="中国",IND="インド",THA="タイ",SGP="シンガポール",BGD="バングラデシュ",ARE="アラブ首長国連邦",EGY="エジプト",NGA="ナイジェリア",GBR="イギリス",FRA="フランス",DEU="ドイツ",SWE="スウェーデン",NOR="ノルウェー",POL="ポーランド",USA="アメリカ合衆国",CAN="カナダ",BRA="ブラジル",AUS="オーストラリア",
  RUS="ロシア",IDN="インドネシア",VNM="ベトナム",ARG="アルゼンチン",COL="コロンビア",ETH="エチオピア",CIV="コートジボワール",GHA="ガーナ",ECU="エクアドル",SAU="サウジアラビア",IRN="イラン",ESP="スペイン",UKR="ウクライナ",UZB="ウズベキスタン",
  CHL="チリ",NZL="ニュージーランド",MEX="メキシコ",ZAF="南アフリカ共和国",PER="ペルー",PNG="パプアニューギニア",MYS="マレーシア",KWT="クウェート",QAT="カタール",PHL="フィリピン",KHM="カンボジア",MMR="ミャンマー",GTM="グアテマラ",FIN="フィンランド",ZMB="ザンビア")
 IMP = dict(coal="石炭",crude="原油",lng="液化天然ガス",iron="鉄鉱石",copper="銅鉱",wheat="小麦",maize="トウモロコシ",soy="大豆",banana="バナナ",coffee="コーヒー豆",beef="牛肉",cloth="衣類",wood="木材")
@@ -29,13 +31,14 @@ COLS = {"pop":[("birth","出生率","‰"),("death","死亡率","‰"),("tfr","�
  "work":[("agri","第1次産業","％"),("ind","第2次産業","％"),("serv","第3次産業","％"),("gni","1人当たりGNI","ドル")],
  "city":[("agri","第1次産業","％"),("urban","都市人口率","％"),("gni","1人当たりGNI","ドル")],
  "co2":[("co2","国全体の排出量","億t"),("co2pc","1人当たりの排出量","t")],
+ "dis":[("dq","地震の死者","人"),("ds","暴風雨の死者","人"),("dm","全災害の被害額","億ドル")],
  "land":[("arable","耕地率","％"),("dens","人口密度","人/km²")]}
 EL = dict(coal="Coal",gas="Gas",oil="Oil",nuclear="Nuclear",hydro="Hydropower",wind="Wind",solar="Solar")
 def elec(c):
     e=OW["share-elec-by-source"]; v=dict(zip(e["cols"],[float(x or 0) for x in e["v"][c][1:]]))
     d={k:v[n] for k,n in EL.items()}; d["other"]=v["Bioenergy"]+v["Other renewables"]
     assert abs(sum(d.values())-100)<1,(c,sum(d.values())); return d, e["v"][c][0]
-def num(k,v): return f"{v:,.0f}" if k in("gni","dens") else f"{v:.2f}" if k=="tfr" else f"{v:.1f}"
+def num(k,v): return f"{v:,.0f}" if k in("gni","dens","dq","ds","dm") else f"{v:.2f}" if k=="tfr" else f"{v:.1f}"
 def koppen(x):
     t,p=x["t"],x["p"];T=sum(t)/12;P=sum(p);su=[9,10,11,0,1,2] if "S" in x["lat"] else [3,4,5,6,7,8];wi=[i for i in range(12) if i not in su]
     r=sum(p[i] for i in su)/P;th=20*T+(280 if r>=.7 else 0 if r<=.3 else 140)
@@ -108,7 +111,7 @@ for qid,ty,kind,text,items,key,steps,why in M:
             return "3つとも合う。" if not bad else "3つとも違う。" if len(bad)==3 else f"{next(c for c in 'アイウ' if c not in bad)}は合うが、{bad[0]}と{bad[1]}が逆。"
         m["w"]=[judge(o) for o in opts]
     mpos[a]=mpos.get(a,0)+1
-    if kind=="xy": m["src"]={"wb":"xy-wb","elec":"elec","climate":"climate"}[XY[key[0]][0]]
+    if kind=="xy": m["src"]={"wb":"xy-wb","dis":"dis","elec":"elec","climate":"climate"}[XY[key[0]][0]]
     out.append({"id":qid,"type":ty,"kind":kind,"q":text,"a":a,"steps":steps,"p":ps,"m":m,**({"fig":[[i,c,MP["size"][i]] for i,c in FIG[qid]]} if qid in FIG else {})})
 print("組み合わせ",len(M),"問 正解の位置",dict(sorted(mpos.items()))); assert max(mpos.values())<=6
 assert len({q["id"] for q in out})==len(out) and {q["type"] for q in out}=={t["id"] for t in TYPES}
@@ -116,6 +119,12 @@ assert len({q["id"] for q in out})==len(out) and {q["type"] for q in out}=={t["i
 def pt(q,f): v=MP["pts"][FIG[q][0][0]]; return f(v,key=v.get)
 A={q[0]:q[5] for q in Q}
 assert A["risk-1"]==pt("risk-1",min) and A["risk-2"]==pt("risk-2",max),"標高と正解が合わない"
+# 災害: 地点の近くの火山と熱帯低気圧の数、震源の傾き、ハザードマップの色、国の数値が、正解と合うか確かめる
+hn=HZ["near"]; assert [k for k in "ABCD" if hn[k][0] and hn[k][1]]==[A["dmap-1"]] and [k for k in "ABCD" if hn[k][0] and not hn[k][1]]==[A["dmap-2"]] and hn["P"][1]==0 and hn["D"]==[0,0]
+assert HZ["deep"]=={"h-sec-jpn":-1,"h-sec-chl":1,"h-sec-atl":0}
+hz=HZ["hz"]; assert [k for k in "ABCD" if hz[k][1]]==[A["dhz-1"]] and [k for k in "ABCD" if not hz[k][1] and not hz[k][2]]==[A["dhz-2"]] and hz["B"][2]==hz["D"][2]=="#ff9191"
+hs=HZ["st"]; assert max(hs["dm"],key=hs["dm"].get)==A["dstat-1"] and hs["ds"]["PHL"]>hs["dq"]["PHL"]*5 and hs["ds"]["BGD"]>hs["dq"]["BGD"]*1000 and hs["dq"]["IDN"]>hs["ds"]["IDN"]*50
+hb=HZ["bgd"]; assert hb["1970"]==max(hb.values()) and hb["2010"]<1000
 # 方位・時差・排出量の順位が、解説の言い方と合うか確かめる
 AZ=WO["azim"]; assert min(AZ,key=lambda k:abs(AZ[k][2]-90))==A["globe-3"] and abs(AZ["D"][2]-270)<10 and 45<=AZ["A"][2]<67 and abs(AZ["C"][2]-180)<=10 and 10500<AZ["D"][1]<11500
 from datetime import datetime as DT, timedelta as TD
@@ -139,7 +148,11 @@ SRC.update({"map":GSI+"地図ごとに縮尺は違う。","prof":GSI+"線と記�
 for k,c in COLS.items(): SRC[k]="世界銀行 World Development Indicators。"+"、".join(f"{n}{yr(i)}年" for i,n,_ in c)+"。"
 SRC["co2"]=f"化石燃料とセメントから出た量、{WO['year']}年。森林の減少などによる分は含まない。Our World in Data（元の資料は Global Carbon Project）の値を加工。"
 SRC["gfig"]="陸の形は Natural Earth から作図。"
+SRC["dis"]=f"{HZ['span']}年の合計。死者数は行方不明者を含み、津波の死者は地震に入る。EM-DAT（Our World in Data の集計）の値を加工。被害額は、EM-DAT の対GDP比に世界銀行のGDPを掛けた概算。"
+VO="火山は Smithsonian Institution, Global Volcanism Program"; CY="熱帯低気圧の経路は NOAA IBTrACS（直近の約3年分）"; NEL="陸の形は Natural Earth から作図。"
+SRC.update({"h-map":NEL,"h-volc":f"{VO}（約1万年前より後に活動した火山）。地震は USGS（2006〜2025年、マグニチュード6.2以上）。{CY}。"+NEL,"h-cyc-p":CY+"。"+NEL,"h-sec-jpn":"USGS の震源のデータ（2006〜2025年、マグニチュード4.5以上）から作図。","h-bgd":"EM-DAT（Our World in Data の集計）の値から作図。","h-hz":"国土地理院の地理院タイルに、「重ねるハザードマップ」（国土交通省）の洪水浸水想定区域（想定最大規模）と土砂災害警戒区域（土石流）を重ね、記号と凡例を書き加えて作成。2026年12月に取得。実際の避難では、市町村の最新の地図を使う。",**{k:"模式図。実在の場所ではない。" for k in("h-flood","h-river","h-evac","h-kazan","h-land")}})
 for q in out:
+    if q["kind"]=="map" and "m" in q and q["p"][0]["img"].startswith("h-"): q["m"]["src"]=SRC["h-sec-jpn" if "sec" in q["p"][0]["img"] else "h-volc"]; continue
     if q.get("m",{}).get("src")=="xy-wb": it,ks=next((x[4],x[5][:2]) for x in M if x[0]==q["id"]); yy=lambda k:"〜".join(dict.fromkeys(f([WB[k][c][1] for c in it]) for f in (min,max))); q["m"]["src"]="世界銀行 World Development Indicators。"+"、".join(f"{XY[k][1]}{yy(k)}年" for k in sorted(ks))+"。"+("輸出額は、モノとサービスの合計。" if "export" in ks else "")
     elif q.get("m",{}).get("src"): q["m"]["src"]=SRC[q["m"]["src"]]
 D={"know":KNOW,"types":TYPES,"q":out,"cols":{k:[[n,u] for _,n,u in v] for k,v in COLS.items()},"src":SRC}
@@ -180,7 +193,7 @@ secs[i:i]=[["imports","人口・産業","日本の輸入相手国",f"{TR['year']
 ids=[x[0] for x in secs]; assert len(set(ids))==len(ids) and set(KNOW.values())<=set(ids) and set(PAST)<=set(ids)
 D["tables"]={x[0]:x[2] for x in secs}; assert set(D["tables"])=={k for u in D["units"].values() for k in u["know"]}
 html=(H/"template.html").read_text()
-html=html.replace("%%N%%",str(len(out))).replace("%%T%%",str(len(TYPES))).replace("%%KN%%",str(len(secs))).replace("%%U%%",str(len(UNITS))).replace("%%UQ%%",str(sum(bool(D["units"][u[0]]["q"]) for u in UNITS))).replace("%%UMAP%%",UMAP).replace("%%TYPES%%",sec("気候")+sec("統計")+sec("地形図・地域調査")+sec("都市・景観写真")+sec("地誌")+sec("地図・時差")+sec("世界の結び付き")+sec("課題と国土像")+sec("組み合わせ")).replace("%%DATA%%",json.dumps(D,ensure_ascii=False,separators=(",",":")).replace("</","<\\/"))
+html=html.replace("%%N%%",str(len(out))).replace("%%T%%",str(len(TYPES))).replace("%%KN%%",str(len(secs))).replace("%%U%%",str(len(UNITS))).replace("%%UQ%%",str(sum(bool(D["units"][u[0]]["q"]) for u in UNITS))).replace("%%UMAP%%",UMAP).replace("%%TYPES%%",sec("気候")+sec("統計")+sec("地形図・地域調査")+sec("都市・景観写真")+sec("災害と防災")+sec("地誌")+sec("地図・時差")+sec("世界の結び付き")+sec("課題と国土像")+sec("組み合わせ")).replace("%%DATA%%",json.dumps(D,ensure_ascii=False,separators=(",",":")).replace("</","<\\/"))
 (H.parent/"index.html").write_text(html)
 cap=lambda n,p:f'<figcaption class="fine"><span class="k">{escape(n)}</span><span class="muted">{escape(p)}</span></figcaption>'
 def pics(i):
