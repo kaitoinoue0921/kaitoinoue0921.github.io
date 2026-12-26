@@ -24,7 +24,7 @@ ${c.items.map(it=>{items++;let fig='';if(it.fig){if(!o.figs[it.fig])throw Error(
 <link rel="canonical" href="${o.canonical}"><meta property="og:type" content="website"><meta property="og:title" content="${esc(o.title)}"><meta property="og:description" content="${esc(o.desc)}"><meta property="og:url" content="${o.canonical}"><meta property="og:image" content="https://kaitoinoue0921.github.io/ogp.png">
 <link rel="icon" href="/favicon.png" type="image/png"><link rel="stylesheet" href="/assets/katex/katex.css"><link rel="stylesheet" href="${o.assets}sheet.css">${o.head||''}</head>
 <body data-subject="${o.subject}">
-<header class="bar"><a class="home" href="${o.home}">←<span> ${esc(o.homeName)}</span></a><h1 class="vh">${esc(o.title)}</h1>
+${o.top||''}<header class="bar"><a class="home" href="${o.home}">←<span> ${esc(o.homeName)}</span></a><h1 class="vh">${esc(o.title)}</h1>
 <label class="vh" for="sel">章を選ぶ</label><select id="sel">${groups.map(g=>`<optgroup label="${esc(g)}">${chs.filter(c=>c.group===g).map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join('')}</optgroup>`).join('')}</select>
 <div class="tools"><button class="tb" id="t-hide" type="button" aria-pressed="false">隠す</button><button class="tb" id="t-todo" type="button" aria-pressed="false">まだの式</button><button class="tb" id="t-sheet" type="button" aria-pressed="false">一覧</button><button class="tb wide" id="t-print" type="button">印刷</button></div></header>
 <main class="book"><div class="win"><div class="flow">
