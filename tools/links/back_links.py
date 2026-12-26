@@ -9,6 +9,10 @@ MAP = {'math': '数学の星図', 'physics': '物理の太陽系儀', 'chemistry
 A, Z = '<!--unit-links-->', '<!--/unit-links-->'
 NAME = {s: {m[1]: m[2].strip() for f in sorted((ROOT / s / 'src').glob('formulas*.txt'))
             for m in re.finditer(r'^## (\S+) \| ([^|]+)', f.read_text(), re.M)} for s in T}
+# 数学II・IIIの「微分法」「積分法」は、課程の名前を付けて分ける
+GROUP = {m[1]: m[2].strip() for f in sorted((ROOT / 'math/src').glob('formulas*.txt'))
+         for m in re.finditer(r'^## (\S+) \|[^|]+\| (.+)', f.read_text(), re.M)}
+FULL = {s: {u: n + (f'（{GROUP[u]}）' if s == 'math' and list(NAME[s].values()).count(n) > 1 else '') for u, n in NAME[s].items()} for s in T}
 assert all(set(T[s]) == set(NAME[s]) for s in T)
 
 
@@ -31,10 +35,10 @@ def links(s, ids):
 def bar(s, u, cur, item, pat):
     """単元の帯。math/src/unit.mjs の ubar() と同じ並び"""
     tabs = [('unit', f'/{s}/{u}/' + (f'#{item}' if item else ''), '単元のページ'), ('sheet', f'/math/formulas/#{u}', '公式一覧'),
-            ('note', f'/works/math-notes/items/#{u}', 'ノート'), ('pat', f'/works/math-patterns/{pat}', '解き方の型'),
+            ('note', f'/works/math-notes/items/#{u}', 'ノート'), *([('pat', f'/works/math-patterns/{pat}', '解き方の型')] if pat else []),
             ('map', f'/todai-math-map/n/#u-{u}', '受験数学マップ')]
     return ('<link rel="stylesheet" href="/math/assets/ubar.css"><nav class="ubar" aria-label="単元と教材">'
-            f'<a class="hm" href="/{s}/">{MAP[s]}</a><i>›</i><a class="un" href="/{s}/{u}/">{NAME[s][u]}</a><span class="tb">'
+            f'<a class="hm" href="/{s}/">{MAP[s]}</a><i>›</i><a class="un" href="/{s}/{u}/">{FULL[s][u]}</a><span class="tb">'
             + ''.join(f'<a href="{h}"' + (' aria-current="true"' if k == cur else '') + f'>{t}</a>' for k, h, t in tabs) + '</span></nav>')
 
 
@@ -48,11 +52,11 @@ def bars():
         secs = re.findall(r'<section class="it" id="([^"]+)"[\s\S]*?</section>\n?', page)
         body = {i: re.search(rf'<section class="it" id="{i}"[\s\S]*?</section>', page)[0] for i in secs}
         where = lambda key: next((i for i in secs if key in body[i]), '')
-        pat = t['pattern'][0][0]
+        pat = t['pattern'][0][0] if t.get('pattern') else ''
         jobs = [(f, 'note', where(f'/items/{f.name}"')) for f in sorted((ROOT / 'works/math-notes/items').glob('*.html'))
                 if re.search(rf'<article class="item"[^>]*data-unit="{u}"', f.read_text())]
-        jobs += [(ROOT / 'works/math-patterns' / pat, 'pat', '')]
-        jobs += [(ROOT / f'juken/guide/math/{g}/index.html', '', where(f'data-q="g:{g}"')) for g in t.get('guide', [])]
+        jobs += [(ROOT / 'works/math-patterns' / pat, 'pat', '')] if pat else []
+        jobs += [(ROOT / f'juken/guide/math/{g}/index.html', '', where(f'data-q="g:{g}"')) for g in t.get('guide', []) + t.get('setItems', [])]
         jobs += [(f, 'map', '') for f in sorted((ROOT / 'todai-math-map/n').glob('*.html')) if f'href="/math/#u-{u}"' in f.read_text()]
         for f, cur, item in jobs:
             b = bar('math', u, cur, item, pat)

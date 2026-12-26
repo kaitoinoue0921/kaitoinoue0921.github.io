@@ -45,3 +45,10 @@ a{color:inherit;text-decoration:none}.vh{position:absolute;width:1px;height:1px;
 .weak li .wn{font:600 15px/1.5 var(--min);color:var(--hl)}.weak .wt{font-size:12.5px;color:var(--sub)}
 .cc h4 .wk{font:12px/1.4 var(--goth);color:var(--sub);background:none;border:1px solid var(--line);border-radius:3px;padding:5px 8px;cursor:pointer;flex:none}
 .cc h4 .wk[aria-pressed=true]{background:var(--hl);border-color:var(--hl);color:#fff}
+/* 単元のつながり：星に触れると、前提（水色）と次に進む単元（金色）の線が出る */
+.rt{transition:stroke-opacity .25s}.rt.in{stroke-opacity:0}
+.plate.sel .rt{stroke-opacity:.05}.plate.sel .rt.pre,.lk .pre{stroke:#8fd0ff;stroke-opacity:1;stroke-width:2.4;stroke-dasharray:none}.plate.sel .rt.nxt,.lk .nxt{stroke:var(--gold);stroke-opacity:1;stroke-width:2.4;stroke-dasharray:none}
+.plate.sel .cl{stroke-opacity:.22}.plate .st{transition:opacity .25s}.plate.sel .st:not(.me):not(.pre):not(.nxt){opacity:.38}
+.st.pre .co{stroke:#8fd0ff;stroke-width:3}.st.nxt .co{stroke:var(--gold);stroke-width:3}.lk{opacity:0;transition:opacity .25s}.plate.sel .lk{opacity:1}
+.cc .rel{font-size:12.5px;color:var(--mute)}.rel span{display:inline-block;margin-right:18px}.rel b{font-weight:400;margin-right:8px}.cc .rel a{margin-right:10px;color:var(--ink)}
+.cc:target h4{background:#fdf0d8}

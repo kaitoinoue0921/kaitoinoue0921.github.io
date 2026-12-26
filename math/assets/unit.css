@@ -40,3 +40,9 @@ main{padding:22px 30px 40px;min-width:0}.it{margin:0 0 40px}.js .it{display:none
 @media(max-width:980px){.two{display:block}.lf{border-right:0;padding-right:0}.rt{padding:22px 0 0}}
 @media(max-width:720px){.lay{display:block}.rail{position:static;max-height:none;border-right:0;border-bottom:1px solid var(--line);padding:16px 18px}.rail ol{display:flex;flex-wrap:wrap;gap:4px}.rail li a{margin:0;border:1px solid var(--line);background:var(--page);padding:8px 10px;font-size:13.5px}.rail h2{margin-top:10px}main{padding:18px 18px 30px}.fx .ln{font-size:14px}}
 @media print{.rail,.pn,.mk,.got{display:none!important}.lay{display:block}.js .it{display:block;break-inside:avoid;margin-bottom:24px}}
+
+/* つながる単元。ノートから入る表と箇条書き */
+.rail .rl{margin:0;font-size:13.5px;line-height:1.6}.rail .rl a{display:block;padding:4px 8px;margin:0 -8px;border-radius:3px;text-decoration:none}.rail .rl a:hover{background:var(--tint)}
+.fx p,.fx ul,.fx ol{margin:4px 0}.fx ul,.fx ol{padding-left:1.4em}.fx table{border-collapse:collapse;font-size:14px}.fx th,.fx td{border:1px solid var(--line);padding:4px 10px;text-align:center}.fx .dm,.an .dm{overflow-x:auto;overflow-y:hidden;padding:3px 0}
+.it{scroll-margin-top:140px}
+.fig .fw{fill:var(--tint);stroke:var(--ink);stroke-width:1.5}.fig .w{fill:var(--page)}.fig .n{font-size:13px}.fig .hx{fill:var(--hl)}.fig .j{font:9.5px var(--goth)}
