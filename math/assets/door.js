@@ -9,6 +9,6 @@ function fetchIds(){var d=rec.get(),done=d.done,ids={};
     var e=document.querySelector('.ct[data-ch="'+ch+'"]');e.textContent=(n?'覚えた'+n+'／':'')+t+'項目'+(l?'・'+l+'周':'');
     if(!best||l<best.l||(l===best.l&&best.r===1&&r<1))best={ch:ch,l:l,r:r}});
   q('.cl').forEach(function(p){p.classList.toggle('on',rec.laps(p.dataset.a)>0&&rec.laps(p.dataset.b)>0)});
-  if(best)q('.nx').forEach(function(a){a.setAttribute('href','formulas/#'+best.ch);var h=document.querySelector('.ct[data-ch="'+best.ch+'"]').parentNode.querySelector('a').lastChild.textContent;a.querySelector('.nn').textContent=h;a.querySelector('.nk').textContent=(any?'つぎの':'はじめの')+(document.body.dataset.unit||'星')+'　'})}
+  if(best)q('.nx').forEach(function(a){var l=document.querySelector('.ct[data-ch="'+best.ch+'"]').parentNode.querySelector('a'),h=l.lastChild.textContent;a.setAttribute('href',l.getAttribute('href'));a.querySelector('.nn').textContent=h;a.querySelector('.nk').textContent=(any?'つぎの':'はじめの')+(document.body.dataset.unit||'星')+'　'})}
 addEventListener('storage',function(){rec.reload();fetchIds()});addEventListener('pageshow',function(e){if(e.persisted){rec.reload();fetchIds()}});
 })();

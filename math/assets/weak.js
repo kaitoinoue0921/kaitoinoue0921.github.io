@@ -8,7 +8,7 @@ var ccs=[].slice.call(document.querySelectorAll('.cc'));
 ccs.forEach(function(c){var ch=c.querySelector('.ct').dataset.ch,b=el('button','wk','苦手');b.type='button';b.setAttribute('aria-label',c.querySelector('h4 a').lastChild.textContent+'を苦手にする');
   b.addEventListener('click',function(){rec.reload();var d=rec.get();d.weak=d.weak||{};if(d.weak[ch])delete d.weak[ch];else d.weak[ch]=Date.now();rec.save();draw()});c.querySelector('h4').appendChild(b)});
 function found(){var F={};ccs.forEach(function(c){var ch=c.querySelector('.ct').dataset.ch,a=[];
-  (L[ch]||[]).forEach(function(x){if(read('juken-guide:review:v1:'+x[0]).result==='retry')a.push(['/juken/guide/'+sub+'/'+x[0]+'/','例題：'+x[1]])});F[ch]=a});
+  (L[ch]||[]).forEach(function(x){if(read('juken-guide:review:v1:'+x[0]).result==='retry')a.push(['/juken/guide/'+sub+'/'+x[0]+'/','例題：'+x[1]])});var u=read(sub+'-unit-v1')[ch]||{},k=Object.keys(u).filter(function(i){return i.slice(0,2)!=='g:'&&u[i][0]==='ng'}).length;if(k)a.unshift(['/'+sub+'/'+ch+'/#again','単元のページ：もう一度 '+k+'問']);F[ch]=a});
   if(items){var m=read('chem-atlas-review-43');Object.keys(items).forEach(function(ch){items[ch].forEach(function(x){var n=x[2].filter(function(k){return m[k]&&m[k].grade<2}).length;if(n&&F[ch])F[ch].push(['/chem-lab/atlas/#i='+x[0],'図鑑：'+x[1]+(n>1?'（'+n+'問）':'')])})})}
   return F}
 function draw(){var F=found(),w=rec.get().weak||{},ul=el('ul'),n=0;

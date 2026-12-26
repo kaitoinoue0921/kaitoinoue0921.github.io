@@ -12,4 +12,4 @@ const r=sheetHtml({more:MORE,files:[1,2].map(n=>path.join(here,`formulas-${n}.tx
   href:l=>!l?null:l.startsWith('map:')?[`/todai-math-map/n/${l.slice(4)}.html`,'マップ →']:[`/works/math-notes/items/${l}.html`,'例題 →'],foot:COUNT});
 fs.mkdirSync(path.join(out,'formulas'),{recursive:true});fs.writeFileSync(path.join(out,'formulas/index.html'),r.html);
 console.log(`公式一覧 ${r.chs.length}章 ${r.items}項目 図${r.figs} ${(r.html.length/1024).toFixed(0)}KB`);
-for(const f of ['door.mjs','what.mjs','log2022.mjs'])if(fs.existsSync(path.join(here,f)))await (await import('./'+f)).default({out,tex,chs:r.chs,COUNT,root,more:MORE});
+for(const f of ['door.mjs','what.mjs','log2022.mjs','unit.mjs'])if(fs.existsSync(path.join(here,f)))await (await import('./'+f)).default({out,tex,chs:r.chs,figs,COUNT,root,more:MORE});

@@ -6,10 +6,11 @@ export function loadKatex(dir){const k=require(dir+'/katex.js');global.katex=k;g
 export function makeTex(k){const cache={};return (s,d=true)=>cache[d+s]??=k.renderToString((d?'\\displaystyle ':'')+s,{output:'html',throwOnError:true,strict:'ignore'})}
 export const inline=(s,tex)=>s.split('$').map((p,i)=>i%2?tex(p,false):esc(p)).join('');
 const REL=/^(=|:|\\iff|\\implies|\\to(?![a-z])|\\geqq|\\leqq|\\equiv|\\fallingdotseq|\\rightleftharpoons|\\Rightarrow)\s*/;
+export const lineHtml=(L,tex)=>{const m=L.r.match(REL);const rel=m?m[1]:'',r=m?L.r.slice(m[0].length):L.r;
+    try{return `<div class="ln">${L.l?`<span class="l">${tex(L.l)}</span>`:''}${rel?`<span class="e">${rel===':'?'：':tex(rel,false)}</span>`:' '}<span class="r">${tex(r)}</span></div>`}catch(e){throw Error(L.at+' '+e.message)}};
 export function sheetHtml(o){ // {files,figs,tex,href,head,foot,title,desc,canonical,subject,home,homeName,assets}
   const chs=parse(o.files),{tex}=o;let items=0,figs=0;
-  const line=L=>{const m=L.r.match(REL);const rel=m?m[1]:'',r=m?L.r.slice(m[0].length):L.r;
-    try{return `<div class="ln">${L.l?`<span class="l">${tex(L.l)}</span>`:''}${rel?`<span class="e">${rel===':'?'：':tex(rel,false)}</span>`:' '}<span class="r">${tex(r)}</span></div>`}catch(e){throw Error(L.at+' '+e.message)}};
+  const line=L=>lineHtml(L,tex);
   const body=chs.map((c,i)=>{const h=o.headOf?o.headOf(c,i):{no:i+1,gp:c.group};
     return `<section class="ch" id="${c.id}" data-name="${esc(c.name)}"><header class="ch-head"><span class="no">${h.no}</span><h2><span class="gp">${h.gp}　<span class="cnt">全${c.items.length}項目</span></span>${esc(c.name)}</h2><div class="lap"><span class="tally" role="img"></span><button class="lapb" type="button">1周した</button></div></header>${o.more?.[c.id]?.length?`<p class="more">${o.more[c.id].map(([u,t])=>`<a href="${u}">${esc(t)}</a>`).join('')}</p>`:''}
 ${c.items.map(it=>{items++;let fig='';if(it.fig){if(!o.figs[it.fig])throw Error(it.at+' 図がない '+it.fig);figs++;fig=`<div class="fig"><svg viewBox="0 0 120 84" aria-hidden="true">${o.figs[it.fig]()}</svg></div>`}

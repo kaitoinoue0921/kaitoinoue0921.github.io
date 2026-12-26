@@ -1,5 +1,5 @@
 // 扉「数学の星図」。22単元を7つの星座に置く。絵はすべて自作の線画
-import {weakHtml} from '../../tools/links/more.mjs';import {TRIO,trio} from '../../tools/sheet/door.mjs';
+import {UNITS} from './unit.mjs';import {weakHtml} from '../../tools/links/more.mjs';import {TRIO,trio} from '../../tools/sheet/door.mjs';
 import fs from 'node:fs';import path from 'node:path';
 const n=v=>+v.toFixed(1),rad=d=>d*Math.PI/180;
 const pl=(p,c)=>`<path class="${c}" d="M${p.map(q=>n(q[0])+' '+n(q[1])).join('L')}"/>`;
@@ -29,6 +29,8 @@ const CON=[
    for(const [x,y,r] of [[96,-74,3],[112,-58,2.2],[108,-84,1.8],[122,-74,2.6],[88,-90,2]])o.push(Array.from({length:9},(_,i)=>[x+r*Math.cos(i*Math.PI/4),y+r*Math.sin(i*Math.PI/4)]));return o}},
 ];
 const SHORT={explog:'指数・対数',prob:'場合の数と確率',data:'データの分析',stat:'統計的な推測',integer:'整数の性質',geom:'図形の性質'};
+// 単元のページがある章は、そちらへ進む
+const at=(c,i)=>UNITS[c]?`${c}/${i?'#'+i:''}`:`formulas/#${i||c}`;
 const G='αβγδεζη';
 const ROUTE=[['numexp','eqproof'],['trigratio','trigfunc'],['trigratio','vector'],['complexeq','cplane'],['coord','curve'],['diff2','diff3'],['seq','limit'],['prob','stat'],['data','stat'],['quad','coord']];
 const WIDE={w:1600,h:900,pole:[800,405],cls:'wide',at:{arch:[350,745,1],dice:[232,418,1],bridge:[965,640,1],stairs:[1408,498,1],arrow:[720,172,1],wave:[1240,232,1]},
@@ -57,7 +59,7 @@ function plate(O,chs){
   o+='</g>';
   for(const c of CON){const[x,y]=O.at[c.id],[a,b]=O.cn[c.id];o+=`<text class="cn" x="${n(x+a)}" y="${n(y+b)}">${c.name}<tspan class="cs" dx="${big?10:5}">${c.sub}</tspan></text>`}
   for(const c of CON)c.stars.forEach(([id],i)=>{const[x,y]=P[id],[a,b,an]=O.lab[id];const A={s:'start',m:'middle',e:'end'}[an];
-    o+=`<a class="st" href="formulas/#${id}" data-ch="${id}" data-n="${by[id].items.length}"><circle class="hit" cx="${n(x)}" cy="${n(y)}" r="${big?30:20}"/><path class="ry" transform="translate(${n(x)} ${n(y)}) scale(${big?1:.62})" d="M0-22L1.7-1.7L22 0L1.7 1.7L0 22L-1.7 1.7L-22 0L-1.7-1.7Z"/><circle class="co" cx="${n(x)}" cy="${n(y)}" r="${big?6:4}"/><text class="lb" x="${n(x+a)}" y="${n(y+b)}" text-anchor="${A}"><tspan class="gk">${G[i]}</tspan><tspan dx="${big?6:3}">${SHORT[id]||by[id].name}</tspan></text></a>`});
+    o+=`<a class="st" href="${at(id)}" data-ch="${id}" data-n="${by[id].items.length}"><circle class="hit" cx="${n(x)}" cy="${n(y)}" r="${big?30:20}"/><path class="ry" transform="translate(${n(x)} ${n(y)}) scale(${big?1:.62})" d="M0-22L1.7-1.7L22 0L1.7 1.7L0 22L-1.7 1.7L-22 0L-1.7-1.7Z"/><circle class="co" cx="${n(x)}" cy="${n(y)}" r="${big?6:4}"/><text class="lb" x="${n(x+a)}" y="${n(y+b)}" text-anchor="${A}"><tspan class="gk">${G[i]}</tspan><tspan dx="${big?6:3}">${SHORT[id]||by[id].name}</tspan></text></a>`});
   // 北極星＝「数学とは何か」
   o+=`<a class="pole" href="what/"><circle class="hit" cx="${px}" cy="${py}" r="${big?60:34}"/><circle class="pr" cx="${px}" cy="${py}" r="${big?30:19}"/><path class="pg" transform="translate(${px} ${py}) scale(${big?1.9:1.15})" d="M0-26L2.6-6.2L10.5-10.5L6.2-2.6L26 0L6.2 2.6L10.5 10.5L2.6 6.2L0 26L-2.6 6.2L-10.5 10.5L-6.2 2.6L-26 0L-6.2-2.6L-10.5-10.5L-2.6-6.2Z"/><text class="pt" x="${px}" y="${py+(big?82:50)}">数学とは何か</text><text class="ps" x="${px}" y="${py+(big?106:66)}">動かない星</text></a>`;
   // 縁の目盛り
@@ -82,7 +84,7 @@ export default function({out,chs,COUNT,root,more={}}){
 <div class="sky">${plate(WIDE,chs)}${plate(TALL,chs)}</div>
 <section class="idx" aria-labelledby="mokuji"><div class="wrap"><header class="ih"><h2 id="mokuji">星の目録</h2><nav aria-label="ほかの教材"><a href="what/">数学とは何か</a><a href="formulas/">公式一覧</a><a href="/works/math-patterns/">解き方の型</a><a href="/todai-math-map/">受験数学マップ</a><a href="/works/math-notes/">例題つきノート</a></nav></header>
 ${weakHtml('math')}
-<div class="cols">${groups.map(({c,chs})=>`<section class="cg"><h3>${c.name}<small>${c.sub}</small></h3>${chs.map((h,i)=>`<div class="cc" id="u-${h.id}"><h4><a href="formulas/#${h.id}"><i>${G[i]}</i>${h.name}</a><span class="ct" data-ch="${h.id}" data-n="${h.items.length}"></span></h4><p>${h.items.map(t=>`<a href="formulas/#${t.id}">${t.title}</a>`).join('')}</p>${(more[h.id]||[]).length?`<div class="mr">${more[h.id].map(([u,t])=>`<a href="${u}">${t}</a>`).join('')}</div>`:''}</div>`).join('')}</section>`).join('')}</div>
+<div class="cols">${groups.map(({c,chs})=>`<section class="cg"><h3>${c.name}<small>${c.sub}</small></h3>${chs.map((h,i)=>`<div class="cc" id="u-${h.id}"><h4><a href="${at(h.id)}"><i>${G[i]}</i>${h.name}</a><span class="ct" data-ch="${h.id}" data-n="${h.items.length}"></span></h4><p>${h.items.map(t=>`<a href="${at(h.id,t.id)}">${t.title}</a>`).join('')}</p>${(more[h.id]||[]).length?`<div class="mr">${more[h.id].map(([u,t])=>`<a href="${u}">${t}</a>`).join('')}</div>`:''}</div>`).join('')}</section>`).join('')}</div>
 <p class="own">星座の名前と絵、文章は、このページのために作ったものです。公式は書き起こして検算しています。記録はこの端末の中にだけ残ります。</p></div></section></main>
 <footer class="site-footer"><ul>${TRIO.filter(([k])=>k!=="math"&&trio(root).includes(k)).map(([k,t])=>`<li><a href="/${k}/">${t}</a></li>`).join("")}<li><a href="/">トップ</a></li><li><a href="/juken/">受験・学習</a></li><li><a href="/about/">運営者情報</a></li><li><a href="/contact/">お問い合わせ</a></li></ul></footer>
 <script src="assets/record.js"></script><script src="assets/door.js"></script><script src="assets/weak.js"></script>${COUNT}

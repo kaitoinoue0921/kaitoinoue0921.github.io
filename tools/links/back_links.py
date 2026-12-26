@@ -12,7 +12,7 @@ NAME = {s: {m[1]: m[2].strip() for f in sorted((ROOT / s / 'src').glob('formulas
 assert all(set(T[s]) == set(NAME[s]) for s in T)
 
 
-def put(path, block, anchor, after):
+def put(path, block, anchor, after, A=A, Z=Z):
     s = path.read_text()
     t = re.sub(re.escape(A) + '.*?' + re.escape(Z) + '\n?', '', s, flags=re.S)
     m = list(re.finditer(anchor, t))
@@ -26,6 +26,40 @@ def put(path, block, anchor, after):
 
 def links(s, ids):
     return ' ／ '.join(f'<a href="/{s}/#u-{i}">{NAME[s][i]}</a>' for i in ids)
+
+
+def bar(s, u, cur, item, pat):
+    """単元の帯。math/src/unit.mjs の ubar() と同じ並び"""
+    tabs = [('unit', f'/{s}/{u}/' + (f'#{item}' if item else ''), '単元のページ'), ('sheet', f'/math/formulas/#{u}', '公式一覧'),
+            ('note', f'/works/math-notes/items/#{u}', 'ノート'), ('pat', f'/works/math-patterns/{pat}', '解き方の型'),
+            ('map', f'/todai-math-map/n/#u-{u}', '受験数学マップ')]
+    return ('<link rel="stylesheet" href="/math/assets/ubar.css"><nav class="ubar" aria-label="単元と教材">'
+            f'<a class="hm" href="/{s}/">{MAP[s]}</a><i>›</i><a class="un" href="/{s}/{u}/">{NAME[s][u]}</a><span class="tb">'
+            + ''.join(f'<a href="{h}"' + (' aria-current="true"' if k == cur else '') + f'>{t}</a>' for k, h, t in tabs) + '</span></nav>')
+
+
+def bars():
+    """単元のページがある章の教材（ノート・パターン図鑑・例題・受験数学マップ）の一番上に、同じ帯を入れる"""
+    n = 0
+    for u, t in T['math'].items():
+        if not t.get('page'):
+            continue
+        page = (ROOT / t['page'].strip('/') / 'index.html').read_text()
+        secs = re.findall(r'<section class="it" id="([^"]+)"[\s\S]*?</section>\n?', page)
+        body = {i: re.search(rf'<section class="it" id="{i}"[\s\S]*?</section>', page)[0] for i in secs}
+        where = lambda key: next((i for i in secs if key in body[i]), '')
+        pat = t['pattern'][0][0]
+        jobs = [(f, 'note', where(f'/items/{f.name}"')) for f in sorted((ROOT / 'works/math-notes/items').glob('*.html'))
+                if re.search(rf'<article class="item"[^>]*data-unit="{u}"', f.read_text())]
+        jobs += [(ROOT / 'works/math-patterns' / pat, 'pat', '')]
+        jobs += [(ROOT / f'juken/guide/math/{g}/index.html', '', where(f'data-q="g:{g}"')) for g in t.get('guide', [])]
+        jobs += [(f, 'map', '') for f in sorted((ROOT / 'todai-math-map/n').glob('*.html')) if f'href="/math/#u-{u}"' in f.read_text()]
+        for f, cur, item in jobs:
+            b = bar('math', u, cur, item, pat)
+            if cur == 'pat':  # 帯のある単元では、はじめから明るい表示にする
+                b = "<script>try{if(!localStorage.getItem('pattern-theme'))document.documentElement.dataset.theme='light'}catch(e){}</script>" + b
+            n += put(f, b, r'<body[^>]*>\n?', True, '<!--unit-bar-->', '<!--/unit-bar-->')
+    print('単元の帯', n, 'ページを更新')
 
 
 def notes(s, folder, prefix):
@@ -60,3 +94,4 @@ else:
     notes('physics', 'works/physics-notes/items', 'ph-')
     patterns('math', ROOT / 'works/math-patterns')
     patterns('physics', ROOT / 'works/physics-patterns')
+    bars()

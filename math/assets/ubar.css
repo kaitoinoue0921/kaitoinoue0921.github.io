@@ -1,0 +1,11 @@
+/* 単元の帯。単元のページ・ノート・解き方の型・例題・受験数学マップで同じものを出す。地の色もここでそろえる */
+.ubar{--ub:#fff;--ui:#12274a;--us:#4a5d7d;--ul:#cbd6e6;--uh:#b4530f;display:flex;flex-wrap:wrap;align-items:center;gap:0 10px;padding:0 18px;background:var(--ub);color:var(--ui);border-bottom:1px solid var(--ul);font:14px/1.5 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic UI","Noto Sans CJK JP",Meiryo,sans-serif;letter-spacing:0}
+.ubar a{color:var(--us);text-decoration:none;padding:12px 2px}.ubar i{font-style:normal;color:var(--us)}.ubar .un{color:var(--ui);font-weight:700}
+.ubar .tb{display:flex;gap:18px;margin-left:auto;overflow-x:auto;white-space:nowrap;min-height:0;border:0;padding:0;background:none}
+.ubar .tb a{border-bottom:2px solid transparent}.ubar a:hover{color:var(--uh)}.ubar .tb a[aria-current]{color:var(--uh);border-color:var(--uh);font-weight:700}
+.ubar a:focus-visible{outline:2px solid var(--uh);outline-offset:-2px}
+@media(max-width:720px){.ubar .tb{margin:0 -18px;padding:0 18px;width:100vw;border-top:1px solid var(--ul)}.ubar .tb a{padding:9px 2px}}
+@media print{.ubar{display:none}}
+:root[data-theme=light]{--bg:#f5f8fc;--surface:#fff;--raised:#e6edf7;--line:#cbd6e6;--ink:#12274a;--sub:#3d4f6e;--mute:#5a6a86;--gold:#b4530f;--figbg:#fbfcfe;--soft:#f5f8fc}
+@media(prefers-color-scheme:light){body:has(>.ubar){background:#f5f8fc!important}.ubar~header.top{background:#f5f8fc!important}}
+@media(prefers-color-scheme:dark){body:not([data-light])>.ubar{--ub:#0e2346;--ui:#e8effa;--us:#b9c8e0;--ul:#2b4470;--uh:#f3b063}}
