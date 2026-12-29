@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>印をほかの端末とそろえる｜小さな実験室</title><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
+<meta name="description" content="数学の教材で付けた「覚えた」「できた」の印を、合言葉でパソコンとスマホの間にそろえるページ。">
+<link rel="icon" href="/favicon.png" type="image/png"><script src="/assets/look.js"></script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&family=Shippori+Mincho:wght@500;600&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap');
+:root{--bg:#fff;--ink:#121212;--sub:#626262;--line:rgba(18,18,18,.14);--line2:rgba(18,18,18,.4);--ng:#b3261e;--serif:'Shippori Mincho','Hiragino Mincho ProN',serif;--sans:'Zen Kaku Gothic New','Hiragino Sans',sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace}
+:root[data-theme=dark]{--bg:#131313;--ink:#f1f1ef;--sub:#a6a6a3;--line:rgba(255,255,255,.2);--line2:rgba(255,255,255,.45);--ng:#ff9d92}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.8 var(--sans)}
+header,main,footer{max-width:1040px;margin:auto;padding:0 24px}
+header{display:flex;gap:20px;padding-top:14px;padding-bottom:14px;font-size:14px}header a,footer a{color:inherit;text-underline-offset:4px}
+h1{font:600 clamp(26px,4vw,36px)/1.4 var(--serif);margin:36px 0 8px}h2{font:600 20px/1.5 var(--serif);margin:0 0 10px}
+.lead{margin:0 0 24px;max-width:38em}.sub{color:var(--sub);font-size:14px;margin:8px 0 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 48px;border-top:3px solid var(--ink)}.two>section{padding:24px 0 32px}.two>section+section{border-left:1px solid var(--line);padding-left:48px;margin-left:-24px}
+button,input{font:inherit;color:inherit;background:none;border:1px solid var(--line2);border-radius:0;min-height:48px;padding:8px 20px}
+button{cursor:pointer;font-weight:500}button.main{border:2px solid var(--ink);font-weight:700}button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+input{width:100%;font:500 20px/1.4 var(--mono);letter-spacing:.08em;margin:0 0 12px}label{display:block;font-size:14px;margin-bottom:6px}
+.code{font:500 clamp(26px,4.4vw,38px)/1.4 var(--mono);letter-spacing:.06em;margin:4px 0 16px;overflow-wrap:anywhere}
+.qr{background:#fff;width:216px;height:216px;border:1px solid var(--line);display:block}
+.row{display:flex;flex-wrap:wrap;gap:12px}ol,ul{padding-left:1.4em;margin:0}li{margin:4px 0}
+.msg{margin:0 0 20px;padding-left:14px;border-left:3px solid var(--ink);font-weight:500}.msg:empty{display:none}.msg.ng{color:var(--ng);border-color:var(--ng)}
+.what{border-top:1px solid var(--line);margin-top:8px;padding:24px 0 32px;display:grid;grid-template-columns:1fr 1fr;gap:0 48px}.what>*+*{padding-left:24px}
+footer{border-top:1px solid var(--line);padding-top:16px;padding-bottom:40px;font-size:14px}footer ul{list-style:none;display:flex;flex-wrap:wrap;gap:4px 20px;padding:0;align-items:center}
+.look-th{border:0;min-height:44px;padding:0;text-decoration:underline;text-underline-offset:4px;font-weight:400}
+@media(max-width:760px){.two,.what{grid-template-columns:1fr}.two>section+section{border-left:0;border-top:1px solid var(--line);padding-left:0;margin-left:0}.what>*+*{margin-top:20px;padding-left:0}h1{margin-top:20px}.row button{flex:1 1 auto}}
+</style></head>
+<body><header><a href="/">トップ</a><a href="/juken/">受験・学習</a><a href="/math/">数学の星図</a></header>
+<main><h1>印をほかの端末とそろえる</h1>
+<p class="lead">数学の教材で付けた「覚えた」「できた」の印を、パソコンとスマホで同じにします。1台目で合言葉を出し、2台目で1回だけ入れてください。メールアドレスもログインも要りません。</p>
+
+<p class="msg" id="msg" role="status"></p>
+<div class="two" id="off" hidden><section><h2>1台目　合言葉を出す</h2><p>この端末の印（<span class="n"></span>件）を預けて、合言葉を1つ作ります。</p><button class="main" id="make" type="button">合言葉を出す</button></section>
+<section><h2>2台目　合言葉を入れる</h2><form id="f"><label for="c">1台目に出ている12文字</label><input id="c" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XXXX" maxlength="24"><button class="main" type="submit">確かめる</button></form></section></div>
+
+<div class="two" id="ask" hidden><section><h2>この合言葉につなぐ</h2><p class="code" id="ac"></p><p>預けてある印は <b id="an"></b>件、この端末の印は <b class="n"></b>件です。つなぐと、両方の印が残ります。</p><p class="sub">自分の端末に出ていた合言葉か、確かめてください。</p></section>
+<section><div class="row"><button class="main" id="join" type="button">つなぐ</button><button id="no" type="button">やめる</button></div></section></div>
+
+<div class="two" id="on" hidden><section><h2>この端末の合言葉</h2><p class="code" id="code"></p><div class="row"><button class="main" id="now" type="button">いまそろえる</button><button id="copy" type="button">合言葉をコピー</button></div><p class="sub" id="at"></p>
+<p class="sub">合言葉を知っている人は印を見たり変えたりできます。なくすと新しい端末を足せないので、控えておいてください。</p></section>
+<section><h2>もう1台を足す</h2><svg class="qr" id="qr" role="img" aria-label="もう1台で読み取るQRコード" shape-rendering="crispEdges"></svg><ol style="margin-top:12px"><li>もう1台のカメラでこのQRコードを読みます。</li><li>開いたページで「つなぐ」を押します。</li></ol><p class="sub">カメラがないときは、もう1台でこのページを開いて合言葉を入れます。</p></section></div>
+
+<div class="what"><section><h2>そろうもの</h2><ul><li>星図・公式一覧・単元のページ・ノート・パターン図鑑の印</li><li>周回の数と「苦手」の印</li><li>解き直しの「できた・もう一度」と、解法ガイドの復習日</li></ul><p class="sub">いまは数学だけです。印を付けたあと、ほかの端末で教材を開くと反映します。</p></section>
+<section><h2>預けるもの</h2><ul><li>印の名前（教材の項目）と日付、自己評価だけを預けます。</li><li>採点メモの文、名前、メールアドレスは送りません。</li></ul><div class="row" id="end" style="margin-top:16px" hidden><button id="leave" type="button">この端末をはずす</button><button id="del" type="button">預けた印を消す</button></div><p class="sub" id="endn" hidden>どちらを押しても、この端末の中の印は残ります。</p></section></div>
+</main>
+<footer><ul><li><a href="/">トップ</a></li><li><a href="/juken/">受験・学習</a></li><li><a href="/about/">運営者情報</a></li><li><a href="/contact/">お問い合わせ</a></li></ul></footer>
+<script>window.MARKS_MANUAL=1</script><script src="/assets/marks.js"></script><script src="qr.js"></script><script src="sync.js"></script>
+</body></html>

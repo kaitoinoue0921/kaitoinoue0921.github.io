@@ -30,3 +30,5 @@ D.addEventListener('keydown',function(e){if(e.metaKey||e.ctrlKey||e.altKey||e.sh
 var th=$('th');function look(){th.textContent=R.dataset.theme==='dark'?'明るい表示':'暗い表示'}look();th.onclick=function(){if(R.dataset.theme==='dark')delete R.dataset.theme;else R.dataset.theme='dark';look();try{localStorage.setItem('look-theme',R.dataset.theme||'light')}catch(e){}};
 addEventListener('popstate',route);addEventListener('hashchange',route);addEventListener('storage',paint);addEventListener('pageshow',function(e){if(e.persisted)paint()});
 paint();route()})();
+/* 合言葉を設定した端末だけ、印をほかの端末とそろえる（/juken/sync/） */
+(function(){try{if(/^http/.test(location.protocol)&&localStorage.getItem('marks-sync:v1')){var s=document.createElement('script');s.src='/assets/marks.js';document.head.appendChild(s)}}catch(e){}})();
