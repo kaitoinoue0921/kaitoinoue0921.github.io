@@ -1,6 +1,6 @@
 name: 印の同期の画面
 # 「できた」の印（assets/marks.js）を、2台の端末に見立てたブラウザで、実際のページを開いて確かめる。通信先はテストの中でまねる。
-# chem-lab と physics-lab は、同じ名前の枝があればそれを、なければ main を使う。
+# chem-lab・physics-lab・eigo-kouryaku（総合文法書）・eigo-tango（サクッと英和）は、同じ名前の枝があればそれを、なければ main を使う。
 on:
   pull_request:
     paths: ["assets/marks.js", "juken/sync/**", "juken/kyotsu/**", "math/assets/**", "todai-math-map/app.html", "works/*-patterns/**", "works/*-notes/index.html", "tests/marks/**", ".github/workflows/marks-ui.yml"]
@@ -15,8 +15,15 @@ jobs:
       - uses: actions/checkout@v4
       - run: node tests/marks/sync.test.cjs
       - run: |
-          for r in chem-lab physics-lab; do
+          for r in chem-lab physics-lab eigo-kouryaku eigo-tango; do
             git clone -q --depth 1 -b "$BRANCH" "https://github.com/kaitoinoue0921/$r" "$RUNNER_TEMP/$r" 2>/dev/null || git clone -q --depth 1 "https://github.com/kaitoinoue0921/$r" "$RUNNER_TEMP/$r"
           done
       - run: cd "$RUNNER_TEMP" && npm init -y >/dev/null && npm i --no-save playwright@1.63.0
       - run: NODE_PATH="$RUNNER_TEMP/node_modules" LABS="$RUNNER_TEMP" CHROME_BIN=/usr/bin/google-chrome node tests/marks/pages.cjs
+      # 英語の2つのサイトの、前からある画面の検査
+      - run: |
+          cd "$RUNNER_TEMP" && npx playwright install chromium >/dev/null
+          LABS="$RUNNER_TEMP" node "$GITHUB_WORKSPACE/tools/serve.cjs" 8126 & sleep 2
+          export NODE_PATH="$RUNNER_TEMP/node_modules"
+          (cd "$RUNNER_TEMP/eigo-kouryaku" && timeout 240 node tools/test-study.cjs http://127.0.0.1:8126/eigo-kouryaku/)
+          (cd "$RUNNER_TEMP/eigo-tango" && timeout 240 node tools/test-tango.cjs http://127.0.0.1:8126/eigo-tango/)
