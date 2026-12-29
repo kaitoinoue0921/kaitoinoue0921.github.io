@@ -1,0 +1,22 @@
+name: 画面の画像
+# コミット文に「SHOT: /works/xxx/,/juken/」と書くと、その画面をPC幅とスマホ幅で撮り、preview-shots ブランチに置く（公開前の確認用。毎回上書き）。
+# 「DARK: 1」を足すと暗い表示も撮る。
+on:
+  push:
+    branches: ['claude/**']
+permissions: { contents: write }
+jobs:
+  shots:
+    if: contains(github.event.head_commit.message, 'SHOT:')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: cd "$RUNNER_TEMP" && npm init -y >/dev/null && npm i --no-save playwright@1.63.0 && sudo apt-get install -y fonts-noto-cjk >/dev/null
+      - run: |
+          export SHOT=$(git log -1 --format=%B | sed -n 's/^SHOT: *//p')
+          export DARK=$(git log -1 --format=%B | sed -n 's/^DARK: *//p')
+          NODE_PATH="$RUNNER_TEMP/node_modules" CHROME_BIN=/usr/bin/google-chrome node tools/shots.cjs /tmp/shots || true
+          cd /tmp/shots && git init -q -b preview-shots && git add -A
+          git -c user.name=shots -c user.email=actions@users.noreply.github.com commit -qm "画面の画像 $GITHUB_SHA"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY" preview-shots
