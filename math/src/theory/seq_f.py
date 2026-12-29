@@ -49,7 +49,7 @@ def _(F):
 
 @fig('seq-telescope', 170, cap='1つの分数を、差に分けて縦に並べる。')
 def _(F):
-    for i, (a, b) in enumerate((('1', '1/3'), ('1/3', '1/5'), ('1/5', '1/7'))):
+    for i, (a, b) in enumerate((('1', '1/2'), ('1/2', '1/3'), ('1/3', '1/4'))):
         x = 56 + 84 * i; y = 24 + 38 * i; box(F, x, y, 48, 30, a, i == 0, 14, True); F.t(x + 60, y + 20, '−'); box(F, x + 84 - 12, y, 48, 30, b, i == 2, 14, True)
         if i: F.l(x - 6, y - 8, x + 54, y + 34, GR, 1.4, chk=False) if 0 else None
     F.num(36, 39, 1); F.num(212, 40, 2) if 0 else F.num(210, 38, 2); F.t(226, 43, '上下で消える', a='s', z=13); F.num(362, 115, 3)

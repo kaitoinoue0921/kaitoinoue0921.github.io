@@ -34,8 +34,8 @@ T('trigfunc-double', '同じ三角形の面積を、2通りで見る。', '2倍�
   why('半角の公式は、どう作るか', '$\\cos2\\alpha=1-2\\sin^2\\alpha$ を、$\\sin^2\\alpha$ について解く。', '$\\alpha$ を $\\frac\\alpha2$ に変える。', '平方根をとるときの符号は、角の場所で決める。')], ('trigfunc-addition', '加法定理'))
 
 T('trigfunc-synthesis', '係数を点と見る。距離が振幅、角がずれ。', '$a\\sin\\theta+b\\cos\\theta$ を1つの sin にまとめ、最大・最小を出す',
- ['$\\sin$ の係数を横、$\\cos$ の係数を縦にとる。', '原点からの<b>距離</b> $\\sqrt{a^2+b^2}$ が、前に出る数。', '横軸からの<b>角</b> $\\alpha$ が、$\\theta$ に足す数。'],
- [why('なぜ、これで正しいか', '図から $a=r\\cos\\alpha,\\ b=r\\sin\\alpha$。', '入れると $r(\\sin\\theta\\cos\\alpha+\\cos\\theta\\sin\\alpha)$。', '加法定理を逆に読んで、$r\\sin(\\theta+\\alpha)$。'),
+ ['$\\sin$ の係数を横、$\\cos$ の係数を縦にとる。', '原点からの<b>距離</b> $\\sqrt{a^2+b^2}$ が、前に出る数。', '横軸からの<b>角</b> $\\varphi$ が、$\\theta$ に足す数。'],
+ [why('なぜ、これで正しいか', '図から $a=r\\cos\\varphi,\\ b=r\\sin\\varphi$。', '入れると $r(\\sin\\theta\\cos\\varphi+\\cos\\theta\\sin\\varphi)$。', '加法定理を逆に読んで、$r\\sin(\\theta+\\varphi)$。'),
   why('最大値が、いつも $r$ とは限らないのはなぜか', '$\\sin$ が1になるのは、中の角が $\\frac\\pi2$ のとき。', '$\\theta$ の範囲が狭いと、そこまで届かないことがある。', '中の角の範囲を、先に書く。')], ('trigfunc-addition', '加法定理'))
 
 T('trigfunc-sum-product', '加法定理を2本並べて、足す。', '積を和に、和を積に直す式を、その場で作る',

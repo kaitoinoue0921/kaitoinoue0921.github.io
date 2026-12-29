@@ -36,7 +36,7 @@ def _(F):
 
 @fig('trigfunc-synthesis', 214, cap='点 (a, b) までの距離と、角。')
 def _(F):
-    C = Co(F, 110, 176, 62, -.6, 3.6, -.3, 2.5); a, b = 2.3, 1.55; o = C.p(0, 0); p = C.p(a, b); F.l(*o, *p, K, TH); F.d(p[0], o[1], *p); F.d(o[0], p[1], *p); F.dot(*p, r=5.5); F.t(p[0], o[1] + 18, '$a$').t(o[0] - 12, p[1] + 5, '$b$'); F.arc(*o, 40, 0, math.degrees(math.atan2(b, a)), K, 1.8, lab='$α$', lr=54); F.num(p[0] + 16, p[1] - 12, 1); m = mix(o, p, .56); F.num(m[0] - 14, m[1] - 18, 2); F.num(o[0] + 78, o[1] - 14, 3)
+    C = Co(F, 110, 176, 62, -.6, 3.6, -.3, 2.5); a, b = 2.3, 1.55; o = C.p(0, 0); p = C.p(a, b); F.l(*o, *p, K, TH); F.d(p[0], o[1], *p); F.d(o[0], p[1], *p); F.dot(*p, r=5.5); F.t(p[0], o[1] + 18, '$a$').t(o[0] - 12, p[1] + 5, '$b$'); F.arc(*o, 40, 0, math.degrees(math.atan2(b, a)), K, 1.8, lab='$φ$', lr=54); F.num(p[0] + 16, p[1] - 12, 1); m = mix(o, p, .56); F.num(m[0] - 14, m[1] - 18, 2); F.num(o[0] + 78, o[1] - 14, 3)
 
 @fig('trigfunc-sum-product', 196, cap='2つの加法定理を、縦に並べる。')
 def _(F):
