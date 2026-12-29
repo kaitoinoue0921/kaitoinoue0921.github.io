@@ -125,7 +125,7 @@
 
   var CSS = [
     '.ksup{--ksup-bg:transparent;--ksup-panel:#fff;--ksup-ink:#121212;--ksup-soft:#3a3a3a;',
-    '--ksup-faint:#8f8f8f;--ksup-line:rgba(18,18,18,0.14);--ksup-accent:#121212;',
+    '--ksup-faint:#626262;--ksup-line:rgba(18,18,18,0.14);--ksup-accent:#121212;',
     '--ksup-on-accent:#fff;--ksup-radius:12px;',
     "--ksup-sans:'Zen Kaku Gothic New','Hiragino Sans','Noto Sans JP',system-ui,sans-serif;",
     "--ksup-serif:'Shippori Mincho',serif;--ksup-mono:'JetBrains Mono',ui-monospace,monospace;",
