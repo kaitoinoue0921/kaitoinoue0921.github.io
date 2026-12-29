@@ -16,7 +16,7 @@ const put=()=>{const f=R.frame(v,ph);for(const k in f.o){const e=key[k];for(cons
  let h='';if(over)for(const l of[f.A,f.B])if(l.stance&&l.u<.32){const x=(l.f[0]+.2)*100*scale,k=(1-l.u/.32);for(const[a,r]of[[-70,1],[-35,1.15],[215,1.15],[250,1]]){const c=Math.cos(a*Math.PI/180),s=Math.sin(a*Math.PI/180);const r0=52+30*(1-k),r1=r0+34*r*k*(.6+run*.6);h+=`<path d="M${(x+c*r0*1.5).toFixed(1)} ${(-8+s*r0*.45).toFixed(1)}L${(x+c*r1*1.5).toFixed(1)} ${(-8+s*r1*.45).toFixed(1)}" class="hitl" opacity="${k.toFixed(2)}"/>`}}
  $('hit').innerHTML=step===4||step===0?'':h;
  const pl=$('play');if(pl)pl.setAttribute('x1',40+480*(((ph*1)%1))),pl.setAttribute('x2',40+480*(ph%1));};
-const hud=()=>{const k=Math.round(v*3.6),g=R.gait(v),over=v>5.56,br=v>7.55;$('km').textContent=k;$('mode').textContent=v<2?'ふだんの歩き':!over?'速歩き':br?'走り（計算上の最高）':'走り';
+const hud=()=>{const k=Math.round(v*3.6),g=R.gait(v),over=v>5.56,br=v>7.55;$('km').textContent=k;$('mode').textContent=v<2?'ふだんの歩き':!over?'速歩き':br?'走り（計算の最高）':'走り';
  $('fill').style.width=(br?76:over?lerp(44,60,cl((v-5.56)/2,0,1)):lerp(17,34,(v-1.28)/4.22))+'%';$('gauge').classList.toggle('over',over);
  if(step===1)$('say').textContent=br?'2トンを超えた。骨がこわれる目安に届いてしまう。':over?'体が浮いた。着地のたびに、力がはね上がる。':v>4.6?'速歩きの限界に近い。力は、ゆとりの限度いっぱい。':v>1.5?'まだ大丈夫。どちらかの足が、いつも地面にある。':'つまみを右へ動かして、オレンジ色の「足の甲の骨」を見てみよう。'};
 const V=x=>x<=66?lerp(1.28,5.5,x/66):lerp(5.5,7.7,(x-66)/34);
