@@ -1,9 +1,9 @@
-import fs from 'fs';import {cover} from './deep/hero.mjs';import {page as deepPage} from './deep/shell.mjs';import run from './deep/run/topic.mjs';import nest from './deep/nest/topic.mjs';import grape from './deep/grape/topic.mjs';import dog from './deep/dog/topic.mjs';import spring from './deep/spring/topic.mjs';import polar from './deep/polar/topic.mjs';import days from './deep/days/topic.mjs';import neck from './deep/neck/topic.mjs';import geyser from './deep/geyser/topic.mjs';
+import fs from 'fs';import {cover} from './deep/hero.mjs';import {page as deepPage} from './deep/shell.mjs';import run from './deep/run/topic.mjs';import nest from './deep/nest/topic.mjs';import grape from './deep/grape/topic.mjs';import dog from './deep/dog/topic.mjs';import spring from './deep/spring/topic.mjs';import polar from './deep/polar/topic.mjs';import days from './deep/days/topic.mjs';import neck from './deep/neck/topic.mjs';import geyser from './deep/geyser/topic.mjs';import spino from './deep/spino/topic.mjs';
 import {zukan} from './zukan/page.mjs';
 // 動かして確かめる形に直した題。/dinosaur/<id>/ に1ページずつ作る
-const deep=[run,nest,grape,dog,spring,polar,days,neck,geyser],items=deep.map(t=>({id:t.id,q:t.title})),link=id=>'/dinosaur/'+id+'/';
+const deep=[run,nest,grape,dog,spring,polar,days,neck,geyser,spino],items=deep.map(t=>({id:t.id,q:t.title})),link=id=>'/dinosaur/'+id+'/';
 // 題から図鑑への入口
-const ZK={run:['rex','ティラノサウルス'],nest:['gig','ギガントラプトル'],grape:['tri','トリケラトプス'],polar:['edm','エドモントサウルス'],neck:['mam','マメンキサウルス']};
+const ZK={run:['rex','ティラノサウルス'],nest:['gig','ギガントラプトル'],grape:['tri','トリケラトプス'],polar:['edm','エドモントサウルス'],neck:['mam','マメンキサウルス'],spino:['spi','スピノサウルス']};
 const d=new URL('./',import.meta.url),rd=f=>fs.readFileSync(new URL(f,d),'utf8');
 const TITLE='恐竜、なぜ分かる？';
 const total=12,rest=total-items.length;

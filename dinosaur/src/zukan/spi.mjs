@@ -36,8 +36,10 @@ const tooth=(x,y,L,s=1)=>`M${n2(x-.016)} ${n2(y)}L${n2(x-.004)} ${n2(y-L*s)}L${n
 const UT=[.56,.62,.68,.74,.81,.88,.95,1.02,1.09].map((x,i)=>tooth(x,-.155,.055+.03*Math.sin((i+1)/9*P))).join('')+[1.37,1.42,1.47,1.505].map((x,i)=>tooth(x,-.145+(i===3?.03:0),.10-.015*i)).join(''),LT=[.62,.69,.76,.83,.90,.97,1.04,1.11].map(x=>tooth(x,-.015,.05,-1)).join('')+[1.24,1.30,1.355,1.395].map((x,i)=>tooth(x,.0,.085-.01*i,-1)).join('');
 const J=[.05,-.235];
 // jaw=口を開ける角度, nod=頭の角度, st=足の位置
-const head=(nod,jaw,c)=>`<g transform="translate(4.98 .80) rotate(${n2(nod)})"><g transform="translate(${J}) rotate(${n2(-jaw)})">${c===0?q(lo.fl,'o'):c===1?q(lo.fl,'k'):q(lo.cr,'b','ja')+q(LT,'to')}</g>${c===0?q(up.fl,'o'):c===1?q(up.fl,'k'):q(UT,'to')+q(up.cr,'b','sk')+up.ho.map(d=>q(d,'h')).join('')}</g>`;
+const head=(nod,jaw,c)=>`<g class="hd" transform="translate(4.98 .80) rotate(${n2(nod)})"><g class="lj" transform="translate(${J}) rotate(${n2(-jaw)})">${c===0?q(lo.fl,'o'):c===1?q(lo.fl,'k'):q(lo.cr,'b','ja')+q(LT,'to')}</g>${c===0?q(up.fl,'o'):c===1?q(up.fl,'k'):q(UT,'to')+q(up.cr,'b','sk')+up.ho.map(d=>q(d,'h')).join('')}</g>`;
 const leg=(tx,a,far)=>{const toe=[tx,.09-H],r=a*P/180,an=[toe[0]-MT*Math.cos(r),toe[1]-MT*Math.sin(r)],k=ik([0,0],an,F,T,1);return limb(LEG,[[0,0],k,an,toe],foot,0,far)};
 const arm=(a1,a2,a3,far)=>{const d=(o,L,a)=>[o[0]+L*Math.cos(a*P/180),o[1]+L*Math.sin(a*P/180)],e=d(SH,HU,a1),w=d(e,RA,a2),m=d(w,MC,a3);return limb(ARM,[SH,e,w,m],hand,a3,far)};
 const art=(nod=-8,jaw=9)=>`<g transform="translate(0 ${H})">${leg(-.42,-62,1)}${arm(-78,-28,-50,1)}${q(body,'o')}${head(nod,jaw,0)}${q(body,'k')}${head(nod,jaw,1)}${ribF.map(d=>q(d,'rf')).join('')}${tv}${V.map(([d,x,y])=>vert(d,x,y)).join('')}${NV}${rib.map(d=>q(d,'r')).join('')}${q(isc,'b')}${q(pub,'b')}${head(nod,jaw,2)}${leg(.34,-50,0)}${q(il,'b','pe')}${arm(-100,-18,-42,0)}${q(sca,'b','sc')}</g>`;
-return{art,H}})();
+// 頭とあごだけを動かす
+const pose=(root,nod,jaw)=>{for(const e of root.querySelectorAll('.hd'))e.setAttribute('transform',`translate(4.98 .80) rotate(${n2(nod)})`);for(const e of root.querySelectorAll('.lj'))e.setAttribute('transform',`translate(${J}) rotate(${n2(-jaw)})`)};
+return{art,pose,H}})();
