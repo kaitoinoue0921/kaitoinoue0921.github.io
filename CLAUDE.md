@@ -27,6 +27,7 @@
 - `dinosaur/` 恐竜、なぜ分かる？。index.html は**手で直さない**。1題は `dinosaur/src/deep/<id>/` の `topic.mjs`（文・出典）・`scene.js`（図の動き）・`scene.css`（図はすべて自作のSVG）を直して `node dinosaur/src/build.mjs`。動かして確かめる形の題は `dinosaur/<id>/` に1ページずつあり、文と図は `dinosaur/src/deep/<id>/`、5画面をめくる共通の動きは `deep/core.js`・`shell.mjs`。論文にない値を出すときは「目安」「計算値」と画面に書く。 図鑑と「自分とくらべる」は `dinosaur/src/zukan/`（値と出典は `data.mjs` だけに書く。骨格は各題の図を読む）。
 - `works/{math,chem,physics,eng-grammar}-notes/index.html` 高校ノート。別の場所でビルドした1ファイル版（1〜2MB）。元のソースはこのリポジトリにない。
 - `tools/links/` 数学・物理・化学の全体マップの章と、ノート・パターン図鑑・解法ガイド・受験数学マップの対応表（units.json）。両側のリンクはここから作る。直し方は README。
+- `assets/look.css` 学習ページの見た目の決まり（トップと同じ書体・線・余白）。各ページの `<html data-look="…">` で種類を選ぶ。解法ガイドは同じ値を `juken/guide/guide.css` の末尾に書いてある。数学・物理・化学の公式一覧は `math/assets/sheet.css`。
 - `works/*-notes/items/` ノートを1項目1ページに分けたもの。**手で直さない**。ノートを差し替えたら `python3 tools/build_note_pages.py` で作り直す（sitemap.xml の `/items/` 行も作り直される）。
 - `todai-math-map/n/` 受験数学マップを1ノード1ページにしたもの。**手で直さない**。`python3 tools/build_mathmap_pages.py` で作り直す（入試問題の本文 pastexams/kakomon は項目ページに載せない）。`~/todai-math-map/` で数学マップを作り直して app.html を差し替えたときは、`python3 tools/build_mathmap_pages.py` も実行してからコミットする。
 - `assets/katex/` 項目ページ用の KaTeX（ノートから抜き出したもの）

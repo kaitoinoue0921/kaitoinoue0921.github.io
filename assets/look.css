@@ -103,7 +103,7 @@
 @media(min-width:1000px){[data-look=kampo] .layout{max-width:1440px;padding-inline:64px;gap:48px}[data-look=kampo] header{padding-inline:64px}[data-look=kampo] .site-back{max-width:1440px;padding-inline:64px}}
 [data-look=kampo] .panel{border-width:1px 0 0;border-top-color:var(--k-line2);padding-inline:0}
 [data-look=kampo] button.nav{min-height:44px;font-weight:500}[data-look=kampo] button.nav.active{border-color:transparent;box-shadow:inset 3px 0 var(--k-ink)!important;font-weight:700}
-@media(max-width:700px){[data-look=kampo] button.nav.active{box-shadow:inset 0 -3px var(--k-ink)!important}}
+@media(max-width:700px){[data-look=kampo] button.nav.active{box-shadow:inset 0 -3px var(--k-ink)!important}[data-look=kampo] header{position:static}[data-look=kampo] header h1{font-size:18px}[data-look=kampo] aside{top:0}}
 [data-look=kampo] :is(.flow div,.chip,.pattern-tag,.quick-pattern button,.r9-node,.herb-chip,.r9-map,.feedback,.pattern-detail,.photo-unavailable){background:none;border-color:var(--k-line2);color:var(--k-ink)}
 [data-look=kampo] :is(.chip,.pattern-tag,.herb-chip,.quick-pattern button){min-height:36px}[data-look=kampo] span.chip,[data-look=kampo] span.pattern-tag{min-height:0}
 [data-look=kampo] .axis{background:none;border:1px solid var(--k-line)}
