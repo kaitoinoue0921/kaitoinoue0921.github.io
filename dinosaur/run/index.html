@@ -168,13 +168,13 @@ const body=(ph,A)=>{const top=[],bot=[];for(let i=0;i<=11;i++){const s=i/11,x=le
 // ---- 1コマぶんの絵 ----  markup() で部品を置き、frame(v,ph) が動く所だけを返す
 const deg=a=>a*180/P,f3=v=>v.toFixed(3),tr=(x,y,a)=>`translate(${f3(x)} ${f3(y)}) rotate(${deg(a).toFixed(2)})`;
 const LK=['fi','ti','fe','hal','toe','m42','m3'];
-const markup=()=>{const p=(k,c,d='')=>`<path data-k="${k}" class="${c}"${d?` d="${d}"`:''}/>`;const st=(d,x,y,a,c='b')=>`<path d="${d}" transform="${tr(x,y,a)}" class="${c}"/>`;const q=parts;
+const markup=()=>{const BN={Afi:'ti',Ati:'ti',Afe:'fe',Atoe:'to',Ahal:'to',Am42:'mt',Am3:'mt'},p=(k,c,d='')=>`<path data-k="${k}" class="${c}"${BN[k]?` data-b="${BN[k]}"`:''}${d?` d="${d}"`:''}/>`;const st=(d,x,y,a,c='b')=>`<path d="${d}" transform="${tr(x,y,a)}" class="${c}"/>`;const q=parts;
  return `<g data-k="fly">`+p('Bf','kf')+LK.map(k=>p('B'+k,'bf')).join('')+`<g data-k="trunk">`+p('body','k')+
  `<g data-k="hd1"><g data-k="jw1"><path d="${S.jf}" class="k"/></g><path d="${S.fl}" class="k"/></g>`+q.far.map(d=>`<path d="${d}" class="rf"/>`).join('')+q.gas.map(d=>`<path d="${d}" class="g"/>`).join('')+
  tailD.map((t,i)=>`<g data-k="t${i}">${t[1]?`<path d="${t[1]}" class="b"/>`:''}<path d="${t[0]}" class="b"/></g>`).join('')+q.vert.map(v=>st(...v)).join('')+q.rib.map(d=>`<path d="${d}" class="r"/>`).join('')+
- `<path d="${fur}" class="r"/><path d="${isc}" class="b"/><path d="${pub}" class="b"/><path d="${sca}" class="b"/>`+
- `<g data-k="hd2"><g data-k="jw2"><path d="${S.lo}" class="t"/><path d="${S.ja}" class="b"/><path d="${S.jh}" class="h"/></g><path d="${S.up}" class="t"/><path d="${S.cr}" class="b"/>${S.ho.map(d=>`<path d="${d}" class="h"/>`).join('')}</g>`+
- `<path d="${armF}" class="e"/><path d="${armF}" class="k"/>${arm.map(d=>`<path d="${d}" class="b"/>`).join('')}</g>`+p('Ae','e')+p('Af','k')+`<g data-k="trunk2"><path d="${il}" class="b"/></g>`+LK.map(k=>p('A'+k,k[0]==='m'?'hot':'b')).join('')+p('crack','crack')+`</g>`};
+ `<path d="${fur}" class="r"/><path d="${isc}" class="b"/><path d="${pub}" class="b"/><path d="${sca}" class="b" data-b="sc"/>`+
+ `<g data-k="hd2"><g data-k="jw2"><path d="${S.lo}" class="t"/><path d="${S.ja}" class="b" data-b="ja"/><path d="${S.jh}" class="h"/></g><path d="${S.up}" class="t"/><path d="${S.cr}" class="b" data-b="sk"/>${S.ho.map(d=>`<path d="${d}" class="h"/>`).join('')}</g>`+
+ `<path d="${armF}" class="e"/><path d="${armF}" class="k"/>${arm.map((d,i)=>`<path d="${d}" class="b" data-b="${['hu','ra','ra','mc','mc'][i]}"/>`).join('')}</g>`+p('Ae','e')+p('Af','k')+`<g data-k="trunk2"><path d="${il}" class="b" data-b="pe"/></g>`+LK.map(k=>p('A'+k,k[0]==='m'?'hot':'b')).join('')+p('crack','crack')+`</g>`};
 const frame=(v,ph)=>{const g=gait(v),wave=Math.cos(4*P*(ph-g.duty/2)),bob=lerp(.035,-.11,ss(g.run))*wave,hip=H0-.05*Math.min(1,v/5.5)+bob,pi=(1.0+.5*g.run)*Math.sin(4*P*ph);
  const A=leg(ph,g,hip),B=leg(ph+.5,g,hip),o={},A1=.10+.06*g.run;
  const put=(n,l)=>{const b=legBones(l);o[n+'fi']={d:b.fi};o[n+'ti']={d:b.ti};o[n+'fe']={d:b.fe};o[n+'hal']={d:b.hal};o[n+'toe']={d:b.toe};o[n+'m42']={d:b.m4+b.m2};o[n+'m3']={d:b.m3};o[n+'f']={d:flesh(l)+foot(l)}};

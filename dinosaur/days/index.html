@@ -102,7 +102,7 @@ return{P,rad,n2,lerp,cl,ss,sm,poly,rot,bone,FE,TI,FI,M3,VERT,along}})();
 // カモノハシ竜（エドモントサウルスほど、全長約9.5m）。原点は股関節の真下の地面。4本足で歩く
 const HD=(()=>{const {P,rad,n2,lerp,cl,ss,sm,poly,bone,FE,TI,FI,M3,VERT,along}=B;
 const H=2.28,F=1.10,T=1.02,MT=.40,HU=.62,RA=.68,MC=.30,SH=[2.04,-.70];
-const q=(d,k)=>`<path d="${d}" class="${k}"/>`;
+const q=(d,k,b)=>`<path d="${d}" class="${k}"${b?` data-b="${b}"`:''}/>`,BN={fe:'fe',ti:'ti',mt:'mt',ft:'to',hu:'hu',ra:'ra',mc:'mc',fo:'fi'};
 // 1節ずつ、根もとを原点に +x へのばした形。y の正が体の前がわ
 const fl=(L,p)=>sm([...p.map(a=>[a[0]*L,a[1]]),...p.slice().reverse().map(a=>[a[0]*L,-a[2]])]);
 const ph=(x0,x1,y0,y1,h)=>bone([x0,y0],[x1,y1],h,[[0,-.8],[.1,-1],[.5,-.6],[.9,-.95],[1,-.7],[1,.7],[.9,.95],[.5,.6],[.1,1],[0,.8]]);
@@ -146,10 +146,10 @@ const step=(p,A,u)=>{p=(p%1+1)%1;if(p<u){const t=p/u;return[lerp(A,-A,t),0,t>.72
 const pose=(p,st=0)=>{const o={},D=180/P;for(const [n,far,off] of [['h',0,0],['i',1,.5]]){const [dx,l,r,w]=st?[far?-.34:.22,0,0,0]:step(p+off,.50,.62),tx=.06+dx,l2=l+Math.sin(rad(r*34+w*10))*.36,a=rad(-90+lerp(24,58,Math.max(r*.9,w))),toe=[tx,.10-H+l2],an=[toe[0]-MT*Math.cos(a),toe[1]-MT*Math.sin(a)],[q1,k,q2]=ik([0,0],an,F,T,1);o[n+'fe']=[0,0,q1*D];o[n+'ti']=[...k,q2*D];o[n+'mt']=[...an,Math.atan2(toe[1]-an[1],toe[0]-an[0])*D];o[n+'ft']=[...toe,-(r*34+w*10)]}
  for(const [n,far,off] of [['f',0,.75],['g',1,.25]]){const [dx,l,r,w]=st?[far?.26:-.14,0,0,0]:step(p+off,.50,.62),tx=SH[0]+.10+dx,a=rad(-90+lerp(6,-46,w)+r*26),toe=[tx,.09-H+l*.9+Math.sin(rad(r*30+w*30))*.2],an=[toe[0]-MC*Math.cos(a),toe[1]-MC*Math.sin(a)],[q1,k,q2]=ik(SH,an,HU,RA,-1);o[n+'hu']=[...SH,q1*D];o[n+'ra']=[...k,q2*D];o[n+'mc']=[...an,Math.atan2(toe[1]-an[1],toe[0]-an[0])*D];o[n+'fo']=[...toe,-(r*30+w*30)]}return o};
 const tf=v=>`translate(${n2(v[0])} ${n2(v[1])}) rotate(${n2(v[2])})`;
-const limb=(n,ks,ft,far,o)=>{const K=[...ks.map(k=>[n+k,SEG[k].f,SEG[k].b]),[n+(ft===hf?'ft':'fo'),ft.f,ft.b]],L=(i,c)=>K.map(k=>`<path d="${k[i]}" class="${c}" data-j="${k[0]}" transform="${tf(o[k[0]])}"/>`).join('');return far?L(1,'kf')+L(2,'bf'):L(1,'e')+L(1,'k')+L(2,'b')};
+const limb=(n,ks,ft,far,o)=>{const K=[...ks.map(k=>[n+k,SEG[k].f,SEG[k].b]),[n+(ft===hf?'ft':'fo'),ft.f,ft.b]],L=(i,c)=>K.map(k=>`<path d="${k[i]}" class="${c}"${c==='b'?` data-b="${BN[k[0].slice(1)]}"`:''} data-j="${k[0]}" transform="${tf(o[k[0]])}"/>`).join('');return far?L(1,'kf')+L(2,'bf'):L(1,'e')+L(1,'k')+L(2,'b')};
 // kid=1 で子ども（頭が大きく、鼻先が短い）
 const art=(p=0,st=0,kid=0,nod=0)=>{const o=pose(p,st),hk=kid?1.42:1,hd=c=>`<g transform="translate(3.86 .66) rotate(${n2(-16+nod)}) scale(${n2(hk*(kid?.88:1))} ${hk})">${c}</g>`;
- return`<g transform="translate(0 ${H})"><g class="bd">${limb('i',['fe','ti','mt'],hf,1,o)}${limb('g',['hu','ra','mc'],ff,1,o)}${q(body,'o')}${hd(q(S.fl,'o'))}${q(body,'k')}${hd(q(S.fl,'k'))}${ribF.map(d=>q(d,'rf')).join('')}${tv}${V.map(([d,x,y,t])=>`<path d="${d}" transform="translate(${n2(x)} ${n2(y)}) rotate(${n2(t*180/P)})" class="b"/>`).join('')}${q(ten.join(''),'g')}${rib.map(d=>q(d,'r')).join('')}${q(isc,'b')}${q(pub,'b')}${hd(q(S.ja,'b')+q(S.cr,'b')+q(S.te,'tl')+S.ho.map(d=>q(d,'h')).join(''))}${limb('h',['fe','ti','mt'],hf,0,o)}${q(il,'b')}${limb('f',['hu','ra','mc'],ff,0,o)}${q(sca,'b')}</g></g>`};
+ return`<g transform="translate(0 ${H})"><g class="bd">${limb('i',['fe','ti','mt'],hf,1,o)}${limb('g',['hu','ra','mc'],ff,1,o)}${q(body,'o')}${hd(q(S.fl,'o'))}${q(body,'k')}${hd(q(S.fl,'k'))}${ribF.map(d=>q(d,'rf')).join('')}${tv}${V.map(([d,x,y,t])=>`<path d="${d}" transform="translate(${n2(x)} ${n2(y)}) rotate(${n2(t*180/P)})" class="b"/>`).join('')}${q(ten.join(''),'g')}${rib.map(d=>q(d,'r')).join('')}${q(isc,'b')}${q(pub,'b')}${hd(q(S.ja,'b','ja')+q(S.cr,'b','sk')+q(S.te,'tl')+S.ho.map(d=>q(d,'h')).join(''))}${limb('h',['fe','ti','mt'],hf,0,o)}${q(il,'b','pe')}${limb('f',['hu','ra','mc'],ff,0,o)}${q(sca,'b','sc')}</g></g>`};
 // 動かす：root の中の節だけを置き直す
 const bind=root=>[...root.querySelectorAll('[data-j]')].map(e=>[e,e.dataset.j]);
 const set=(L,p,st=0)=>{const o=pose(p,st);for(const [e,j] of L)e.setAttribute('transform',tf(o[j]))};
