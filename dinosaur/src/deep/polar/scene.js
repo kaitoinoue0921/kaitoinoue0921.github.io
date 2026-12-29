@@ -7,10 +7,6 @@ const ML=[31,30,31,30,31,31,30,31,30,31,31,28],date=d=>{d=((Math.round(d)%365)+3
 const mix=(a,b,t)=>{t=cl(t);const p=s=>[1,3,5].map(i=>parseInt(s.slice(i,i+2),16)),x=p(a),y=p(b);return'#'+x.map((v,i)=>Math.round(lerp(v,y[i],t)).toString(16).padStart(2,'0')).join('')};
 const ramp=(L,x)=>{let i=0;while(i<L.length-2&&x>L[i+1][0])i++;return mix(L[i][1],L[i+1][1],(x-L[i][0])/(L[i+1][0]-L[i][0]))};
 const rng=s=>()=>(s=(s*1664525+1013904223)>>>0)/4294967296;
-// 葉を落とす針葉樹。円すい形に枝を重ねる
-const blob=(x,y,rx,ry,R)=>{const n=8,p=[];for(let i=0;i<n;i++){const a=i/n*6.283,k=.86+.28*R();p.push([x+Math.cos(a)*rx*k,y+Math.sin(a)*ry*k])}return B.sm(p)};
-const conif=(x,y,h,sd)=>{const R=rng(sd),w=h*.026;let br='',a='',b='';const n=9;for(let i=0;i<n;i++){const t=.24+i/n*.74,l=h*.23*(1-t)*1.25+h*.02,yy=y-h*t;for(const s of[-1,1]){const u=l*(.85+.3*R());br+=`M${f1(x)} ${f1(yy)}q${f1(s*u*.5)} ${f1(-h*.012)} ${f1(s*u)} ${f1(h*.030)}`;a+=blob(x+s*u*.56,yy+h*.012,u*.58,h*.052,R);if(s<0)b+=blob(x+s*u*.62,yy-h*.012,u*.34,h*.020,R)}a+=blob(x,yy,l*.4,h*.05,R)}a+=blob(x,y-h*.985,h*.022,h*.05,R);
- return`<path d="M${f1(x-w)} ${y}L${f1(x-w*.35)} ${f1(y-h*.6)}L${f1(x)} ${f1(y-h)}L${f1(x+w*.35)} ${f1(y-h*.6)}L${f1(x+w)} ${y}Z" class="trk"/><path d="${br}" class="brk" stroke-width="${f1(h*.008+.6)}"/><g class="lv"><path d="${a}" class="cf"/><path d="${b}" class="ch2"/></g>`};
 {const R=rng(21);let h='',o='';
  const ridge=(y,a,s,c)=>{let d=`M-1500 ${HZ+10}`;const P=[];for(let x=-1500;x<=1500;x+=50){const v=y-a*(.5+.5*Math.sin(x*.0061+s))*(.55+.45*Math.sin(x*.017+s*2))-R()*a*.22;P.push([x,v]);d+=`L${x} ${f1(v)}`}return[`<path d="${d}L1500 ${HZ+10}Z" class="${c}"/>`,P]};
  const[m,P]=ridge(HZ-14,92,1.1,'hl0'),[m2]=ridge(HZ-4,30,3.3,'hl1');let sn='';P.forEach(([x,y],i)=>{if(i&&P[i+1]&&y<P[i-1][1]&&y<P[i+1][1]&&y<HZ-40)sn+=`M${f1(x-24)} ${f1(y+(P[i-1][1]-y)*.48)}L${x} ${f1(y)}L${f1(x+24)} ${f1(y+(P[i+1][1]-y)*.48)}L${x+9} ${f1(y+15)}L${x-2} ${f1(y+9)}L${x-11} ${f1(y+17)}Z`});h=m+`<path d="${sn}" class="sn"/>`+m2;$('hills').innerHTML=h;
