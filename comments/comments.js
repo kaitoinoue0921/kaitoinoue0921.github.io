@@ -22,15 +22,15 @@
   var NAME_KEY = 'kcom.name', COOL_MS = 20000;
 
   var CSS = [
-    '.kcom{--c-ink:#121212;--c-soft:#3a3a3a;--c-faint:#8f8f8f;--c-line:rgba(18,18,18,.14);',
-    '--c-panel:#fff;--c-accent:#121212;--c-on:#fff;--c-r:10px;',
+    '.kcom{--c-ink:#121212;--c-soft:#3a3a3a;--c-faint:#626262;--c-line:rgba(18,18,18,.14);',
+    '--c-panel:#fff;--c-accent:#121212;--c-on:#fff;--c-r:0;',
     "font-family:'Zen Kaku Gothic New','Hiragino Sans','Noto Sans JP',system-ui,sans-serif;",
     'color:var(--c-soft);font-size:14px;line-height:1.8;margin:32px 0 8px}',
     '.kcom--paper{--c-r:0}',
-    '.kcom--dark{--c-ink:#e8edf2;--c-soft:#c2ccd6;--c-faint:#8c98a5;--c-line:rgba(255,255,255,.14);',
-    '--c-panel:#171b1f;--c-accent:#3fbf8f;--c-on:#08130f}',
-    '@media (prefers-color-scheme:dark){.kcom--auto{--c-ink:#e8edf2;--c-soft:#c2ccd6;--c-faint:#8c98a5;',
-    '--c-line:rgba(255,255,255,.14);--c-panel:#171b1f;--c-accent:#3fbf8f;--c-on:#08130f}}',
+    '.kcom--dark{--c-ink:#e8edf2;--c-soft:#c2ccd6;--c-faint:#a6a6a3;--c-line:rgba(255,255,255,.14);',
+    '--c-panel:transparent;--c-accent:#f1f1ef;--c-on:#131313}',
+    '@media (prefers-color-scheme:dark){.kcom--auto{--c-ink:#e8edf2;--c-soft:#c2ccd6;--c-faint:#a6a6a3;',
+    '--c-line:rgba(255,255,255,.14);--c-panel:transparent;--c-accent:#f1f1ef;--c-on:#131313}}',
     '.kcom h3{font-size:15px;color:var(--c-ink);margin:0 0 10px;font-weight:700}',
     '.kcom h3 small{font-weight:400;color:var(--c-faint);margin-left:6px;font-size:12px}',
     '.kcom form{display:grid;gap:8px;margin:0 0 16px}',
