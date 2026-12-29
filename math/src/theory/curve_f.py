@@ -32,12 +32,12 @@ def _(F):
 
 @fig('curve-eccentricity', 220, cap='焦点と準線は同じ。距離の比だけを変える。')
 def _(F):
-    ox, oy, d = 210, 110, 70; F.l(ox - d, 14, ox - d, 206, GR, 2); F.l(ox - d - 14, oy, 386, oy, GR, 1.3, chk=False); F.dot(ox, oy, r=5); F.t(ox + 2, oy + 21, 'F', b=True)
+    ox, oy, d = 190, 110, 70; F.l(ox + d, 14, ox + d, 206, GR, 2); F.l(14, oy, ox + d + 14, oy, GR, 1.3, chk=False); F.dot(ox, oy, r=5); F.t(ox + 2, oy + 21, 'F', b=True)
     for e, a, c, w in ((.6, 180, K, 2), (1, 112, K, TH), (1.8, 104, GR, 2)):
         P = []
         for i in range(-90, 91): t = a * i / 90; r = e * d / (1 - e * cos(rad(t if a == 180 else 180 - t))) if a == 180 else e * d / (1 + e * cos(rad(t))) ; P.append((ox + r * cos(rad(t)) if a == 180 else ox - r * cos(rad(t)), oy - r * sin(rad(t))))
-        F.pl([q for q in P if 4 < q[0] < 394 and 8 < q[1] < 214], c, w)
-    F.num(302, 78, 1); F.num(284, 24, 2) if 0 else F.num(262, 26, 2); F.num(188, 26, 3)
+        F.pl([q for q in ((2 * ox - x, y) for x, y in P) if 4 < q[0] < 394 and 8 < q[1] < 214], c, w)
+    F.num(98, 78, 1); F.num(138, 26, 2); F.num(212, 26, 3); F.t(ox + d + 10, 30, '$x$＝$d$', a='s')
 
 @fig('curve-tangent', 208, cap='楕円上の点 P での接線。')
 def _(F):
