@@ -285,7 +285,7 @@ p03:'<path class="ax" d="M14 30H186"/><path d="M40 30Q100 120 160 30Z" class="fr
 p04:'<path class="ax" d="M14 76H186"/><path d="M50 30L150 10Q100 100 50 30Z" class="fb" style="opacity:.35"/><path class="cb" d="M30 0Q100 140 170 0"/><path class="cr" d="M20 36L186 4"/>',
 p05:'<path class="ax" d="M14 70H186"/><path class="cb" d="M20 30L70 70L180 10"/><path d="M20 30L70 70L20 70Z" class="fr" style="opacity:.35"/><path d="M70 70L180 10V70Z" class="fb" style="opacity:.35"/>',
 p06:'<text x="20" y="40" style="font-size:13px">∫₀² f(t)dt</text><text x="110" y="40" style="font-size:13px">＝ k</text><text x="20" y="66" class="m" style="font-size:11px">ただの数</text>',
-p07:'<text x="20" y="40" style="font-size:13px">∫ₐˣ f(t)dt</text><path class="arB" d="M60 48V70"/><text x="20" y="86" class="b" style="font-size:13px">f(x)</text>'};
+p07:'<text x="20" y="28" style="font-size:13px">∫ₐˣ f(t)dt</text><path class="arB" d="M60 36V56"/><text x="20" y="74" class="b" style="font-size:13px">f(x)</text>'};
 const map=document.getElementById('map');
 map.innerHTML=P.map(([id,t,g])=>`<a class="tile" href="#${id}" data-id="${id}"><span class="card-top"><span>${id.slice(1)} / PATTERN</span><span></span></span><svg viewBox="0 0 200 84" aria-hidden="true">${MINI[id]}</svg><b>${t}</b><small>${g}</small></a>`).join('');
 document.getElementById('sidelist').innerHTML=P.map(([id,t])=>`<a href="#${id}" data-id="${id}"><span class="num">${id.slice(1)}</span><span>${t}</span></a>`).join('');
