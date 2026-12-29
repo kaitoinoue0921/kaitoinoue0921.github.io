@@ -16,4 +16,4 @@ stage:`<div class="hud"><p><b id="dt">6/21</b></p><p class="h2">太陽が出て�
 <radialGradient id="gl0"><stop stop-color="#fff3c4" stop-opacity=".95"/><stop offset=".25" stop-color="#ffe39a" stop-opacity=".45"/><stop offset="1" stop-color="#ffe39a" stop-opacity="0"/></radialGradient></defs>
 <g id="land"><rect x="-1500" y="-500" width="3000" height="600" fill="url(#sk)"/><g id="stars" fill="#fff"></g><g id="aur"></g><path id="sp" class="sp"/><g id="sun"><circle r="110" fill="url(#gl0)"/><circle r="17" fill="#fff6d6" stroke="#f0b94a" stroke-width="2"/></g><g id="hills"></g><path id="sq" class="sq"/><g id="t0"></g><path id="riv"/><g id="t1"></g><g id="grd"></g><rect id="nt0" x="-1500" y="-500" width="3000" height="600"/><g class="rex" id="herd"></g><g id="extra"></g><g id="fl0" fill="#fff"></g></g>
 <g id="tray"></g><g id="tl"></g></svg>`,
-js:rd('../bonekit.mjs').replace('export const B','const B')+rd('hadro.mjs').replace(/^import.*\n/,'').replace('export const HD','const HD')+rd('scene.js')};
+js:rd('../bonekit.mjs').replace('export const B','const B')+rd('hadro.mjs').replace(/^import.*\n/,'').replace('export const HD','const HD')+rd('../flora.js')+rd('scene.js')};

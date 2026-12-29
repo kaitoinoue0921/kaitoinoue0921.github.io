@@ -1,0 +1,4 @@
+// 針葉樹。円すい形に枝を重ねる（f1・rng・B を使う）
+const blob=(x,y,rx,ry,R)=>{const n=8,p=[];for(let i=0;i<n;i++){const a=i/n*6.283,k=.86+.28*R();p.push([x+Math.cos(a)*rx*k,y+Math.sin(a)*ry*k])}return B.sm(p)};
+const conif=(x,y,h,sd)=>{const R=rng(sd),w=h*.026;let br='',a='',b='';const n=9;for(let i=0;i<n;i++){const t=.24+i/n*.74,l=h*.23*(1-t)*1.25+h*.02,yy=y-h*t;for(const s of[-1,1]){const u=l*(.85+.3*R());br+=`M${f1(x)} ${f1(yy)}q${f1(s*u*.5)} ${f1(-h*.012)} ${f1(s*u)} ${f1(h*.030)}`;a+=blob(x+s*u*.56,yy+h*.012,u*.58,h*.052,R);if(s<0)b+=blob(x+s*u*.62,yy-h*.012,u*.34,h*.020,R)}a+=blob(x,yy,l*.4,h*.05,R)}a+=blob(x,y-h*.985,h*.022,h*.05,R);
+ return`<path d="M${f1(x-w)} ${y}L${f1(x-w*.35)} ${f1(y-h*.6)}L${f1(x)} ${f1(y-h)}L${f1(x+w*.35)} ${f1(y-h*.6)}L${f1(x+w)} ${y}Z" class="trk"/><path d="${br}" class="brk" stroke-width="${f1(h*.008+.6)}"/><g class="lv"><path d="${a}" class="cf"/><path d="${b}" class="ch2"/></g>`};
