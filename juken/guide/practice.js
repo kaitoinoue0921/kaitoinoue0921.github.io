@@ -463,3 +463,5 @@
   document.querySelectorAll('article.lesson').forEach(initLesson);
   document.querySelectorAll('[data-review-list]').forEach(initReview);
 })();
+/* 合言葉を設定した端末だけ、印をほかの端末とそろえる（/juken/sync/） */
+(function(){try{if(/^http/.test(location.protocol)&&localStorage.getItem('marks-sync:v1')){var s=document.createElement('script');s.src='/assets/marks.js';document.head.appendChild(s)}}catch(e){}})();

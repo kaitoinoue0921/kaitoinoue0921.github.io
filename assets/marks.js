@@ -1,0 +1,89 @@
+/* 「できた」の印を、合言葉で端末の間にそろえる。画面は /juken/sync/、保存先の作りは juken/sync/marks-schema.sql。
+   合言葉を設定した端末だけで動く（設定していなければ通信しない）。印の置き場所と名前は各教材の localStorage のまま変えない。
+   送るもの：印の名前・日付・自己評価。送らないもの：採点メモ、表示の設定、合言葉そのもの（合言葉から作った値だけを送る）。
+   教科を足すときは SUBJECTS に1行足す。 */
+(function(){
+'use strict';
+if(window.Marks)return;
+var API='https://dlodldpdrlvpweqvwidp.supabase.co/rest/v1/rpc/',KEY='sb_publishable_mtrFLgfGGTqvVrennVD3Tw_jVPEKhbD',ST='marks-sync:v1',GD='juken-guide:review:v1:',ABC='23456789ABCDEFGHJKLMNPQRSTUVWXYZ';
+var SUBJECTS=[{id:'m',sheet:['math','math-log2022'],notes:'math:done',unit:'math-unit-v1',pat:'math-pat-',pats:['quad','prob','vec','seq','trig','explog','diff','integ'],guide:'数学'}];
+function raw(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function get(k){try{var v=JSON.parse(raw(k));return v&&typeof v==='object'?v:null}catch(e){return null}}
+function put(k,v){localStorage.setItem(k,JSON.stringify(v))}
+function same(a,b){return JSON.stringify(a)===JSON.stringify(b)}
+
+/* ---- 印の置き場所 ---- each：いまある印を [名前,値,印の時刻] で渡す。write：届いた値（null は印なし）を書く */
+var SRC=[];
+function flags(p,k,f,stamp){SRC.push({p:p,k:k,each:function(cb){var o=get(k)||{};if(f)o=o[f]||{};Object.keys(o).forEach(function(i){if(o[i])cb(i,stamp?+o[i]||1:1,stamp?+o[i]||0:0)})},
+  eq:function(a,b){return !!a===!!b},
+  write:function(ch){var o=get(k)||{},t=f?(o[f]=o[f]||{}):o;Object.keys(ch).forEach(function(i){if(ch[i])t[i]=stamp?+ch[i]||1:f?ch[i]:k.indexOf('-pat-')>0?true:1;else delete t[i]});put(k,o)}})}
+SUBJECTS.forEach(function(S){
+  S.sheet.forEach(function(n,j){var k='sci-sheet-v1-'+n,q=S.id+(j||'')+'/';flags(q+'s/',k,'done',1);flags(q+'w/',k,'weak',1);
+    /* 周回：1周ずつを別の印として数えるので、両方の端末の周回が残る */
+    SRC.push({p:q+'l/',k:k,eq:function(a,b){return !!a===!!b},each:function(cb){var l=(get(k)||{}).laps||{};Object.keys(l).forEach(function(c){(l[c]||[]).forEach(function(t){cb(c+'/'+t,1,+t)})})},
+      write:function(ch){var o=get(k)||{};o.laps=o.laps||{};Object.keys(ch).forEach(function(i){var a=i.split('/'),t=+a[1],l=(o.laps[a[0]]||[]).filter(function(x){return x!==t});if(ch[i])l.push(t);o.laps[a[0]]=l.sort(function(x,y){return x-y})});put(k,o)}})});
+  flags(S.id+'/n/',S.notes);S.pats.forEach(function(u){flags(S.id+'/p/'+u+'/',S.pat+u)});
+  /* 単元のページの「できた・もう一度」 */
+  SRC.push({p:S.id+'/u/',k:S.unit,eq:same,each:function(cb){var o=get(S.unit)||{};Object.keys(o).forEach(function(c){Object.keys(o[c]||{}).forEach(function(i){var v=o[c][i];if(v&&v[0])cb(c+'/'+i,[v[0],+v[1]||0],+v[1]||0)})})},
+    write:function(ch){var o=get(S.unit)||{};Object.keys(ch).forEach(function(i){var n=i.indexOf('/'),c=i.slice(0,n),q=i.slice(n+1),v=ch[i];o[c]=o[c]||{};if(v&&(v[0]==='ok'||v[0]==='ng'))o[c][q]=[v[0],+v[1]||0];else delete o[c][q]});put(S.unit,o)}});
+  /* 解法ガイドの自己評価と復習日。メモは送らず、届いても手元のメモは残す */
+  SRC.push({p:S.id+'/g/',eq:function(a,b){return !!a&&!!b&&a.r===b.r&&a.s===b.s&&a.d===b.d},each:function(cb){for(var n=0;n<localStorage.length;n++){var k=localStorage.key(n);if(k.indexOf(GD)!==0)continue;var g=get(k);if(!g||typeof g.title!=='string'||g.subject!==S.guide||!(g.due||g.result))continue;
+      cb(k.slice(GD.length),{r:g.result||'',s:g.stage===undefined?null:g.stage,d:g.due||'',t:g.title.slice(0,80),u:String(g.unit||'').slice(0,40),a:String(g.anchor||'').slice(0,120)},0)}},
+    write:function(ch){Object.keys(ch).forEach(function(i){var k=GD+i,g=get(k)||{},v=ch[i];delete g.result;delete g.stage;delete g.due;
+      if(v&&typeof v.t==='string'){g.id=i;g.title=v.t;g.subject=S.guide;g.unit=String(v.u||'');g.anchor=/^\/juken\/guide\//.test(v.a)?v.a:'';if(v.r==='retry'||v.r==='recall')g.result=v.r;if(Number.isInteger(v.s))g.stage=v.s;if(/^\d{4}-\d\d-\d\d$/.test(v.d))g.due=v.d}
+      if(g.due||g.memo||g.result==='retry')put(k,g);else localStorage.removeItem(k)})}})});
+function src(name){for(var i=0;i<SRC.length;i++)if(name.indexOf(SRC[i].p)===0)return SRC[i]}
+function collect(){var o={};SRC.forEach(function(s){s.each(function(i,v,t){var n=s.p+i;if(n.length<=120&&/^[A-Za-z0-9._:\/~-]+$/.test(n))o[n]=[t,v]})});return o}
+
+/* ---- 手元と、前に受け取った内容との差 ---- */
+function diff(cur,seen,first){var now=Date.now(),P={},gone={};
+  Object.keys(cur).forEach(function(n){var s=seen[n],c=cur[n];if(s&&s[1]!==null&&(first?!(src(n).eq===same&&c[0]>s[0]):src(n).eq(s[1],c[1])))return;P[n]=[Math.max(c[0]||now,s?s[0]+1:0),c[1]]});
+  if(first)return P;
+  Object.keys(seen).forEach(function(n){if(seen[n][1]===null||cur[n])return;var s=src(n);if(!s)return;(gone[s.p]=gone[s.p]||[]).push(n)});
+  Object.keys(gone).forEach(function(p){var l=gone[p],s=src(l[0]);
+    /* 保存の箱ごと無くなったときや、一度に多くの復習の記録が消えたときは、印を外したのではなく端末の記録が消えたと見て、消さずに書き戻す */
+    if(s.k?raw(s.k)===null:l.length>=10)return;
+    l.forEach(function(n){P[n]=[Math.max(now,seen[n][0]+1),null]})});
+  return P}
+function apply(cur,seen,P){var now=collect(),by={},c=0;
+  Object.keys(seen).forEach(function(n){var s=src(n);if(!s)return;var v=seen[n][1],h=now[n]?now[n][1]:null,b=cur[n]?cur[n][1]:null;
+    if(!same(h,b))return; /* 通信の間に手元で変えた印は、次の回に送る */
+    if(v===null?h===null:h!==null&&s.eq(v,h))return;(by[s.p]=by[s.p]||{})[n.slice(s.p.length)]=v;c++});
+  Object.keys(by).forEach(function(p){src(p).write(by[p])});
+  if(c)dispatchEvent(new StorageEvent('storage',{key:null}));return c}
+
+/* ---- 通信 ---- */
+function hex(code){return crypto.subtle.digest('SHA-256',new TextEncoder().encode('kaito-marks-v1:'+code)).then(function(b){return [].map.call(new Uint8Array(b),function(x){return ('0'+x.toString(16)).slice(-2)}).join('')})}
+function call(fn,body,keep){return fetch(API+fn,{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify(body),keepalive:!!keep}).then(function(r){if(!r.ok)throw new Error('http');return r.json()},function(){throw new Error('net')}).then(function(j){if(!j||!j.ok)throw new Error(j&&j.err||'http');return j})}
+function lock(f){return navigator.locks?navigator.locks.request('marks-sync',f):f()}
+function state(){return get(ST)}
+function run(keep,first){return lock(function(){var st=state();if(!st||st.err)return null;var seen=st.seen||{},cur=collect(),P=diff(cur,seen,first);
+  return call('marks_sync',{p_key:st.key,p_rev:st.rev||0,p_patch:P},keep).then(function(j){var s=state();if(!s||s.key!==st.key)return null;
+    if(j.items)seen=j.items;else Object.keys(P).forEach(function(n){seen[n]=P[n]});
+    var c=apply(cur,seen,P);s.seen=seen;s.rev=j.rev;s.at=Date.now();put(ST,s);return {sent:Object.keys(P).length,got:c}
+  }).catch(function(e){if(e.message==='none'){var s=state();if(s&&s.key===st.key){s.err='none';put(ST,s)}}throw e})})}
+function clean(t){return String(t||'').normalize('NFKC').toUpperCase().replace(/[^0-9A-Z]/g,'').replace(/[1I]/g,'L').replace(/0/g,'O')}
+function valid(t){var c=clean(t);return c.length===12&&c.split('').every(function(x){return ABC.indexOf(x)>=0})?c:''}
+function newCode(){var a=crypto.getRandomValues(new Uint8Array(12));return [].map.call(a,function(x){return ABC[x&31]}).join('')}
+var M=window.Marks={
+  state:state,valid:valid,count:function(){return Object.keys(collect()).length},
+  show:function(c){return c.replace(/(.{4})(?=.)/g,'$1-')},
+  create:function(){var c=newCode();return hex(c).then(function(k){var P=diff(collect(),{},true);return call('marks_sync',{p_key:k,p_rev:0,p_patch:P,p_create:true}).then(function(j){put(ST,{code:c,key:k,rev:j.rev,seen:j.items||P,at:Date.now()});return c})})},
+  /* 合言葉の先に何件あるかだけを見る（手元は変えない） */
+  peek:function(c){return hex(c).then(function(k){return call('marks_sync',{p_key:k})}).then(function(j){var n=0,o=j.items||{};Object.keys(o).forEach(function(i){if(o[i][1]!==null)n++});return n})},
+  /* 初めてつなぐ：両方の端末の印を残す */
+  join:function(c){return hex(c).then(function(k){return call('marks_sync',{p_key:k}).then(function(j){put(ST,{code:c,key:k,rev:j.rev,seen:j.items||{},at:0});return run(false,true)})})},
+  leave:function(){localStorage.removeItem(ST)},
+  remove:function(){var st=state();return call('marks_delete',{p_key:st.key}).then(function(){localStorage.removeItem(ST)})},
+  sync:function(){return run()}};
+
+/* ---- いつ動くか：開いたとき、印を付けた少し後、離れるとき、戻ったとき ---- */
+var t;function quiet(p){return p.catch(function(){})}
+function due(ms){var s=state();return s&&!s.err&&Date.now()-(s.at||0)>ms}
+function changed(){var s=state();return s&&!s.err&&Object.keys(diff(collect(),s.seen||{})).length}
+if(!window.MARKS_MANUAL){
+  if(due(20000)||changed())quiet(run());
+  var later=function(){clearTimeout(t);t=setTimeout(function(){if(changed())quiet(run())},2500)};
+  addEventListener('click',later);addEventListener('change',later);
+  document.addEventListener('visibilitychange',function(){if(document.hidden){if(changed())quiet(run(true))}else if(due(60000))quiet(run())})}
+})();

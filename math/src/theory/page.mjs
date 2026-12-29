@@ -38,7 +38,7 @@ ${meta}
 ${top}
 ${pages}
 <nav class="pg" aria-label="前と次"><button class="bt" id="bk" type="button" hidden>1項目ずつに戻る</button><button class="bt" id="pv" type="button"></button><span id="ps" aria-live="polite"></span><button class="bt" id="nx" type="button"></button></nav>
-<footer class="ft"><a href="/math/">数学の星図</a><a href="/juken/">受験・学習</a><a href="/">トップ</a><a href="/about/">運営者情報</a><a href="/contact/">お問い合わせ</a><span>記録はこの端末の中にだけ残ります。</span></footer></main>
+<footer class="ft"><a href="/math/">数学の星図</a><a href="/juken/">受験・学習</a><a href="/">トップ</a><a href="/about/">運営者情報</a><a href="/contact/">お問い合わせ</a><a href="/juken/sync/">印をほかの端末とそろえる</a><span>記録はこの端末の中に残ります。</span></footer></main>
 <script src="/math/assets/spread.js"></script>${COUNT}
 </body></html>
 `}}
