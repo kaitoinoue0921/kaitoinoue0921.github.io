@@ -29,7 +29,7 @@ def put(path, block, anchor, after, A=A, Z=Z):
 
 
 def links(s, ids):
-    return ' ／ '.join(f'<a href="/{s}/#u-{i}">{NAME[s][i]}</a>' for i in ids)
+    return ' ／ '.join(f'<a href="/{s}/#u-{i}">{NAME[s][i]}</a>' for i in dict.fromkeys(ids))
 
 
 def bar(s, u, cur, item, pat):
