@@ -122,15 +122,17 @@
   .works-group-title{ font-family: var(--serif); font-weight: 600; color: var(--ink); font-size: clamp(22px, 4vw, 28px); margin: 0 0 10px; letter-spacing: 0.04em; }
   .works-group-lead{ margin: 0; color: var(--ink-faint); line-height: 1.9; }
   .stack{ padding-top: var(--gap); padding-bottom: var(--gap); }
-  .block{ margin-bottom: var(--gap); }
+  .block{ margin: 0; padding: 20px 0; border-top: 1px solid var(--line-faint); }
+  .works-group + .block{ margin-top: 26px; }
+  .block[hidden], .works-group[hidden], .section-nav[hidden], .kinds[hidden]{ display: none; }
   .block-label{
-    font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.16em;
+    font-family: var(--mono); font-size: 12px; letter-spacing: 0.1em;
     color: var(--ink-faint); text-transform: uppercase; margin: 0 0 10px;
     display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
   }
   .status{
     display: inline-block; border: 1px solid var(--line-faint);
-    padding: 2px 8px; letter-spacing: 0.1em; font-size: 10px;
+    padding: 2px 8px; letter-spacing: 0.06em; font-size: 12px;
     color: var(--ink-faint); text-transform: none;
   }
   .status--live{ border-color: var(--ink); color: var(--ink); }
@@ -164,7 +166,7 @@
   /* ---------- tech tags ---------- */
   .tech{ list-style: none; padding: 0; margin: 22px 0 0; display: flex; flex-wrap: wrap; gap: 7px; }
   .tech li{
-    font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.1em;
+    font-family: var(--mono); font-size: 12px; letter-spacing: 0.04em;
     color: var(--ink-faint); border: 1px solid var(--line-faint); padding: 4px 9px;
   }
 
@@ -190,6 +192,29 @@
     .block-action{ display: flex; justify-content: center; }
     .block-action + .block-action{ margin-left: 0; margin-top: 10px; }
   }
+
+  .block .block-action{ margin-top: 16px; padding: 10px 18px; min-height: 44px; letter-spacing: 0.06em; }
+  .block .block-title{ margin-bottom: 6px; }
+  .hero{ padding-bottom: 28px; }
+  .hero-art{ width: min(200px, 44vw); margin-top: 24px; }
+  .stack{ padding-top: 0; }
+  .divider--major{ margin-bottom: 28px; }
+  .works-group{ padding-top: 44px; }
+  .block .block-text{ font-size: 15px; line-height: 1.85; }
+  /* 説明は3行まで見せて、「くわしく」を開くと全文が出る */
+  .block:has(.more:not([open])) .block-text{ display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+  .more summary{ display: inline-flex; align-items: center; min-height: 44px; margin-top: 6px; font-size: 13.5px; color: var(--ink-faint); cursor: pointer; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--line-faint); list-style: none; }
+  .more summary::-webkit-details-marker{ display: none; }
+  .more summary::after{ content: '＋'; margin-left: 6px; }
+  .more[open] summary::after{ content: '－'; }
+  .more summary:hover{ color: var(--ink); }
+  .more summary:focus-visible{ outline: 2px solid var(--ink); outline-offset: 3px; }
+  .more .points{ margin-top: 4px; }
+  .kinds{ display: flex; flex-wrap: wrap; gap: 8px; margin: 26px 0 0; }
+  .kinds button{ font: inherit; font-size: 14px; color: var(--ink); background: none; border: 1px solid var(--line-faint); border-radius: 0; min-height: 44px; padding: 8px 14px; cursor: pointer; }
+  .kinds button:hover{ border-color: var(--ink); }
+  .kinds button[aria-pressed=true]{ background: var(--ink); border-color: var(--ink); color: #fff; }
+  .kinds button:focus-visible{ outline: 2px solid var(--ink); outline-offset: 3px; }
 
   /* ---------- support ----------
      応援セクション本体の見た目は /support/support.js が持っている。
@@ -275,7 +300,7 @@
         <svg viewBox="0 0 16 16" aria-hidden="true">
           <path d="M10 3 L5 8 L10 13" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
-        <span>Profile</span>
+        <span>トップ</span>
       </a>
 
       <header class="hero">
@@ -337,6 +362,7 @@
           <a href="#other-works">そのほかの試作</a>
           <a href="#campus">学内・部活</a>
         </nav>
+        <div class="kinds" id="kinds" role="group" aria-label="種類で絞り込む" hidden></div>
 
 
         <section class="works-group" id="learning-works">
@@ -346,24 +372,9 @@
 
         <!-- 医学部受験ロードマップ -->
         <article class="block">
-          <div class="divider">
-            <span class="divider-line"></span>
-            <svg class="fhole" viewBox="0 0 24 56" aria-hidden="true">
-              <path d="M14 4 C8 10 18 16 12 22 C6 28 18 34 12 40 C8 44 10 48 8 52" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
-              <circle cx="15" cy="10" r="1.6" fill="currentColor"/>
-              <circle cx="9" cy="38" r="1.6" fill="currentColor"/>
-            </svg>
-            <span class="divider-line"></span>
-          </div>
           <p class="block-label"><span>Works · 01</span><span class="status status--live">公開中</span></p>
           <h2 class="block-title">医学部受験ロードマップ</h2>
           <p class="block-text">地方から医学部を目指す人のために、ネット上に散らばった受験情報を読み込んで、順序と優先度のある形に並べ直したサイト。いつ何をやるかの月ごとの計画、単元ごとの対策、志望校のタイプ別の戦い方を載せています。</p>
-
-          <ul class="points">
-            <li>トップの全体図に加えて、月ごとの計画、単元ごとの目安、九州の地域枠と修学資金、旧帝大医学部を目指す場合のページに分けて整理</li>
-            <li>情報源で割れているところや出典を、ページ内にまとめている。入試制度は毎年変わるため、最終確認は各大学の募集要項で行う前提</li>
-            <li>2026年10月に作成。誤りがあれば順次直していきます</li>
-          </ul>
 
           <a class="block-action" href="/igakubu-roadmap/">
             <span>ロードマップを開く</span>
@@ -371,35 +382,20 @@
               <path d="M4 12 L12 4 M6 4 H12 V10" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
           </a>
+          <details class="more"><summary>くわしく</summary>
+          <ul class="points">
+            <li>トップの全体図に加えて、月ごとの計画、単元ごとの目安、九州の地域枠と修学資金、旧帝大医学部を目指す場合のページに分けて整理</li>
+            <li>情報源で割れているところや出典を、ページ内にまとめている。入試制度は毎年変わるため、最終確認は各大学の募集要項で行う前提</li>
+            <li>2026年10月に作成。誤りがあれば順次直していきます</li>
+          </ul>
+          </details>
         </article>
 
         <!-- 26 高校数学 公式・解法ノート -->
         <article class="block">
-          <div class="divider">
-            <span class="divider-line"></span>
-            <svg class="fhole" viewBox="0 0 24 56" aria-hidden="true">
-              <path d="M14 4 C8 10 18 16 12 22 C6 28 18 34 12 40 C8 44 10 48 8 52" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
-              <circle cx="15" cy="10" r="1.6" fill="currentColor"/>
-              <circle cx="9" cy="38" r="1.6" fill="currentColor"/>
-            </svg>
-            <span class="divider-line"></span>
-          </div>
           <p class="block-label"><span>Works · 02</span><span class="status status--live">公開中</span></p>
           <h2 class="block-title">高校数学 公式・解法ノート</h2>
           <p class="block-text">家庭教師先に参考書を持っていかなくて済むように作った、高校数学の持ち運びノート。数Ⅰ・A・Ⅱ・B・C・Ⅲの22単元・302項目を、公式・例題・確認問題でまとめています。ファイル1つ保存すれば、ネットがなくても開けます。</p>
-
-          <ul class="points">
-            <li>すべての項目を「必須／差がつく／不要」の3段階に分け、表示範囲を切り替えられる。例題の解答はタップで開く</li>
-            <li>「理解した」にチェックすると項目が隠れ、単元ごとの進み具合が出る。検索・印刷にも対応</li>
-            <li>例題はすべて自作。公開したばかりで、誤りがあれば順次直していきます。進捗はこの端末のブラウザにだけ保存</li>
-          </ul>
-
-          <ul class="tech">
-            <li>Vanilla JS</li>
-            <li>KaTeX</li>
-            <li>Node(ビルド)</li>
-            <li>GitHub Pages</li>
-          </ul>
 
           <a class="block-action" href="math-notes/">
             <span>数学ノートを開く</span>
@@ -407,32 +403,26 @@
               <path d="M4 12 L12 4 M6 4 H12 V10" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
           </a>
+          <details class="more"><summary>くわしく</summary>
+          <ul class="points">
+            <li>すべての項目を「必須／差がつく／不要」の3段階に分け、表示範囲を切り替えられる。例題の解答はタップで開く</li>
+            <li>「理解した」にチェックすると項目が隠れ、単元ごとの進み具合が出る。検索・印刷にも対応</li>
+            <li>例題はすべて自作。公開したばかりで、誤りがあれば順次直していきます。進捗はこの端末のブラウザにだけ保存</li>
+          </ul>
+          <ul class="tech">
+            <li>Vanilla JS</li>
+            <li>KaTeX</li>
+            <li>Node(ビルド)</li>
+            <li>GitHub Pages</li>
+          </ul>
+          </details>
         </article>
 
         <!-- 36 とちます！ -->
         <article class="block">
-          <div class="divider">
-            <span class="divider-line"></span>
-            <svg class="fhole" viewBox="0 0 24 56" aria-hidden="true">
-              <path d="M14 4 C8 10 18 16 12 22 C6 28 18 34 12 40 C8 44 10 48 8 52" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
-              <circle cx="15" cy="10" r="1.6" fill="currentColor"/>
-              <circle cx="9" cy="38" r="1.6" fill="currentColor"/>
-            </svg>
-            <span class="divider-line"></span>
-          </div>
           <p class="block-label"><span>Works · 03</span><span class="status status--live">公開中</span></p>
           <h2 class="block-title">とちます！ 栃木県公立入試 数学</h2>
           <p class="block-text">栃木県立高校入試の数学を、過去問だけで一歩ずつ練習できるようにしたサイト。家庭教師で教える中学生のために作りました。小問ごとに考え方を段階に分けて、つまずいたところから確かめられるようにしています。</p>
-
-          <ul class="points">
-            <li>令和3〜7年度の栃木県公立入試の数学と、私立の宇都宮短大附属 令和8年度第1回を収録</li>
-            <li>令和5年度は全29小問を公式の正答と照らし合わせて確認済み。誤りがあれば順次直していきます</li>
-          </ul>
-
-          <ul class="tech">
-            <li>Next.js(静的書き出し)</li>
-            <li>GitHub Pages</li>
-          </ul>
 
           <a class="block-action" href="/tochimasu/">
             <span>とちます！を開く</span>
@@ -440,27 +430,23 @@
               <path d="M4 12 L12 4 M6 4 H12 V10" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
           </a>
-        </article>
-
-        <!-- 40 とちEn! -->
-        <article class="block">
-          <div class="divider">
-            <span class="divider-line"></span>
-            <svg class="fhole" viewBox="0 0 24 56" aria-hidden="true">
-              <path d="M14 4 C8 10 18 16 12 22 C6 28 18 34 12 40 C8 44 10 48 8 52" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
-              <circle cx="15" cy="10" r="1.6" fill="currentColor"/>
-              <circle cx="9" cy="38" r="1.6" fill="currentColor"/>
-            </svg>
-            <span class="divider-line"></span>
-          </div>
-          <p class="block-label"><span>Works · 04</span><span class="status status--live">公開中</span></p>
-          <h2 class="block-title">とちEn! 栃木県公立入試 英語</h2>
-          <p class="block-text">栃木県立高校入試の英語を、一歩ずつ練習できるようにしたサイト。とちます！の英語版で、家庭教師で教える中学生のために作りました。間違えても責められず、その場で正解と解説が出ます。</p>
-
+          <details class="more"><summary>くわしく</summary>
+          <ul class="points">
+            <li>令和3〜7年度の栃木県公立入試の数学と、私立の宇都宮短大附属 令和8年度第1回を収録</li>
+            <li>令和5年度は全29小問を公式の正答と照らし合わせて確認済み。誤りがあれば順次直していきます</li>
+          </ul>
           <ul class="tech">
             <li>Next.js(静的書き出し)</li>
             <li>GitHub Pages</li>
           </ul>
+          </details>
+        </article>
+
+        <!-- 40 とちEn! -->
+        <article class="block">
+          <p class="block-label"><span>Works · 04</span><span class="status status--live">公開中</span></p>
+          <h2 class="block-title">とちEn! 栃木県公立入試 英語</h2>
+          <p class="block-text">栃木県立高校入試の英語を、一歩ずつ練習できるようにしたサイト。とちます！の英語版で、家庭教師で教える中学生のために作りました。間違えても責められず、その場で正解と解説が出ます。</p>
 
           <a class="block-action" href="/tochien/">
             <span>とちEn!を開く</span>
@@ -468,34 +454,19 @@
               <path d="M4 12 L12 4 M6 4 H12 V10" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
           </a>
+          <details class="more"><summary>くわしく</summary>
+          <ul class="tech">
+            <li>Next.js(静的書き出し)</li>
+            <li>GitHub Pages</li>
+          </ul>
+          </details>
         </article>
 
         <!-- 27 英文法ノート -->
         <article class="block">
-          <div class="divider">
-            <span class="divider-line"></span>
-            <svg class="fhole" viewBox="0 0 24 56" aria-hidden="true">
-              <path d="M14 4 C8 10 18 16 12 22 C6 28 18 34 12 40 C8 44 10 48 8 52" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
-              <circle cx="15" cy="10" r="1.6" fill="currentColor"/>
-              <circle cx="9" cy="38" r="1.6" fill="currentColor"/>
-            </svg>
-            <span class="divider-line"></span>
-          </div>
           <p class="block-label"><span>Works · 05</span><span class="status status--live">公開中</span></p>
           <h2 class="block-title">英文法ノート</h2>
           <p class="block-text">高校英文法を、用法の表・例文・確認問題でまとめた持ち運びノート。文型から仮定法、語法まで19単元・196項目。数学ノートと同じ作りで、ファイル1つ保存すればネットなしで開けます。</p>
-
-          <ul class="points">
-            <li>「必須／差がつく／不要」の3段階で、やらなくていいことまで線引き</li>
-            <li>例文はすべて自作で、日本語訳つき。確認問題は空所補充・誤文訂正・書き換え</li>
-            <li>進捗はこの端末のブラウザにだけ保存。外部への送信なし</li>
-          </ul>
-
-          <ul class="tech">
-            <li>Vanilla JS</li>
-            <li>Node(ビルド)</li>
-            <li>GitHub Pages</li>
-          </ul>
 
           <a class="block-action" href="eng-grammar-notes/">
             <span>英文法ノートを開く</span>
@@ -503,35 +474,25 @@
               <path d="M4 12 L12 4 M6 4 H12 V10" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
           </a>
+          <details class="more"><summary>くわしく</summary>
+          <ul class="points">
+            <li>「必須／差がつく／不要」の3段階で、やらなくていいことまで線引き</li>
+            <li>例文はすべて自作で、日本語訳つき。確認問題は空所補充・誤文訂正・書き換え</li>
+            <li>進捗はこの端末のブラウザにだけ保存。外部への送信なし</li>
+          </ul>
+          <ul class="tech">
+            <li>Vanilla JS</li>
+            <li>Node(ビルド)</li>
+            <li>GitHub Pages</li>
+          </ul>
+          </details>
         </article>
 
         <!-- 28 高校化学ノート -->
         <article class="block">
-          <div class="divider">
-            <span class="divider-line"></span>
-            <svg class="fhole" viewBox="0 0 24 56" aria-hidden="true">
-              <path d="M14 4 C8 10 18 16 12 22 C6 28 18 34 12 40 C8 44 10 48 8 52" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
-              <circle cx="15" cy="10" r="1.6" fill="currentColor"/>
-              <circle cx="9" cy="38" r="1.6" fill="currentColor"/>
-            </svg>
-            <span class="divider-line"></span>
-          </div>
           <p class="block-label"><span>Works · 06</span><span class="status status--live">公開中</span></p>
           <h2 class="block-title">高校化学ノート</h2>
           <p class="block-text">高校化学を、要点・例題・確認問題でまとめた持ち運びノート。化学基礎から理論・無機・有機まで17単元を228項目に分けています。いまは共通テスト化学のサイト（Chem Lab）の中にあります。</p>
-
-          <ul class="points">
-            <li>「必須／差がつく／不要」の3段階で線引き。無機の暗記項目は表にして覚え方を添える</li>
-            <li>計算問題は原子量や定数を問題文に明記し、有効数字まで答えを書く</li>
-            <li>進捗はこの端末のブラウザにだけ保存。外部への送信なし</li>
-          </ul>
-
-          <ul class="tech">
-            <li>Vanilla JS</li>
-            <li>KaTeX</li>
-            <li>Node(ビルド)</li>
-            <li>GitHub Pages</li>
-          </ul>
 
           <a class="block-action" href="/chem-lab/">
             <span>共通テスト化学を開く</span>
@@ -539,6 +500,19 @@
               <path d="M4 12 L12 4 M6 4 H12 V10" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
           </a>
+          <details class="more"><summary>くわしく</summary>
+          <ul class="points">
+            <li>「必須／差がつく／不要」の3段階で線引き。無機の暗記項目は表にして覚え方を添える</li>
+            <li>計算問題は原子量や定数を問題文に明記し、有効数字まで答えを書く</li>
+            <li>進捗はこの端末のブラウザにだけ保存。外部への送信なし</li>
+          </ul>
+          <ul class="tech">
+            <li>Vanilla JS</li>
+            <li>KaTeX</li>
+            <li>Node(ビルド)</li>
+            <li>GitHub Pages</li>
+          </ul>
+          </details>
         </article>
 
         <!-- Medical Visual Atlas 公開学習版 -->
@@ -555,44 +529,23 @@
         <article class="block">
           <p class="block-label"><span>Works · 08</span><span class="status status--live">試作公開</span></p>
           <h2 class="block-title">漢方医学 Kampo Lab</h2>
-          <p class="block-text">漢方医学の基本概念から代表処方、生薬の構成と副作用までをつなげて学ぶ医学学習サイト。漢方薬を処方名の暗記だけで終わらせず、証・生薬・安全性の関係を整理します。</p>
+          <p class="block-text">漢方医学の基本概念から代表処方、生薬の構成と副作用までをつなげて学ぶ医学学習サイト。漢方薬を処方名の暗記だけで終わらせず、証・生薬・安全性の関係を整理します。</p>          <ul class="tech"><li>Vanilla JS</li><li>GitHub Pages</li><li>学習用試作版</li></ul>
+          <a class="block-action" href="../kampo-lab/"><span>Kampo Labを開く</span><svg class="action-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 L12 4 M6 4 H12 V10" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <details class="more"><summary>くわしく</summary>
           <ul class="points">
             <li>虚実・寒熱・表裏・気血水など、証を捉える基本軸</li>
             <li>気血水・五臓・陰陽など17病態からの逆引き、30処方と8生薬の図鑑、補腎剤の構成比較</li>
             <li>甘草・麻黄・黄芩・山梔子などの重要な副作用を整理</li>
             <li>10問の症例・安全性演習。解答履歴は利用中のブラウザ内に保存</li>
           </ul>
-          <ul class="tech"><li>Vanilla JS</li><li>GitHub Pages</li><li>学習用試作版</li></ul>
-          <a class="block-action" href="../kampo-lab/"><span>Kampo Labを開く</span><svg class="action-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 L12 4 M6 4 H12 V10" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          </details>
         </article>
 
         <!-- 29 高校物理ノート -->
         <article class="block">
-          <div class="divider">
-            <span class="divider-line"></span>
-            <svg class="fhole" viewBox="0 0 24 56" aria-hidden="true">
-              <path d="M14 4 C8 10 18 16 12 22 C6 28 18 34 12 40 C8 44 10 48 8 52" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
-              <circle cx="15" cy="10" r="1.6" fill="currentColor"/>
-              <circle cx="9" cy="38" r="1.6" fill="currentColor"/>
-            </svg>
-            <span class="divider-line"></span>
-          </div>
           <p class="block-label"><span>Works · 09</span><span class="status status--live">公開中</span></p>
           <h2 class="block-title">高校物理ノート</h2>
           <p class="block-text">高校物理を、公式・例題・確認問題でまとめた持ち運びノート。力学・熱・波・電磁気・原子の17単元・204項目。数学・化学ノートと同じ作りで、ネットなしで開けます。</p>
-
-          <ul class="points">
-            <li>「必須／差がつく／不要」の3段階で線引き。符号や向きのミスは項目ごとに注意書き</li>
-            <li>例題は定数と有効数字を明記した自作問題。解答はタップで開く</li>
-            <li>公開したばかりで、誤りがあれば順次直します。進捗はこの端末のブラウザにだけ保存</li>
-          </ul>
-
-          <ul class="tech">
-            <li>Vanilla JS</li>
-            <li>KaTeX</li>
-            <li>Node(ビルド)</li>
-            <li>GitHub Pages</li>
-          </ul>
 
           <a class="block-action" href="physics-notes/">
             <span>物理ノートを開く</span>
@@ -600,34 +553,26 @@
               <path d="M4 12 L12 4 M6 4 H12 V10" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
           </a>
+          <details class="more"><summary>くわしく</summary>
+          <ul class="points">
+            <li>「必須／差がつく／不要」の3段階で線引き。符号や向きのミスは項目ごとに注意書き</li>
+            <li>例題は定数と有効数字を明記した自作問題。解答はタップで開く</li>
+            <li>公開したばかりで、誤りがあれば順次直します。進捗はこの端末のブラウザにだけ保存</li>
+          </ul>
+          <ul class="tech">
+            <li>Vanilla JS</li>
+            <li>KaTeX</li>
+            <li>Node(ビルド)</li>
+            <li>GitHub Pages</li>
+          </ul>
+          </details>
         </article>
 
         <!-- 24 受験英語 完全攻略ノート -->
         <article class="block">
-          <div class="divider">
-            <span class="divider-line"></span>
-            <svg class="fhole" viewBox="0 0 24 56" aria-hidden="true">
-              <path d="M14 4 C8 10 18 16 12 22 C6 28 18 34 12 40 C8 44 10 48 8 52" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
-              <circle cx="15" cy="10" r="1.6" fill="currentColor"/>
-              <circle cx="9" cy="38" r="1.6" fill="currentColor"/>
-            </svg>
-            <span class="divider-line"></span>
-          </div>
           <p class="block-label"><span>Works · 10</span><span class="status status--live">公開中</span></p>
           <h2 class="block-title">受験英語 完全攻略ノート</h2>
           <p class="block-text">英語長文を解く前に、記号・文法・構文・論理のルールを全部わかっておくための学習サイト。208項目を「必須／差がつく／ここまで不要」の3段階に分けて、やらなくていいことまで決められるようにしています。共通テスト〜MARCH・地方国公立が基準です。</p>
-
-          <ul class="points">
-            <li>記号の役割(コンマ・セミコロン・コロン・ダッシュ)、文法、構文8分野(倒置・関係詞・節・準動詞・比較・否定・仮定法・動詞の型)、長文の前に知っておく読み方、得点のコツを収録。構文だけで131項目</li>
-            <li>中心から枝が広がる英語構文マップ、全項目を横断するサイト内検索と目次つき。チェックした項目は隠れて、経験値・レベル・トロフィーがたまる</li>
-            <li>例文と解説はすべて自作。進捗はこの端末のブラウザにだけ保存し、外部への送信はなし</li>
-          </ul>
-
-          <ul class="tech">
-            <li>Vanilla JS</li>
-            <li>Python(ビルド)</li>
-            <li>GitHub Pages</li>
-          </ul>
 
           <a class="block-action" href="https://kaitoinoue0921.github.io/eigo-kouryaku/" target="_blank" rel="noopener noreferrer">
             <span>英語のサイトを見る</span>
@@ -635,33 +580,25 @@
               <path d="M4 12 L12 4 M6 4 H12 V10" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
           </a>
+          <details class="more"><summary>くわしく</summary>
+          <ul class="points">
+            <li>記号の役割(コンマ・セミコロン・コロン・ダッシュ)、文法、構文8分野(倒置・関係詞・節・準動詞・比較・否定・仮定法・動詞の型)、長文の前に知っておく読み方、得点のコツを収録。構文だけで131項目</li>
+            <li>中心から枝が広がる英語構文マップ、全項目を横断するサイト内検索と目次つき。チェックした項目は隠れて、経験値・レベル・トロフィーがたまる</li>
+            <li>例文と解説はすべて自作。進捗はこの端末のブラウザにだけ保存し、外部への送信はなし</li>
+          </ul>
+          <ul class="tech">
+            <li>Vanilla JS</li>
+            <li>Python(ビルド)</li>
+            <li>GitHub Pages</li>
+          </ul>
+          </details>
         </article>
 
         <!-- 23 英検スクリプト -->
         <article class="block">
-          <div class="divider">
-            <span class="divider-line"></span>
-            <svg class="fhole" viewBox="0 0 24 56" aria-hidden="true">
-              <path d="M14 4 C8 10 18 16 12 22 C6 28 18 34 12 40 C8 44 10 48 8 52" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
-              <circle cx="15" cy="10" r="1.6" fill="currentColor"/>
-              <circle cx="9" cy="38" r="1.6" fill="currentColor"/>
-            </svg>
-            <span class="divider-line"></span>
-          </div>
           <p class="block-label"><span>Works · 11</span><span class="status status--live">公開中</span></p>
           <h2 class="block-title">英検スクリプト</h2>
           <p class="block-text">英検の英作文と面接を、型(スクリプト)に当てはめて書ける・話せるようにする対策サイト。受ける級を選んで、その級の対策を順番に進めます。いまは準2級のEメール返信と意見論述を公開していて、面接や2級以上は順次公開していきます。</p>
-
-          <ul class="points">
-            <li>Eメール(下線部について質問を2つ)と意見論述(意見＋理由2つ)を、書ける側を選ぶ・下書きメモ・骨組みの順で手順化</li>
-            <li>模範解答はすべて自作で、語数の目安に収まっているかをビルド時に自動チェック</li>
-            <li>試験形式や語数は公式の過去問で確認したものだけを掲載し、未確認の点はそう明記。進捗はこの端末のブラウザにだけ保存</li>
-          </ul>
-
-          <ul class="tech">
-            <li>Vanilla JS</li>
-            <li>GitHub Pages</li>
-          </ul>
 
           <a class="block-action" href="https://kaitoinoue0921.github.io/eiken-script/" target="_blank" rel="noopener noreferrer">
             <span>英検スクリプトを見る</span>
@@ -669,34 +606,24 @@
               <path d="M4 12 L12 4 M6 4 H12 V10" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
           </a>
+          <details class="more"><summary>くわしく</summary>
+          <ul class="points">
+            <li>Eメール(下線部について質問を2つ)と意見論述(意見＋理由2つ)を、書ける側を選ぶ・下書きメモ・骨組みの順で手順化</li>
+            <li>模範解答はすべて自作で、語数の目安に収まっているかをビルド時に自動チェック</li>
+            <li>試験形式や語数は公式の過去問で確認したものだけを掲載し、未確認の点はそう明記。進捗はこの端末のブラウザにだけ保存</li>
+          </ul>
+          <ul class="tech">
+            <li>Vanilla JS</li>
+            <li>GitHub Pages</li>
+          </ul>
+          </details>
         </article>
 
         <!-- 25 サクッと英和 -->
         <article class="block">
-          <div class="divider">
-            <span class="divider-line"></span>
-            <svg class="fhole" viewBox="0 0 24 56" aria-hidden="true">
-              <path d="M14 4 C8 10 18 16 12 22 C6 28 18 34 12 40 C8 44 10 48 8 52" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
-              <circle cx="15" cy="10" r="1.6" fill="currentColor"/>
-              <circle cx="9" cy="38" r="1.6" fill="currentColor"/>
-            </svg>
-            <span class="divider-line"></span>
-          </div>
           <p class="block-label"><span>Works · 12</span><span class="status status--live">公開中</span></p>
           <h2 class="block-title">サクッと英和</h2>
           <p class="block-text">広告の少ない、読みやすさを優先した英和辞書。英単語の意味・発音・例文をすばやく調べられます。14,749語を収録し、頻度順リストも用意しています。iPhone版はApp Storeで配信しています。</p>
-
-          <ul class="points">
-            <li>語義はEJDict-hand(CC0)、例文はTatoeba(CC BY 2.0 FR)、語源はWiktionary(CC BY-SA 4.0)、発音はCMUdictから自動変換。出典は各ページとサイトの説明ページに明記</li>
-            <li>単語ごとに静的ページを生成しているので、ビルド不要でそのまま配信できる</li>
-            <li>語義は簡潔で、市販の辞書ほどの網羅性はないことも、あらかじめ書いています</li>
-          </ul>
-
-          <ul class="tech">
-            <li>Vanilla JS</li>
-            <li>Python(ビルド)</li>
-            <li>GitHub Pages</li>
-          </ul>
 
           <a class="block-action" href="https://kaitoinoue0921.github.io/eigo-tango/" target="_blank" rel="noopener noreferrer">
             <span>サクッと英和を見る</span>
@@ -704,19 +631,22 @@
               <path d="M4 12 L12 4 M6 4 H12 V10" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
           </a>
+          <details class="more"><summary>くわしく</summary>
+          <ul class="points">
+            <li>語義はEJDict-hand(CC0)、例文はTatoeba(CC BY 2.0 FR)、語源はWiktionary(CC BY-SA 4.0)、発音はCMUdictから自動変換。出典は各ページとサイトの説明ページに明記</li>
+            <li>単語ごとに静的ページを生成しているので、ビルド不要でそのまま配信できる</li>
+            <li>語義は簡潔で、市販の辞書ほどの網羅性はないことも、あらかじめ書いています</li>
+          </ul>
+          <ul class="tech">
+            <li>Vanilla JS</li>
+            <li>Python(ビルド)</li>
+            <li>GitHub Pages</li>
+          </ul>
+          </details>
         </article>
 
         <!-- 地理 -->
         <article class="block">
-          <div class="divider">
-            <span class="divider-line"></span>
-            <svg class="fhole" viewBox="0 0 24 56" aria-hidden="true">
-              <path d="M14 4 C8 10 18 16 12 22 C6 28 18 34 12 40 C8 44 10 48 8 52" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
-              <circle cx="15" cy="10" r="1.6" fill="currentColor"/>
-              <circle cx="9" cy="38" r="1.6" fill="currentColor"/>
-            </svg>
-            <span class="divider-line"></span>
-          </div>
           <p class="block-label"><span>Works · 44</span><span class="status status--live">公開中</span></p>
           <h2 class="block-title">共通テスト地理 全体マップと読み取りドリル</h2>
           <p class="block-text">共通テスト地理の範囲を32項目に分けた地図です。項目から、自作の問題177問、知識の表52枚、解法ガイドの例題へ進めます。</p>
@@ -730,35 +660,9 @@
 
         <!-- 04 受験数学マップ -->
         <article class="block">
-          <div class="divider">
-            <span class="divider-line"></span>
-            <svg class="fhole" viewBox="0 0 24 56" aria-hidden="true">
-              <path d="M14 4 C8 10 18 16 12 22 C6 28 18 34 12 40 C8 44 10 48 8 52" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
-              <circle cx="15" cy="10" r="1.6" fill="currentColor"/>
-              <circle cx="9" cy="38" r="1.6" fill="currentColor"/>
-            </svg>
-            <span class="divider-line"></span>
-          </div>
           <p class="block-label"><span>Works · 13</span><span class="status status--live">公開中</span></p>
           <h2 class="block-title">受験数学マップ</h2>
           <p class="block-text">参考書を何冊も渡り歩くのが非効率だと思ったので、数学の全範囲を「これが分からないとこれが分からない」の依存関係で構造化しました。1つのノードを開けば、着眼点・手順・別解・東大での出方が全部そこにあります。何を、どの順で、なぜやるかを、感覚ではなくグラフで決めるためのものです。</p>
-
-          <ul class="points">
-            <li>中学数学から東大数学まで236項目を依存グラフ化。分からない場所から前提を左に辿ると、原因のノードに必ず行き着く</li>
-            <li>東大での必要度と「そこが止まると何ノードが解けなくなるか」から優先度を計算し、今日やる3つだけを出す</li>
-            <li>記述の採点は現実的でないので、方針の選択・誤りの発見・値の一致の3形式で習得を判定する</li>
-            <li>忘却曲線に沿ってパワーが下がる。単元ごとのモンスターが弱るので、放置した範囲が一目で分かる</li>
-            <li>全ノードをObsidianのMarkdownとCanvasに書き出せる。グラフビューに構造がそのまま出る</li>
-          </ul>
-
-          <p class="support-note">はじめは175項目で公開し、いまは236項目です。統合解説は全項目にあります。合格可能性の数値は実データでの較正前で、数字の絶対値ではなく習得や放置で動く方向を見るものとして置いています。</p>
-
-          <ul class="tech">
-            <li>Vanilla JS</li>
-            <li>PWA / Service Worker</li>
-            <li>JSON</li>
-            <li>GitHub Pages</li>
-          </ul>
 
           <a class="block-action" href="../todai-math-map/">
             <span>開いてみる</span>
@@ -767,33 +671,29 @@
             </svg>
           </a>
           <div><a class="support-inline" href="#support" data-ksup-open="todai-math-map">この作品を応援する</a></div>
+          <details class="more"><summary>くわしく</summary>
+          <p class="support-note">はじめは175項目で公開し、いまは236項目です。統合解説は全項目にあります。合格可能性の数値は実データでの較正前で、数字の絶対値ではなく習得や放置で動く方向を見るものとして置いています。</p>
+          <ul class="points">
+            <li>中学数学から東大数学まで236項目を依存グラフ化。分からない場所から前提を左に辿ると、原因のノードに必ず行き着く</li>
+            <li>東大での必要度と「そこが止まると何ノードが解けなくなるか」から優先度を計算し、今日やる3つだけを出す</li>
+            <li>記述の採点は現実的でないので、方針の選択・誤りの発見・値の一致の3形式で習得を判定する</li>
+            <li>忘却曲線に沿ってパワーが下がる。単元ごとのモンスターが弱るので、放置した範囲が一目で分かる</li>
+            <li>全ノードをObsidianのMarkdownとCanvasに書き出せる。グラフビューに構造がそのまま出る</li>
+          </ul>
+          <ul class="tech">
+            <li>Vanilla JS</li>
+            <li>PWA / Service Worker</li>
+            <li>JSON</li>
+            <li>GitHub Pages</li>
+          </ul>
+          </details>
         </article>
 
         <!-- 19 埼玉大数学 過去問マップ -->
         <article class="block">
-          <div class="divider">
-            <span class="divider-line"></span>
-            <svg class="fhole" viewBox="0 0 24 56" aria-hidden="true">
-              <path d="M14 4 C8 10 18 16 12 22 C6 28 18 34 12 40 C8 44 10 48 8 52" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
-              <circle cx="15" cy="10" r="1.6" fill="currentColor"/>
-              <circle cx="9" cy="38" r="1.6" fill="currentColor"/>
-            </svg>
-            <span class="divider-line"></span>
-          </div>
           <p class="block-label"><span>Works · 14</span><span class="status status--live">公開中</span></p>
           <h2 class="block-title">埼玉大数学 過去問マップ</h2>
           <p class="block-text">家庭教師先の生徒のために作った、埼玉大学 前期数学の対策ツール。過去問106問(1996〜2025年度)を分析して必要な知識88項目に整理したチェックリストと、全問題+解答を年度別に読めるアーカイブの2本立て。</p>
-
-          <ul class="points">
-            <li>知識項目ごとに「埼玉大での頻出度(★0〜5)」「公式・要点」「確認問題」がつき、○△×で自己採点しながら進められる</li>
-            <li>過去問アーカイブは全問題文と、高校生にも読める言葉で書いた解答つき。検索でも探せる</li>
-            <li>進捗はこの端末のブラウザにだけ保存。外部への送信なし</li>
-          </ul>
-
-          <ul class="tech">
-            <li>Vanilla JS</li>
-            <li>GitHub Pages</li>
-          </ul>
 
           <a class="block-action" href="saitama-math/">
             <span>開いてみる</span>
@@ -801,33 +701,24 @@
               <path d="M4 12 L12 4 M6 4 H12 V10" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
           </a>
-        </article>
-
-        <!-- 21 埼玉大理科 知識マップ -->
-        <article class="block">
-          <div class="divider">
-            <span class="divider-line"></span>
-            <svg class="fhole" viewBox="0 0 24 56" aria-hidden="true">
-              <path d="M14 4 C8 10 18 16 12 22 C6 28 18 34 12 40 C8 44 10 48 8 52" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
-              <circle cx="15" cy="10" r="1.6" fill="currentColor"/>
-              <circle cx="9" cy="38" r="1.6" fill="currentColor"/>
-            </svg>
-            <span class="divider-line"></span>
-          </div>
-          <p class="block-label"><span>Works · 15</span><span class="status status--live">公開中</span></p>
-          <h2 class="block-title">埼玉大理科 知識マップ</h2>
-          <p class="block-text">同じ家庭教師先向けの、生物・化学の対策チェックリスト。埼玉大の過去問本文はまだ手元にないため、一般的な入試(理学部レベル)での出題頻度をもとに、細胞・代謝から有機化学まで頻出分野を49項目に整理。過去問アーカイブは資料が揃い次第、数学と同じ形で追加予定。</p>
-
+          <details class="more"><summary>くわしく</summary>
           <ul class="points">
-            <li>生物(細胞と分子・代謝・遺伝情報・生殖と発生・環境応答・生態と環境・進化と系統)と化学(理論化学・無機化学・有機化学・高分子化合物)を単元ごとに整理</li>
-            <li>各項目に公式・要点と確認問題がつき、数学版と同じく○△×で自己採点しながら進められる</li>
+            <li>知識項目ごとに「埼玉大での頻出度(★0〜5)」「公式・要点」「確認問題」がつき、○△×で自己採点しながら進められる</li>
+            <li>過去問アーカイブは全問題文と、高校生にも読める言葉で書いた解答つき。検索でも探せる</li>
             <li>進捗はこの端末のブラウザにだけ保存。外部への送信なし</li>
           </ul>
-
           <ul class="tech">
             <li>Vanilla JS</li>
             <li>GitHub Pages</li>
           </ul>
+          </details>
+        </article>
+
+        <!-- 21 埼玉大理科 知識マップ -->
+        <article class="block">
+          <p class="block-label"><span>Works · 15</span><span class="status status--live">公開中</span></p>
+          <h2 class="block-title">埼玉大理科 知識マップ</h2>
+          <p class="block-text">同じ家庭教師先向けの、生物・化学の対策チェックリスト。埼玉大の過去問本文はまだ手元にないため、一般的な入試(理学部レベル)での出題頻度をもとに、細胞・代謝から有機化学まで頻出分野を49項目に整理。過去問アーカイブは資料が揃い次第、数学と同じ形で追加予定。</p>
 
           <a class="block-action" href="saitama-science/">
             <span>開いてみる</span>
@@ -835,33 +726,24 @@
               <path d="M4 12 L12 4 M6 4 H12 V10" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
           </a>
-        </article>
-
-        <!-- 22 埼玉大英語 対策マップ -->
-        <article class="block">
-          <div class="divider">
-            <span class="divider-line"></span>
-            <svg class="fhole" viewBox="0 0 24 56" aria-hidden="true">
-              <path d="M14 4 C8 10 18 16 12 22 C6 28 18 34 12 40 C8 44 10 48 8 52" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
-              <circle cx="15" cy="10" r="1.6" fill="currentColor"/>
-              <circle cx="9" cy="38" r="1.6" fill="currentColor"/>
-            </svg>
-            <span class="divider-line"></span>
-          </div>
-          <p class="block-label"><span>Works · 16</span><span class="status status--live">公開中</span></p>
-          <h2 class="block-title">埼玉大英語 対策マップ</h2>
-          <p class="block-text">同じ家庭教師先向けの、英語(読解・自由英作文)の対策チェックリスト。埼玉大の英語は長文2題(900〜1250語級)+120〜150語の自由英作文という独特の構成のため、パラフレーズ力・構造読み・エッセイの型など、出題傾向に沿った対策ポイントを17項目に整理。</p>
-
+          <details class="more"><summary>くわしく</summary>
           <ul class="points">
-            <li>読解(パラフレーズ力・内容一致・下線部和訳・構造読み)、英作文(型・頻出テーマ・文法)、語彙・背景知識の3分野構成</li>
-            <li>各項目にコツ・型と練習問題がつき、数学・理科版と同じく○△×で自己採点しながら進められる</li>
+            <li>生物(細胞と分子・代謝・遺伝情報・生殖と発生・環境応答・生態と環境・進化と系統)と化学(理論化学・無機化学・有機化学・高分子化合物)を単元ごとに整理</li>
+            <li>各項目に公式・要点と確認問題がつき、数学版と同じく○△×で自己採点しながら進められる</li>
             <li>進捗はこの端末のブラウザにだけ保存。外部への送信なし</li>
           </ul>
-
           <ul class="tech">
             <li>Vanilla JS</li>
             <li>GitHub Pages</li>
           </ul>
+          </details>
+        </article>
+
+        <!-- 22 埼玉大英語 対策マップ -->
+        <article class="block">
+          <p class="block-label"><span>Works · 16</span><span class="status status--live">公開中</span></p>
+          <h2 class="block-title">埼玉大英語 対策マップ</h2>
+          <p class="block-text">同じ家庭教師先向けの、英語(読解・自由英作文)の対策チェックリスト。埼玉大の英語は長文2題(900〜1250語級)+120〜150語の自由英作文という独特の構成のため、パラフレーズ力・構造読み・エッセイの型など、出題傾向に沿った対策ポイントを17項目に整理。</p>
 
           <a class="block-action" href="saitama-english/">
             <span>開いてみる</span>
@@ -869,38 +751,24 @@
               <path d="M4 12 L12 4 M6 4 H12 V10" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
           </a>
+          <details class="more"><summary>くわしく</summary>
+          <ul class="points">
+            <li>読解(パラフレーズ力・内容一致・下線部和訳・構造読み)、英作文(型・頻出テーマ・文法)、語彙・背景知識の3分野構成</li>
+            <li>各項目にコツ・型と練習問題がつき、数学・理科版と同じく○△×で自己採点しながら進められる</li>
+            <li>進捗はこの端末のブラウザにだけ保存。外部への送信なし</li>
+          </ul>
+          <ul class="tech">
+            <li>Vanilla JS</li>
+            <li>GitHub Pages</li>
+          </ul>
+          </details>
         </article>
 
         <!-- 11 国試対策 ブルーノート -->
         <article class="block">
-          <div class="divider">
-            <span class="divider-line"></span>
-            <svg class="fhole" viewBox="0 0 24 56" aria-hidden="true">
-              <path d="M14 4 C8 10 18 16 12 22 C6 28 18 34 12 40 C8 44 10 48 8 52" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
-              <circle cx="15" cy="10" r="1.6" fill="currentColor"/>
-              <circle cx="9" cy="38" r="1.6" fill="currentColor"/>
-            </svg>
-            <span class="divider-line"></span>
-          </div>
           <p class="block-label"><span>Works · 17</span><span class="status status--live">プロトタイプ公開中</span></p>
           <h2 class="block-title">国試対策 ブルーノート</h2>
           <p class="block-text">医師国家試験に向けた演習アプリ。Ankiの間隔反復を国試向けに厳格化し、復習期日を過ぎるとEXPが指数的に減衰してレベルダウンする仕組みにしました。解いた問題にはその場で自分の語呂合わせや理解を書き込め、公式解説はみんなで編集できるWikiにしています。</p>
-
-          <ul class="points">
-            <li>SM-2アルゴリズムで復習間隔を計算。評価4段階（Again/Hard/Good/Easy）で次の復習日を決める</li>
-            <li>復習期日超過1日ごとにEXPが0.9倍される厳格な減衰式。放置すると容赦なくレベルダウンする</li>
-            <li>出題基準（ブループリント）に紐づけ、必修85%・一般臨床75%を目標に到達度をレーダーチャートで可視化</li>
-            <li>公式解説は全員で編集できるWiki、自分用の語呂合わせや病態生理メモは公開/非公開を選べる「My Note」として分離</li>
-          </ul>
-
-          <p class="support-note">まだモックデータで動く段階のプロトタイプです。Supabaseを繋いで、実際の過去問データと共有DBに置き換えていきます。</p>
-
-          <ul class="tech">
-            <li>React / TypeScript</li>
-            <li>Tailwind CSS</li>
-            <li>Supabase</li>
-            <li>Recharts</li>
-          </ul>
 
           <a class="block-action" href="../blue-note/">
             <span>開いてみる</span>
@@ -908,6 +776,21 @@
               <path d="M4 12 L12 4 M6 4 H12 V10" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
           </a>
+          <details class="more"><summary>くわしく</summary>
+          <p class="support-note">まだモックデータで動く段階のプロトタイプです。Supabaseを繋いで、実際の過去問データと共有DBに置き換えていきます。</p>
+          <ul class="points">
+            <li>SM-2アルゴリズムで復習間隔を計算。評価4段階（Again/Hard/Good/Easy）で次の復習日を決める</li>
+            <li>復習期日超過1日ごとにEXPが0.9倍される厳格な減衰式。放置すると容赦なくレベルダウンする</li>
+            <li>出題基準（ブループリント）に紐づけ、必修85%・一般臨床75%を目標に到達度をレーダーチャートで可視化</li>
+            <li>公式解説は全員で編集できるWiki、自分用の語呂合わせや病態生理メモは公開/非公開を選べる「My Note」として分離</li>
+          </ul>
+          <ul class="tech">
+            <li>React / TypeScript</li>
+            <li>Tailwind CSS</li>
+            <li>Supabase</li>
+            <li>Recharts</li>
+          </ul>
+          </details>
         </article>
 
         <!-- 01 スタディスポットMAP -->
@@ -916,19 +799,6 @@
           <h2 class="block-title">スタディスポットMAP</h2>
           <p class="block-text">無料で勉強できる場所を地図に並べて、S〜Cのランクと点数で共有するサイト。全国に広げています。図書館や公民館は「行ってみないと使えるか分からない」ので、行く前に分かるようにしたかった。</p>
 
-          <ul class="points">
-            <li>静音性・座席・周囲の集中度・息抜き・空調空間の5軸（100点満点・S〜Cランク）と、電源・Wi-Fiなどの設備事実を分けて表示</li>
-            <li>時間帯ごとの空き状況をヒートマップで表示。「いま空いてる」場所だけに絞り込める</li>
-            <li>都道府県から市町村まで絞り込み。誰でもスポットと口コミを書き込める</li>
-          </ul>
-
-          <ul class="tech">
-            <li>Leaflet / OpenStreetMap</li>
-            <li>Google Maps API</li>
-            <li>Supabase</li>
-            <li>Vanilla JS</li>
-          </ul>
-
           <a class="block-action" href="../study-map/">
             <span>開いてみる</span>
             <svg class="action-icon" viewBox="0 0 16 16" aria-hidden="true">
@@ -936,6 +806,19 @@
             </svg>
           </a>
           <div><a class="support-inline" href="#support" data-ksup-open="study-map">この作品を応援する</a></div>
+          <details class="more"><summary>くわしく</summary>
+          <ul class="points">
+            <li>静音性・座席・周囲の集中度・息抜き・空調空間の5軸（100点満点・S〜Cランク）と、電源・Wi-Fiなどの設備事実を分けて表示</li>
+            <li>時間帯ごとの空き状況をヒートマップで表示。「いま空いてる」場所だけに絞り込める</li>
+            <li>都道府県から市町村まで絞り込み。誰でもスポットと口コミを書き込める</li>
+          </ul>
+          <ul class="tech">
+            <li>Leaflet / OpenStreetMap</li>
+            <li>Google Maps API</li>
+            <li>Supabase</li>
+            <li>Vanilla JS</li>
+          </ul>
+          </details>
         </article>
 
         <section class="works-group" id="app-works">
@@ -945,34 +828,9 @@
 
         <!-- 06 Focus Game（旧FocusRoom） -->
         <article class="block">
-          <div class="divider">
-            <span class="divider-line"></span>
-            <svg class="fhole" viewBox="0 0 24 56" aria-hidden="true">
-              <path d="M14 4 C8 10 18 16 12 22 C6 28 18 34 12 40 C8 44 10 48 8 52" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
-              <circle cx="15" cy="10" r="1.6" fill="currentColor"/>
-              <circle cx="9" cy="38" r="1.6" fill="currentColor"/>
-            </svg>
-            <span class="divider-line"></span>
-          </div>
           <p class="block-label"><span>Works · 19</span><span class="status status--live">App Storeで公開中</span></p>
           <h2 class="block-title">Focus Game</h2>
           <p class="block-text">「頑張るのを、ひとりでやらない。」がコンセプトの、勉強に集中するためのiOSアプリ。もとは1つのアプリでモードを切り替える「FocusRoom」でしたが、分岐が事故のもとになるので姉妹アプリ「Focus」（大学生・社会人向け）として完全に分離しました。スマホを触らせないアプリはOS標準のスクリーンタイムが最強なので、そこでは勝負していません。同じ部屋に入った人どうしが、お互いの状態を見ている、という一点に賭けています。</p>
-
-          <ul class="points">
-            <li>合言葉を共有するだけで自習室に入れる。友達がいなくても「グループを探す」で知らない人と4人部屋に入れる</li>
-            <li>集中した時間がモンスターへのダメージになり、倒すとコイン・経験値が手に入る。モンスターは全45種類で、レベルが上がるごとに姿を変える</li>
-            <li>ロックを解除しても罰則はないが、部屋の全員に「解除した」ことが表示される。見られている状態が続ける力になる、という設計</li>
-            <li>ものがたり（ストーリー）モードに全7ボスを搭載。ガチャには天井（連続ハズレ救済）つき</li>
-            <li>完全無料・課金要素なし。応援したい人向けの任意の投げ銭機能のみ</li>
-          </ul>
-
-          <ul class="tech">
-            <li>Swift / SwiftUI</li>
-            <li>Supabase</li>
-            <li>iOS</li>
-          </ul>
-
-          <p class="support-note">App Storeで公開済み（v1.1）。iPhone/iPad対応、13歳以上。</p>
 
           <div class="block-actions">
             <a class="block-action" href="https://apps.apple.com/app/id6806285855" target="_blank" rel="noopener noreferrer">
@@ -989,36 +847,28 @@
             </a>
           </div>
           <div><a class="support-inline" href="focusroom/donate/">開発を寄付で支える</a></div>
-        </article>
-
-        <!-- 07 Focus（知識版、開発中） -->
-        <article class="block">
-          <div class="divider">
-            <span class="divider-line"></span>
-            <svg class="fhole" viewBox="0 0 24 56" aria-hidden="true">
-              <path d="M14 4 C8 10 18 16 12 22 C6 28 18 34 12 40 C8 44 10 48 8 52" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
-              <circle cx="15" cy="10" r="1.6" fill="currentColor"/>
-              <circle cx="9" cy="38" r="1.6" fill="currentColor"/>
-            </svg>
-            <span class="divider-line"></span>
-          </div>
-          <p class="block-label"><span>Works · 20</span><span class="status status--wip">開発中</span></p>
-          <h2 class="block-title">Focus</h2>
-          <p class="block-text">Focus Gameの姉妹アプリ。大学生・社会人向けで、コインやガチャなどのゲーム要素は持ちません。集中の前に一言トピックを書くだけで、終わったあとは何も書かせず自動で記録が積み上がります。自習室での相互監視という一点は、Focus Gameと共有しています。</p>
-
+          <details class="more"><summary>くわしく</summary>
+          <p class="support-note">App Storeで公開済み（v1.1）。iPhone/iPad対応、13歳以上。</p>
           <ul class="points">
-            <li>「道のり」ビュー：「自分」を中心にトピックが放射状に繋がるグラフ表示。育った点ほど中心に近く・大きくなる</li>
-            <li>自己申告した使用時間と実際のスクリーンタイムのズレを、オンボーディングで正直に見せる（有料アカウントの実機のみ）</li>
-            <li>ブロック対象は「選んだアプリをブロック」／「選んだアプリ以外をブロック」の2方式から選べる</li>
+            <li>合言葉を共有するだけで自習室に入れる。友達がいなくても「グループを探す」で知らない人と4人部屋に入れる</li>
+            <li>集中した時間がモンスターへのダメージになり、倒すとコイン・経験値が手に入る。モンスターは全45種類で、レベルが上がるごとに姿を変える</li>
+            <li>ロックを解除しても罰則はないが、部屋の全員に「解除した」ことが表示される。見られている状態が続ける力になる、という設計</li>
+            <li>ものがたり（ストーリー）モードに全7ボスを搭載。ガチャには天井（連続ハズレ救済）つき</li>
+            <li>完全無料・課金要素なし。応援したい人向けの任意の投げ銭機能のみ</li>
           </ul>
-
           <ul class="tech">
             <li>Swift / SwiftUI</li>
             <li>Supabase</li>
             <li>iOS</li>
           </ul>
+          </details>
+        </article>
 
-          <p class="support-note">Focus Gameと共有コードベースで、iPhone実機での動作確認まで済んでいます。まだ配布はしていません。</p>
+        <!-- 07 Focus（知識版、開発中） -->
+        <article class="block">
+          <p class="block-label"><span>Works · 20</span><span class="status status--wip">開発中</span></p>
+          <h2 class="block-title">Focus</h2>
+          <p class="block-text">Focus Gameの姉妹アプリ。大学生・社会人向けで、コインやガチャなどのゲーム要素は持ちません。集中の前に一言トピックを書くだけで、終わったあとは何も書かせず自動で記録が積み上がります。自習室での相互監視という一点は、Focus Gameと共有しています。</p>
 
           <a class="block-action" href="focusroom/">
             <span>Focus のページを見る</span>
@@ -1027,38 +877,26 @@
             </svg>
           </a>
           <div><a class="support-inline" href="focusroom/donate/">開発を寄付で支える</a></div>
+          <details class="more"><summary>くわしく</summary>
+          <p class="support-note">Focus Gameと共有コードベースで、iPhone実機での動作確認まで済んでいます。まだ配布はしていません。</p>
+          <ul class="points">
+            <li>「道のり」ビュー：「自分」を中心にトピックが放射状に繋がるグラフ表示。育った点ほど中心に近く・大きくなる</li>
+            <li>自己申告した使用時間と実際のスクリーンタイムのズレを、オンボーディングで正直に見せる（有料アカウントの実機のみ）</li>
+            <li>ブロック対象は「選んだアプリをブロック」／「選んだアプリ以外をブロック」の2方式から選べる</li>
+          </ul>
+          <ul class="tech">
+            <li>Swift / SwiftUI</li>
+            <li>Supabase</li>
+            <li>iOS</li>
+          </ul>
+          </details>
         </article>
 
         <!-- 10 InkVault -->
         <article class="block">
-          <div class="divider">
-            <span class="divider-line"></span>
-            <svg class="fhole" viewBox="0 0 24 56" aria-hidden="true">
-              <path d="M14 4 C8 10 18 16 12 22 C6 28 18 34 12 40 C8 44 10 48 8 52" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
-              <circle cx="15" cy="10" r="1.6" fill="currentColor"/>
-              <circle cx="9" cy="38" r="1.6" fill="currentColor"/>
-            </svg>
-            <span class="divider-line"></span>
-          </div>
           <p class="block-label"><span>Works · 21</span><span class="status status--wip">開発中</span></p>
           <h2 class="block-title">InkVault</h2>
           <p class="block-text">Obsidianで医学知識をまとめていたのですが、画像を並べて比較できない・画像に直接書き込めないという不便さが解決できず、自分の使い方に合わせて作り直しました。文章はObsidianと同じく上から下へ書き、画像はWordのように自由に動かせて、その上からペンで直接書き込めます。</p>
-
-          <ul class="points">
-            <li>[[リンク]] で他のノートとつながる。存在しなければタップで新規作成される</li>
-            <li>画像はドラッグで自由配置。「ペン」モードに切り替えると、文章や画像の上から直接手書きできる（Apple Pencil対応）</li>
-            <li>画像内の文字をOCRで自動認識し、検索対象にする</li>
-            <li>既存のObsidian vault（980ノート・画像447枚）をそのまま取り込み済み</li>
-          </ul>
-
-          <p class="support-note">まだ自分のMac上でローカルサーバーとして動かしているだけで、公開URLはありません。医学知識を毎日ここにまとめながら、使いながら直しています。</p>
-
-          <ul class="tech">
-            <li>Vanilla JS</li>
-            <li>Node.js</li>
-            <li>tesseract.js（OCR）</li>
-            <li>SVG / PointerEvents</li>
-          </ul>
 
           <a class="block-action" href="inkvault/">
             <span>InkVault のページを見る</span>
@@ -1066,38 +904,28 @@
               <path d="M4 12 L12 4 M6 4 H12 V10" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
           </a>
+          <details class="more"><summary>くわしく</summary>
+          <p class="support-note">まだ自分のMac上でローカルサーバーとして動かしているだけで、公開URLはありません。医学知識を毎日ここにまとめながら、使いながら直しています。</p>
+          <ul class="points">
+            <li>[[リンク]] で他のノートとつながる。存在しなければタップで新規作成される</li>
+            <li>画像はドラッグで自由配置。「ペン」モードに切り替えると、文章や画像の上から直接手書きできる（Apple Pencil対応）</li>
+            <li>画像内の文字をOCRで自動認識し、検索対象にする</li>
+            <li>既存のObsidian vault（980ノート・画像447枚）をそのまま取り込み済み</li>
+          </ul>
+          <ul class="tech">
+            <li>Vanilla JS</li>
+            <li>Node.js</li>
+            <li>tesseract.js（OCR）</li>
+            <li>SVG / PointerEvents</li>
+          </ul>
+          </details>
         </article>
 
         <!-- 13 5分でブロック（旧MindfulShield） -->
         <article class="block">
-          <div class="divider">
-            <span class="divider-line"></span>
-            <svg class="fhole" viewBox="0 0 24 56" aria-hidden="true">
-              <path d="M14 4 C8 10 18 16 12 22 C6 28 18 34 12 40 C8 44 10 48 8 52" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
-              <circle cx="15" cy="10" r="1.6" fill="currentColor"/>
-              <circle cx="9" cy="38" r="1.6" fill="currentColor"/>
-            </svg>
-            <span class="divider-line"></span>
-          </div>
           <p class="block-label"><span>Works · 22</span><span class="status status--wip">App Store提出準備中</span></p>
           <h2 class="block-title">5分でブロック</h2>
           <p class="block-text">指定したアプリ（YouTubeなど）を開こうとした瞬間に立ち止まらせる、デジタルウェルビーイングアプリ。「本当に今、見る必要がありますか？」というシールド画面を挟み、見るなら時間を区切って許可します。ログインもアカウントも作らず、利用データを外部サーバーに送信しない設計にしています。</p>
-
-          <ul class="points">
-            <li>対象アプリを開くとOSレベルのシールド画面が挟まる。「N分だけ見る」（1・3・5・10分から選択）か「やめておく」を選ばせる</li>
-            <li>N分使い終わると自動で再ブロックされる。手動で解除する抜け道は作っていない</li>
-            <li>Apple純正のScreen Time API（FamilyControls / ManagedSettings / DeviceActivity）ベースで、本体アプリ＋Shield設定／操作／監視の3 Extensionで構成</li>
-            <li>応援（投げ銭）はStoreKitの消費型課金のみ。それ以外に課金要素はありません</li>
-          </ul>
-
-          <ul class="tech">
-            <li>Swift / SwiftUI</li>
-            <li>FamilyControls / ManagedSettings</li>
-            <li>DeviceActivity</li>
-            <li>StoreKit 2</li>
-          </ul>
-
-          <p class="support-note">実機で選択→シールド表示→猶予→再ブロックまで動作確認済み。Family Controls（Distribution）はApple承認済みで、App Store Connectへの提出準備を進めています。</p>
 
           <a class="block-action block-action--ghost" href="5funblock/privacy/">
             <span>プライバシーポリシーを見る</span>
@@ -1105,36 +933,28 @@
               <path d="M4 12 L12 4 M6 4 H12 V10" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
           </a>
+          <details class="more"><summary>くわしく</summary>
+          <p class="support-note">実機で選択→シールド表示→猶予→再ブロックまで動作確認済み。Family Controls（Distribution）はApple承認済みで、App Store Connectへの提出準備を進めています。</p>
+          <ul class="points">
+            <li>対象アプリを開くとOSレベルのシールド画面が挟まる。「N分だけ見る」（1・3・5・10分から選択）か「やめておく」を選ばせる</li>
+            <li>N分使い終わると自動で再ブロックされる。手動で解除する抜け道は作っていない</li>
+            <li>Apple純正のScreen Time API（FamilyControls / ManagedSettings / DeviceActivity）ベースで、本体アプリ＋Shield設定／操作／監視の3 Extensionで構成</li>
+            <li>応援（投げ銭）はStoreKitの消費型課金のみ。それ以外に課金要素はありません</li>
+          </ul>
+          <ul class="tech">
+            <li>Swift / SwiftUI</li>
+            <li>FamilyControls / ManagedSettings</li>
+            <li>DeviceActivity</li>
+            <li>StoreKit 2</li>
+          </ul>
+          </details>
         </article>
 
         <!-- 20 無音カメラ -->
         <article class="block">
-          <div class="divider">
-            <span class="divider-line"></span>
-            <svg class="fhole" viewBox="0 0 24 56" aria-hidden="true">
-              <path d="M14 4 C8 10 18 16 12 22 C6 28 18 34 12 40 C8 44 10 48 8 52" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
-              <circle cx="15" cy="10" r="1.6" fill="currentColor"/>
-              <circle cx="9" cy="38" r="1.6" fill="currentColor"/>
-            </svg>
-            <span class="divider-line"></span>
-          </div>
           <p class="block-label"><span>Works · 23</span><span class="status status--wip">開発中</span></p>
           <h2 class="block-title">無音カメラ</h2>
           <p class="block-text">シャッター音を鳴らさずに撮れるシンプルなカメラアプリ。AVCapturePhotoOutputを使わず、常時流しているビデオ映像からシャッターを押した瞬間のフレームを静止画として書き出す方式で、OS側のシャッター音トリガー自体を発生させません。</p>
-
-          <ul class="points">
-            <li>インカメラ/アウトカメラ切り替え、トーチON/OFF、撮影した写真はそのまま端末の写真アプリへ保存</li>
-            <li>撮影回数の制限なし。広告はシャッター操作と重ならない最下部のバナーのみ</li>
-            <li>日本国内端末はOS/キャリア仕様でカメラ関連音が強制される場合がある旨をストア説明文・審査ノートに明記</li>
-          </ul>
-
-          <ul class="tech">
-            <li>Swift / SwiftUI</li>
-            <li>AVFoundation (AVCaptureVideoDataOutput)</li>
-            <li>Google Mobile Ads SDK</li>
-          </ul>
-
-          <p class="support-note">コアロジック実装・ビルド確認済み。実機での無音撮影確認とアプリアイコン用意が次のステップです。</p>
 
           <a class="block-action block-action--ghost" href="silentcamera/privacy/">
             <span>プライバシーポリシーを見る</span>
@@ -1142,38 +962,26 @@
               <path d="M4 12 L12 4 M6 4 H12 V10" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
           </a>
+          <details class="more"><summary>くわしく</summary>
+          <p class="support-note">コアロジック実装・ビルド確認済み。実機での無音撮影確認とアプリアイコン用意が次のステップです。</p>
+          <ul class="points">
+            <li>インカメラ/アウトカメラ切り替え、トーチON/OFF、撮影した写真はそのまま端末の写真アプリへ保存</li>
+            <li>撮影回数の制限なし。広告はシャッター操作と重ならない最下部のバナーのみ</li>
+            <li>日本国内端末はOS/キャリア仕様でカメラ関連音が強制される場合がある旨をストア説明文・審査ノートに明記</li>
+          </ul>
+          <ul class="tech">
+            <li>Swift / SwiftUI</li>
+            <li>AVFoundation (AVCaptureVideoDataOutput)</li>
+            <li>Google Mobile Ads SDK</li>
+          </ul>
+          </details>
         </article>
 
         <!-- 12 Creator Shield AI -->
         <article class="block">
-          <div class="divider">
-            <span class="divider-line"></span>
-            <svg class="fhole" viewBox="0 0 24 56" aria-hidden="true">
-              <path d="M14 4 C8 10 18 16 12 22 C6 28 18 34 12 40 C8 44 10 48 8 52" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
-              <circle cx="15" cy="10" r="1.6" fill="currentColor"/>
-              <circle cx="9" cy="38" r="1.6" fill="currentColor"/>
-            </svg>
-            <span class="divider-line"></span>
-          </div>
           <p class="block-label"><span>Works · 24</span><span class="status status--live">公開中</span></p>
           <h2 class="block-title">Creator Shield AI</h2>
           <p class="block-text">YouTube配信者のメンタルを、コメント欄の誹謗中傷や定型的な「イジり」から守るツール。URLを入れるだけでコメントを解析し、攻撃的な表現を穏やかな要約に言い換えて見せます。</p>
-
-          <ul class="points">
-            <li>コメントを応援・建設的指摘・心配・ミーム定型文・誹謗中傷の5カテゴリに自動分類</li>
-            <li>攻撃的な表現をマスキング・トーン変換する「メンタルシールド」機能。悪意の量と強度をダッシュボードで可視化</li>
-            <li>チャンネル健全度スコア、次回企画案・NGワードの自動生成、誹謗中傷の証拠保全、返信ドラフト生成</li>
-            <li>好意的なコメントだけをカード表示する「癒やしモード」つき</li>
-          </ul>
-
-          <ul class="tech">
-            <li>Next.js / TypeScript</li>
-            <li>Tailwind CSS</li>
-            <li>YouTube Data API v3</li>
-            <li>Google Gemini API</li>
-          </ul>
-
-          <p class="support-note">Vercelに公開済みで、実データでの解析が動作します。</p>
 
           <a class="block-action" href="https://creator-shield-ai-three.vercel.app/" target="_blank" rel="noopener noreferrer">
             <span>Creator Shield AI を見る</span>
@@ -1181,35 +989,28 @@
               <path d="M4 12 L12 4 M6 4 H12 V10" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
           </a>
+          <details class="more"><summary>くわしく</summary>
+          <p class="support-note">Vercelに公開済みで、実データでの解析が動作します。</p>
+          <ul class="points">
+            <li>コメントを応援・建設的指摘・心配・ミーム定型文・誹謗中傷の5カテゴリに自動分類</li>
+            <li>攻撃的な表現をマスキング・トーン変換する「メンタルシールド」機能。悪意の量と強度をダッシュボードで可視化</li>
+            <li>チャンネル健全度スコア、次回企画案・NGワードの自動生成、誹謗中傷の証拠保全、返信ドラフト生成</li>
+            <li>好意的なコメントだけをカード表示する「癒やしモード」つき</li>
+          </ul>
+          <ul class="tech">
+            <li>Next.js / TypeScript</li>
+            <li>Tailwind CSS</li>
+            <li>YouTube Data API v3</li>
+            <li>Google Gemini API</li>
+          </ul>
+          </details>
         </article>
 
         <!-- 09 ママの健康ノート（服薬管理アプリ、App Storeで配信中） -->
         <article class="block">
-          <div class="divider">
-            <span class="divider-line"></span>
-            <svg class="fhole" viewBox="0 0 24 56" aria-hidden="true">
-              <path d="M14 4 C8 10 18 16 12 22 C6 28 18 34 12 40 C8 44 10 48 8 52" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
-              <circle cx="15" cy="10" r="1.6" fill="currentColor"/>
-              <circle cx="9" cy="38" r="1.6" fill="currentColor"/>
-            </svg>
-            <span class="divider-line"></span>
-          </div>
           <p class="block-label"><span>Works · 25</span><span class="status status--live">App Storeで公開中</span></p>
           <h2 class="block-title">ママの健康ノート</h2>
           <p class="block-text">母のために作ったiPhoneアプリ。複数の薬とサプリを、食前・食後・外出前のタイミングごとに管理し、飲み合わせ事故と飲み忘れを防ぎます。継続の可視化ではなく、飲み合わせのタイミングを逃さないことだけを目的にしています。</p>
-
-          <ul class="points">
-            <li>薬・サプリは複数登録可能。それぞれ食前／食後／外出前のタイミングと対象の食事を設定できる</li>
-            <li>通知は薬×食事の組み合わせごとに1本。「はい」を押した時だけ記録され、記録を強制する導線は作らない</li>
-            <li>共有は招待制の小さいグループのみ。CloudKit共有で家族と食事の記録を任意で共有できる</li>
-          </ul>
-
-          <ul class="tech">
-            <li>Swift / SwiftUI</li>
-            <li>SwiftData</li>
-            <li>CloudKit</li>
-            <li>WidgetKit</li>
-          </ul>
 
           <a class="block-action" href="https://apps.apple.com/jp/app/%E3%83%9E%E3%83%9E%E3%81%AE%E5%81%A5%E5%BA%B7%E3%83%8E%E3%83%BC%E3%83%88/id6800277275" target="_blank" rel="noopener noreferrer">
             <span>App Storeで見る</span>
@@ -1217,67 +1018,46 @@
               <path d="M4 12 L12 4 M6 4 H12 V10" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
           </a>
+          <details class="more"><summary>くわしく</summary>
+          <ul class="points">
+            <li>薬・サプリは複数登録可能。それぞれ食前／食後／外出前のタイミングと対象の食事を設定できる</li>
+            <li>通知は薬×食事の組み合わせごとに1本。「はい」を押した時だけ記録され、記録を強制する導線は作らない</li>
+            <li>共有は招待制の小さいグループのみ。CloudKit共有で家族と食事の記録を任意で共有できる</li>
+          </ul>
+          <ul class="tech">
+            <li>Swift / SwiftUI</li>
+            <li>SwiftData</li>
+            <li>CloudKit</li>
+            <li>WidgetKit</li>
+          </ul>
+          </details>
         </article>
 
         <!-- 08 マナビト（家庭教師プラットフォーム、開発中） -->
         <article class="block">
-          <div class="divider">
-            <span class="divider-line"></span>
-            <svg class="fhole" viewBox="0 0 24 56" aria-hidden="true">
-              <path d="M14 4 C8 10 18 16 12 22 C6 28 18 34 12 40 C8 44 10 48 8 52" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
-              <circle cx="15" cy="10" r="1.6" fill="currentColor"/>
-              <circle cx="9" cy="38" r="1.6" fill="currentColor"/>
-            </svg>
-            <span class="divider-line"></span>
-          </div>
           <p class="block-label"><span>Works · 26</span><span class="status status--wip">開発中</span></p>
           <h2 class="block-title">マナビト（仮称）</h2>
           <p class="block-text">家庭教師のマッチングプラットフォーム。既存の大手が中抜き65〜75%で講師の時給を1,300〜1,800円に抑えていることへの問題意識から作っています。授業料からの運営手数料は0%。講師が時給を自分で決められることが、このサービスの存在理由です。</p>
-
+          <details class="more"><summary>くわしく</summary>
+          <p class="support-note">MVPの実装は完了していますが、Supabaseプロジェクトとの本番接続はまだで、公開はしていません。あっせん・特商法・資金決済法まわりの法務レビューも未実施です。</p>
           <ul class="points">
             <li>手数料0%。収益は家庭側が負担するプラットフォーム利用料10%と、投げ銭手数料20%だけでまかなう設計</li>
             <li>初期ニッチは「地方の医学部志望者×自治医科大学の学生講師」。47都道府県から選抜される自治医大でしか作れない、同じ県出身の先輩マッチングが強み</li>
             <li>講師オンボーディングは構造化インタビューから専門性タグを自動提案。家庭側の学習プロファイル、講師検索とマッチング理由の生成まで動く</li>
           </ul>
-
           <ul class="tech">
             <li>Next.js</li>
             <li>Supabase</li>
             <li>TypeScript</li>
           </ul>
-
-          <p class="support-note">MVPの実装は完了していますが、Supabaseプロジェクトとの本番接続はまだで、公開はしていません。あっせん・特商法・資金決済法まわりの法務レビューも未実施です。</p>
+          </details>
         </article>
 
         <!-- 05 まちのコエ -->
         <article class="block">
-          <div class="divider">
-            <span class="divider-line"></span>
-            <svg class="fhole" viewBox="0 0 24 56" aria-hidden="true">
-              <path d="M14 4 C8 10 18 16 12 22 C6 28 18 34 12 40 C8 44 10 48 8 52" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
-              <circle cx="15" cy="10" r="1.6" fill="currentColor"/>
-              <circle cx="9" cy="38" r="1.6" fill="currentColor"/>
-            </svg>
-            <span class="divider-line"></span>
-          </div>
           <p class="block-label"><span>Works · 27</span><span class="status status--live">プロトタイプ公開中</span></p>
           <h2 class="block-title">まちのコエ</h2>
           <p class="block-text">まちの困りごとを住民同士で共有し、賛同が集まったら行政提出用の提案書を自動で作る、非営利のシビックテック・プラットフォーム。手数料は取らず、運営費は寄付だけで賄う設計にしています。</p>
-
-          <ul class="points">
-            <li>課題を地図とリストで可視化。賛同（1人1票）とコメントで議論を集約する</li>
-            <li>賛同が50件に達すると、議論の要約を行政提出フォーマットに組んでPDF化する</li>
-            <li>寄付額と運営費の内訳を毎月公開する透明性ダッシュボードつき</li>
-          </ul>
-
-          <p class="support-note">いまはデータを端末内に保存するだけのプロトタイプです。ログインと共有データベースはこれから。</p>
-
-          <ul class="tech">
-            <li>Vanilla JS</li>
-            <li>Supabase（設計済み）</li>
-            <li>PostgreSQL</li>
-            <li>GitHub Pages</li>
-          </ul>
 
           <a class="block-action" href="../machinokoe/">
             <span>開いてみる</span>
@@ -1286,6 +1066,20 @@
             </svg>
           </a>
           <div><a class="support-inline" href="#support" data-ksup-open="machinokoe">この作品を応援する</a></div>
+          <details class="more"><summary>くわしく</summary>
+          <p class="support-note">いまはデータを端末内に保存するだけのプロトタイプです。ログインと共有データベースはこれから。</p>
+          <ul class="points">
+            <li>課題を地図とリストで可視化。賛同（1人1票）とコメントで議論を集約する</li>
+            <li>賛同が50件に達すると、議論の要約を行政提出フォーマットに組んでPDF化する</li>
+            <li>寄付額と運営費の内訳を毎月公開する透明性ダッシュボードつき</li>
+          </ul>
+          <ul class="tech">
+            <li>Vanilla JS</li>
+            <li>Supabase（設計済み）</li>
+            <li>PostgreSQL</li>
+            <li>GitHub Pages</li>
+          </ul>
+          </details>
         </article>
 
         <section class="works-group" id="wip-apps">
@@ -1306,50 +1100,28 @@
 
         <!-- 口之津 -->
         <article class="block">
-          <div class="divider">
-            <span class="divider-line"></span>
-            <svg class="fhole" viewBox="0 0 24 56" aria-hidden="true">
-              <path d="M14 4 C8 10 18 16 12 22 C6 28 18 34 12 40 C8 44 10 48 8 52" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
-              <circle cx="15" cy="10" r="1.6" fill="currentColor"/>
-              <circle cx="9" cy="38" r="1.6" fill="currentColor"/>
-            </svg>
-            <span class="divider-line"></span>
-          </div>
           <p class="block-label"><span>Works · 43</span><span class="status status--live">公開中</span></p>
           <h2 class="block-title">口之津 港のあと、港のこれから</h2>
-          <p class="block-text">長崎県南島原市口之津町の、歴史と町歩きの地図。南蛮船と石炭船でにぎわった港の跡を9か所たどれます。市の政策の目標と結果、日付を入れた2036年の予想も載せています。</p>
-          <ul class="tech">
-            <li>Leaflet / 地理院タイル</li>
-            <li>Vanilla JS</li>
-          </ul>
-          <p class="block-note">町や市の公式サイトではありません。現地の写真はこれから撮って足します。</p>
+          <p class="block-text">長崎県南島原市口之津町の、歴史と町歩きの地図。南蛮船と石炭船でにぎわった港の跡を9か所たどれます。市の政策の目標と結果、日付を入れた2036年の予想も載せています。</p>          <p class="block-note">町や市の公式サイトではありません。現地の写真はこれから撮って足します。</p>
           <a class="block-action" href="/kuchinotsu/">
             <span>開いてみる</span>
             <svg class="action-icon" viewBox="0 0 16 16" aria-hidden="true">
               <path d="M4 12 L12 4 M6 4 H12 V10" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
           </a>
+          <details class="more"><summary>くわしく</summary>
+          <ul class="tech">
+            <li>Leaflet / 地理院タイル</li>
+            <li>Vanilla JS</li>
+          </ul>
+          </details>
         </article>
 
         <!-- 02 GADGET LOG -->
         <article class="block">
-          <div class="divider">
-            <span class="divider-line"></span>
-            <svg class="fhole" viewBox="0 0 24 56" aria-hidden="true">
-              <path d="M14 4 C8 10 18 16 12 22 C6 28 18 34 12 40 C8 44 10 48 8 52" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
-              <circle cx="15" cy="10" r="1.6" fill="currentColor"/>
-              <circle cx="9" cy="38" r="1.6" fill="currentColor"/>
-            </svg>
-            <span class="divider-line"></span>
-          </div>
           <p class="block-label"><span>Works · 28</span><span class="status status--live">公開中</span></p>
           <h2 class="block-title">GADGET LOG</h2>
           <p class="block-text">モバイルバッテリーやワイヤレスイヤホンなど、実際に買って使ったガジェットのレビューを置いているブログ。スペック表の比較ではなく、使ってどうだったかを残しています。</p>
-
-          <ul class="tech">
-            <li>Static Site</li>
-            <li>GitHub Pages</li>
-          </ul>
 
           <a class="block-action" href="https://kaitoinoue0921.github.io/gadget-log/" target="_blank" rel="noopener noreferrer">
             <span>GADGET LOGを見る</span>
@@ -1358,28 +1130,19 @@
             </svg>
           </a>
           <div><a class="support-inline" href="#support" data-ksup-open="gadget-log">この作品を応援する</a></div>
+          <details class="more"><summary>くわしく</summary>
+          <ul class="tech">
+            <li>Static Site</li>
+            <li>GitHub Pages</li>
+          </ul>
+          </details>
         </article>
 
         <!-- 03 このサイト -->
         <article class="block">
-          <div class="divider">
-            <span class="divider-line"></span>
-            <svg class="fhole" viewBox="0 0 24 56" aria-hidden="true">
-              <path d="M14 4 C8 10 18 16 12 22 C6 28 18 34 12 40 C8 44 10 48 8 52" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
-              <circle cx="15" cy="10" r="1.6" fill="currentColor"/>
-              <circle cx="9" cy="38" r="1.6" fill="currentColor"/>
-            </svg>
-            <span class="divider-line"></span>
-          </div>
           <p class="block-label"><span>Works · 29</span><span class="status status--live">公開中</span></p>
           <h2 class="block-title">プロフィールサイト</h2>
           <p class="block-text">いま見ているこのサイト自体。興味の領域をタグで絞り込めるようにした、縦一列の名刺のようなページ。フレームワークは使わず、HTML・CSS・素のJavaScriptだけで組んでいます。</p>
-
-          <ul class="tech">
-            <li>HTML / CSS</li>
-            <li>Vanilla JS</li>
-            <li>GitHub Pages</li>
-          </ul>
 
           <a class="block-action block-action--ghost" href="../">
             <span>トップへ戻る</span>
@@ -1387,34 +1150,20 @@
               <path d="M4 12 L12 4 M6 4 H12 V10" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
           </a>
+          <details class="more"><summary>くわしく</summary>
+          <ul class="tech">
+            <li>HTML / CSS</li>
+            <li>Vanilla JS</li>
+            <li>GitHub Pages</li>
+          </ul>
+          </details>
         </article>
 
         <!-- 14 思想の系譜 -->
         <article class="block">
-          <div class="divider">
-            <span class="divider-line"></span>
-            <svg class="fhole" viewBox="0 0 24 56" aria-hidden="true">
-              <path d="M14 4 C8 10 18 16 12 22 C6 28 18 34 12 40 C8 44 10 48 8 52" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
-              <circle cx="15" cy="10" r="1.6" fill="currentColor"/>
-              <circle cx="9" cy="38" r="1.6" fill="currentColor"/>
-            </svg>
-            <span class="divider-line"></span>
-          </div>
           <p class="block-label"><span>Works · 30</span><span class="status status--live">プロトタイプ公開中</span></p>
           <h2 class="block-title">思想の系譜</h2>
           <p class="block-text">高校の倫理で習ったことを、思想家どうしのつながりで読み直すための自分用の地図。クイズやEXPは一切なく、思想家どうしの継承・批判・影響を系譜図として可視化し、気になる人物をクリックすると根本の問い・コア思想・現代への示唆・名著ガイドを読めます。</p>
-
-          <ul class="points">
-            <li>東西29人の思想家を、系譜図（継承・批判・影響・決別）で接続。西洋思想／東洋思想でも絞り込める</li>
-            <li>「幸福とは何か」「愛とは何か」など5つのテーマから、複数の思想家の視点を重ねて読む「テーマで読む」モードつき</li>
-            <li>思索ノート欄はブラウザのlocalStorageに保存。サーバーやアカウント登録は不要</li>
-          </ul>
-
-          <ul class="tech">
-            <li>Vanilla JS</li>
-            <li>SVG</li>
-            <li>GitHub Pages</li>
-          </ul>
 
           <a class="block-action" href="../thought-map/">
             <span>開いてみる</span>
@@ -1422,35 +1171,25 @@
               <path d="M4 12 L12 4 M6 4 H12 V10" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
           </a>
+          <details class="more"><summary>くわしく</summary>
+          <ul class="points">
+            <li>東西29人の思想家を、系譜図（継承・批判・影響・決別）で接続。西洋思想／東洋思想でも絞り込める</li>
+            <li>「幸福とは何か」「愛とは何か」など5つのテーマから、複数の思想家の視点を重ねて読む「テーマで読む」モードつき</li>
+            <li>思索ノート欄はブラウザのlocalStorageに保存。サーバーやアカウント登録は不要</li>
+          </ul>
+          <ul class="tech">
+            <li>Vanilla JS</li>
+            <li>SVG</li>
+            <li>GitHub Pages</li>
+          </ul>
+          </details>
         </article>
 
         <!-- 15 南島原のお盆のお経 -->
         <article class="block">
-          <div class="divider">
-            <span class="divider-line"></span>
-            <svg class="fhole" viewBox="0 0 24 56" aria-hidden="true">
-              <path d="M14 4 C8 10 18 16 12 22 C6 28 18 34 12 40 C8 44 10 48 8 52" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
-              <circle cx="15" cy="10" r="1.6" fill="currentColor"/>
-              <circle cx="9" cy="38" r="1.6" fill="currentColor"/>
-            </svg>
-            <span class="divider-line"></span>
-          </div>
           <p class="block-label"><span>Works · 31</span><span class="status status--live">公開中</span></p>
           <h2 class="block-title">南島原のお盆のお経</h2>
           <p class="block-text">実家のお盆で読まれていたお経の意味を調べて、家族向けにまとめたページ。浄土真宗の正信偈・阿弥陀経が何を語っているかの解説と、南島原の宗派事情を歴史背景つきで書いています。合わせて、長崎県内13市の寺院数と宗派傾向を実際の海岸線の地図に重ねたページ、香典の相場・書き方や南島原・島原に伝わる「御目覚まし」、通夜から火葬までの基本の流れをまとめたページも作りました。</p>
-
-          <ul class="points">
-            <li>正信偈・阿弥陀経の原文の一部と現代語の意味、「南無阿弥陀仏」が何を指すかを解説</li>
-            <li>南島原市・島原市・雲仙市の寺院を町ごと・宗派ごとに一覧化</li>
-            <li>Wikimedia Commonsの行政区画地図データを元に、市役所の緯度経度から算出した位置へ寺院数・宗派のピンを重ねた地図</li>
-            <li>香典の相場・書き方（浄土真宗は「御仏前」）と、南島原・島原の「御目覚まし」という独自の風習を解説</li>
-          </ul>
-
-          <ul class="tech">
-            <li>HTML / CSS</li>
-            <li>SVG</li>
-            <li>GitHub Pages</li>
-          </ul>
 
           <a class="block-action" href="obon-nagasaki/">
             <span>開いてみる</span>
@@ -1458,34 +1197,26 @@
               <path d="M4 12 L12 4 M6 4 H12 V10" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
           </a>
-        </article>
-
-        <!-- 16 吉田家の家紋リサーチ -->
-        <article class="block">
-          <div class="divider">
-            <span class="divider-line"></span>
-            <svg class="fhole" viewBox="0 0 24 56" aria-hidden="true">
-              <path d="M14 4 C8 10 18 16 12 22 C6 28 18 34 12 40 C8 44 10 48 8 52" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
-              <circle cx="15" cy="10" r="1.6" fill="currentColor"/>
-              <circle cx="9" cy="38" r="1.6" fill="currentColor"/>
-            </svg>
-            <span class="divider-line"></span>
-          </div>
-          <p class="block-label"><span>Works · 32</span><span class="status status--live">公開中</span></p>
-          <h2 class="block-title">吉田家の家紋リサーチ</h2>
-          <p class="block-text">実家の家紋「丸に違い鷹の羽」を調べてまとめたページ。紋の由来・構成の解説に加えて、阿蘇神社→菊池氏→有馬氏（南島原市）という伝播ルートを地図で追い、吉田姓そのものの分布や家紋を調べられる参考サイトも整理しています。</p>
-
+          <details class="more"><summary>くわしく</summary>
           <ul class="points">
-            <li>「丸に違い鷹の羽」の紋の構成・由来・使用家をまとめ、実物のベクター画像（CC BY-SA 3.0）で紹介</li>
-            <li>肥後国（熊本）から肥前国島原半島（南島原市）への伝播ルートを、国境を示した略図で図解</li>
-            <li>家紋・苗字を自分で調べられる参考サイトを一覧化</li>
+            <li>正信偈・阿弥陀経の原文の一部と現代語の意味、「南無阿弥陀仏」が何を指すかを解説</li>
+            <li>南島原市・島原市・雲仙市の寺院を町ごと・宗派ごとに一覧化</li>
+            <li>Wikimedia Commonsの行政区画地図データを元に、市役所の緯度経度から算出した位置へ寺院数・宗派のピンを重ねた地図</li>
+            <li>香典の相場・書き方（浄土真宗は「御仏前」）と、南島原・島原の「御目覚まし」という独自の風習を解説</li>
           </ul>
-
           <ul class="tech">
             <li>HTML / CSS</li>
             <li>SVG</li>
             <li>GitHub Pages</li>
           </ul>
+          </details>
+        </article>
+
+        <!-- 16 吉田家の家紋リサーチ -->
+        <article class="block">
+          <p class="block-label"><span>Works · 32</span><span class="status status--live">公開中</span></p>
+          <h2 class="block-title">吉田家の家紋リサーチ</h2>
+          <p class="block-text">実家の家紋「丸に違い鷹の羽」を調べてまとめたページ。紋の由来・構成の解説に加えて、阿蘇神社→菊池氏→有馬氏（南島原市）という伝播ルートを地図で追い、吉田姓そのものの分布や家紋を調べられる参考サイトも整理しています。</p>
 
           <a class="block-action" href="kamon/">
             <span>開いてみる</span>
@@ -1493,34 +1224,25 @@
               <path d="M4 12 L12 4 M6 4 H12 V10" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
           </a>
+          <details class="more"><summary>くわしく</summary>
+          <ul class="points">
+            <li>「丸に違い鷹の羽」の紋の構成・由来・使用家をまとめ、実物のベクター画像（CC BY-SA 3.0）で紹介</li>
+            <li>肥後国（熊本）から肥前国島原半島（南島原市）への伝播ルートを、国境を示した略図で図解</li>
+            <li>家紋・苗字を自分で調べられる参考サイトを一覧化</li>
+          </ul>
+          <ul class="tech">
+            <li>HTML / CSS</li>
+            <li>SVG</li>
+            <li>GitHub Pages</li>
+          </ul>
+          </details>
         </article>
 
         <!-- 17 家系図メーカー -->
         <article class="block">
-          <div class="divider">
-            <span class="divider-line"></span>
-            <svg class="fhole" viewBox="0 0 24 56" aria-hidden="true">
-              <path d="M14 4 C8 10 18 16 12 22 C6 28 18 34 12 40 C8 44 10 48 8 52" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
-              <circle cx="15" cy="10" r="1.6" fill="currentColor"/>
-              <circle cx="9" cy="38" r="1.6" fill="currentColor"/>
-            </svg>
-            <span class="divider-line"></span>
-          </div>
           <p class="block-label"><span>Works · 33</span><span class="status status--live">公開中</span></p>
           <h2 class="block-title">家系図メーカー</h2>
           <p class="block-text">文章を打つだけで家族関係を自動で分類し、居住地・職業つきの家系図を描くツール。「太郎は次郎の父です」のように書くだけで、親子・夫婦・兄弟姉妹から叔父叔母・いとこまで判定し、世代ごとに自動でレイアウトします。</p>
-
-          <ul class="points">
-            <li>父/母/息子/娘/夫/妻/兄弟姉妹/祖父母/孫/叔父叔母/甥姪/いとこ を文章から自動判定し、正しい世代に配置</li>
-            <li>「Aは○○に住んでいます」「Aの職業は○○です」で、居住地・職業も人物カードに自動反映</li>
-            <li>読み取った関係・人物一覧はその場で確認・削除・手動修正でき、内容はブラウザにだけ保存</li>
-          </ul>
-
-          <ul class="tech">
-            <li>Vanilla JS</li>
-            <li>SVG</li>
-            <li>GitHub Pages</li>
-          </ul>
 
           <a class="block-action" href="kakeizu/">
             <span>開いてみる</span>
@@ -1528,35 +1250,25 @@
               <path d="M4 12 L12 4 M6 4 H12 V10" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
           </a>
+          <details class="more"><summary>くわしく</summary>
+          <ul class="points">
+            <li>父/母/息子/娘/夫/妻/兄弟姉妹/祖父母/孫/叔父叔母/甥姪/いとこ を文章から自動判定し、正しい世代に配置</li>
+            <li>「Aは○○に住んでいます」「Aの職業は○○です」で、居住地・職業も人物カードに自動反映</li>
+            <li>読み取った関係・人物一覧はその場で確認・削除・手動修正でき、内容はブラウザにだけ保存</li>
+          </ul>
+          <ul class="tech">
+            <li>Vanilla JS</li>
+            <li>SVG</li>
+            <li>GitHub Pages</li>
+          </ul>
+          </details>
         </article>
 
         <!-- 18 論文ガチャラボ -->
         <article class="block">
-          <div class="divider">
-            <span class="divider-line"></span>
-            <svg class="fhole" viewBox="0 0 24 56" aria-hidden="true">
-              <path d="M14 4 C8 10 18 16 12 22 C6 28 18 34 12 40 C8 44 10 48 8 52" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
-              <circle cx="15" cy="10" r="1.6" fill="currentColor"/>
-              <circle cx="9" cy="38" r="1.6" fill="currentColor"/>
-            </svg>
-            <span class="divider-line"></span>
-          </div>
           <p class="block-label"><span>Works · 34</span><span class="status status--live">公開中</span></p>
           <h2 class="block-title">論文ガチャラボ</h2>
           <p class="block-text">医学英語の勉強がガチャの引き心地で続くように作った学習ゲーム。コインを投入すると循環器から精神科まで各領域の重要な臨床試験・論文がカプセルで出てきて、英語原文中の難しい単語をクリックすると和訳と語源（ギリシャ語・ラテン語の語根や薬剤名のINN語幹）が分かり、単語帳に自動で集まっていきます。</p>
-
-          <ul class="points">
-            <li>SSR/SR/R/Nの4段階レアリティで論文カードを排出。重複入手は自動でコインに還元され、初取得はレベルアップのXPになる</li>
-            <li>7日間の連続ログインボーナスと、コイン不要の「本日の無料カプセル」「今日の一語」で毎日開く理由を作る</li>
-            <li>論文の英語要旨内の医学英単語・薬剤名をクリックすると語源チェーンが分解表示され、単語帳・トロフィーに積み上がる</li>
-          </ul>
-
-          <ul class="tech">
-            <li>Vanilla JS</li>
-            <li>Claude Artifact</li>
-          </ul>
-
-          <p class="support-note">収録している論文情報は学習ゲーム用に簡略化・要約したものです。正確な内容は一次情報（PubMedなど）で確認してください。</p>
 
           <a class="block-action" href="https://claude.ai/code/artifact/ac093267-7d38-4250-b93d-7a2c974ca92a" target="_blank" rel="noopener noreferrer">
             <span>論文ガチャラボを見る</span>
@@ -1564,6 +1276,18 @@
               <path d="M4 12 L12 4 M6 4 H12 V10" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
           </a>
+          <details class="more"><summary>くわしく</summary>
+          <p class="support-note">収録している論文情報は学習ゲーム用に簡略化・要約したものです。正確な内容は一次情報（PubMedなど）で確認してください。</p>
+          <ul class="points">
+            <li>SSR/SR/R/Nの4段階レアリティで論文カードを排出。重複入手は自動でコインに還元され、初取得はレベルアップのXPになる</li>
+            <li>7日間の連続ログインボーナスと、コイン不要の「本日の無料カプセル」「今日の一語」で毎日開く理由を作る</li>
+            <li>論文の英語要旨内の医学英単語・薬剤名をクリックすると語源チェーンが分解表示され、単語帳・トロフィーに積み上がる</li>
+          </ul>
+          <ul class="tech">
+            <li>Vanilla JS</li>
+            <li>Claude Artifact</li>
+          </ul>
+          </details>
         </article>
 
         <section class="works-group" id="campus">
@@ -1573,184 +1297,121 @@
 
         <!-- 31 図書館Wi-Fiマップ -->
         <article class="block">
-          <div class="divider">
-            <span class="divider-line"></span>
-            <svg class="fhole" viewBox="0 0 24 56" aria-hidden="true">
-              <path d="M14 4 C8 10 18 16 12 22 C6 28 18 34 12 40 C8 44 10 48 8 52" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
-              <circle cx="15" cy="10" r="1.6" fill="currentColor"/>
-              <circle cx="9" cy="38" r="1.6" fill="currentColor"/>
-            </svg>
-            <span class="divider-line"></span>
-          </div>
           <p class="block-label"><span>Works · 35</span><span class="status">学内向け</span></p>
           <h2 class="block-title">図書館Wi-Fiマップ</h2>
-          <p class="block-text">大学図書館のどの席でWi-Fiが速いかを、みんなで測って見取り図に置いていく地図。ブラウザからは電波の強さが読めないので、ページの中で小さなファイルを落として実際の速さを測っています。時間帯や混み具合ごとの傾向も出します。</p>
+          <p class="block-text">大学図書館のどの席でWi-Fiが速いかを、みんなで測って見取り図に置いていく地図。ブラウザからは電波の強さが読めないので、ページの中で小さなファイルを落として実際の速さを測っています。時間帯や混み具合ごとの傾向も出します。</p>          <p class="block-note">館内の見取り図を使っているので、リンクは学内の人にだけ渡しています。</p>
+          <details class="more"><summary>くわしく</summary>
           <ul class="tech">
             <li>Vanilla JS</li>
             <li>共有データベース</li>
           </ul>
-          <p class="block-note">館内の見取り図を使っているので、リンクは学内の人にだけ渡しています。</p>
+          </details>
         </article>
 
         <!-- 32 Route4 選曲データベース -->
         <article class="block">
-          <div class="divider">
-            <span class="divider-line"></span>
-            <svg class="fhole" viewBox="0 0 24 56" aria-hidden="true">
-              <path d="M14 4 C8 10 18 16 12 22 C6 28 18 34 12 40 C8 44 10 48 8 52" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
-              <circle cx="15" cy="10" r="1.6" fill="currentColor"/>
-              <circle cx="9" cy="38" r="1.6" fill="currentColor"/>
-            </svg>
-            <span class="divider-line"></span>
-          </div>
           <p class="block-label"><span>Works · 36</span><span class="status">部内向け</span></p>
           <h2 class="block-title">ビッグバンド選曲データベース</h2>
-          <p class="block-text">所属しているビッグバンドの演奏会で何をやるかを決めるためのサイト。市販のビッグバンド譜およそ6,300曲を難易度で並べ、演奏動画があるかどうかも付けて、部員がそれぞれ推しの曲に投票できるようにしました。</p>
+          <p class="block-text">所属しているビッグバンドの演奏会で何をやるかを決めるためのサイト。市販のビッグバンド譜およそ6,300曲を難易度で並べ、演奏動画があるかどうかも付けて、部員がそれぞれ推しの曲に投票できるようにしました。</p>          <p class="block-note">部員どうしで使うものなので、リンクは部内でだけ共有しています。</p>
+          <details class="more"><summary>くわしく</summary>
           <ul class="tech">
             <li>Python</li>
             <li>YouTube Data API</li>
             <li>共有データベース</li>
           </ul>
-          <p class="block-note">部員どうしで使うものなので、リンクは部内でだけ共有しています。</p>
+          </details>
         </article>
 
         <!-- 33 ベースアンプ道場 -->
         <article class="block">
-          <div class="divider">
-            <span class="divider-line"></span>
-            <svg class="fhole" viewBox="0 0 24 56" aria-hidden="true">
-              <path d="M14 4 C8 10 18 16 12 22 C6 28 18 34 12 40 C8 44 10 48 8 52" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
-              <circle cx="15" cy="10" r="1.6" fill="currentColor"/>
-              <circle cx="9" cy="38" r="1.6" fill="currentColor"/>
-            </svg>
-            <span class="divider-line"></span>
-          </div>
           <p class="block-label"><span>Works · 37</span><span class="status status--live">公開中</span></p>
           <h2 class="block-title">ベースアンプ道場</h2>
-          <p class="block-text">部活の後輩向けのベース機材ガイド。部室のアンプのつまみの意味から、エフェクターやシールドの選び方、本番での返しの頼み方、4年間の練習の目安までを、写真中心に短くまとめています。</p>
-          <ul class="tech">
-            <li>Static Site</li>
-            <li>GitHub Pages</li>
-          </ul>
-          <a class="block-action" href="https://kaitoinoue0921.github.io/bass-amp-guide/" target="_blank" rel="noopener noreferrer">
+          <p class="block-text">部活の後輩向けのベース機材ガイド。部室のアンプのつまみの意味から、エフェクターやシールドの選び方、本番での返しの頼み方、4年間の練習の目安までを、写真中心に短くまとめています。</p>          <a class="block-action" href="https://kaitoinoue0921.github.io/bass-amp-guide/" target="_blank" rel="noopener noreferrer">
             <span>開いてみる</span>
             <svg class="action-icon" viewBox="0 0 16 16" aria-hidden="true">
               <path d="M4 12 L12 4 M6 4 H12 V10" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
           </a>
+          <details class="more"><summary>くわしく</summary>
+          <ul class="tech">
+            <li>Static Site</li>
+            <li>GitHub Pages</li>
+          </ul>
+          </details>
         </article>
 
         <!-- 37 スイングってなに？ -->
         <article class="block">
-          <div class="divider">
-            <span class="divider-line"></span>
-            <svg class="fhole" viewBox="0 0 24 56" aria-hidden="true">
-              <path d="M14 4 C8 10 18 16 12 22 C6 28 18 34 12 40 C8 44 10 48 8 52" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
-              <circle cx="15" cy="10" r="1.6" fill="currentColor"/>
-              <circle cx="9" cy="38" r="1.6" fill="currentColor"/>
-            </svg>
-            <span class="divider-line"></span>
-          </div>
           <p class="block-label"><span>Works · 38</span><span class="status status--live">公開中</span></p>
           <h2 class="block-title">スイングってなに？</h2>
-          <p class="block-text">ビッグバンド部 Route4 の後輩向けに、「スイング」というリズムの感じを説明したページ。跳ね方を変えて聴ける音の実験、ラグタイムからスイング時代までの人と楽団の地図、リズム隊の歴史、時代の背景、代表曲22曲（YouTube・Apple Music へのリンクつき）を置いています。年号と録音日には出典をつけました。</p>
-          <ul class="tech">
-            <li>Static Site</li>
-            <li>Web Audio API</li>
-            <li>SVG</li>
-          </ul>
-          <p class="block-note">部の演奏曲とつなぐ欄は、曲目が集まってから埋めます。</p>
+          <p class="block-text">ビッグバンド部 Route4 の後輩向けに、「スイング」というリズムの感じを説明したページ。跳ね方を変えて聴ける音の実験、ラグタイムからスイング時代までの人と楽団の地図、リズム隊の歴史、時代の背景、代表曲22曲（YouTube・Apple Music へのリンクつき）を置いています。年号と録音日には出典をつけました。</p>          <p class="block-note">部の演奏曲とつなぐ欄は、曲目が集まってから埋めます。</p>
           <a class="block-action" href="/works/swing/">
             <span>開いてみる</span>
             <svg class="action-icon" viewBox="0 0 16 16" aria-hidden="true">
               <path d="M4 12 L12 4 M6 4 H12 V10" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
           </a>
+          <details class="more"><summary>くわしく</summary>
+          <ul class="tech">
+            <li>Static Site</li>
+            <li>Web Audio API</li>
+            <li>SVG</li>
+          </ul>
+          </details>
         </article>
 
         <!-- 38 グルーヴはどこから生まれる？ -->
         <article class="block">
-          <div class="divider">
-            <span class="divider-line"></span>
-            <svg class="fhole" viewBox="0 0 24 56" aria-hidden="true">
-              <path d="M14 4 C8 10 18 16 12 22 C6 28 18 34 12 40 C8 44 10 48 8 52" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
-              <circle cx="15" cy="10" r="1.6" fill="currentColor"/>
-              <circle cx="9" cy="38" r="1.6" fill="currentColor"/>
-            </svg>
-            <span class="divider-line"></span>
-          </div>
           <p class="block-label"><span>Works · 39</span><span class="status status--live">公開中</span></p>
           <h2 class="block-title">グルーヴはどこから生まれる？</h2>
-          <p class="block-text">Route4 で代々言われてきた「ベースは若干前で」「裏練（3連の3つ目のクリックより少し後ろ）」が本当にグルーヴにつながるのかを、1960年代からの研究と論文26本でたどったページ。タイミング、跳ね方とテンポ、音の立ち上がり、奏者どうしの合わせ直しなど、分かっていることと分かっていないことを分けて書いています。</p>
-          <ul class="tech">
-            <li>Static Site</li>
-            <li>Web Audio API</li>
-          </ul>
-          <a class="block-action" href="/works/groove/">
+          <p class="block-text">Route4 で代々言われてきた「ベースは若干前で」「裏練（3連の3つ目のクリックより少し後ろ）」が本当にグルーヴにつながるのかを、1960年代からの研究と論文26本でたどったページ。タイミング、跳ね方とテンポ、音の立ち上がり、奏者どうしの合わせ直しなど、分かっていることと分かっていないことを分けて書いています。</p>          <a class="block-action" href="/works/groove/">
             <span>開いてみる</span>
             <svg class="action-icon" viewBox="0 0 16 16" aria-hidden="true">
               <path d="M4 12 L12 4 M6 4 H12 V10" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
           </a>
+          <details class="more"><summary>くわしく</summary>
+          <ul class="tech">
+            <li>Static Site</li>
+            <li>Web Audio API</li>
+          </ul>
+          </details>
         </article>
 
         <!-- 39 とちめし帳 -->
         <article class="block">
-          <div class="divider">
-            <span class="divider-line"></span>
-            <svg class="fhole" viewBox="0 0 24 56" aria-hidden="true">
-              <path d="M14 4 C8 10 18 16 12 22 C6 28 18 34 12 40 C8 44 10 48 8 52" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
-              <circle cx="15" cy="10" r="1.6" fill="currentColor"/>
-              <circle cx="9" cy="38" r="1.6" fill="currentColor"/>
-            </svg>
-            <span class="divider-line"></span>
-          </div>
           <p class="block-label"><span>Works · 40</span><span class="status">身内向け</span></p>
           <h2 class="block-title">とちめし帳</h2>
-          <p class="block-text">栃木の食事処を、メニューと値段まで確かめてまとめる店帳。下野・小山・宇都宮から始めています。「エビフライがおいしい店」のように料理名で探せて、値段には確認した日と確かめた方法（店頭・レシート・公式サイト・電話など）を必ず付け、半年を過ぎたものは要再確認と表示します。</p>
+          <p class="block-text">栃木の食事処を、メニューと値段まで確かめてまとめる店帳。下野・小山・宇都宮から始めています。「エビフライがおいしい店」のように料理名で探せて、値段には確認した日と確かめた方法（店頭・レシート・公式サイト・電話など）を必ず付け、半年を過ぎたものは要再確認と表示します。</p>          <p class="block-note">口コミや写真は食べログやGoogleマップのものを写さず、リンクだけ置いています。いまは身近な人にだけ見せていて、育ったら公開するかを考えます。</p>
+          <details class="more"><summary>くわしく</summary>
           <ul class="tech">
             <li>共有データベース</li>
             <li>Vanilla JS</li>
           </ul>
-          <p class="block-note">口コミや写真は食べログやGoogleマップのものを写さず、リンクだけ置いています。いまは身近な人にだけ見せていて、育ったら公開するかを考えます。</p>
+          </details>
         </article>
 
         <!-- 34 M5 BSL攻略ノート -->
         <article class="block">
-          <div class="divider">
-            <span class="divider-line"></span>
-            <svg class="fhole" viewBox="0 0 24 56" aria-hidden="true">
-              <path d="M14 4 C8 10 18 16 12 22 C6 28 18 34 12 40 C8 44 10 48 8 52" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
-              <circle cx="15" cy="10" r="1.6" fill="currentColor"/>
-              <circle cx="9" cy="38" r="1.6" fill="currentColor"/>
-            </svg>
-            <span class="divider-line"></span>
-          </div>
           <p class="block-label"><span>Works · 41</span><span class="status">学内向け・パスワード</span></p>
           <h2 class="block-title">M5 BSL攻略ノート</h2>
           <p class="block-text">医学部5年の臨床実習(BSL)で回る15の科について、シラバスの公式情報と先輩の体験談を分けて並べたノート。集合場所や持ち物の早見表があり、回り終えた人が追記できるようにしています。</p>
+          <details class="more"><summary>くわしく</summary>
           <p class="block-note">下のパスワード欄から開けます。</p>
+          </details>
         </article>
 
         <!-- 35 構内駐車ノート -->
         <article class="block">
-          <div class="divider">
-            <span class="divider-line"></span>
-            <svg class="fhole" viewBox="0 0 24 56" aria-hidden="true">
-              <path d="M14 4 C8 10 18 16 12 22 C6 28 18 34 12 40 C8 44 10 48 8 52" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
-              <circle cx="15" cy="10" r="1.6" fill="currentColor"/>
-              <circle cx="9" cy="38" r="1.6" fill="currentColor"/>
-            </svg>
-            <span class="divider-line"></span>
-          </div>
           <p class="block-label"><span>Works · 42</span><span class="status">学内向け・パスワード</span></p>
           <h2 class="block-title">構内駐車ノート</h2>
-          <p class="block-text">学内の駐車場で、どこが取り締まられやすいか、何時ごろ見回りがあるかを学生どうしで記録して共有する地図。時間帯によって使える区画もあるので、いま停めてよいかを最初に表示します。</p>
+          <p class="block-text">学内の駐車場で、どこが取り締まられやすいか、何時ごろ見回りがあるかを学生どうしで記録して共有する地図。時間帯によって使える区画もあるので、いま停めてよいかを最初に表示します。</p>          <p class="block-note">下のパスワード欄から開けます。</p>
+          <details class="more"><summary>くわしく</summary>
           <ul class="tech">
             <li>Leaflet</li>
             <li>Firebase</li>
           </ul>
-          <p class="block-note">下のパスワード欄から開けます。</p>
+          </details>
         </article>
 
         <!-- 学内向けのパスワード欄 -->
@@ -1768,19 +1429,10 @@
 
         <!-- 26 これから作りたいもの -->
         <article class="block">
-          <div class="divider">
-            <span class="divider-line"></span>
-            <svg class="fhole" viewBox="0 0 24 56" aria-hidden="true">
-              <path d="M14 4 C8 10 18 16 12 22 C6 28 18 34 12 40 C8 44 10 48 8 52" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
-              <circle cx="15" cy="10" r="1.6" fill="currentColor"/>
-              <circle cx="9" cy="38" r="1.6" fill="currentColor"/>
-            </svg>
-            <span class="divider-line"></span>
-          </div>
           <p class="block-label"><span>Backlog · 26</span><span class="status">構想中</span></p>
           <h2 class="block-title">これから作りたいもの</h2>
           <p class="block-text">まだ手をつけていない案です。作ると決めたものではなく、「これが要るのでは」と思って書き留めてあるものを、そのまま置いておきます。どれも、越えないといけない壁のほうを先に書いています。</p>
-
+          <details class="more"><summary>くわしく</summary>
           <ul class="uses">
             <li>
               <span class="use-name">スマホを触らせないもの</span>
@@ -1807,19 +1459,11 @@
               <p class="use-body">初対面で何を話すかを渡す。誰がどの場面で使うのかを決めないと、UIが決まらないまま使われないものになる。</p>
             </li>
           </ul>
+          </details>
         </article>
 
         <!-- 応援 -->
         <article class="block" id="support">
-          <div class="divider">
-            <span class="divider-line"></span>
-            <svg class="fhole" viewBox="0 0 24 56" aria-hidden="true">
-              <path d="M14 4 C8 10 18 16 12 22 C6 28 18 34 12 40 C8 44 10 48 8 52" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
-              <circle cx="15" cy="10" r="1.6" fill="currentColor"/>
-              <circle cx="9" cy="38" r="1.6" fill="currentColor"/>
-            </svg>
-            <span class="divider-line"></span>
-          </div>
           <!-- 中身は /support/support.js が描画する（文面・金額はそこで一括管理） -->
           <div data-ksup="works" data-skin="paper"></div>
         </article>
@@ -1866,6 +1510,30 @@
   </ul>
   <p>運営：個人 ／ 広告とCookieについては<a href="/about/">運営者情報</a>をご覧ください</p>
 </footer>
+<script>
+/* 種類のボタンで絞り込む。JavaScript が動かないときは、上のページ内リンクがそのまま使える */
+(function(){
+  var box = document.getElementById('kinds'), nav = document.querySelector('.section-nav'), main = document.querySelector('main.stack');
+  if (!box || !nav || !main) return;
+  var KIND = {'learning-works':'受験教材', 'app-works':'アプリ', 'wip-apps':'アプリ', 'other-works':'そのほかの試作', 'campus':'学内・部活'}, now = '', list = [];
+  Array.prototype.forEach.call(main.children, function(el){
+    if (el.classList.contains('works-group')) now = KIND[el.id] || now;
+    if (el.id === 'support') return;
+    if (/これから作りたいもの/.test((el.querySelector('.block-title') || {}).textContent || '')) now = '構想中';
+    if (now && (el.classList.contains('works-group') || el.classList.contains('block'))) list.push([el, now]);
+  });
+  var pick = function(k){
+    list.forEach(function(x){ x[0].hidden = !!k && x[1] !== k; });
+    Array.prototype.forEach.call(box.children, function(b){ b.setAttribute('aria-pressed', String(b.dataset.k === k)); });
+  };
+  ['', '受験教材', 'アプリ', 'そのほかの試作', '学内・部活', '構想中'].forEach(function(k){
+    var b = document.createElement('button'), n = list.filter(function(x){ return x[1] === k && x[0].classList.contains('block') && x[0].querySelector('.block-title'); }).length;
+    b.type = 'button'; b.dataset.k = k; b.textContent = k ? k + (k === '構想中' ? '' : ' ' + n) : 'すべて';
+    b.addEventListener('click', function(){ pick(k); }); box.appendChild(b);
+  });
+  nav.hidden = true; box.hidden = false; pick('');
+})();
+</script>
 <script>
 (function(){
   var P = {"s":"HDZ9el2XjHfLAvOdyVb48w==","i":"Yg2hpDR3kdF0UPOo","d":"Tl6nmX7L6ZOQqewxJSDh2vLSQ7/MlM3f59blif8QtS+be9cxm05pOBpa6i3NMKiXWVzIVbWK9neB8WqebtSHRyalMZwQXgGWIAiYwrf4w1X7NYkYQpiSEiNggpB0reyqMXypaTVbWaAFXFU9UKtnpeWTqqEbL6Cm74+PVQOaaGM8Y6qoPMXVAcPBYuzifdk51Lbn37PAvUHOkM8yDkAoFKW8ZXHzYDBm2ypA02O0wm+zZuexuIxOKyDZFk1fDOze1Umgm3G2/frAYpYzTNA76dxlgRLP1PDsGB8t4sKzSxhhYsrdMkp9PP+lBRsQDiTBcQ8l7W51FzeQVULG8R7O8fDBgQTuiZMEQ/fjWJS4NxQMJrzML7TesxeHc0VX6WDFmjasS2FXVttrXaThSNWiHS1x0vDMIePODFDzOKqDzWmufQsoSruk"};

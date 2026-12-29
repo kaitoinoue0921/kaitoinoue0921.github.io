@@ -4,4 +4,9 @@ Allow: /
 Sitemap: https://kaitoinoue0921.github.io/sitemap.xml
 Sitemap: https://kaitoinoue0921.github.io/eigo-kouryaku/sitemap.xml
 Sitemap: https://kaitoinoue0921.github.io/eigo-tango/sitemap.xml
+Sitemap: https://kaitoinoue0921.github.io/physics-lab/sitemap.xml
+Sitemap: https://kaitoinoue0921.github.io/chem-lab/sitemap.xml
+Sitemap: https://kaitoinoue0921.github.io/chem-lab/atlas/sitemap.xml
+Sitemap: https://kaitoinoue0921.github.io/igakubu-roadmap/sitemap.xml
+Sitemap: https://kaitoinoue0921.github.io/kuchinotsu/sitemap.xml
 # auto-merge 確認 2026-12-09
