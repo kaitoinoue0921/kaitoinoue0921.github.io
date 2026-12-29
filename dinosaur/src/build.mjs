@@ -1,10 +1,9 @@
-import fs from 'fs';import {list,cover,parade} from './figs.mjs';import {items,next} from './text.mjs';import {page as deepPage} from './deep/shell.mjs';import run from './deep/run/topic.mjs';
+import fs from 'fs';import {list,cover,parade} from './figs.mjs';import {items,next} from './text.mjs';import {page as deepPage} from './deep/shell.mjs';import run from './deep/run/topic.mjs';import nest from './deep/nest/topic.mjs';
 // 動かして確かめる形に直した題。/dinosaur/<id>/ に1ページずつ作る
-const deep=[run],isDeep=id=>deep.some(t=>t.id===id),link=id=>(isDeep(id)?'/dinosaur/'+id+'/':'#'+id);
+const deep=[run,nest],isDeep=id=>deep.some(t=>t.id===id),link=id=>(isDeep(id)?'/dinosaur/'+id+'/':'#'+id);
 const d=new URL('./',import.meta.url),rd=f=>fs.readFileSync(new URL(f,d),'utf8');
 const TITLE='恐竜、なぜ分かる？';
-const ctl={run:`<div class="ctl" data-k="running" data-for="f-run"><button aria-pressed="false">歩く</button><button aria-pressed="true">走る</button></div>`,
- nest:`<div class="ctl"><label>体の大きさ <b id="kg"></b><input type="range" id="sl" min="0" max="100" value="100" aria-label="体の大きさ"></label><span id="nl"></span></div>`};
+const ctl={run:`<div class="ctl" data-k="running" data-for="f-run"><button aria-pressed="false">歩く</button><button aria-pressed="true">走る</button></div>`};
 const qctl={dog:`<div class="ctl" data-k="dogeye" data-for="g-dog"><button aria-pressed="true">人の目</button><button aria-pressed="false">犬の目</button></div>`};
 const pg=(t,i)=>`<section class="page" id="p-${t.id}" data-q data-ok="${t.ok}" hidden>
 <div class="sp"><div class="left"><p class="eye0">${i+1} / ${items.length}</p><h2>${t.q}</h2>
@@ -37,7 +36,6 @@ ${rd('page.css')}${rd('fig.css')}</style></head><body>
 ${body}
 <script>
 const DEEP=${JSON.stringify(deep.map(t=>t.id))};
-${rd('nest.mjs').replace('export function','function')}
 ${rd('app.js')}</script>
 <script data-goatcounter="https://kaitoinoue.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script></body></html>
 `;
