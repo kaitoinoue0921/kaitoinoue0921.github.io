@@ -1,0 +1,44 @@
+const f1=v=>v.toFixed(1),rng=s=>()=>(s=(s*1664525+1013904223)>>>0)/4294967296;let dp=0,zt=0,kd=90,way=0,tm=0,dist=0,run=0;
+const D=$('d1');D.innerHTML=TH.art();$('hm').innerHTML=HU.stand(0);
+const GY=-150,put=(x,s)=>{D.style.display='';D.setAttribute('transform',`translate(${f1(x)} ${GY}) scale(${s} ${-s})`)},off=()=>{D.style.display=$('hm').style.display='none'};
+// 真上から見た跡。右が進む向き
+const foot=(x,y,k,a=0,o=1)=>`<g transform="translate(${f1(x)} ${f1(y)}) rotate(${f1(a)}) scale(${k})" opacity="${o}"><path d="M-46 0C-44 -12 -30 -17 -18 -15C-4 -26 12 -32 26 -31C16 -23 4 -13 -2 -7C16 -9 38 -7 54 0C38 7 16 9 -2 7C4 13 16 23 26 31C12 32 -4 26 -18 15C-30 17 -44 12 -46 0Z" class="ft"/><path d="M-32 0C-26 -6 -14 -6 -6 0C-14 6 -26 6 -32 0ZM8 0L46 0M0 -12L20 -27M0 12L20 27" class="fi"/></g>`;
+const claw=(x,y,k,m=1,a=0,o=1)=>{const g=(dx,dy,L,w)=>`<path d="M${dx+L} ${dy}C${dx+L*.55} ${dy-w*1.5} ${dx+w} ${dy-w*1.7} ${dx} ${dy-w*.4}C${dx-w*.9} ${dy+w*.5} ${dx} ${dy+w*1.3} ${dx+w*1.2} ${dy+w*.6}C${dx+L*.5} ${dy-w*.2} ${dx+L*.8} ${dy} ${dx+L} ${dy}Z" class="cl"/><path d="M${dx-w*1.5} ${dy-w*1.1}Q${dx-w*2.3} ${dy+w*.8} ${dx-w*.3} ${dy+w*2.1}" class="rm"/>`;return`<g transform="translate(${f1(x)} ${f1(y)}) rotate(${f1(a)}) scale(${k} ${f1(k*m)})" opacity="${o}">${g(-46,0,96,9)}${g(-34,-21,46,5.5)}${g(-34,20,46,5.5)}</g>`};
+const slab=(y0,y1,seed=3)=>{const R=rng(seed);let o=`<rect x="-900" y="${y0}" width="1800" height="${y1-y0}" fill="#ded3bd"/>`;for(let i=0;i<22;i++){const y=y0+R()*(y1-y0),x=-900+R()*1800,w=60+R()*190;o+=`<path d="M${f1(x)} ${f1(y)}q${f1(w*.25)} ${f1(-5-R()*4)} ${f1(w*.5)} 0t${f1(w*.5)} 0" class="rk"/>`}return o};
+const bank=()=>{const R=rng(5);let o=`<rect x="-900" y="-460" width="1800" height="${460+GY}" fill="url(#sk)"/>`,d=`M-900 ${GY}`;for(let x=-900;x<=900;x+=60)d+=`L${x} ${f1(GY-34-20*Math.sin(x*.006+1)-10*Math.sin(x*.021)-R()*5)}`;$('bg').innerHTML=o+`<path d="${d}L900 ${GY}Z" fill="#b9bfae"/><path d="M-900 ${GY}H900V-104H-900Z" fill="#c9bb9e"/><path d="M-900 ${GY}H900" class="gd"/>`};
+const rip=[...Array(40)].map((_,i)=>{const R=rng(i*17+3);R();return[R(),R(),R()]});
+const water=h=>{if(h<1)return $('wt').innerHTML='';const y=GY-h,t=still.matches?1:tm;let w='';for(let x=-900;x<=900;x+=30)w+=`${x>-900?'L':'M'}${x} ${f1(y+2.2*Math.sin(x*.03+t*1.6))}`;$('wt').innerHTML=`<path d="${w}V${GY}H-900Z" fill="url(#wa)"/><path d="${w}" class="wl"/>`+rip.map(([a,b,c])=>{const yy=y+8+b*(h-12),x=-900+((a+t*.004*(1+c))%1)*1800;return h>20?`<path d="M${f1(x)} ${f1(yy)}q${f1(8+12*c)} -2.5 ${f1(16+24*c)} 0" class="rp"/>`:''}).join('')};
+// 水の深さ（腰の高さの倍数）で、歩く／泳ぐを切りかえる
+const mode=d=>d<.84?0:d<1.24?1:2;
+const body=(d,u)=>{const m=mode(d),dy=Math.max(0,d-.98);if(!m)return TH.pose(D,{n:TH.walk(u),f:TH.walk(u+.5),dy:-.012*Math.cos(u*4*Math.PI),tilt:0,nod:-6,jaw:3});const e=q=>{const s=TH.swim(q);return m===1?{...s,y:s.y-dy*.55}:s};TH.pose(D,{n:e(u),f:e(u+.5),dy:dy+.012*Math.sin(u*4*Math.PI),tilt:3,nod:2,jaw:3})};
+const SL=1.5;
+const intro=()=>{const w=wide(),k=w?1.15:.9;let o=slab(-440,50);const n=w?6:4,g=w?205:185;for(let i=0;i<n;i++){const x=(i-(n-1)/2)*g,s=i%2?1:-1;o+=claw(x,-195+s*52,k*1.05,s)}$('sl').innerHTML=o;$('fg').innerHTML=`<path d="M${w?470:200} 14h${w?150:128}m0 -7v14m${w?-150:-128} -14v14" class="ln"/><text x="${w?458:186}" y="21" text-anchor="end">20cm</text><text x="${w?-660:-376}" y="${w?-402:-396}"><tspan class="nm">真上から見た岩</tspan>（模式図）</text>`};
+const strip=()=>{const w=wide(),s=w?126:118,d=dp/90,m=mode(d),st=SL*s/2,k=s*.25/100*1.6;let o='';const ph=dist*s%(2*st);if(m<2)for(let i=-8;i<9;i++){const x=i*st-ph,sd=i%2?1:-1;o+=m?claw(x,-22+sd*28,k*1.1,sd):foot(x,-22+sd*20,k,sd*4,1-.35*cl((d-.4)/.45))}$('sl').innerHTML=slab(-104,50)+o;$('fg').innerHTML=`<text x="${w?-660:-376}" y="${w?-78:-70}" ><tspan class="nm">真上から見た岩</tspan>${w?"（跡は1.6倍に拡大）":""}</text>`};
+const trial=()=>{const w=wide(),s=w?126:118,d=dp/90,m=mode(d);put(w?-60:-20,s);body(d,dist/SL);water(d*s);strip();$('ct').textContent=Math.round(dp);
+ $('say').textContent=m===0?(d<.1?'岸を歩く。3本指の足跡が、左右交互に残る。':d<.6?'水に入っても、足で体を支えて歩く。足跡の形は、ほとんど同じ。':'体が軽くなってきた。足跡は、だんだん浅くなる。'):m===1?'腰の深さで、体が浮いた。底に届くのは、爪の先だけ。':'もう底に届かない。跡は、何も残らない。';$('say2').textContent=m===1?mine():''};
+// 時間：歩く → 水がくる → 泳ぐ
+const story=()=>{const w=wide(),s=w?136:112,X=w?690:400,z=zt,L=X+2.4*s,st=SL*s/2,k=s*.25/100*1.6,A=cl(z/.36),W=ss((z-.36)/.16),C=cl((z-.54)/.42);let o=slab(-104,50);
+ const wx=lerp(-L,L,A),sx=lerp(-L,L,C),ya=x=>-22+x*(w?.045:.075),yb=x=>-20-x*(w?.075:.13);
+ for(let i=-14;i<15;i++){const x=i*st,sd=i%2?1:-1;if(x<wx+.1*s||A>=1)o+=foot(x,ya(x)+sd*20,k,(w?2.5:4.3)+sd*4)}
+ for(let i=-14;i<15;i++){const x=i*st+st*.1,sd=i%2?1:-1;if(z>.54&&(x<sx||C>=1))o+=claw(x,yb(x)+sd*24,k*1.1,sd,w?-4.3:-7.4)}
+ if(C>.62)o+=`<circle cx="${f1(st*.06)}" cy="-42" r="${w?54:50}" class="red"/>`;$('sl').innerHTML=o;
+ const sw=z>.5;D.style.display='none';if(!sw&&A<1||sw&&C<1){put(sw?sx:wx,s);body(sw?.98:0,(sw?sx:wx)/s/SL)}water(W*.98*s);
+ $('fg').innerHTML=`<text x="${w?-660:-376}" y="${w?-406:-396}" class="nm">${z<.36?'1　歩く':z<.54?'2　水がくる':'3　泳ぐ'}</text>`;
+ $('ts').textContent=z<.36?'やわらかい岸を歩き、足跡が残る。':z<.54?'まだやわらかいうちに、水がふえて足跡をおおう。':C<.62?'次に来た恐竜は、同じ場所を泳いだ。爪の先が底をひっかく。':'赤い丸の中で、爪の跡が足跡の上を横切る。だから、泳いだのがあと。'};
+const A0=b=>(b-90)*Math.PI/180;
+const dirs=()=>{const w=wide(),r=w?178:196,cy=-196,cx=w?-330:0,pt=(b,q)=>[cx+Math.sin(b*Math.PI/180)*q,cy-Math.cos(b*Math.PI/180)*q],wd=(a,b)=>{const p=pt(a,r),q=pt(b,r);return`<path d="M${cx} ${cy}L${p.map(f1)}A${r} ${r} 0 0 1 ${q.map(f1)}Z" class="wd"/>`};let o=slab(-440,50,8);
+ o+=`<circle cx="${cx}" cy="${cy}" r="${r}" class="cp"/>`+(way?wd(120,185):wd(300,390)+wd(120,185))+[['北',0],['東',90],['南',180],['西',270]].map(([t,b])=>{const p=pt(b,r+(w?20:21));return`<text x="${f1(p[0])}" y="${f1(p[1]+7)}" text-anchor="middle" class="nm">${t}</text>`}).join('');
+ const tr=(x,y,b,k,n,g,ph)=>{let q='';for(let i=0;i<n;i++){const sd=i%2?1:-1,z=(i-(n-1)/2)*g+ph,A=(b-90)*Math.PI/180;q+=(way?claw:foot)(x+Math.cos(A)*z-Math.sin(A)*sd*g*.13,y+Math.sin(A)*z+Math.cos(A)*sd*g*.13,k,...(way?[sd,b-90]:[b-90]))}const e=(n*g)/2+16,P=u=>[x+Math.cos(A0(b))*u,y+Math.sin(A0(b))*u].map(f1).join(' ');return`<path d="M${P(-e)}L${P(e)}" class="ar"/><path d="M-12 -8L2 0L-12 8" class="ah" transform="translate(${P(e)}) rotate(${b-90})"/>`+q};
+ if(w){const T=way?[[90,-200,152],[200,-190,156],[310,-205,150],[425,-195,158],[540,-200,153]]:[[70,-200,338],[170,-190,150],[265,-205,345],[360,-195,335],[455,-200,155],[555,-195,342]];T.forEach(([x,y,b],i)=>{o+=tr(x,y,b,way?.42:.42,way?5:5,way?70:68,0)})}
+ else{const T=way?[[-300,-190,152],[300,-190,155]]:[[-318,-190,340],[318,-190,152]];T.forEach(([x,y,b])=>{o+=tr(x,y,b,.44,5,60,0)})}
+ $('sl').innerHTML=o;$('fg').innerHTML=w?`<text x="${cx}" y="36" text-anchor="middle">上が北</text><text x="330" y="36" text-anchor="middle">足跡の列のかき方は模式図</text>`:'';$$('[data-w]').forEach((e,j)=>e.setAttribute('aria-pressed',j===way));
+ $('ks').textContent=way?'泳いだ跡は、ほとんどが南南東へ向かう。':'歩いた跡の向きは、北と南南東の2つに、はっきり分かれる。'};
+const both=()=>{const w=wide(),m1=w?145:140,s=m1*.9,d=kd/100;put(w?110:130,s);body(kd/90,still.matches?.2:tm*.55);const h=$('hm');h.style.display='';h.setAttribute('transform',`translate(${w?-420:-236} ${GY}) scale(${m1} ${-m1})`);water(d*m1);$('sl').innerHTML=slab(-104,50);const y=GY-d*m1;$('fg').innerHTML=`<path d="M${w?-560:-330} ${GY}V${f1(y)}m-7 0h14m-14 ${f1(d*m1)}h14" class="ln"/><text x="${w?-574:-385}" y="${w?f1((GY+y)/2+7):f1(y-12)}" text-anchor="${w?'end':'start'}" class="nm">${kd}cm</text><text x="${w?-420:-236}" y="-66" text-anchor="middle" class="nm">人　170cm</text><text x="${w?120:150}" y="-66" text-anchor="middle" class="nm">腰の高さ90cmの恐竜</text>`;
+ $('ws').textContent=kd<30?'水がないと、どちらも自分の足で体を支える。':kd<76?'浅い水では、どちらも歩ける。':kd<112?'人は、腰まで水につかって立っている。恐竜は、もう泳いでいる。':'人はまだ、足が底に届く。恐竜の爪は、底から離れた。'};
+const draw=()=>{$('sv').setAttribute('viewBox',wide()?'-690 -440 1380 490':'-400 -440 800 490');['bg','sl','wt','fg'].forEach(i=>$(i).innerHTML='');off();if(step===0)intro();if(step===1){bank();trial()}if(step===2){bank();story()}if(step===3)dirs();if(step===4){bank();both()}};
+start({enter(){way=0;dp=0;dist=.3;kd=90;run=0;if(step===2){run=still.matches?0:1;zt=still.matches?.83:0}draw();
+ if(step===1){const s=$('v'),set=x=>{dp=+x;s.value=x;trial()};s.oninput=()=>set(+s.value);$$('[data-v]').forEach(b=>b.onclick=()=>glide(s,+b.dataset.v,set))}
+ if(step===2){$('fb').hidden=choice<0;$('fb').textContent=choice===1?'予想どおり、水に浮いて泳いでいた。':'答えは、水に浮いて泳いでいた。';const s=$('z');s.value=zt*100;s.oninput=()=>{run=0;zt=s.value/100;story()}}
+ if(step===3)$$('[data-w]').forEach((b,i)=>b.onclick=()=>{way=i;dirs()});
+ if(step===4){const s=$('k');s.oninput=()=>{kd=+s.value;both()}}},
+ resize:draw,tick(dt){tm+=dt;if(step===1){dist+=dt*(mode(dp/90)?.75:1.05);trial()}if(step===2){if(run){zt+=dt/14;if(zt>1.15)zt=0;$('z').value=Math.min(100,zt*100)}const k=zt;zt=Math.min(1,zt);story();zt=k}if(step===4)both()}});

@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><title>爪だけの足跡。恐竜は、何をしていた？ — 小さな実験室</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="ボリビアの岩に残る、爪のひっかき跡のなぞを解く読みもの。水の深さを変えると足跡がどう変わるかを試し、歩いた岸に水がきて恐竜が泳いだ順番を確かめます。出典つき。">
+<link rel="canonical" href="https://kaitoinoue0921.github.io/dinosaur/swim/"><meta property="og:type" content="article"><meta property="og:site_name" content="小さな実験室"><meta property="og:title" content="爪だけの足跡。恐竜は、何をしていた？"><meta property="og:description" content="ボリビアの岩に残る、爪のひっかき跡のなぞを解く読みもの。水の深さを変えると足跡がどう変わるかを試し、歩いた岸に水がきて恐竜が泳いだ順番を確かめます。出典つき。"><meta property="og:url" content="https://kaitoinoue0921.github.io/dinosaur/swim/"><meta property="og:image" content="https://kaitoinoue0921.github.io/dinosaur/ogp.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600&family=Zen+Kaku+Gothic+New:wght@500;700&family=JetBrains+Mono&display=swap">
+<style>
+*{box-sizing:border-box;min-width:0}
+:root{color-scheme:light;--ink:#121212;--sub:#626262;--line:rgba(18,18,18,.14);--red:#b3261e;--or:#e0912a;--serif:"Shippori Mincho","Hiragino Mincho ProN",serif;--sans:"Zen Kaku Gothic New","Hiragino Sans",sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace}
+html{-webkit-text-size-adjust:100%}body{margin:0;background:#fff;color:var(--ink);font:16px/1.8 var(--sans);line-break:strict;overflow-x:clip}
+h1,p,ol,ul{margin:0;padding:0}ol,ul{list-style:none}a{color:inherit;text-underline-offset:4px}
+button{font:inherit;color:inherit;background:none;border:1px solid var(--line);border-radius:0;min-height:44px;padding:8px 16px;cursor:pointer}button:hover{border-color:var(--ink)}:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.cor{position:fixed;width:18px;height:18px;border:1px solid var(--ink);opacity:.22;pointer-events:none;z-index:3}.cor:nth-of-type(1){top:14px;left:14px;border-right:0;border-bottom:0}.cor:nth-of-type(2){top:14px;right:14px;border-left:0;border-bottom:0}.cor:nth-of-type(3){bottom:14px;left:14px;border-right:0;border-top:0}.cor:nth-of-type(4){bottom:14px;right:14px;border-left:0;border-top:0}
+.wrap{max-width:1300px;margin:0 auto;padding:22px clamp(22px,5vw,64px) 30px}
+header{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--sub)}header a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}#cnt{font:12px/1 var(--mono)}
+h1{font:600 clamp(25px,3.1vw,40px)/1.4 var(--serif);letter-spacing:.02em;word-break:auto-phrase;text-wrap:balance}
+.stage{position:relative;margin-top:6px}.stage svg{display:block;width:100%;height:auto;overflow:hidden}
+#cap text{font:500 26px var(--sans);fill:#626262}#cap .nm{font-weight:700;fill:#121212}
+.below{display:grid;gap:18px;margin-top:14px}
+.lead{font:600 19px/1.8 var(--serif);word-break:auto-phrase}.sm{font-size:13.5px;line-height:1.75;color:var(--sub);margin-top:8px}.so2{font:600 19px/1.85 var(--serif);border:1px solid var(--ink);padding:12px 18px;word-break:auto-phrase}
+.ch{display:grid;gap:8px}.ch button{display:flex;gap:16px;align-items:baseline;text-align:left;padding:9px 18px;font:600 18px/1.6 var(--serif);word-break:auto-phrase}.ch span{font:12px/1 var(--mono);color:var(--sub)}
+.spd{display:flex;align-items:center;gap:16px;font-weight:700}.spd span{flex:none}input[type=range]{flex:1;height:44px;accent-color:#121212}
+.tick{display:flex;justify-content:space-between;gap:8px;margin-top:4px;font-size:14px}.tick.two{justify-content:flex-start;margin-top:10px}.tick button[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.pt{border-top:1px solid var(--line)}.pt li{display:grid;grid-template-columns:26px 1fr;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:15.5px;line-height:1.75;transition:opacity .2s}.pt li.dim{opacity:.38}.pt i{font:700 13px/24px var(--sans);width:24px;height:24px;border-radius:50%;background:var(--ink);color:#fff;text-align:center;margin-top:2px}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:18px;border-top:1px solid var(--line);padding-top:12px}.nav ol{display:flex;gap:2px}.nav ol button{border:0;font-size:14px;color:var(--sub);padding:8px 14px;border-bottom:2px solid transparent}.nav ol button[aria-current]{color:var(--ink);font-weight:700;border-color:var(--ink)}#nx{background:var(--ink);color:#fff;border-color:var(--ink)}button:disabled{opacity:.3;cursor:default}
+details{font-size:13.5px;color:var(--sub);margin-top:6px}summary{cursor:pointer;min-height:44px;display:flex;align-items:center;text-decoration:underline;text-underline-offset:4px}details li{padding:3px 0}
+.fb{border-left:3px solid var(--ink);padding-left:14px;margin-top:8px;font-size:15.5px;font-weight:700}.nt{color:var(--sub);font-size:12px;margin-left:8px}
+@media(min-width:900px){.below{grid-template-columns:1fr 1fr;gap:64px;align-items:start}}
+@media(max-width:899px){.cor{display:none}.nav ol button{padding:8px 6px;font-size:13px}.lead,.so2{font-size:17px}.wrap{padding-top:10px}}
+@media(max-width:480px){.nav ol{display:none}}
+footer{margin-top:26px;border-top:1px solid var(--line);padding-top:12px;font-size:12.5px;line-height:1.8;color:var(--sub)}footer a{display:inline-flex;align-items:center;min-height:44px;margin-right:16px}
+.nx{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;background:var(--ink);color:#fff;text-decoration:none}[hidden]{display:none!important}
+h1:focus{outline:none}
+.hr{display:flex;align-items:center;gap:16px}#mo{font-size:13px;padding:6px 12px;color:var(--ink)}#mo.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+.tick button{white-space:nowrap}.zl{margin:6px 0 0;text-align:right;font-size:14px}.zl a{display:inline-flex;align-items:center;min-height:44px;color:inherit;text-underline-offset:4px}@media(max-width:899px){.tick button{padding:8px 9px}}
+.rex .k{fill:#161616}.rex .o{fill:none;stroke:#fff;stroke-width:.03}.rex .kf{fill:#4b4a52}.rex .b{fill:#f4eddc;stroke:#161616;stroke-width:.006}.rex .bf{fill:#a39c92;stroke:#4b4a52;stroke-width:.006}.rex .r{fill:none;stroke:#f4eddc;stroke-width:.018;stroke-linecap:round}.rex .rf{fill:none;stroke:#6d6a63;stroke-width:.015;stroke-linecap:round}.rex .h{fill:#161616}.rex .e{stroke:#fff;stroke-width:.016;fill:#fff}.rex .to{fill:#fffaf0;stroke:#161616;stroke-width:.002}
+.hu .k{fill:#161616}.hu .kf{fill:#5a5a5e}.hu .b{fill:#f4eddc;stroke:#161616;stroke-width:.003}.hu .bf{fill:#aeaaa0;stroke:#5a5a5e;stroke-width:.003}.hu .r{fill:none;stroke:#f4eddc;stroke-width:.009;stroke-linecap:round}.hu .rf{fill:none;stroke:#6d6a63;stroke-width:.007}.hu .h{fill:#161616}.hu .e{stroke:#fff;stroke-width:.012;fill:#fff}.hu .o{fill:none}.hu .to{fill:#fffaf0;stroke:#161616;stroke-width:.002}
+.hud{display:none;position:absolute;left:18px;top:10px;font-size:14px}.s1 .hud{display:block}.hud p{display:flex;align-items:baseline;gap:10px;font-weight:700}.hud b{font:500 46px/1 var(--mono);letter-spacing:-.04em;min-width:2.1ch;text-align:right}
+#sv text{font:500 20px var(--sans);fill:#4c4a45}#sv .nm{font-weight:700;fill:#121212}
+.rk{fill:none;stroke:#c9bb9e;stroke-width:3;stroke-linecap:round}.gd{stroke:#161616;stroke-width:2;fill:none}.wl{fill:none;stroke:#fff;stroke-width:2.5;opacity:.9}.rp{fill:none;stroke:#fff;stroke-width:1.6;stroke-linecap:round;opacity:.42}
+.ft{fill:#b8a784;stroke:#83724f;stroke-width:3}.fi{fill:none;stroke:#83724f;stroke-width:4;stroke-linecap:round}.cl{fill:#5e4f36}.rm{fill:none;stroke:#fff8e6;stroke-width:4;stroke-linecap:round}.ar{stroke:#83724f;stroke-width:1.6;stroke-dasharray:5 6;fill:none}.ah{fill:none;stroke:#121212;stroke-width:3}.ln{stroke:#121212;stroke-width:1.5;fill:none}.red{fill:none;stroke:#b3261e;stroke-width:3.5}.cp{fill:#fff;fill-opacity:.55;stroke:#121212;stroke-width:1.5}.wd{fill:#e0912a;fill-opacity:.85;stroke:#121212;stroke-width:1.5}
+@media(max-width:899px){#sv text{font-size:27px}.hud{position:static}.hud b{font-size:36px}}
+</style></head><body>
+<!-- このファイルは dinosaur/src/build.mjs から作る。手で直さない -->
+<div aria-hidden="true"><i class="cor"></i><i class="cor"></i><i class="cor"></i><i class="cor"></i></div>
+<div class="wrap"><header><a href="/dinosaur/">← 恐竜、なぜ分かる？</a><span class="hr"><button id="mo"></button><span id="cnt"></span></span></header>
+<main><h1 id="h" tabindex="-1">爪だけの足跡。恐竜は、何をしていた？</h1>
+<div class="stage" id="stage"><div class="hud"><p><span>水の深さ</span><b id="ct">0</b><span>cm</span></p></div>
+<svg id="sv" viewBox="-690 -440 1380 490" role="img" aria-label="岩に残る爪の跡と、水の中の恐竜"><defs>
+<linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#a9c6cf"/><stop offset="1" stop-color="#f3ead6"/></linearGradient><linearGradient id="wa" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#5f9aa3" stop-opacity=".5"/><stop offset="1" stop-color="#2e6673" stop-opacity=".62"/></linearGradient></defs>
+<g id="bg"></g><g id="sl"></g><g class="rex" id="d1"></g><g class="hu" id="hm"></g><g id="wt"></g><g id="fg"></g></svg></div>
+<div class="below"><div id="L"></div><div id="Rr"></div></div></main>
+<nav class="nav" aria-label="画面"><button id="pv">← 前</button><ol id="dots"><li><button data-s="0">予想</button></li><li><button data-s="1">試す</button></li><li><button data-s="2">答え</button></li><li><button data-s="3">なぜ</button></li><li><button data-s="4">だから</button></li></ol><button id="nx">次 →</button><a class="nx" id="nt" href="/dinosaur/#top" hidden>目次 →</a></nav>
+<details><summary>出典</summary><ul><li><a href="https://doi.org/10.1371/journal.pone.0335973" target="_blank" rel="noopener">足跡の数・向き・腰の高さ・泳いだ跡：Esperante ほか 2025（PLOS ONE）</a></li><li>岩の面の広さは、近くにある9か所の合計で7485平方メートル。サッカー場（105m×68m）は7140平方メートルです。</li><li>恐竜の種類は分かっていないため、同じくらいの大きさの肉食恐竜の、一般的な体つきでかきました。</li><li>深さと足跡の変わり方は、論文の説明をもとにした目安です。この場所では、歩きから泳ぎへ移る途中の跡は見つかっていません。</li><li>人と恐竜の浮き方の比べは、体の形からの見積もりです。人の身長は170cmにしました。</li><li>岸の景色、足跡の並び、動きは想像です。</li></ul></details>
+<footer><p>図はすべて自作の模式図で、動物の形や色、動きには想像を含みます。専門家の監修は受けていません。</p><p><a href="/">トップ</a><a href="/dinosaur/">恐竜の目次</a><a href="/about/">運営者情報</a><a href="/contact/">お問い合わせ</a></p></footer></div>
+<noscript><div class="wrap">図を動かすには JavaScript が必要です。</div></noscript>
+<template id="tpl"><div><p class="lead">ボリビアの岩に、3本の爪でひっかいた跡が、左右交互に続いている。足の裏の跡は、どこにもない。</p></div><div><div class="ch" id="ch"><button data-t="つま先だけで、速く走っていた"><span>a</span>つま先だけで、速く走っていた</button><button data-t="水に浮いて、泳いでいた"><span>b</span>水に浮いて、泳いでいた</button><button data-t="どろですべって、ころびかけた"><span>c</span>どろですべって、ころびかけた</button></div></div><div><p class="lead" id="say"></p><p class="sm" id="say2"></p></div><div><label class="spd"><span>水の深さ</span><input type="range" id="v" min="0" max="140" value="0" aria-label="水の深さ" aria-describedby="say"></label><div class="tick"><button data-v="0">水なし</button><button data-v="45">ひざ</button><button data-v="90">腰</button><button data-v="135">もっと深く</button></div><p class="sm">恐竜の腰の高さは、足跡から計算した平均の約90cm。</p></div><div><p class="lead" id="ts"></p><p class="fb" id="fb"></p><label class="spd"><span>時間</span><input type="range" id="z" min="0" max="100" value="0" aria-label="時間" aria-describedby="ts"></label></div><div><ol class="pt"><li><i>1</i><p><b>順番</b>：爪の跡が、歩いた足跡の上を横切っている。だから、歩いたのが先。</p></li><li><i>2</i><p><b>数</b>：9か所を合わせてサッカー場ほどの岩の面に、歩いた足跡が1万6600個、泳いだ跡が1378個。足跡の数も、続いた泳ぎの跡の数も、世界最多と報告された。</p></li></ol></div><div><p class="lead" id="ks"></p><div class="tick two"><button data-w="0">歩いた跡</button><button data-w="1">泳いだ跡</button></div></div><div><p class="lead">向きがそろい、何列も並ぶ。研究者は、集団で動いていた可能性が高いとみている。</p><p class="sm">足跡どうしが重なる所もあり、1回ではなく、別の時間に何度も通っていた。色をつけた扇は、向きの範囲。広さは、数の多さではない。</p></div><div><p class="so2" id="ws"></p><label class="spd"><span>水の深さ</span><input type="range" id="k" min="0" max="140" value="90" aria-label="水の深さ" aria-describedby="ws"></label></div><div><ol class="pt"><li><i>1</i><p><b>体の向き</b>：人の体は縦に長い。この恐竜は横に長いので、腰の深さで胴が水に入り、軽くなる。</p></li><li><i>2</i><p><b>足跡で分かること</b>：骨が残らない場所でも、その日の水の深さと、動き方が残る。</p></li></ol><p class="sm">たしかさ：泳いだ跡という見方と、歩いたのが先という順番は、跡の形と重なり方が根拠です。分かっていないのは、恐竜の種類、泳いだものの大きさ、同じ群れだったか、湖だったか、海とつながった水だったか。</p></div></template>
+<script>{
+const HS=["爪だけの足跡。恐竜は、何をしていた？","水を深くすると、足跡はどう変わる？","歩いた岸に水がきて、その上を泳いだ","どこへ向かっていた？","同じ90cmの水で、人は立ち、恐竜は浮く"];
+// 1題を5つの画面でめくる共通の動き。題ごとの図は scene.js が受け持つ
+const $=i=>document.getElementById(i),$$=(s,e=document)=>[...e.querySelectorAll(s)],still={matches:matchMedia('(prefers-reduced-motion:reduce)').matches};
+// 動きを減らす設定の人には止めた図を見せ、押したときだけ動かす。選んだほうを覚えておく
+try{const m=localStorage.getItem('dino-move');if(m)still.matches=m==='0'}catch(e){}
+const lerp=(a,b,t)=>a+(b-a)*t,cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),ss=t=>{t=cl(t);return t*t*(3-2*t)};
+let step=0,choice=-1;const wide=()=>innerWidth>=900,pick=[];
+const mine=()=>choice<0?'':'予想：'+pick[choice];
+// 数字のつまみを、ボタンを押したときはなめらかに動かす
+const glide=(s,z,set)=>{const a=+s.value,at=step;if(still.matches)return set(z);let t0=0;const f=t=>{t0=t0||t;const u=Math.min(1,(t-t0)/900);if(step!==at||!s.isConnected)return;set(lerp(a,z,ss(u)));if(u<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
+function start(S){const last=HS.length-1;
+ const go=n=>{step=cl(n,0,last);const t=$('tpl').content.children;$('L').replaceChildren(...t[step*2].cloneNode(true).childNodes);$('Rr').replaceChildren(...t[step*2+1].cloneNode(true).childNodes);$('h').textContent=HS[step];$('cnt').textContent=(step+1)+' / '+(last+1);
+  $('stage').className='stage s'+step;$('pv').disabled=!step;$('nx').hidden=step===last;$('nt').hidden=step!==last;if($('zl'))$('zl').hidden=step!==last;$$('#dots button').forEach((b,i)=>i===step?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current'));
+  if(!step)$$('#ch button').forEach((b,i)=>{pick[i]=b.dataset.t;b.setAttribute('aria-pressed',i===choice);b.onclick=()=>{choice=i;go(1);$('h').focus({preventScroll:true})}});
+  S.enter()};
+ const mo=()=>{$('mo').textContent=still.matches?'▶ 図を動かす':'❚❚ 止める';$('mo').classList.toggle('on',still.matches)};$('mo').onclick=()=>{still.matches=!still.matches;try{localStorage.setItem('dino-move',still.matches?'0':'1')}catch(e){}mo()};mo();
+ const mv=d=>{go(step+d);if(!wide())scrollTo(0,0)};
+ $('pv').onclick=()=>mv(-1);$('nx').onclick=()=>mv(1);$$('#dots button').forEach(b=>b.onclick=()=>go(+b.dataset.s));
+ addEventListener('resize',()=>S.resize&&S.resize());addEventListener('keydown',e=>{if(e.target.matches('input')||e.metaKey||e.ctrlKey||e.altKey)return;if(e.key==='ArrowRight')go(step+1);if(e.key==='ArrowLeft')go(step-1)});
+ let prev=0;const loop=t=>{const dt=Math.min(.05,(t-prev)/1000||0);prev=t;if(!still.matches&&!document.hidden&&S.tick)S.tick(dt);requestAnimationFrame(loop)};
+ go(0);requestAnimationFrame(loop);window.__go=go}
+
+// 骨の図をかく共通の道具（run/rig.mjs と同じ形の骨）。単位は m、x が前、y が上
+const B=(()=>{
+const P=Math.PI,rad=d=>d*P/180;
+const n2=v=>Math.round(v*1000)/1000,lerp=(a,b,t)=>a+(b-a)*t,cl=(v,a,b)=>Math.max(a,Math.min(b,v)),ss=t=>t*t*(3-2*t);
+const sm=(p,closed=true,k=.333)=>{const n=p.length,g=i=>closed?p[(i+n)%n]:p[cl(i,0,n-1)];let d='M'+n2(p[0][0])+' '+n2(p[0][1]);
+ for(let i=0;i<(closed?n:n-1);i++){const a=g(i-1),b=g(i),c=g(i+1),e=g(i+2);
+  const q=b[2]?[b[0]+(c[0]-b[0])*.3,b[1]+(c[1]-b[1])*.3]:[b[0]+(c[0]-a[0])*k/2,b[1]+(c[1]-a[1])*k/2],s=c[2]?[c[0]-(c[0]-b[0])*.3,c[1]-(c[1]-b[1])*.3]:[c[0]-(e[0]-b[0])*k/2,c[1]-(e[1]-b[1])*k/2];
+  d+='C'+[q[0],q[1],s[0],s[1],c[0],c[1]].map(n2).join(' ')}return d+(closed?'Z':'')};
+const poly=p=>'M'+p.map(a=>n2(a[0])+' '+n2(a[1])).join('L')+'Z';
+const rot=(p,o,a)=>{const c=Math.cos(a),s=Math.sin(a);return[o[0]+p[0]*c-p[1]*s,o[1]+p[0]*s+p[1]*c,p[2]]};
+const bone=(a,b,w,p)=>{const dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy),u=[dx/L,dy/L],n=[-u[1],u[0]];return sm(p.map(q=>[a[0]+u[0]*q[0]*L+n[0]*q[1]*w,a[1]+u[1]*q[0]*L+n[1]*q[1]*w]))};
+const FE=[[-.07,.3],[-.075,-.35],[-.03,-.95],[.05,-1.15],[.13,-.85],[.24,-.62],[.32,-.72],[.38,-.55],[.6,-.5],[.8,-.62],[.9,-1.0],[.98,-1.15],[1.045,-.8],[1.03,-.1],[1.05,.45],[.99,.95],[.9,.85],[.78,.52],[.5,.45],[.25,.5],[.12,.85],[.03,1.15],[-.03,.9]];
+const TI=[[-.05,-.6],[-.03,-1.1],[.05,-1.05],[.16,-.62],[.4,-.42],[.7,-.40],[.88,-.62],[.97,-.95],[1.03,-.7],[1.04,.3],[1.0,.85],[.9,.62],[.7,.36],[.4,.42],[.2,.75],[.09,1.45],[.0,1.6],[-.05,1.1],[-.055,.2]];
+const FI=[[-.02,.0],[.0,-.9],[.08,-.8],[.2,-.35],[.6,-.22],[.96,-.3],[.99,0],[.96,.3],[.6,.22],[.2,.45],[.06,.8]];
+const M3=[[-.03,-.9],[.03,-1.05],[.12,-.8],[.5,-.66],[.85,-.72],[.95,-1.0],[1.05,-.7],[1.07,0],[1.05,.7],[.95,1.0],[.85,.72],[.5,.66],[.12,.8],[.03,1.05],[-.03,.9]];
+const VERT=(L,c,s,lean,w=.5)=>poly([[-.46*L,-c*.5],[-.30*L,-c*.40],[.30*L,-c*.40],[.46*L,-c*.5],[.47*L,c*.5],[.34*L,c*.55],[(w/2)*L+lean*s*.5,c*.62+s*.45],[(w/2)*L+lean*s,c*.55+s],[(-w/2)*L+lean*s,c*.55+s*1.02],[(-w/2)*L+lean*s*.5,c*.62+s*.45],[-.34*L,c*.55],[-.47*L,c*.5]]);
+const along=(p,n)=>{const S=[0];for(let i=1;i<p.length;i++)S.push(S[i-1]+Math.hypot(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1]));const o=[];for(let k=0;k<n;k++){const s=(k+.5)/n*S.at(-1);let i=1;while(S[i]<s)i++;const t=(s-S[i-1])/(S[i]-S[i-1]);o.push([lerp(p[i-1][0],p[i][0],t),lerp(p[i-1][1],p[i][1],t),Math.atan2(p[i][1]-p[i-1][1],p[i][0]-p[i-1][0]),S.at(-1)/n])}return o};
+return{P,rad,n2,lerp,cl,ss,sm,poly,rot,bone,FE,TI,FI,M3,VERT,along}})();
+// 手足を、関節の点と「節ごとの形」から組み立てる共通の道具（単位 m、x が前、y が上）
+const LB=(()=>{const {P,n2,cl,sm,bone,FE,TI,FI,M3}=B;
+const q=(d,k,b)=>`<path d="${d}" class="${k}"${b?` data-b="${b}"`:''}/>`;
+// 肉の形：[長さの割合, 前がわの厚み, 後ろがわの厚み]
+const fl=(L,p)=>sm([...p.map(a=>[a[0]*L,a[1]]),...p.slice().reverse().map(a=>[a[0]*L,-a[2]])]);
+// 指の骨1本と、つめ
+const ph=(x0,y0,x1,y1,h)=>bone([x0,y0],[x1,y1],h,[[0,-.8],[.1,-1],[.5,-.6],[.9,-.95],[1,-.7],[1,.7],[.9,.95],[.5,.6],[.1,1],[0,.8]]);
+const claw=(x,y,a,L,w,c=.5)=>{const C=Math.cos(a),S=Math.sin(a);return sm([[0,w],[L*.45,w*.95],[L,-w*c*2.2,1],[L*.5,-w*.55],[0,-w]].map(p=>[x+p[0]*C-p[1]*S,y+p[0]*S+p[1]*C,p[2]]))};
+const ik=(o,t,a,b,s)=>{const x=t[0]-o[0],y=t[1]-o[1],D=Math.min(Math.hypot(x,y),(a+b)*.998),k=Math.atan2(y,x)+s*Math.acos(cl((a*a+D*D-b*b)/(2*a*D),-1,1));return[o[0]+a*Math.cos(k),o[1]+a*Math.sin(k)]};
+const at=(a,b,g)=>`<g transform="translate(${n2(a[0])} ${n2(a[1])}) rotate(${n2(Math.atan2(b[1]-a[1],b[0]-a[0])*180/P)})">${g}</g>`;
+// S: [{f:肉, b:骨, n:骨の名前}], pts: 関節の点, end: 足先 {f,b,n}
+const limb=(S,pts,end,rot,far)=>{const L=(i,c,nm)=>S.map((s,j)=>at(pts[j],pts[j+1],q(s[i],c,nm&&s.n))).join('')+`<g transform="translate(${n2(pts.at(-1)[0])} ${n2(pts.at(-1)[1])}) rotate(${n2(rot)})">${q(end[i],c,nm&&end.n)}</g>`;return far?L('f','kf')+L('b','bf'):L('f','e')+L('f','k')+L('b','b',1)};
+const vert=(d,x,y,a=0)=>`<path d="${d}" transform="translate(${n2(x)} ${n2(y)}) rotate(${n2(a*180/P)})" class="b"/>`;
+return{q,fl,ph,claw,ik,at,limb,vert}})();
+// 小さめの肉食恐竜（獣脚類）の一般的な骨格。長さの単位は「腰の高さ＝1」。原点は股関節の真下の地面。kid=1 は子どもの頭
+const TH=(()=>{const {P,n2,lerp,cl,sm,poly,bone,FE,TI,FI,M3,VERT,along}=B,{q,fl,ph,claw,ik,vert}=LB;
+const F=.42,T=.50,MT=.29,HU=.16,RA=.12;
+const LEG=[{n:'fe',f:fl(F,[[-.2,.13,.16],[.15,.15,.19],[.5,.10,.13],[.85,.07,.08],[1.06,.03,.03]]),b:bone([0,0],[F,0],.030,FE)},
+ {n:'ti',f:fl(T,[[-.10,.03,.03],[.05,.06,.075],[.28,.045,.09],[.6,.03,.045],[.92,.028,.03],[1.05,.018,.018]]),b:bone([.015,-.032],[T-.05,-.016],.010,FI)+bone([0,0],[T,0],.023,TI)},
+ {n:'mt',f:fl(MT,[[-.12,.022,.028],[.1,.032,.036],[.6,.026,.028],[1.05,.032,.028]]),b:bone([0,-.013],[MT,-.015],.0105,M3)+bone([0,.013],[MT,.015],.0105,M3)+bone([0,0],[MT,0],.0125,M3)}];
+const foot={n:'to',f:sm([[-.04,.028],[.02,.032],[.10,.016],[.17,.0],[.235,-.018],[.225,-.034,1],[.10,-.030],[-.02,-.030,1],[-.05,-.006]]),b:ph(0,.004,.062,-.003,.0145)+ph(.068,-.004,.115,-.010,.0125)+ph(.120,-.011,.158,-.016,.011)+claw(.162,-.017,-.05,.07,.011,.6)+claw(-.03,.004,-2.2,.035,.006,.5)};
+const ARM=[{f:fl(HU,[[-.22,.05,.055],[.2,.05,.055],[.6,.035,.04],[1.05,.02,.02]]),b:bone([0,0],[HU,0],.017,[[-.07,.3],[-.03,-.95],[.05,-1.05],[.3,-.5],[.6,-.5],[.9,-.95],[1.04,-.7],[1.05,.5],[.95,.95],[.55,.6],[.42,1.2],[.12,1.2],[-.03,.9]])},
+ {f:fl(RA,[[-.12,.025,.03],[.15,.03,.035],[.6,.022,.025],[1.06,.015,.015]]),b:bone([-.02,-.011],[RA,-.008],.008,FI)+bone([0,.008],[RA,.008],.008,M3)}];
+const hand={f:sm([[-.02,.022],[.05,.026],[.12,.012],[.17,-.03],[.12,-.040],[.02,-.028]]),b:ph(0,.008,.05,.012,.008)+ph(.053,.012,.09,.006,.007)+claw(.092,.005,-.6,.055,.008,.7)+ph(0,-.004,.055,-.006,.008)+ph(.058,-.007,.10,-.014,.007)+claw(.102,-.015,-.6,.055,.008,.7)+ph(0,-.016,.045,-.024,.006)+claw(.048,-.026,-.7,.04,.006,.7)};
+// 胴13・首9・尾36の背骨と、10本のあばら
+const sy=x=>.12+.035*Math.sin(cl(x/.85,0,1)*P*.9);const V=[],rb=[],rf=[];for(let i=0;i<13;i++){const x=-.10+i*.071;V.push(vert(VERT(.071,.055,.075,-.02,.5),x,sy(x),0))}
+for(let i=0;i<10;i++){const x=.79-i*.071,y=sy(x)+.005,L=[.21,.29,.35,.39,.41,.41,.39,.34,.27,.19][i],sw=.035+.008*i,mk=(d,k)=>`M${n2(x+d)} ${n2(y)}C${n2(x+d+.03)} ${n2(y-L*.35)} ${n2(x+d-sw*.1)} ${n2(y-L*.75)} ${n2(x+d-sw*1.7)} ${n2(y-L*k)}`;rb.push(mk(0,1));rf.push(mk(.033,.96))}
+const NV=along([[.83,.14],[.93,.15],[1.01,.23],[1.06,.36],[1.13,.46],[1.24,.49]],9).map(([x,y,a,L],i)=>vert(VERT(L,.05-.0015*i,.04-.002*i,-.01,.5),x,y,a)).join('');
+const tn=36,tE=-2.28,ty=x=>{const u=cl((-.14-x)/(-.14-tE),0,1);return .125-.03*Math.sin(u*P)+.02*u*u};let tv='',x=-.16;const S=Array.from({length:tn},(_,i)=>lerp(.066,.05,i/(tn-1))),k=(-.16-tE)/S.reduce((a,b)=>a+b);
+for(let i=0;i<tn;i++){const t=i/(tn-1),L=S[i]*k;x-=L/2;const c=.055*Math.pow(1-t,.8)+.009,s=.075*Math.pow(1-t,1.4)+.004,h=.10*Math.pow(1-t,1.3);tv+=vert(VERT(L,c,s,-.02*(1-t),.45),x,ty(x))+(i>2&&i<27?`<path d="${poly([[-.007,-c*.5],[.007,-c*.5],[-h*.35,-c*.5-h],[-h*.45-.008,-c*.5-h*.95]])}" transform="translate(${n2(x)} ${n2(ty(x))})" class="b"/>`:'');x-=L/2}
+const body=sm([[1.26,.585],[1.13,.57],[1.02,.47],[.95,.33],[.85,.26],[.6,.27],[.3,.275],[0,.265],[-.2,.245],[-.6,.205],[-1.2,.155],[-1.8,.128],[-2.32,.122],[-1.8,.075],[-1.2,.02],[-.7,-.04],[-.38,-.11],[-.1,-.20],[.2,-.285],[.5,-.31],[.74,-.24],[.90,-.08],[1.02,.06],[1.13,.22],[1.2,.35],[1.28,.40]]);
+const il=sm([[-.24,.05],[-.22,.13],[-.10,.165],[.08,.165],[.22,.14],[.255,.05],[.20,.03],[.10,.045],[.05,-.015],[.02,-.02],[.0,.022],[-.04,-.02],[-.07,-.01],[-.12,.02],[-.18,.02]]),pub=sm([[.03,-.02],[.065,-.03],[.11,-.12],[.15,-.24],[.215,-.262],[.205,-.29],[.10,-.292],[.095,-.25],[.06,-.13],[.025,-.05]]),isc=sm([[-.02,-.02],[-.055,-.015],[-.09,-.08],[-.17,-.18],[-.215,-.225],[-.195,-.25],[-.14,-.215],[-.03,-.07]]);
+const sca=sm([[.78,-.075],[.74,-.03],[.66,.04],[.55,.09],[.50,.085],[.52,.06],[.62,.01],[.70,-.07],[.745,-.13],[.80,-.155],[.835,-.13],[.815,-.09]]);
+// 頭
+const hd=kid=>kid?{up:sm([[-.02,.0],[.0,.075],[.07,.115],[.15,.112],[.22,.085],[.29,.052],[.345,.025],[.36,-.01],[.35,-.045],[.27,-.052],[.17,-.052],[.09,-.062],[.05,-.095],[.0,-.09],[-.012,-.04]]),uf:sm([[-.05,-.10],[-.05,.07],[.0,.12],[.08,.145],[.17,.14],[.26,.10],[.35,.055],[.385,.0],[.37,-.062],[.27,-.072],[.1,-.09],[0,-.11]]),h:[[.108,.028,.041,.043],[.205,.006,.030,.023],[.315,.008,.013,.010],[.022,.01,.014,.036]],lo:sm([[-.01,.0],[.04,.018],[.16,.0],[.29,.004],[.315,-.008],[.29,-.032],[.16,-.047],[.04,-.047]]),lf:sm([[-.03,.02],[.05,.03],[.16,.018],[.31,.02],[.34,-.01],[.31,-.045],[.16,-.062],[.02,-.066],[-.03,-.04]]),t:[.13,.155,.18,.205,.23,.255,.28,.305,.33]}
+ :{up:sm([[-.02,.0],[.0,.06],[.07,.09],[.15,.088],[.25,.062],[.36,.035],[.425,.0],[.42,-.04],[.34,-.048],[.2,-.046],[.1,-.056],[.05,-.09],[.0,-.085],[-.01,-.04]]),uf:sm([[-.05,-.10],[-.05,.06],[.0,.10],[.08,.12],[.17,.115],[.28,.082],[.38,.058],[.45,.01],[.44,-.055],[.34,-.066],[.1,-.086],[0,-.11]]),h:[[.10,.024,.027,.031],[.205,.004,.040,.022],[.365,.004,.018,.009],[.025,.0,.013,.034]],lo:sm([[-.01,.0],[.05,.018],[.2,.0],[.36,.006],[.388,-.008],[.36,-.030],[.2,-.044],[.05,-.045]]),lf:sm([[-.03,.02],[.05,.03],[.2,.018],[.37,.022],[.41,-.01],[.37,-.044],[.2,-.058],[.02,-.064],[-.03,-.04]]),t:[.14,.165,.19,.215,.24,.265,.29,.315,.34,.365,.39]};
+const J=[.02,-.082],tri=(x,y,L)=>`M${n2(x-.005)} ${y}L${n2(x-.003)} ${n2(y-L)}L${n2(x+.006)} ${y}Z`;
+const HT=(nod)=>`translate(1.245 .475) rotate(${n2(nod)})`,JT=j=>`translate(${J}) rotate(${n2(-j)})`;
+const head=(c,h,nod,jaw)=>`<g class="hd" transform="${HT(nod)}"><g class="lj" transform="${JT(jaw)}">${c===0?q(h.lf,'o'):c===1?q(h.lf,'k'):q(h.lo,'b')+q(h.t.slice(1,-1).map(x=>tri(x-.03,.0,-.013)).join(''),'to')}</g>${c===0?q(h.uf,'o'):c===1?q(h.uf,'k'):q(h.t.map((x,i)=>tri(x,-.045,.014+.007*Math.sin(i))).join(''),'to')+q(h.up,'b')+h.h.map(([a,b,c,d])=>`<ellipse cx="${a}" cy="${b}" rx="${c}" ry="${d}" class="h"/>`).join('')}</g>`;
+// 足の形：つま先の付け根の位置 [x,y]、足の甲の角度、足の角度
+const tr=(a,b)=>`translate(${n2(a[0])} ${n2(a[1])}) rotate(${n2(Math.atan2(b[1]-a[1],b[0]-a[0])*180/P)})`;
+const LT=({x,y,a,r=0})=>{const toe=[x,y-1],w=a*P/180,an=[toe[0]-MT*Math.cos(w),toe[1]-MT*Math.sin(w)],k=ik([0,0],an,F,T,1);const s=ik(k,an,T,.0001,1);const D=Math.hypot(an[0],an[1]),m=(F+T)*.998;const A=D>m?[an[0]*m/D,an[1]*m/D]:an,Z=[toe[0]+A[0]-an[0],toe[1]+A[1]-an[1]];return[tr([0,0],k),tr(k,A),tr(A,Z),`translate(${n2(Z[0])} ${n2(Z[1])}) rotate(${n2(r)})`]};
+const AT=(a,b,c)=>{const S=[.77,-.10],e=[S[0]+HU*Math.cos(a*P/180),S[1]+HU*Math.sin(a*P/180)],w=[e[0]+RA*Math.cos(b*P/180),e[1]+RA*Math.sin(b*P/180)];return[tr(S,e),tr(e,w),`translate(${n2(w[0])} ${n2(w[1])}) rotate(${c})`]};
+const set=(S,end,far,T,c)=>{const L=[...S,end],one=(i,k)=>L.map((s,j)=>`<g class="${c}${j}" transform="${T[j]}">${q(s[i],k)}</g>`).join('');return far?one('f','kf')+one('b','bf'):one('f','e')+one('f','k')+one('b','b')};
+const N={x:.14,y:.045,a:-58,r:0},FR={x:-.24,y:.045,a:-64,r:0};
+const art=(o={})=>{const h=hd(o.kid),nod=o.nod??-6,jaw=o.jaw??3;return`<g class="bd" transform="translate(0 1)">${set(LEG,foot,1,LT(o.f||FR),'lf')}${set(ARM,hand,1,AT(-70,-10,-30),'af')}${q(body,'o')}${head(0,h,nod,jaw)}${q(body,'k')}${head(1,h,nod,jaw)}${rf.map(d=>q(d,'rf')).join('')}${tv}${V.join('')}${NV}${rb.map(d=>q(d,'r')).join('')}${q(isc,'b')}${q(pub,'b')}${head(2,h,nod,jaw)}${set(LEG,foot,0,LT(o.n||N),'ln')}${q(il,'b')}${set(ARM,hand,0,AT(-95,-20,-40),'an')}${q(sca,'b')}</g>`};
+// 動かす：root の中の節の向きだけを書きかえる
+const at=(root,c,T)=>T.forEach((t,j)=>root.querySelectorAll('.'+c+j).forEach(e=>e.setAttribute('transform',t)));
+const pose=(root,{n,f,dy=0,tilt=0,nod,jaw,arm})=>{if(n)at(root,'ln',LT(n));if(f)at(root,'lf',LT(f));root.querySelector('.bd').setAttribute('transform',`translate(0 ${n2(1+dy)}) rotate(${n2(tilt)})`);if(nod!=null)root.querySelectorAll('.hd').forEach(e=>e.setAttribute('transform',HT(nod)));if(jaw!=null)root.querySelectorAll('.lj').forEach(e=>e.setAttribute('transform',JT(jaw)));if(arm){at(root,'an',AT(...arm[0]));at(root,'af',AT(...arm[1]))}};
+// 歩き：u=0〜1、SL=1周期で進む長さ（腰の高さの倍数）
+const walk=(u,SL=1.5,d=.62)=>{u=((u%1)+1)%1;const h=SL*d/2;if(u<d){const s=u/d,l=cl((s-.8)/.2,0,1),r=34*l*l;return{x:h-2*h*s+.02,y:.045+.2*Math.sin(r*P/180),a:lerp(-72,-40,s)-22*l,r:-r}}const s=(u-d)/(1-d),z=Math.sin(s*P);return{x:-h+2*h*(s*s*(3-2*s))+.02,y:.045+.112*(1-s)**2+.17*z,a:lerp(-62,-72,s)-38*z,r:lerp(-34,0,s)-38*z}};
+// 泳ぎ：水をかく足。つま先は下を向き、いちばん下で爪の先が底をかく
+const swim=u=>{u=((u%1)+1)%1;const w=u*2*P;return{x:.02+.36*Math.cos(w),y:.30-.13*Math.sin(w)*(1),a:-70-26*Math.cos(w+.9),r:-62-16*Math.cos(w)}};
+return{art,pose,walk,swim}})();
+// 人の骨格（右向き、身長1.7）。t=0 まっすぐ立つ、1 獣脚類の姿勢をまねる。骨に data-b の名前を付け、恐竜の同じ骨と色をそろえる
+const HU=(()=>{const {P,rad,n2,lerp,cl,ss,sm,poly,bone,FE,TI,FI,M3,VERT,along}=B;
+const F=.425,T=.395,MT=.152,UA=.30,FA=.245;
+const q=(d,k,b)=>`<path d="${d}" class="${k}"${b?` data-b="${b}"`:''}/>`;
+const fl=(L,p)=>sm([...p.map(a=>[a[0]*L,a[1]]),...p.slice().reverse().map(a=>[a[0]*L,-a[2]])]);
+const ph=(x0,x1,y0,y1,h)=>bone([x0,y0],[x1,y1],h,[[0,-.8],[.1,-1],[.5,-.6],[.9,-.95],[1,-.7],[1,.7],[.9,.95],[.5,.6],[.1,1],[0,.8]]);
+const HM=[[-.07,.3],[-.075,-.35],[-.03,-.95],[.05,-1.05],[.2,-.55],[.6,-.5],[.9,-.95],[1.04,-.8],[1.05,.6],[.95,1.0],[.8,.55],[.5,.5],[.2,.7],[.02,1.35],[-.05,1.1]];
+// 1節ずつ、根もとから +x へ。y の正が体の前がわ
+const SEG={fe:{f:fl(F,[[-.20,.05,.085],[.02,.078,.10],[.35,.076,.078],[.75,.055,.055],[.98,.047,.047],[1.08,.02,.02]]),b:q(bone([0,0],[F,0],.024,FE),'b','fe')},
+ ti:{f:fl(T,[[-.08,.02,.03],[.04,.046,.046],[.28,.036,.066],[.6,.030,.045],[.88,.027,.032],[1.03,.02,.02]]),b:q(bone([.02,-.021],[T-.004,-.013],.009,FI),'b','ti')+q(bone([0,0],[T,0],.020,TI),'b','ti')},
+ ua:{f:fl(UA,[[-.14,.03,.035],[.06,.050,.050],[.45,.040,.042],[.92,.031,.031],[1.07,.012,.012]]),b:q(bone([0,0],[UA,0],.0165,HM),'b','hu')},
+ fa:{f:fl(FA,[[-.08,.016,.022],[.12,.035,.034],[.5,.030,.028],[.95,.019,.019],[1.06,.012,.012]]),b:q(bone([-.022,-.012],[FA,-.009],.0085,FI),'b','ra')+q(bone([0,.009],[FA,.009],.008,M3),'b','ra')},
+ ha:{f:sm([[-.02,.018],[.05,.030],[.10,.032],[.17,.022],[.195,.004],[.17,-.014],[.09,-.026],[.04,-.024],[-.02,-.018]]),b:q(sm([[-.004,.016],[.022,.018],[.024,-.014],[-.002,-.014]]),'b','mc')+[-.013,-.003,.008,.018].map((d,i)=>q(ph(.026,.086,d*.7,d*1.15,.0062),'b','mc')+q(ph(.090,.122,d*1.15,d*1.1,.0054),'b','fi')+q(ph(.125,.147-.004*i,d*1.1,d*1.0,.0048),'b','fi')+q(ph(.150-.004*i,.167-.005*i,d*1.0,d*.9,.004),'b','fi')).join('')}};
+// 足：足首が原点、つま先側へ。a は足の甲の傾き
+const footF=(an,ba,t)=>{const u=[ba[0]-an[0],ba[1]-an[1]],L=Math.hypot(...u),c=u[0]/L,s=u[1]/L,p=(x,y)=>[an[0]+x*c-y*s,an[1]+x*s+y*c];const heel=p(-.060,-.045),h2=p(-.030,-.062);
+ return sm([p(-.045,.032),p(.0,.050),p(.06,.040),p(.12,.028),[ba[0]+.055,ba[1]+.020],[ba[0]+.082,ba[1]+.0],[ba[0]+.080,ba[1]-.016,1],[ba[0]-.01,ba[1]-.017],h2,heel,p(-.070,-.012)])};
+const footB=(an,ba)=>{const u=[ba[0]-an[0],ba[1]-an[1]],L=Math.hypot(...u),c=u[0]/L,s=u[1]/L,p=(x,y)=>[an[0]+x*c-y*s,an[1]+x*s+y*c],S=a=>sm(a.map(k=>p(...k)));
+ return q(S([[-.022,.004],[.0,.016],[.022,.008],[.030,-.012],[.004,-.020],[-.022,-.012]]),'b','ta')+q(S([[-.022,-.014],[.012,-.022],[.036,-.024],[.030,-.038],[-.01,-.044],[-.046,-.050],[-.062,-.038],[-.054,-.018]]),'b','ta')+q(S([[.032,.002],[.052,.0],[.056,-.018],[.038,-.030],[.030,-.016]]),'b','ta')
+ +[[.0,.004],[-.012,-.004]].map(([a,b])=>q(bone(p(.056,a-.004),[ba[0],ba[1]+b*.6],.0085,M3),'b','mt')).join('')+q(ph(.006,.036,0,-.003,.0085).replace(/^/,''),'b tt','to').replace('<path','<path transform="translate('+n2(ba[0])+' '+n2(ba[1])+')"')+q(ph(.040,.070,-.003,-.008,.0075),'b','to').replace('<path','<path transform="translate('+n2(ba[0])+' '+n2(ba[1])+')"')};
+// 体幹（股関節が原点、背骨が +y）
+const vs=(p,n,c,s,w)=>along(p,n).map(([x,y,a,L])=>q(VERT(L,c,s,-.25,w),'b','ve').replace('<path',`<path transform="translate(${n2(x)} ${n2(y)}) rotate(${n2(a*180/P)})"`)).join('');
+const LU=[[-.052,.125],[-.028,.16],[-.020,.20],[-.028,.235],[-.040,.272]],TH=[[-.040,.272],[-.064,.32],[-.084,.38],[-.088,.43],[-.074,.49],[-.052,.53]],CE=[[-.052,.53],[-.028,.565],[-.016,.60],[-.012,.632]];
+let ribs='',ribF='';along(TH,12).reverse().forEach(([x,y],i)=>{const w=[.055,.095,.125,.145,.158,.168,.172,.168,.158,.14,.10,.07][i],dy=[.010,.022,.034,.046,.056,.066,.074,.080,.082,.078,.060,.045][i];const mk=k=>`M${n2(x+.004)} ${n2(y)}C${n2(x-.012+k)} ${n2(y+.004)} ${n2(x-.018+k)} ${n2(y-dy*.5)} ${n2(x+w*.35+k)} ${n2(y-dy)}S${n2(x+w*.9+k)} ${n2(y-dy*1.05)} ${n2(x+w+k)} ${n2(y-dy*.72)}`;ribs+=q(mk(0),'r');ribF+=q(mk(.006),'rf')});
+const torso=sm([[-.056,.585],[-.090,.545],[-.128,.49],[-.142,.42],[-.128,.33],[-.092,.25],[-.082,.19],[-.105,.12],[-.140,.045],[-.135,-.03],[-.085,-.085],[0,-.105],[.065,-.075],[.092,.0],[.104,.09],[.112,.17],[.112,.25],[.128,.33],[.130,.40],[.100,.465],[.062,.51],[.040,.555]]);
+const neck=sm([[-.062,.655],[-.070,.60],[-.090,.54],[-.02,.50],[.065,.51],[.040,.555],[.038,.60],[.050,.65]]);
+const headF=sm([[-.068,.63],[-.088,.69],[-.080,.755],[-.040,.795],[.020,.803],[.075,.785],[.108,.745],[.116,.705],[.140,.668],[.124,.655],[.128,.634],[.122,.612],[.118,.585],[.090,.572],[.05,.585],[.03,.60]]);
+const skull=sm([[-.062,.662],[-.074,.712],[-.056,.764],[-.008,.790],[.046,.785],[.086,.755],[.100,.716],[.096,.694],[.108,.668],[.103,.660],[.113,.644],[.108,.628],[.078,.630],[.052,.640],[.034,.654],[.0,.646],[-.036,.644]]),jaw=sm([[.012,.664],[.022,.660],[.030,.650],[.042,.654],[.048,.632],[.076,.621],[.106,.623],[.114,.606],[.110,.586],[.084,.584],[.044,.594],[.022,.614]]),tee=[[.632,-.0085],[.6225,.0085]].map(([y,h])=>Array.from({length:6},(_,i)=>`M${n2(.0655+i*.0072)} ${y}h.0064v${h}h-.0064Z`).join('')).join('');
+const holes=[sm([[.066,.690],[.080,.702],[.093,.694],[.091,.677],[.076,.672],[.066,.678]]),sm([[.097,.672],[.103,.668],[.101,.652],[.094,.654]]),sm([[.018,.680],[.040,.688],[.052,.678],[.044,.668],[.024,.670]])];
+const pel=sm([[-.105,.105],[-.098,.155],[-.045,.188],[.020,.182],[.062,.150],[.058,.112],[.034,.060],[.050,.012],[.078,-.022],[.070,-.052],[.030,-.056],[-.012,-.090],[-.042,-.098],[-.050,-.066],[-.030,-.030],[-.040,.022],[-.076,.060]]),sac=sm([[-.066,.128],[-.040,.122],[-.056,.080],[-.092,.030],[-.112,-.006],[-.120,.004],[-.110,.050],[-.090,.100]]);
+const sca=sm([[-.004,.514],[-.040,.520],[-.100,.500],[-.112,.480],[-.104,.410],[-.088,.356],[-.076,.360],[-.058,.420],[-.030,.470],[-.004,.488]]),cla=bone([-.004,.518],[.086,.482],.0065,M3),ste=sm([[.080,.478],[.096,.474],[.124,.400],[.130,.352],[.120,.346],[.106,.392],[.080,.462]]);
+const S0=[-.018,.492];
+// 歩き・走りなど、角度で置く。th 股、kn 膝、an 足首（度、前が正）
+const fk=(hip,l)=>{const a=rad(-90+l.th),k=[hip[0]+F*Math.cos(a),hip[1]+F*Math.sin(a)],b=a-rad(l.kn),an=[k[0]+T*Math.cos(b),k[1]+T*Math.sin(b)],c=b+rad(64+l.an);return{h:hip,k,an,ba:[an[0]+MT*Math.cos(c),an[1]+MT*Math.sin(c)]}};
+const ik=(hip,ba,al)=>{const an=[ba[0]-MT*Math.cos(al),ba[1]+MT*Math.sin(al)];const dx=an[0]-hip[0],dy=an[1]-hip[1],D=Math.min(Math.hypot(dx,dy),(F+T)*.9995),g=Math.atan2(dy,dx)+Math.acos(cl((F*F+D*D-T*T)/(2*F*D),-1,1));return{h:hip,k:[hip[0]+F*Math.cos(g),hip[1]+F*Math.sin(g)],an,ba}};
+const at=(p,a,s)=>`<g transform="translate(${n2(p[0])} ${n2(p[1])}) rotate(${n2(a*180/P)})">${s}</g>`,ang=(a,b)=>Math.atan2(b[1]-a[1],b[0]-a[0]);
+const legF=(l,c)=>at(l.h,ang(l.h,l.k),q(SEG.fe.f,c))+at(l.k,ang(l.k,l.an),q(SEG.ti.f,c))+q(footF(l.an,l.ba),c),legB=l=>at(l.h,ang(l.h,l.k),SEG.fe.b)+at(l.k,ang(l.k,l.an),SEG.ti.b)+footB(l.an,l.ba)+q(sm([[.012,.030],[.024,.026],[.026,.010],[.014,.006]].map(a=>[l.k[0]+a[0]+.012,l.k[1]+a[1]-.012])),'b','pa');
+const arm=(S,a)=>{const g=rad(-90+a.sh),e=[S[0]+UA*Math.cos(g),S[1]+UA*Math.sin(g)],b=g+rad(a.el),w=[e[0]+FA*Math.cos(b),e[1]+FA*Math.sin(b)],c=b+rad(a.wr||0);return{f:k=>at(S,g,q(SEG.ua.f,k))+at(e,b,q(SEG.fa.f,k))+at(w,c,q(SEG.ha.f,k)),b:at(S,g,SEG.ua.b)+at(e,b,SEG.fa.b)+at(w,c,SEG.ha.b)}};
+const far=s=>s.replace(/class="b( tt)?"/g,'class="bf"').replace(/ data-b="\w+"/g,'');
+// o：{hip,lean,neck,legs:[手前,奥],arms:[手前,奥]}
+const draw=o=>{const c=Math.cos(-o.lean),s=Math.sin(-o.lean),R=p=>[o.hip[0]+p[0]*c-p[1]*s,o.hip[1]+p[0]*s+p[1]*c],S1=R(S0),tr=`<g transform="translate(${n2(o.hip[0])} ${n2(o.hip[1])}) rotate(${n2(-o.lean*180/P)})">`,nk=`<g transform="rotate(${n2(o.neck*180/P)} -.05 .53)">`,A=arm(S1,o.arms[0]),Z=arm(S1,o.arms[1]);
+ return legF(o.legs[1],'kf')+far(legB(o.legs[1]))+Z.f('kf')+far(Z.b)+tr+nk+q(neck,'k')+q(headF,'k')+'</g>'+q(torso,'k')+ribF+vs(LU,5,.032,.022,.6)+vs(TH,12,.024,.020,.5)+nk+vs(CE,7,.018,.012,.5).replace(/"ve"/g,'"ce"')+q(jaw,'b','ja')+q(skull,'b','sk')+q(tee,'b tt')+holes.map(d=>q(d,'h')).join('')+'</g>'+q(sac,'b','ve')+ribs+q(ste,'b')+q(cla,'b')+'</g>'+legF(o.legs[0],'e')+legF(o.legs[0],'k')+tr+q(pel,'b','pe')+q(sca,'b','sc')+'</g>'+legB(o.legs[0])+A.f('e')+A.f('k')+A.b};
+const pose=t=>{t=cl(t,0,1);const e=ss(t),al=rad(lerp(25,68,e)),hy=lerp(.899,.735,e),hip=[lerp(0,-.03,e),hy],mk=x=>ik(hip,[x+MT*.86,.017],al);return{hip,lean:rad(lerp(0,66,e)),neck:rad(lerp(0,58,e)),legs:[mk(lerp(.0,.10,e)),mk(lerp(-.03,-.14,e))],arms:[{sh:lerp(3,-8,e),el:lerp(8,112,e),wr:lerp(2,-28,e)},{sh:lerp(-4,2,e),el:lerp(10,100,e),wr:lerp(2,-28,e)}]}};
+// 走る。p は1周で2歩
+const run=p=>{const L=u=>{const c=Math.cos(u*2*P),s=Math.sin(u*2*P);return{th:14+38*c,kn:28+42*Math.max(0,-s)*1.45+18*(1-c)*.5,an:-8*s}},A=L(p),Z=L(p+.5),hip=[0,0],l=[A,Z].map(a=>fk(hip,a)),low=Math.min(...l.flatMap(a=>[a.ba[1]-.017,a.an[1]-.075])),up=Math.max(0,Math.sin(p*4*P+.6))*.045;hip[1]=-low+up;const m=[A,Z].map(a=>fk(hip,a));return{hip,lean:rad(9),neck:rad(7),legs:m,arms:[{sh:-8-42*Math.cos(p*2*P),el:92},{sh:-8+42*Math.cos(p*2*P),el:92}]}};
+return{stand:t=>draw(pose(t)),run:p=>draw(run(p)),pose}})();
+const f1=v=>v.toFixed(1),rng=s=>()=>(s=(s*1664525+1013904223)>>>0)/4294967296;let dp=0,zt=0,kd=90,way=0,tm=0,dist=0,run=0;
+const D=$('d1');D.innerHTML=TH.art();$('hm').innerHTML=HU.stand(0);
+const GY=-150,put=(x,s)=>{D.style.display='';D.setAttribute('transform',`translate(${f1(x)} ${GY}) scale(${s} ${-s})`)},off=()=>{D.style.display=$('hm').style.display='none'};
+// 真上から見た跡。右が進む向き
+const foot=(x,y,k,a=0,o=1)=>`<g transform="translate(${f1(x)} ${f1(y)}) rotate(${f1(a)}) scale(${k})" opacity="${o}"><path d="M-46 0C-44 -12 -30 -17 -18 -15C-4 -26 12 -32 26 -31C16 -23 4 -13 -2 -7C16 -9 38 -7 54 0C38 7 16 9 -2 7C4 13 16 23 26 31C12 32 -4 26 -18 15C-30 17 -44 12 -46 0Z" class="ft"/><path d="M-32 0C-26 -6 -14 -6 -6 0C-14 6 -26 6 -32 0ZM8 0L46 0M0 -12L20 -27M0 12L20 27" class="fi"/></g>`;
+const claw=(x,y,k,m=1,a=0,o=1)=>{const g=(dx,dy,L,w)=>`<path d="M${dx+L} ${dy}C${dx+L*.55} ${dy-w*1.5} ${dx+w} ${dy-w*1.7} ${dx} ${dy-w*.4}C${dx-w*.9} ${dy+w*.5} ${dx} ${dy+w*1.3} ${dx+w*1.2} ${dy+w*.6}C${dx+L*.5} ${dy-w*.2} ${dx+L*.8} ${dy} ${dx+L} ${dy}Z" class="cl"/><path d="M${dx-w*1.5} ${dy-w*1.1}Q${dx-w*2.3} ${dy+w*.8} ${dx-w*.3} ${dy+w*2.1}" class="rm"/>`;return`<g transform="translate(${f1(x)} ${f1(y)}) rotate(${f1(a)}) scale(${k} ${f1(k*m)})" opacity="${o}">${g(-46,0,96,9)}${g(-34,-21,46,5.5)}${g(-34,20,46,5.5)}</g>`};
+const slab=(y0,y1,seed=3)=>{const R=rng(seed);let o=`<rect x="-900" y="${y0}" width="1800" height="${y1-y0}" fill="#ded3bd"/>`;for(let i=0;i<22;i++){const y=y0+R()*(y1-y0),x=-900+R()*1800,w=60+R()*190;o+=`<path d="M${f1(x)} ${f1(y)}q${f1(w*.25)} ${f1(-5-R()*4)} ${f1(w*.5)} 0t${f1(w*.5)} 0" class="rk"/>`}return o};
+const bank=()=>{const R=rng(5);let o=`<rect x="-900" y="-460" width="1800" height="${460+GY}" fill="url(#sk)"/>`,d=`M-900 ${GY}`;for(let x=-900;x<=900;x+=60)d+=`L${x} ${f1(GY-34-20*Math.sin(x*.006+1)-10*Math.sin(x*.021)-R()*5)}`;$('bg').innerHTML=o+`<path d="${d}L900 ${GY}Z" fill="#b9bfae"/><path d="M-900 ${GY}H900V-104H-900Z" fill="#c9bb9e"/><path d="M-900 ${GY}H900" class="gd"/>`};
+const rip=[...Array(40)].map((_,i)=>{const R=rng(i*17+3);R();return[R(),R(),R()]});
+const water=h=>{if(h<1)return $('wt').innerHTML='';const y=GY-h,t=still.matches?1:tm;let w='';for(let x=-900;x<=900;x+=30)w+=`${x>-900?'L':'M'}${x} ${f1(y+2.2*Math.sin(x*.03+t*1.6))}`;$('wt').innerHTML=`<path d="${w}V${GY}H-900Z" fill="url(#wa)"/><path d="${w}" class="wl"/>`+rip.map(([a,b,c])=>{const yy=y+8+b*(h-12),x=-900+((a+t*.004*(1+c))%1)*1800;return h>20?`<path d="M${f1(x)} ${f1(yy)}q${f1(8+12*c)} -2.5 ${f1(16+24*c)} 0" class="rp"/>`:''}).join('')};
+// 水の深さ（腰の高さの倍数）で、歩く／泳ぐを切りかえる
+const mode=d=>d<.84?0:d<1.24?1:2;
+const body=(d,u)=>{const m=mode(d),dy=Math.max(0,d-.98);if(!m)return TH.pose(D,{n:TH.walk(u),f:TH.walk(u+.5),dy:-.012*Math.cos(u*4*Math.PI),tilt:0,nod:-6,jaw:3});const e=q=>{const s=TH.swim(q);return m===1?{...s,y:s.y-dy*.55}:s};TH.pose(D,{n:e(u),f:e(u+.5),dy:dy+.012*Math.sin(u*4*Math.PI),tilt:3,nod:2,jaw:3})};
+const SL=1.5;
+const intro=()=>{const w=wide(),k=w?1.15:.9;let o=slab(-440,50);const n=w?6:4,g=w?205:185;for(let i=0;i<n;i++){const x=(i-(n-1)/2)*g,s=i%2?1:-1;o+=claw(x,-195+s*52,k*1.05,s)}$('sl').innerHTML=o;$('fg').innerHTML=`<path d="M${w?470:200} 14h${w?150:128}m0 -7v14m${w?-150:-128} -14v14" class="ln"/><text x="${w?458:186}" y="21" text-anchor="end">20cm</text><text x="${w?-660:-376}" y="${w?-402:-396}"><tspan class="nm">真上から見た岩</tspan>（模式図）</text>`};
+const strip=()=>{const w=wide(),s=w?126:118,d=dp/90,m=mode(d),st=SL*s/2,k=s*.25/100*1.6;let o='';const ph=dist*s%(2*st);if(m<2)for(let i=-8;i<9;i++){const x=i*st-ph,sd=i%2?1:-1;o+=m?claw(x,-22+sd*28,k*1.1,sd):foot(x,-22+sd*20,k,sd*4,1-.35*cl((d-.4)/.45))}$('sl').innerHTML=slab(-104,50)+o;$('fg').innerHTML=`<text x="${w?-660:-376}" y="${w?-78:-70}" ><tspan class="nm">真上から見た岩</tspan>${w?"（跡は1.6倍に拡大）":""}</text>`};
+const trial=()=>{const w=wide(),s=w?126:118,d=dp/90,m=mode(d);put(w?-60:-20,s);body(d,dist/SL);water(d*s);strip();$('ct').textContent=Math.round(dp);
+ $('say').textContent=m===0?(d<.1?'岸を歩く。3本指の足跡が、左右交互に残る。':d<.6?'水に入っても、足で体を支えて歩く。足跡の形は、ほとんど同じ。':'体が軽くなってきた。足跡は、だんだん浅くなる。'):m===1?'腰の深さで、体が浮いた。底に届くのは、爪の先だけ。':'もう底に届かない。跡は、何も残らない。';$('say2').textContent=m===1?mine():''};
+// 時間：歩く → 水がくる → 泳ぐ
+const story=()=>{const w=wide(),s=w?136:112,X=w?690:400,z=zt,L=X+2.4*s,st=SL*s/2,k=s*.25/100*1.6,A=cl(z/.36),W=ss((z-.36)/.16),C=cl((z-.54)/.42);let o=slab(-104,50);
+ const wx=lerp(-L,L,A),sx=lerp(-L,L,C),ya=x=>-22+x*(w?.045:.075),yb=x=>-20-x*(w?.075:.13);
+ for(let i=-14;i<15;i++){const x=i*st,sd=i%2?1:-1;if(x<wx+.1*s||A>=1)o+=foot(x,ya(x)+sd*20,k,(w?2.5:4.3)+sd*4)}
+ for(let i=-14;i<15;i++){const x=i*st+st*.1,sd=i%2?1:-1;if(z>.54&&(x<sx||C>=1))o+=claw(x,yb(x)+sd*24,k*1.1,sd,w?-4.3:-7.4)}
+ if(C>.62)o+=`<circle cx="${f1(st*.06)}" cy="-42" r="${w?54:50}" class="red"/>`;$('sl').innerHTML=o;
+ const sw=z>.5;D.style.display='none';if(!sw&&A<1||sw&&C<1){put(sw?sx:wx,s);body(sw?.98:0,(sw?sx:wx)/s/SL)}water(W*.98*s);
+ $('fg').innerHTML=`<text x="${w?-660:-376}" y="${w?-406:-396}" class="nm">${z<.36?'1　歩く':z<.54?'2　水がくる':'3　泳ぐ'}</text>`;
+ $('ts').textContent=z<.36?'やわらかい岸を歩き、足跡が残る。':z<.54?'まだやわらかいうちに、水がふえて足跡をおおう。':C<.62?'次に来た恐竜は、同じ場所を泳いだ。爪の先が底をひっかく。':'赤い丸の中で、爪の跡が足跡の上を横切る。だから、泳いだのがあと。'};
+const A0=b=>(b-90)*Math.PI/180;
+const dirs=()=>{const w=wide(),r=w?178:196,cy=-196,cx=w?-330:0,pt=(b,q)=>[cx+Math.sin(b*Math.PI/180)*q,cy-Math.cos(b*Math.PI/180)*q],wd=(a,b)=>{const p=pt(a,r),q=pt(b,r);return`<path d="M${cx} ${cy}L${p.map(f1)}A${r} ${r} 0 0 1 ${q.map(f1)}Z" class="wd"/>`};let o=slab(-440,50,8);
+ o+=`<circle cx="${cx}" cy="${cy}" r="${r}" class="cp"/>`+(way?wd(120,185):wd(300,390)+wd(120,185))+[['北',0],['東',90],['南',180],['西',270]].map(([t,b])=>{const p=pt(b,r+(w?20:21));return`<text x="${f1(p[0])}" y="${f1(p[1]+7)}" text-anchor="middle" class="nm">${t}</text>`}).join('');
+ const tr=(x,y,b,k,n,g,ph)=>{let q='';for(let i=0;i<n;i++){const sd=i%2?1:-1,z=(i-(n-1)/2)*g+ph,A=(b-90)*Math.PI/180;q+=(way?claw:foot)(x+Math.cos(A)*z-Math.sin(A)*sd*g*.13,y+Math.sin(A)*z+Math.cos(A)*sd*g*.13,k,...(way?[sd,b-90]:[b-90]))}const e=(n*g)/2+16,P=u=>[x+Math.cos(A0(b))*u,y+Math.sin(A0(b))*u].map(f1).join(' ');return`<path d="M${P(-e)}L${P(e)}" class="ar"/><path d="M-12 -8L2 0L-12 8" class="ah" transform="translate(${P(e)}) rotate(${b-90})"/>`+q};
+ if(w){const T=way?[[90,-200,152],[200,-190,156],[310,-205,150],[425,-195,158],[540,-200,153]]:[[70,-200,338],[170,-190,150],[265,-205,345],[360,-195,335],[455,-200,155],[555,-195,342]];T.forEach(([x,y,b],i)=>{o+=tr(x,y,b,way?.42:.42,way?5:5,way?70:68,0)})}
+ else{const T=way?[[-300,-190,152],[300,-190,155]]:[[-318,-190,340],[318,-190,152]];T.forEach(([x,y,b])=>{o+=tr(x,y,b,.44,5,60,0)})}
+ $('sl').innerHTML=o;$('fg').innerHTML=w?`<text x="${cx}" y="36" text-anchor="middle">上が北</text><text x="330" y="36" text-anchor="middle">足跡の列のかき方は模式図</text>`:'';$$('[data-w]').forEach((e,j)=>e.setAttribute('aria-pressed',j===way));
+ $('ks').textContent=way?'泳いだ跡は、ほとんどが南南東へ向かう。':'歩いた跡の向きは、北と南南東の2つに、はっきり分かれる。'};
+const both=()=>{const w=wide(),m1=w?145:140,s=m1*.9,d=kd/100;put(w?110:130,s);body(kd/90,still.matches?.2:tm*.55);const h=$('hm');h.style.display='';h.setAttribute('transform',`translate(${w?-420:-236} ${GY}) scale(${m1} ${-m1})`);water(d*m1);$('sl').innerHTML=slab(-104,50);const y=GY-d*m1;$('fg').innerHTML=`<path d="M${w?-560:-330} ${GY}V${f1(y)}m-7 0h14m-14 ${f1(d*m1)}h14" class="ln"/><text x="${w?-574:-385}" y="${w?f1((GY+y)/2+7):f1(y-12)}" text-anchor="${w?'end':'start'}" class="nm">${kd}cm</text><text x="${w?-420:-236}" y="-66" text-anchor="middle" class="nm">人　170cm</text><text x="${w?120:150}" y="-66" text-anchor="middle" class="nm">腰の高さ90cmの恐竜</text>`;
+ $('ws').textContent=kd<30?'水がないと、どちらも自分の足で体を支える。':kd<76?'浅い水では、どちらも歩ける。':kd<112?'人は、腰まで水につかって立っている。恐竜は、もう泳いでいる。':'人はまだ、足が底に届く。恐竜の爪は、底から離れた。'};
+const draw=()=>{$('sv').setAttribute('viewBox',wide()?'-690 -440 1380 490':'-400 -440 800 490');['bg','sl','wt','fg'].forEach(i=>$(i).innerHTML='');off();if(step===0)intro();if(step===1){bank();trial()}if(step===2){bank();story()}if(step===3)dirs();if(step===4){bank();both()}};
+start({enter(){way=0;dp=0;dist=.3;kd=90;run=0;if(step===2){run=still.matches?0:1;zt=still.matches?.83:0}draw();
+ if(step===1){const s=$('v'),set=x=>{dp=+x;s.value=x;trial()};s.oninput=()=>set(+s.value);$$('[data-v]').forEach(b=>b.onclick=()=>glide(s,+b.dataset.v,set))}
+ if(step===2){$('fb').hidden=choice<0;$('fb').textContent=choice===1?'予想どおり、水に浮いて泳いでいた。':'答えは、水に浮いて泳いでいた。';const s=$('z');s.value=zt*100;s.oninput=()=>{run=0;zt=s.value/100;story()}}
+ if(step===3)$$('[data-w]').forEach((b,i)=>b.onclick=()=>{way=i;dirs()});
+ if(step===4){const s=$('k');s.oninput=()=>{kd=+s.value;both()}}},
+ resize:draw,tick(dt){tm+=dt;if(step===1){dist+=dt*(mode(dp/90)?.75:1.05);trial()}if(step===2){if(run){zt+=dt/14;if(zt>1.15)zt=0;$('z').value=Math.min(100,zt*100)}const k=zt;zt=Math.min(1,zt);story();zt=k}if(step===4)both()}});
+}</script>
+<script data-goatcounter="https://kaitoinoue.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script></body></html>
