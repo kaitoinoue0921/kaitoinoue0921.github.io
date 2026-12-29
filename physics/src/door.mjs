@@ -45,5 +45,5 @@ export default function({out,chs,COUNT,root,more}){
   const g=[['力学','内側の2つの軌道',[...RINGS[0],...RINGS[1]]],['熱','',['thermo']],['波','',['wave','sound','light']],['電磁気','',RINGS[3]],['原子','',RINGS[4]]].map(([name,sub,l])=>({name,sub,chs:l.map(id=>chs.find(c=>c.id===id))}));
   const html=doorHtml({more,subject:'physics',title:'物理の太陽系儀',sub:'高校物理の17章',desc:'高校物理の17章を、太陽のまわりを回る惑星に見立てた入口。どの惑星からでも公式一覧と図つきの章へ進めます。覚えた式が増えると惑星が明るくなります。',color:'#0a2f29',unit:'惑星',what:'物理とは何か',index:'惑星の目録',plates:plate(WIDE,chs)+plate(TALL,chs),groups:g,mark:h=>NO[h.id],
     links:[['図と問題の見開き','/physics-lab/'],['解き方の型','/works/physics-patterns/'],['例題つきノート','/works/physics-notes/']],trio:trio(root),
-    own:'小さな玉は、外側ほど遅く回ります。周期の2乗が半径の3乗に比例する、ケプラーの第3法則のとおりの速さです。惑星の絵と文章はこのページのために作ったもので、公式は書き起こして検算しています。記録はこの端末の中に残ります。<a href="/juken/sync/">印をほかの端末とそろえる</a>',foot:'<script src="orrery.js"></script>'+COUNT});
+    own:'小さな玉は、外側ほど遅く回ります。周期の2乗が半径の3乗に比例する、ケプラーの第3法則のとおりの速さです。惑星の絵と文章はこのページのために作ったもので、公式は書き起こして検算しています。記録はこの端末の中に残ります。合言葉でつないだときだけ、印を預けてほかの端末とそろえます。<a href="/juken/sync/">印をほかの端末とそろえる</a>',foot:'<script src="orrery.js"></script>'+COUNT});
   fs.writeFileSync(path.join(out,'index.html'),html);console.log(`扉 ${(html.length/1024).toFixed(0)}KB`)}

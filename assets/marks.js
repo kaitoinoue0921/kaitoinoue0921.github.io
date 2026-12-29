@@ -1,6 +1,6 @@
 /* 「できた」の印を、合言葉で端末の間にそろえる。画面は /juken/sync/、保存先の作りは juken/sync/marks-schema.sql。
    合言葉を設定した端末だけで動く（設定していなければ通信しない）。印の置き場所と名前は各教材の localStorage のまま変えない。
-   送るもの：印の名前・日付・自己評価。送らないもの：採点メモ、表示の設定、合言葉そのもの（合言葉から作った値だけを送る）。
+   送るもの：印の名前・日付・自己評価（単語帳のお気に入りは、単語と訳・読みも）。送らないもの：採点メモ、表示の設定、合言葉そのもの（合言葉から作った値だけを送る）。
    教科を足すときは SUBJECTS に1行、決まった形でない記録を足すときは rows で1つ足す。
    すでにつないだ端末では、足した分だけを「初めてつなぐ」のと同じに扱い、両方の端末の印を残す（run の fresh）。 */
 (function(){
@@ -10,7 +10,8 @@ var API='https://dlodldpdrlvpweqvwidp.supabase.co/rest/v1/rpc/',KEY='sb_publisha
 var SUBJECTS=[
   {id:'m',sheet:['math','math-log2022'],notes:'math:done',unit:'math-unit-v1',pat:'math-pat-',pats:['quad','prob','vec','seq','trig','explog','diff','integ'],guide:'数学'},
   {id:'p',sheet:['physics'],notes:'physics:done',pat:'phys-pat-',pats:['kin','force','energy','momentum','circ','wave','gas','circuit'],guide:'物理・物理基礎'},
-  {id:'c',sheet:['chemistry'],pat:'chem-pat-',pats:['atom','bond','mol','electro','eq','thermo','ab','redox','gas','sol','rate','inorg','org','poly'],guide:'化学・化学基礎'}];
+  {id:'c',sheet:['chemistry'],pat:'chem-pat-',pats:['atom','bond','mol','electro','eq','thermo','ab','redox','gas','sol','rate','inorg','org','poly'],guide:'化学・化学基礎'},
+  {id:'e',sheet:[],notes:'eng-grammar:done',pat:'eng-pat-',pats:['bunkei','jisei','jodoshi','futei','bunshi','kankei','hikaku','setsuzoku'],guide:'英語'}];
 function raw(k){try{return localStorage.getItem(k)}catch(e){return null}}
 function get(k){try{var v=JSON.parse(raw(k));return v&&typeof v==='object'?v:null}catch(e){return null}}
 function put(k,v){localStorage.setItem(k,JSON.stringify(v))}
@@ -21,9 +22,12 @@ var SRC=[];
 function flags(p,k,f,stamp){SRC.push({p:p,k:k,each:function(cb){var o=get(k)||{};if(f)o=o[f]||{};Object.keys(o).forEach(function(i){if(o[i])cb(i.replace(/#/g,'~'),stamp?+o[i]||1:1,stamp?+o[i]||0:0)})},
   eq:function(a,b){return !!a===!!b},
   write:function(ch){var o=get(k)||{},t=f?(o[f]=o[f]||{}):o;Object.keys(ch).forEach(function(n){var i=n.replace(/~/g,'#');if(ch[n])t[i]=stamp?+ch[n]||1:f?ch[n]:k.indexOf('-pat-')>0?true:1;else delete t[i]});put(k,o)}})}
-/* 1件ごとに中身のある記録。pack：[送る値, 記録した時刻（分からなければ0）]。open：届いた値を、その教材の形に戻す（形が合わなければ null で、何もしない） */
-function rows(p,k,f,pack,open){SRC.push({p:p,k:k,eq:same,each:function(cb){var o=get(k)||{};if(f)o=o[f]||{};Object.keys(o).forEach(function(i){var v=pack(o[i]);if(v)cb(i,v[0],v[1])})},
-  write:function(ch){var o=get(k)||{},t=f?(o[f]=o[f]||{}):o;Object.keys(ch).forEach(function(i){if(ch[i]===null)delete t[i];else{var v=open(ch[i]);if(v)t[i]=v}});put(k,o)}})}
+/* 印の名前に使えない文字（空白や ' など）を含む見出しは、~ と4桁の符号に置きかえて送る */
+function enc(w){return w.replace(/[^A-Za-z0-9.-]/g,function(c){return '~'+('000'+c.charCodeAt(0).toString(16)).slice(-4)})}
+function dec(n){return n.replace(/~([0-9a-f]{4})/g,function(a,h){return String.fromCharCode(parseInt(h,16))})}
+/* 1件ごとに中身のある記録。word は、名前が英単語のとき true。pack：[送る値, 記録した時刻（分からなければ0）]。open：届いた値を、その教材の形に戻す（形が合わなければ null で、何もしない） */
+function rows(p,k,f,pack,open,word,eq){SRC.push({p:p,k:k,eq:eq||same,each:function(cb){var o=get(k)||{};if(f)o=o[f]||{};Object.keys(o).forEach(function(i){var v=pack(o[i],i);if(v)cb(word?enc(i):i,v[0],v[1])})},
+  write:function(ch){var o=get(k)||{},t=f?(o[f]=o[f]||{}):o;Object.keys(ch).forEach(function(n){var i=word?dec(n):n;if(ch[n]===null)delete t[i];else{var v=open(ch[n],i,t[i]);if(v)t[i]=v}});put(k,o)}})}
 function ints(a,n){return Array.isArray(a)&&a.length===n&&a.every(function(x){return typeof x==='number'&&isFinite(x)&&x>=0})}
 SUBJECTS.forEach(function(S){
   S.sheet.forEach(function(n,j){var k='sci-sheet-v1-'+n,q=S.id+(j||'')+'/';flags(q+'s/',k,'done',1);flags(q+'w/',k,'weak',1);
@@ -54,6 +58,22 @@ rows('k/r/','kyotsu-study-v1','results',function(v){return v&&v.attempts>0?[[v.a
 rows('t/r/','todai-math-v2','rec',function(v){return v&&v.t>0?[[v.t,v.s||0,v.r||0],v.t]:null},function(a){return ints(a,3)&&a[1]>0?{t:a[0],s:a[1],r:a[2]}:null});
 rows('t/c/','todai-math-v2','rcg',function(v){return v&&v.t>0?[[v.ok||0,v.ng||0,v.t],v.t]:null},function(a){return ints(a,3)?{ok:a[0],ng:a[1],t:a[2]}:null});
 rows('t/k/','marks',null,function(v){return /^(done|wrong|later)$/.test(v)?[v,0]:null},function(v){return /^(done|wrong|later)$/.test(v)?v:null});
+/* 英語。日付だけの記録は、今日のものは「いま」、前の日のものはその日の終わりに付けたとみなす */
+var DAY=864e5;function at(ms){return Math.min(Date.now(),ms+DAY-1)}
+/* 総合文法書：「理解した」、できた問題、復習の予定、学習した日 */
+SRC.push({p:'b/d/',eq:function(a,b){return !!a===!!b},each:function(cb){for(var n=0;n<localStorage.length;n++){var k=localStorage.key(n);if(k.indexOf('eiko:done:')===0&&raw(k)==='1')cb(k.slice(10),1,0)}},
+  write:function(ch){Object.keys(ch).forEach(function(i){localStorage.setItem('eiko:done:'+i,ch[i]?'1':'0')})}});
+flags('b/q/','eiko:quiz');
+var BG=[1,3,7,14,30],YMD=/^\d{4}-\d\d-\d\d$/; /* 復習の間隔（eigo-kouryaku/reference/study.js と同じ） */
+rows('b/r/','eiko:rev',null,function(v){if(!v||!YMD.test(v.d)||!(v.s>=0&&v.s<=5))return null;var r=v.r===0||v.r===1?v.r:null;return [[v.s,v.d,r],at(new Date(v.d+'T00:00:00').getTime()-(r===null?3:v.s?BG[v.s-1]:1)*DAY)]},
+  function(a){return Array.isArray(a)&&Number.isInteger(a[0])&&a[0]>=0&&a[0]<=5&&YMD.test(a[1])?{s:a[0],d:a[1],r:a[2]===0||a[2]===1?a[2]:null}:null});
+SRC.push({p:'b/y/',k:'eiko:days',eq:function(a,b){return !!a===!!b},each:function(cb){var l=get('eiko:days');if(Array.isArray(l))l.forEach(function(d){if(YMD.test(d))cb(d,1,0)})},
+  write:function(ch){var l=get('eiko:days');l=Array.isArray(l)?l.filter(function(d){return !(d in ch)}):[];Object.keys(ch).forEach(function(d){if(ch[d]&&YMD.test(d))l.push(d)});put('eiko:days',l.sort())}});
+/* サクッと英和：語ごとの [段階, 次に出す日, 直前に「まだ」か]、お気に入り。お気に入りは訳と読みだけを送り、例文などは届いた端末が単語ページから写す（assets/search.js） */
+var WG=[0,1,3,7,14,30];
+rows('w/s/','eigo-tango-state',null,function(s){return ints(s,3)&&s[0]<6?[s,at((s[1]-WG[s[0]])*DAY+new Date().getTimezoneOffset()*6e4)]:null},function(a){return ints(a,3)&&a[0]<6?a:null},true);
+rows('w/f/','eigo-tango',null,function(c){return Array.isArray(c)?[[String(c[1]||'').slice(0,80),String(c[2]||'').slice(0,40),c[3]||c[4]?1:0],0]:null},
+  function(a,w,had){if(had)return had;if(!Array.isArray(a)||typeof a[0]!=='string'||typeof a[1]!=='string')return null;if(a[2]){var l=get('eigo-tango-fill');l=Array.isArray(l)?l:[];l.push(w);put('eigo-tango-fill',l)}return [w,a[0],a[1],'','','','']},true,function(a,b){return !!a===!!b});
 var ALL=SRC.map(function(s){return s.p});
 function src(name){for(var i=0;i<SRC.length;i++)if(name.indexOf(SRC[i].p)===0)return SRC[i]}
 function collect(){var o={};SRC.forEach(function(s){s.each(function(i,v,t){var n=s.p+i;if(n.length<=120&&/^[A-Za-z0-9._:\/~-]+$/.test(n))o[n]=[t,v]})});return o}

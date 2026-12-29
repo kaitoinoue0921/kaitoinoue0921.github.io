@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>印をほかの端末とそろえる｜小さな実験室</title><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
-<meta name="description" content="数学・物理・化学の教材で付けた「覚えた」「できた」の印を、合言葉でパソコンとスマホの間にそろえるページ。">
+<meta name="description" content="数学・物理・化学・英語の教材で付けた「覚えた」「できた」の印を、合言葉でパソコンとスマホの間にそろえるページ。">
 <link rel="icon" href="/favicon.png" type="image/png"><script src="/assets/look.js"></script>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&family=Shippori+Mincho:wght@500;600&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap');
@@ -29,7 +29,7 @@ footer{border-top:1px solid var(--line);padding-top:16px;padding-bottom:40px;fon
 </style></head>
 <body><header><a href="/">トップ</a><a href="/juken/">受験・学習</a><a href="/math/">数学</a><a href="/physics/">物理</a><a href="/chemistry/">化学</a></header>
 <main><h1>印をほかの端末とそろえる</h1>
-<p class="lead">数学・物理・化学の教材で付けた「覚えた」「できた」の印を、パソコンとスマホで同じにします。1台目で合言葉を出し、2台目で1回だけ入れてください。メールアドレスもログインも要りません。</p>
+<p class="lead">数学・物理・化学・英語の教材で付けた「覚えた」「できた」の印を、パソコンとスマホで同じにします。1台目で合言葉を出し、2台目で1回だけ入れてください。メールアドレスもログインも要りません。</p>
 
 <p class="msg" id="msg" role="status"></p>
 <div class="two" id="off" hidden><section><h2>1台目　合言葉を出す</h2><p>この端末の印（<span class="n"></span>件）を預けて、合言葉を1つ作ります。</p><button class="main" id="make" type="button">合言葉を出す</button></section>
@@ -42,8 +42,8 @@ footer{border-top:1px solid var(--line);padding-top:16px;padding-bottom:40px;fon
 <p class="sub">合言葉を知っている人は印を見たり変えたりできます。なくすと新しい端末を足せないので、控えておいてください。</p></section>
 <section><h2>もう1台を足す</h2><svg class="qr" id="qr" role="img" aria-label="もう1台で読み取るQRコード" shape-rendering="crispEdges"></svg><ol style="margin-top:12px"><li>もう1台のカメラでこのQRコードを読みます。</li><li>開いたページで「つなぐ」を押します。</li></ol><p class="sub">カメラがないときは、もう1台でこのページを開いて合言葉を入れます。</p></section></div>
 
-<div class="what"><section><h2>そろうもの</h2><ul><li><b>数学・物理・化学</b>：公式一覧、ノート、パターン図鑑の印と、周回の数、「苦手」の印、解法ガイドの復習日</li><li><b>数学</b>：単元のページの「できた・もう一度」</li><li><b>物理</b>：Physics Lab の「理解した」と問題の印</li><li><b>化学</b>：図鑑の短問と演習の印、4段階の自己評価と復習日</li><li><b>共通テスト形式の演習</b>：解いた問題と復習に残した問題</li><li><b>東大数学の地図</b>：習得と復習の時期、過去問の印</li></ul><p class="sub">英語はまだそろいません。印を付けたあと、ほかの端末で教材を開くと反映します。</p></section>
-<section><h2>預けるもの</h2><ul><li>印の名前（教材の項目）と日付、解いた回数、自己評価だけを預けます。</li><li>採点メモの文、東大数学の地図のレベル・所持品・自分で入れた点数、名前、メールアドレスは送りません。</li></ul><div class="row" id="end" style="margin-top:16px" hidden><button id="leave" type="button">この端末をはずす</button><button id="del" type="button">預けた印を消す</button></div><p class="sub" id="endn" hidden>どちらを押しても、この端末の中の印は残ります。</p></section></div>
+<div class="what"><section><h2>そろうもの</h2><ul><li><b>数学・物理・化学</b>：公式一覧、ノート、パターン図鑑の印と、周回の数、「苦手」の印、解法ガイドの復習日</li><li><b>英語</b>：英文法ノートとパターン図鑑の印、解法ガイドの復習日。総合文法書の「理解した」、問題の結果と復習日。サクッと英和の単語帳の記録とお気に入り</li><li><b>数学</b>：単元のページの「できた・もう一度」</li><li><b>物理</b>：Physics Lab の「理解した」と問題の印</li><li><b>化学</b>：図鑑の短問と演習の印、4段階の自己評価と復習日</li><li><b>共通テスト形式の演習</b>：解いた問題と復習に残した問題</li><li><b>東大数学の地図</b>：習得と復習の時期、過去問の印</li></ul><p class="sub">国語・理科のほかの科目・社会などの解法ガイドの復習日は、そろいません。印を付けたあと、ほかの端末で教材を開くと反映します。</p></section>
+<section><h2>預けるもの</h2><ul><li>印の名前（教材の項目）と日付、解いた回数、自己評価を預けます。サクッと英和のお気に入りは、単語と訳・読みを預けます。</li><li>採点メモの文、東大数学の地図のレベル・所持品・自分で入れた点数、名前、メールアドレスは送りません。</li></ul><div class="row" id="end" style="margin-top:16px" hidden><button id="leave" type="button">この端末をはずす</button><button id="del" type="button">預けた印を消す</button></div><p class="sub" id="endn" hidden>どちらを押しても、この端末の中の印は残ります。</p></section></div>
 </main>
 <footer><ul><li><a href="/">トップ</a></li><li><a href="/juken/">受験・学習</a></li><li><a href="/about/">運営者情報</a></li><li><a href="/contact/">お問い合わせ</a></li></ul></footer>
 <script>window.MARKS_MANUAL=1</script><script src="/assets/marks.js"></script><script src="qr.js"></script><script src="sync.js"></script>

@@ -1,5 +1,5 @@
 // 印の同期を、実際のページで確かめる。端末Aで印を付け、端末Bで同じページを開くと付いている。Bで外すと、Aでも外れる。
-// NODE_PATH=… LABS=… CHROME_BIN=… node tests/marks/pages.cjs（保存先とは通信せず、同じ決まりのまねを使う）
+// NODE_PATH=… LABS=…（chem-lab・physics-lab・eigo-kouryaku・eigo-tango の置き場所） CHROME_BIN=… node tests/marks/pages.cjs（保存先とは通信せず、同じ決まりのまねを使う）
 const {chromium}=require('playwright'),assert=require('assert'),PORT=8125,O='http://127.0.0.1:'+PORT;
 const db={};function rpc(fn,b){if(fn==='marks_delete'){delete db[b.p_key];return{ok:true}}
   if(b.p_create)db[b.p_key]={rev:1,items:{}};const r=db[b.p_key];if(!r)return{ok:false,err:'none'};const known=r.rev===(b.p_rev||0),P=b.p_patch||{},K=Object.keys(P);let ok=0;
@@ -7,7 +7,16 @@ const db={};function rpc(fn,b){if(fn==='marks_delete'){delete db[b.p_key];return
   if(K.length)r.rev++;return{ok:true,rev:r.rev,items:known&&ok===K.length?null:r.items}}
 const box=s=>({on:p=>p.locator(s).first().evaluate(e=>e.click()),is:p=>p.locator(s).first().evaluate(e=>e.checked===undefined?e.getAttribute('aria-checked')==='true':e.checked)});
 const quiz={on:async p=>{const q=p.locator('.sp-now .kz-q').first();if(!await q.locator('input').isVisible())await q.locator('summary').click();if(!await q.locator('input').isVisible())await p.locator('.sp-now .quiz43>summary').click();await q.locator('input').click()},is:p=>p.locator('.sp-now .kz-q input').first().isChecked()};
+// 印が付くまで少し待つ（届いたお気に入りの例文を写し終えるのも待つ）
+const until=(p,f)=>p.evaluate(async s=>{for(let i=0;i<15;i++){if(eval(s))return true;await new Promise(r=>setTimeout(r,100))}return false},f);
 const PAGES=[
+  ['英語 図鑑','/works/eng-patterns/hikaku.html',box('.got input')],['英文法ノート','/works/eng-grammar-notes/',box('input[data-done]')],
+  ['総合文法書 理解した','/eigo-kouryaku/reference/#semicolon',box('#page .done input')],
+  ['総合文法書 問題','/eigo-kouryaku/reference/#comma-end',{on:p=>p.locator('#page .g-ok').first().evaluate(e=>e.click()),is:p=>until(p,"document.querySelector('#page .g-ok')?.getAttribute('aria-pressed')==='true'"),once:1}],
+  ['総合文法書 構文マップの印','/eigo-kouryaku/map.html',{on:p=>p.evaluate(()=>{const k=Object.values(MAP_DONE)[0];localStorage.setItem('eiko:done:'+k,'1');document.body.click()}),is:p=>until(p,"localStorage.getItem('eiko:done:'+Object.values(MAP_DONE)[0])==='1'"),once:1}],
+  ['サクッと英和 お気に入り','/eigo-tango/w/novel.html',{on:p=>p.locator('.star').evaluate(e=>e.click()),is:p=>p.locator('.star').evaluate(e=>e.getAttribute('aria-pressed')==='true')}],
+  ['サクッと英和 お気に入りの例文','/eigo-tango/w/earn.html',{on:p=>p.locator('.star').evaluate(e=>e.click()),is:p=>until(p,"document.querySelector('.star').getAttribute('aria-pressed')==='true'&&!!JSON.parse(localStorage.getItem('eigo-tango')).earn[4]"),once:1}],
+  ['サクッと英和 単語帳','/eigo-tango/tango.html#eiken-p1',{on:async p=>{await p.locator('#see,.cards summary').first().click();await p.locator('#yes,.cards button[data-v="1"]').first().click();await p.waitForTimeout(300);await p.evaluate(()=>document.body.click())},is:p=>until(p,"Object.keys(JSON.parse(localStorage.getItem('eigo-tango-state')||'{}')).length===1"),once:1}],
   ['数学 公式一覧','/math/formulas/',box('.it .ck')],['数学 図鑑','/works/math-patterns/quad.html',box('.got input')],
   ['物理 公式一覧','/physics/formulas/',box('.it .ck')],['化学 公式一覧','/chemistry/formulas/',box('.it .ck')],
   ['物理 図鑑','/works/physics-patterns/force.html',box('.got input')],['物理ノート','/works/physics-notes/',box('input[data-done]')],
