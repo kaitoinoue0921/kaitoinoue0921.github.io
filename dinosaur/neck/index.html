@@ -100,7 +100,7 @@ const along=(p,n)=>{const S=[0];for(let i=1;i<p.length;i++)S.push(S[i-1]+Math.hy
 return{P,rad,n2,lerp,cl,ss,sm,poly,rot,bone,FE,TI,FI,M3,VERT,along}})();
 // 首の長い竜脚類（マメンキサウルスほど）。首15m。原点は腰の関節の真下の地面、右向き、単位 m
 const MA=(()=>{const {P,rad,n2,lerp,cl,ss,sm,poly,bone,FE,TI,FI,M3,VERT,along}=B;
-const H=3.75,q=(d,k,x='')=>`<path d="${d}" class="${k}"${x}/>`;
+const H=3.75,q=(d,k,b)=>`<path d="${d}" class="${k}"${b?` data-b="${b}"`:''}/>`;
 const limb=(pts,wd,far)=>{const f=[],b=[];pts.forEach(([x,y],i)=>{const a=pts[Math.max(0,i-1)],c=pts[Math.min(pts.length-1,i+1)],dx=c[0]-a[0],dy=c[1]-a[1],L=Math.hypot(dx,dy);f.push([x-dy/L*wd[i][0],y+dx/L*wd[i][0]]);b.push([x+dy/L*wd[i][1],y-dx/L*wd[i][1]])});return sm([...f,...b.reverse()])};
 const ph=(x,y,w,h)=>sm([[x-w*.5,y+h],[x+w*.45,y+h*.95],[x+w*.6,y+h*.3],[x+w*.55,y,1],[x-w*.55,y,1],[x-w*.6,y+h*.4]]);
 // 後ろ足・前足（柱のようにまっすぐ）
@@ -131,10 +131,10 @@ const thk=t=>lerp(.66,.22,Math.pow(t,.62));
 const neck=(th,hot)=>{const{o,e}=chain(th),up=[],dn=[],P2=[...o,[e[0],e[1],e[2],0,1]];P2.forEach(([x,y,a,,t])=>{const k=thk(t),n=[-Math.sin(a),Math.cos(a)];up.push([x+n[0]*k*1.0,y+n[1]*k*1.0]);dn.push([x-n[0]*k*1.02,y-n[1]*k*1.02])});
  const fl=sm([[xb-1.3,yb+.55],[xb-.6,yb+.72],...up,...dn.reverse(),[xb+.2,yb-.98],[xb-.5,yb-1.35],[xb-1.4,yb-1.2]]),hd=c=>`<g transform="translate(${n2(e[0])} ${n2(e[1])}) rotate(${n2(e[2]*180/P-22-th*.25)}) scale(1.15)">${c}</g>`;
  let ribs='';for(let i=2;i<NV-1;i++){const[x,y,a,L,t]=o[i],k=thk(t)*.62,back=[];for(let d=0,j=i,acc=0;d<4;d++){const jj=Math.max(0,i-d),p=o[jj],n=[Math.sin(p[2]),-Math.cos(p[2])],kk=thk(p[4])*(.50+.10*(d%2));back.push([p[0]+n[0]*kk+Math.cos(p[2])*p[3]*.3,p[1]+n[1]*kk+Math.sin(p[2])*p[3]*.3]);if(jj===0)break}ribs+='M'+back.map(p=>n2(p[0])+' '+n2(p[1])).join('L')}
- return q(fl,'o')+hd(q(HE.fl,'o'))+q(fl,'k')+hd(q(HE.fl,'k'))+q(ribs,'cr')+o.map(([x,y,a,L,t],i)=>`<g transform="translate(${n2(x)} ${n2(y)}) rotate(${n2(a*180/P)}) scale(${n2(L*.965)} ${n2(lerp(.80,.30,t)*Math.pow(LK,.45))})">${q(CV,'b nk'+(hot&&hot(i)?' fd':''))}${q(CH,'h')}</g>`).join('')+hd(q(HE.ja,'b'+(hot?' fd':''))+q(HE.cr,'b'+(hot?' fd':''))+HE.ho.map(d=>q(d,'h')).join(''))};
+ return q(fl,'o')+hd(q(HE.fl,'o'))+q(fl,'k')+hd(q(HE.fl,'k'))+q(ribs,'cr')+o.map(([x,y,a,L,t],i)=>`<g transform="translate(${n2(x)} ${n2(y)}) rotate(${n2(a*180/P)}) scale(${n2(L*.965)} ${n2(lerp(.80,.30,t)*Math.pow(LK,.45))})">${q(CV,'b nk'+(hot&&hot(i)?' fd':''),'ce')}${q(CH,'h')}</g>`).join('')+hd(q(HE.ja,'b'+(hot?' fd':''),'ja')+q(HE.cr,'b'+(hot?' fd':''),'sk')+HE.ho.map(d=>q(d,'h')).join(''))};
 const up=s=>`<g transform="translate(0 ${H})">${s}</g>`;
 const back=()=>up([Ab,Rb].map(l=>q(l.fl,'kf')+q(l.t+l.f+l.b,'bf')).join('')+q(body,'o')),
- front=()=>up(q(body,'k')+ribF.map(d=>q(d,'rf')).join('')+tv+V.map(([d,x,y,t])=>`<path d="${d}" transform="translate(${n2(x)} ${n2(y)}) rotate(${n2(t*180/P)})" class="b"/>`).join('')+rib.map(d=>q(d,'r')).join('')+q(isc,'b')+q(pub,'b')+[A,R].map((l,i)=>q(l.fl,'e')+q(l.fl,'k')+q(l.t+l.f,'b')+q(l.b,'b')).join('')+q(il,'b')+q(sca,'b'));
+ front=()=>up(q(body,'k')+ribF.map(d=>q(d,'rf')).join('')+tv+V.map(([d,x,y,t])=>`<path d="${d}" transform="translate(${n2(x)} ${n2(y)}) rotate(${n2(t*180/P)})" class="b"/>`).join('')+rib.map(d=>q(d,'r')).join('')+q(isc,'b')+q(pub,'b')+[A,R].map((l,i)=>q(l.fl,'e')+q(l.fl,'k')+q(l.t,'b',i?'ra':'ti')+l.f.split('Z').slice(0,-1).map((d,j)=>q(d+'Z','b',j<3?(i?'mc':'mt'):(i?'fi':'to'))).join('')+q(l.b,'b',i?'hu':'fe')).join('')+q(il,'b','pe')+q(sca,'b','sc'));
 const head=th=>{const e=chain(th).e;return[e[0],e[1]+H]};
 return{back,front,len:k=>{LK=k},neck:(th,h)=>up(neck(th,h)),head,H,heart:[SX-.4,H-.75],base:[xb,yb+H],tail:tE,CV,CH}})();
 const f1=v=>v.toFixed(1),rng=s=>()=>(s=(s*1664525+1013904223)>>>0)/4294967296;

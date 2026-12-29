@@ -1,4 +1,5 @@
 import fs from 'fs';import {cover,parade} from './deep/hero.mjs';import {page as deepPage} from './deep/shell.mjs';import run from './deep/run/topic.mjs';import nest from './deep/nest/topic.mjs';import grape from './deep/grape/topic.mjs';import dog from './deep/dog/topic.mjs';import spring from './deep/spring/topic.mjs';import polar from './deep/polar/topic.mjs';import days from './deep/days/topic.mjs';import neck from './deep/neck/topic.mjs';import geyser from './deep/geyser/topic.mjs';
+import {zukan} from './zukan/page.mjs';
 // 動かして確かめる形に直した題。/dinosaur/<id>/ に1ページずつ作る
 const deep=[run,nest,grape,dog,spring,polar,days,neck,geyser],items=deep.map(t=>({id:t.id,q:t.title})),link=id=>'/dinosaur/'+id+'/';
 const d=new URL('./',import.meta.url),rd=f=>fs.readFileSync(new URL(f,d),'utf8');
@@ -27,3 +28,5 @@ ${rd('app.js')}</script>
 `;
 fs.writeFileSync(new URL('../index.html',d),html);console.log(items.length+'題',html.length);
 for(const t of deep){const o=new URL('../'+t.id+'/',d);fs.mkdirSync(o,{recursive:true});const i=items.findIndex(x=>x.id===t.id),n=items[i+1],to=n?link(n.id):'#top';const h=deepPage({...t,next:[to[0]==='#'?'/dinosaur/'+to:to,n?'次の題':'目次']});fs.writeFileSync(new URL('index.html',o),h);console.log(t.id,h.length)}
+// 図鑑。公開する前は、番号なしの下書きとして書き出すだけにする
+if(process.argv.includes('--zukan')){const o=new URL('../zukan/',d);fs.mkdirSync(o,{recursive:true});const h=zukan();fs.writeFileSync(new URL('index.html',o),h);console.log('zukan',h.length)}
