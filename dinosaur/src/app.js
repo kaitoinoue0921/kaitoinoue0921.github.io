@@ -4,7 +4,7 @@ const wide=matchMedia('(min-width:1000px)');
 const place=()=>$$('.page[data-q]').forEach(p=>{const f=$('.afig',p),open=p.classList.contains('open');
   if(wide.matches){$('.left',p).append(f);$('.qfig',p).hidden=open}else{$('.lead',p).after(f);$('.qfig',p).hidden=false}});
 const nest=t=>{const n=nestSvg(t);$('#nest').innerHTML=n.top;$('#side').innerHTML=n.side;const kg=Math.round(50*Math.pow(40,t)/10)*10;$('#kg').textContent=kg>=1000?'約'+(kg/1000).toFixed(1).replace('.0','')+'トン':'約'+kg+'kg';$('#nl').textContent=n.lab};
-const show=()=>{const id=location.hash.slice(1);const ps=$$('.page');const p=ps.find(x=>x.id==='p-'+id)||ps[0];ps.forEach(x=>x.hidden=x!==p);scrollTo(0,0)};
+const show=()=>{const id=location.hash.slice(1);if(DEEP.includes(id)){location.replace('/dinosaur/'+id+'/');return}const ps=$$('.page');const p=ps.find(x=>x.id==='p-'+id)||ps[0];ps.forEach(x=>x.hidden=x!==p);scrollTo(0,0)};
 $$('.page[data-q]').forEach(p=>{const cs=$$('.ch button',p),ok=+p.dataset.ok;
   cs.forEach((b,i)=>b.addEventListener('click',()=>{p.classList.add('open');$('.askbox',p).hidden=true;$('.ans',p).hidden=false;$('.afig',p).hidden=false;
     $('.mine',p).textContent=(i===ok?'予想どおり：':'予想は「'+b.dataset.t+'」。答えは：');place();
