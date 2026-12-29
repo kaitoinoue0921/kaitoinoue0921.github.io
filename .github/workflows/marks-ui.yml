@@ -1,0 +1,22 @@
+name: 印の同期の画面
+# 「できた」の印（assets/marks.js）を、2台の端末に見立てたブラウザで、実際のページを開いて確かめる。通信先はテストの中でまねる。
+# chem-lab と physics-lab は、同じ名前の枝があればそれを、なければ main を使う。
+on:
+  pull_request:
+    paths: ["assets/marks.js", "juken/sync/**", "juken/kyotsu/**", "math/assets/**", "todai-math-map/app.html", "works/*-patterns/**", "works/*-notes/index.html", "tests/marks/**", ".github/workflows/marks-ui.yml"]
+  workflow_dispatch:
+permissions: { contents: read }
+jobs:
+  marks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env: { BRANCH: "${{ github.head_ref || 'main' }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - run: node tests/marks/sync.test.cjs
+      - run: |
+          for r in chem-lab physics-lab; do
+            git clone -q --depth 1 -b "$BRANCH" "https://github.com/kaitoinoue0921/$r" "$RUNNER_TEMP/$r" 2>/dev/null || git clone -q --depth 1 "https://github.com/kaitoinoue0921/$r" "$RUNNER_TEMP/$r"
+          done
+      - run: cd "$RUNNER_TEMP" && npm init -y >/dev/null && npm i --no-save playwright@1.63.0
+      - run: NODE_PATH="$RUNNER_TEMP/node_modules" LABS="$RUNNER_TEMP" CHROME_BIN=/usr/bin/google-chrome node tests/marks/pages.cjs

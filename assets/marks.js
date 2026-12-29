@@ -1,12 +1,16 @@
 /* 「できた」の印を、合言葉で端末の間にそろえる。画面は /juken/sync/、保存先の作りは juken/sync/marks-schema.sql。
    合言葉を設定した端末だけで動く（設定していなければ通信しない）。印の置き場所と名前は各教材の localStorage のまま変えない。
    送るもの：印の名前・日付・自己評価。送らないもの：採点メモ、表示の設定、合言葉そのもの（合言葉から作った値だけを送る）。
-   教科を足すときは SUBJECTS に1行足す。 */
+   教科を足すときは SUBJECTS に1行、決まった形でない記録を足すときは rows で1つ足す。
+   すでにつないだ端末では、足した分だけを「初めてつなぐ」のと同じに扱い、両方の端末の印を残す（run の fresh）。 */
 (function(){
 'use strict';
 if(window.Marks)return;
 var API='https://dlodldpdrlvpweqvwidp.supabase.co/rest/v1/rpc/',KEY='sb_publishable_mtrFLgfGGTqvVrennVD3Tw_jVPEKhbD',ST='marks-sync:v1',GD='juken-guide:review:v1:',ABC='23456789ABCDEFGHJKLMNPQRSTUVWXYZ';
-var SUBJECTS=[{id:'m',sheet:['math','math-log2022'],notes:'math:done',unit:'math-unit-v1',pat:'math-pat-',pats:['quad','prob','vec','seq','trig','explog','diff','integ'],guide:'数学'}];
+var SUBJECTS=[
+  {id:'m',sheet:['math','math-log2022'],notes:'math:done',unit:'math-unit-v1',pat:'math-pat-',pats:['quad','prob','vec','seq','trig','explog','diff','integ'],guide:'数学'},
+  {id:'p',sheet:['physics'],notes:'physics:done',pat:'phys-pat-',pats:['kin','force','energy','momentum','circ','wave','gas','circuit'],guide:'物理・物理基礎'},
+  {id:'c',sheet:['chemistry'],pat:'chem-pat-',pats:['atom','bond','mol','electro','eq','thermo','ab','redox','gas','sol','rate','inorg','org','poly'],guide:'化学・化学基礎'}];
 function raw(k){try{return localStorage.getItem(k)}catch(e){return null}}
 function get(k){try{var v=JSON.parse(raw(k));return v&&typeof v==='object'?v:null}catch(e){return null}}
 function put(k,v){localStorage.setItem(k,JSON.stringify(v))}
@@ -14,17 +18,21 @@ function same(a,b){return JSON.stringify(a)===JSON.stringify(b)}
 
 /* ---- 印の置き場所 ---- each：いまある印を [名前,値,印の時刻] で渡す。write：届いた値（null は印なし）を書く */
 var SRC=[];
-function flags(p,k,f,stamp){SRC.push({p:p,k:k,each:function(cb){var o=get(k)||{};if(f)o=o[f]||{};Object.keys(o).forEach(function(i){if(o[i])cb(i,stamp?+o[i]||1:1,stamp?+o[i]||0:0)})},
+function flags(p,k,f,stamp){SRC.push({p:p,k:k,each:function(cb){var o=get(k)||{};if(f)o=o[f]||{};Object.keys(o).forEach(function(i){if(o[i])cb(i.replace(/#/g,'~'),stamp?+o[i]||1:1,stamp?+o[i]||0:0)})},
   eq:function(a,b){return !!a===!!b},
-  write:function(ch){var o=get(k)||{},t=f?(o[f]=o[f]||{}):o;Object.keys(ch).forEach(function(i){if(ch[i])t[i]=stamp?+ch[i]||1:f?ch[i]:k.indexOf('-pat-')>0?true:1;else delete t[i]});put(k,o)}})}
+  write:function(ch){var o=get(k)||{},t=f?(o[f]=o[f]||{}):o;Object.keys(ch).forEach(function(n){var i=n.replace(/~/g,'#');if(ch[n])t[i]=stamp?+ch[n]||1:f?ch[n]:k.indexOf('-pat-')>0?true:1;else delete t[i]});put(k,o)}})}
+/* 1件ごとに中身のある記録。pack：[送る値, 記録した時刻（分からなければ0）]。open：届いた値を、その教材の形に戻す（形が合わなければ null で、何もしない） */
+function rows(p,k,f,pack,open){SRC.push({p:p,k:k,eq:same,each:function(cb){var o=get(k)||{};if(f)o=o[f]||{};Object.keys(o).forEach(function(i){var v=pack(o[i]);if(v)cb(i,v[0],v[1])})},
+  write:function(ch){var o=get(k)||{},t=f?(o[f]=o[f]||{}):o;Object.keys(ch).forEach(function(i){if(ch[i]===null)delete t[i];else{var v=open(ch[i]);if(v)t[i]=v}});put(k,o)}})}
+function ints(a,n){return Array.isArray(a)&&a.length===n&&a.every(function(x){return typeof x==='number'&&isFinite(x)&&x>=0})}
 SUBJECTS.forEach(function(S){
   S.sheet.forEach(function(n,j){var k='sci-sheet-v1-'+n,q=S.id+(j||'')+'/';flags(q+'s/',k,'done',1);flags(q+'w/',k,'weak',1);
     /* 周回：1周ずつを別の印として数えるので、両方の端末の周回が残る */
     SRC.push({p:q+'l/',k:k,eq:function(a,b){return !!a===!!b},each:function(cb){var l=(get(k)||{}).laps||{};Object.keys(l).forEach(function(c){(l[c]||[]).forEach(function(t){cb(c+'/'+t,1,+t)})})},
       write:function(ch){var o=get(k)||{};o.laps=o.laps||{};Object.keys(ch).forEach(function(i){var a=i.split('/'),t=+a[1],l=(o.laps[a[0]]||[]).filter(function(x){return x!==t});if(ch[i])l.push(t);o.laps[a[0]]=l.sort(function(x,y){return x-y})});put(k,o)}})});
-  flags(S.id+'/n/',S.notes);S.pats.forEach(function(u){flags(S.id+'/p/'+u+'/',S.pat+u)});
+  if(S.notes)flags(S.id+'/n/',S.notes);S.pats.forEach(function(u){flags(S.id+'/p/'+u+'/',S.pat+u)});
   /* 単元のページの「できた・もう一度」 */
-  SRC.push({p:S.id+'/u/',k:S.unit,eq:same,each:function(cb){var o=get(S.unit)||{};Object.keys(o).forEach(function(c){Object.keys(o[c]||{}).forEach(function(i){var v=o[c][i];if(v&&v[0])cb(c+'/'+i,[v[0],+v[1]||0],+v[1]||0)})})},
+  if(S.unit)SRC.push({p:S.id+'/u/',k:S.unit,eq:same,each:function(cb){var o=get(S.unit)||{};Object.keys(o).forEach(function(c){Object.keys(o[c]||{}).forEach(function(i){var v=o[c][i];if(v&&v[0])cb(c+'/'+i,[v[0],+v[1]||0],+v[1]||0)})})},
     write:function(ch){var o=get(S.unit)||{};Object.keys(ch).forEach(function(i){var n=i.indexOf('/'),c=i.slice(0,n),q=i.slice(n+1),v=ch[i];o[c]=o[c]||{};if(v&&(v[0]==='ok'||v[0]==='ng'))o[c][q]=[v[0],+v[1]||0];else delete o[c][q]});put(S.unit,o)}});
   /* 解法ガイドの自己評価と復習日。メモは送らず、届いても手元のメモは残す */
   SRC.push({p:S.id+'/g/',eq:function(a,b){return !!a&&!!b&&a.r===b.r&&a.s===b.s&&a.d===b.d},each:function(cb){for(var n=0;n<localStorage.length;n++){var k=localStorage.key(n);if(k.indexOf(GD)!==0)continue;var g=get(k);if(!g||typeof g.title!=='string'||g.subject!==S.guide||!(g.due||g.result))continue;
@@ -32,14 +40,30 @@ SUBJECTS.forEach(function(S){
     write:function(ch){Object.keys(ch).forEach(function(i){var k=GD+i,g=get(k)||{},v=ch[i];delete g.result;delete g.stage;delete g.due;
       if(v&&typeof v.t==='string'){g.id=i;g.title=v.t;g.subject=S.guide;g.unit=String(v.u||'');g.anchor=/^\/juken\/guide\//.test(v.a)?v.a:'';if(v.r==='retry'||v.r==='recall')g.result=v.r;if(Number.isInteger(v.s))g.stage=v.s;if(/^\d{4}-\d\d-\d\d$/.test(v.d))g.due=v.d}
       if(g.due||g.memo||g.result==='retry')put(k,g);else localStorage.removeItem(k)})}})});
+/* 物理のサイトの問題（id に # が入るので、送る名前では ~ に置きかえる）、化学の図鑑の短問・演習・4段階の自己評価・予想問題 */
+flags('p/q/','physics-lab:q');flags('c/q/','chem-atlas-quiz-v1');flags('c/x/','chem-atlas-drill-v1',null,1);
+var WAIT=[1,1,3,7]; /* 自己評価から次の復習までの日数（chem-lab/atlas/read.js と同じ）。記録した時刻は、ここから逆算する */
+rows('c/r/','chem-atlas-review-43',null,function(v){return v&&typeof v==='object'&&WAIT[v.grade]&&v.next>0?[[v.grade,v.next,v.count||0,v.correct||0],v.next-WAIT[v.grade]*864e5]:null},
+  function(a){return ints(a,4)&&WAIT[a[0]]?{grade:a[0],next:a[1],count:a[2],correct:a[3]}:null});
+rows('c/e/','chem-atlas-common-2027-v1',null,function(v){return v&&typeof v==='object'&&v.attempts>0?[[+!!v.first,+!!v.right,v.attempts],0]:null},
+  function(a){return ints(a,3)?{first:!!a[0],right:!!a[1],attempts:a[2]}:null});
+/* 共通テスト形式の演習：解いた回数、前回の正誤、復習に残すか。途中の演習は送らない */
+rows('k/r/','kyotsu-study-v1','results',function(v){return v&&v.attempts>0?[[v.attempts,+!!v.last,+!!v.review],0]:null},
+  function(a){return ints(a,3)?{attempts:a[0],last:!!a[1],review:!!a[2]}:null});
+/* 東大数学の地図：習得と復習の時期、合図当ての記録、過去問の印。EXP・所持品・自分で入れた得点は送らない */
+rows('t/r/','todai-math-v2','rec',function(v){return v&&v.t>0?[[v.t,v.s||0,v.r||0],v.t]:null},function(a){return ints(a,3)&&a[1]>0?{t:a[0],s:a[1],r:a[2]}:null});
+rows('t/c/','todai-math-v2','rcg',function(v){return v&&v.t>0?[[v.ok||0,v.ng||0,v.t],v.t]:null},function(a){return ints(a,3)?{ok:a[0],ng:a[1],t:a[2]}:null});
+rows('t/k/','marks',null,function(v){return /^(done|wrong|later)$/.test(v)?[v,0]:null},function(v){return /^(done|wrong|later)$/.test(v)?v:null});
+var ALL=SRC.map(function(s){return s.p});
 function src(name){for(var i=0;i<SRC.length;i++)if(name.indexOf(SRC[i].p)===0)return SRC[i]}
 function collect(){var o={};SRC.forEach(function(s){s.each(function(i,v,t){var n=s.p+i;if(n.length<=120&&/^[A-Za-z0-9._:\/~-]+$/.test(n))o[n]=[t,v]})});return o}
 
 /* ---- 手元と、前に受け取った内容との差 ---- */
-function diff(cur,seen,first){var now=Date.now(),P={},gone={};
-  Object.keys(cur).forEach(function(n){var s=seen[n],c=cur[n];if(s&&s[1]!==null&&(first?!(src(n).eq===same&&c[0]>s[0]):src(n).eq(s[1],c[1])))return;P[n]=[Math.max(c[0]||now,s?s[0]+1:0),c[1]]});
-  if(first)return P;
-  Object.keys(seen).forEach(function(n){if(seen[n][1]===null||cur[n])return;var s=src(n);if(!s)return;(gone[s.p]=gone[s.p]||[]).push(n)});
+/* first：その印の置き場所を、この端末が初めてそろえるかどうか（true なら全部） */
+function diff(cur,seen,first){var now=Date.now(),P={},gone={},one=function(n){return first===true||!!first&&!!first[src(n).p]};
+  Object.keys(cur).forEach(function(n){var s=seen[n],c=cur[n];if(s&&s[1]!==null&&(one(n)?!(src(n).eq===same&&c[0]>s[0]):src(n).eq(s[1],c[1])))return;P[n]=[Math.max(c[0]||now,s?s[0]+1:0),c[1]]});
+  if(first===true)return P;
+  Object.keys(seen).forEach(function(n){if(seen[n][1]===null||cur[n])return;var s=src(n);if(!s||one(n))return;(gone[s.p]=gone[s.p]||[]).push(n)});
   Object.keys(gone).forEach(function(p){var l=gone[p],s=src(l[0]);
     /* 保存の箱ごと無くなったときや、一度に多くの復習の記録が消えたときは、印を外したのではなく端末の記録が消えたと見て、消さずに書き戻す */
     if(s.k?raw(s.k)===null:l.length>=10)return;
@@ -57,22 +81,29 @@ function hex(code){return crypto.subtle.digest('SHA-256',new TextEncoder().encod
 function call(fn,body,keep){return fetch(API+fn,{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify(body),keepalive:!!keep}).then(function(r){if(!r.ok)throw new Error('http');return r.json()},function(){throw new Error('net')}).then(function(j){if(!j||!j.ok)throw new Error(j&&j.err||'http');return j})}
 function lock(f){return navigator.locks?navigator.locks.request('marks-sync',f):f()}
 function state(){return get(ST)}
-function run(keep,first){return lock(function(){var st=state();if(!st||st.err)return null;var seen=st.seen||{},cur=collect(),P=diff(cur,seen,first);
+/* この端末がまだそろえたことのない置き場所。st.src がない記録は、数学だけだったときのもの */
+function fresh(st){var h=st.src,o={},c=0;ALL.forEach(function(p){if(h?h.indexOf(p)<0:!/^m1?\//.test(p)){o[p]=1;c++}});return c?o:null}
+function known(o){var r={};Object.keys(o||{}).forEach(function(n){if(src(n))r[n]=o[n]});return r}
+function run(keep){return lock(function(){var st=state();if(!st||st.err)return null;var nw=fresh(st);
+  /* 足した置き場所があるときは、先に合言葉の先の中身を見て、両方の印を残す */
+  return (nw?call('marks_sync',{p_key:st.key}):Promise.resolve(null)).then(function(f){var seen=known(st.seen),cur=collect();
+    if(f){Object.keys(seen).forEach(function(n){if(nw[src(n).p])delete seen[n]});Object.keys(f.items||{}).forEach(function(n){var s=src(n);if(s&&nw[s.p])seen[n]=f.items[n]})}
+    var P=diff(cur,seen,nw);
   return call('marks_sync',{p_key:st.key,p_rev:st.rev||0,p_patch:P},keep).then(function(j){var s=state();if(!s||s.key!==st.key)return null;
-    if(j.items)seen=j.items;else Object.keys(P).forEach(function(n){seen[n]=P[n]});
-    var c=apply(cur,seen,P);s.seen=seen;s.rev=j.rev;s.at=Date.now();put(ST,s);return {sent:Object.keys(P).length,got:c}
-  }).catch(function(e){if(e.message==='none'){var s=state();if(s&&s.key===st.key){s.err='none';put(ST,s)}}throw e})})}
+    if(j.items)seen=known(j.items);else Object.keys(P).forEach(function(n){seen[n]=P[n]});
+    var c=apply(cur,seen,P);s.seen=seen;s.src=ALL;s.rev=j.rev;s.at=Date.now();put(ST,s);return {sent:Object.keys(P).length,got:c}
+  })}).catch(function(e){if(e.message==='none'){var s=state();if(s&&s.key===st.key){s.err='none';put(ST,s)}}throw e})})}
 function clean(t){return String(t||'').normalize('NFKC').toUpperCase().replace(/[^0-9A-Z]/g,'').replace(/[1I]/g,'L').replace(/0/g,'O')}
 function valid(t){var c=clean(t);return c.length===12&&c.split('').every(function(x){return ABC.indexOf(x)>=0})?c:''}
 function newCode(){var a=crypto.getRandomValues(new Uint8Array(12));return [].map.call(a,function(x){return ABC[x&31]}).join('')}
 var M=window.Marks={
   state:state,valid:valid,count:function(){return Object.keys(collect()).length},
   show:function(c){return c.replace(/(.{4})(?=.)/g,'$1-')},
-  create:function(){var c=newCode();return hex(c).then(function(k){var P=diff(collect(),{},true);return call('marks_sync',{p_key:k,p_rev:0,p_patch:P,p_create:true}).then(function(j){put(ST,{code:c,key:k,rev:j.rev,seen:j.items||P,at:Date.now()});return c})})},
+  create:function(){var c=newCode();return hex(c).then(function(k){var P=diff(collect(),{},true);return call('marks_sync',{p_key:k,p_rev:0,p_patch:P,p_create:true}).then(function(j){put(ST,{code:c,key:k,rev:j.rev,seen:j.items||P,src:ALL,at:Date.now()});return c})})},
   /* 合言葉の先に何件あるかだけを見る（手元は変えない） */
   peek:function(c){return hex(c).then(function(k){return call('marks_sync',{p_key:k})}).then(function(j){var n=0,o=j.items||{};Object.keys(o).forEach(function(i){if(o[i][1]!==null)n++});return n})},
   /* 初めてつなぐ：両方の端末の印を残す */
-  join:function(c){return hex(c).then(function(k){return call('marks_sync',{p_key:k}).then(function(j){put(ST,{code:c,key:k,rev:j.rev,seen:j.items||{},at:0});return run(false,true)})})},
+  join:function(c){return hex(c).then(function(k){return call('marks_sync',{p_key:k}).then(function(){put(ST,{code:c,key:k,rev:0,seen:{},src:[],at:0});return run()})})},
   leave:function(){localStorage.removeItem(ST)},
   remove:function(){var st=state();return call('marks_delete',{p_key:st.key}).then(function(){localStorage.removeItem(ST)})},
   sync:function(){return run()}};
@@ -80,7 +111,7 @@ var M=window.Marks={
 /* ---- いつ動くか：開いたとき、印を付けた少し後、離れるとき、戻ったとき ---- */
 var t;function quiet(p){return p.catch(function(){})}
 function due(ms){var s=state();return s&&!s.err&&Date.now()-(s.at||0)>ms}
-function changed(){var s=state();return s&&!s.err&&Object.keys(diff(collect(),s.seen||{})).length}
+function changed(){var s=state();if(!s||s.err)return false;var f=fresh(s);return !!f||Object.keys(diff(collect(),known(s.seen))).length>0}
 if(!window.MARKS_MANUAL){
   if(due(20000)||changed())quiet(run());
   var later=function(){clearTimeout(t);t=setTimeout(function(){if(changed())quiet(run())},2500)};

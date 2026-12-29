@@ -2446,7 +2446,8 @@ function readStore(){
   try { return JSON.parse(raw); }
   catch (e) { return {}; }                      // 中身が壊れているだけなら、保存は続けられる
 }
-let S = Object.assign({}, DEF, readStore());
+const fresh = () => JSON.parse(JSON.stringify(DEF));
+let S = Object.assign(fresh(), readStore());
 const save = () => {
   if (!canStore) return;
   try { localStorage.setItem(KEY, JSON.stringify(S)); }
@@ -2888,6 +2889,7 @@ function header(){
     <span>習得 <b>${Object.keys(S.rec).length}</b>/${N.length}</span>
     <button id="expo">進捗を書き出す</button>
     <button id="impo">読み込む</button>
+    <a href="/juken/sync/">ほかの端末とそろえる</a>
     <input type="file" id="impf" accept=".json,application/json" style="display:none">
     ${canStore ? '' : '<span style="color:var(--hot)">※この環境では進捗を保存できません</span>'}`;
   const b = $('#rvb');
@@ -2907,7 +2909,7 @@ function importProgress(file){
       if (!p || typeof p !== 'object' || !p.rec) throw new Error('形式が違います');
       const n = Object.keys(p.rec).length;
       if (!confirm(`習得 ${n} 項目のデータを読み込みます。いまの進捗は上書きされます。よろしいですか？`)) return;
-      S = Object.assign({}, DEF, p);
+      S = Object.assign(fresh(), p);
       save(); render();
       alert(`読み込みました。習得 ${n} 項目、Lv ${level()} です。`);
     } catch (e) {
@@ -3517,6 +3519,18 @@ function setMark(id, m){
   if (!m || MARKS[id] === m) delete MARKS[id]; else MARKS[id] = m;
   try { localStorage.setItem('marks', JSON.stringify(MARKS)); } catch (e) {}
 }
+/* ほかのタブや、合言葉でそろえたほかの端末から届いた記録を読み直す（開いている問題や入力中の欄は動かさない） */
+addEventListener('storage', e => {
+  if (!canStore || (e.key && e.key !== KEY && e.key !== 'marks')) return;
+  const v = readStore();
+  if (Object.keys(v).length) S = Object.assign(fresh(), v);
+  let m = {};
+  try { m = JSON.parse(localStorage.getItem('marks') || '{}') || {}; } catch (x) {}
+  Object.keys(MARKS).forEach(k => delete MARKS[k]);
+  Object.assign(MARKS, m);
+  const a = document.activeElement;
+  if ($('#dp').inert && view !== 'mock' && !(a && a.matches('input,select,textarea'))) render(); else header();
+});
 function srIndex(){
   if (srIdx || !window.MiniSearch) return srIdx;
   srIdx = new MiniSearch({
@@ -4120,7 +4134,7 @@ function setUnitOptions(){
   $('#fField').onchange = () => { setUnitOptions(); render(); };
   ['fUnit','fState','fTodai'].forEach(i => $('#'+i).onchange = render);
   $('#fQ').oninput = render;
-  $('#reset').onclick = () => { if (confirm('進捗・レベル・所持品を全て消しますか？')){ S = JSON.parse(JSON.stringify(DEF)); save(); render(); } };
+  $('#reset').onclick = () => { if (confirm('進捗・レベル・所持品を全て消しますか？' + (canStore && localStorage.getItem('marks-sync:v1') ? '\n合言葉でそろえているほかの端末の進捗も消えます。' : ''))){ S = fresh(); save(); render(); } };
   const navButtons = [...document.querySelectorAll('header nav button[data-v]')];
   $('#mobile-view').replaceChildren(...navButtons.map(button =>
     new Option(button.firstChild.textContent.trim(), button.dataset.v)
@@ -4155,5 +4169,6 @@ function setUnitOptions(){
   if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('./sw.js'));
 </script>
 <script data-goatcounter="https://kaitoinoue.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>try{if(/^http/.test(location.protocol)&&localStorage.getItem('marks-sync:v1')){const s=document.createElement('script');s.src='/assets/marks.js';document.head.append(s)}}catch(e){}</script>
 </body>
 </html>
