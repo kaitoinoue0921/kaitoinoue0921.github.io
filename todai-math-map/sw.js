@@ -1,9 +1,10 @@
 /* オフライン対応。アプリ本体は単一HTMLなので、初回アクセス後は通信なしで動く。
    ビルドのたびに CACHE の版が上がり、古いキャッシュは activate で捨てる。 */
-const CACHE = 'todai-math-20261221-236nodes';
+const CACHE = 'todai-math-20261230-236nodes';
 const ASSETS = [
   './', './index.html', './app.html', './manifest.webmanifest',
-  './icon-192.png', './icon-512.png', './icon-maskable.png', './apple-touch-icon.png'
+  './icon-192.png', './icon-512.png', './icon-maskable.png', './apple-touch-icon.png',
+  '/assets/look.css', '/assets/look.js'
 ];
 
 self.addEventListener('install', e => {
