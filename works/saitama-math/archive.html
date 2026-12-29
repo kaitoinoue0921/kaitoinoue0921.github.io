@@ -345,9 +345,9 @@ fetch("archive.json")
   .then(data => {
     DATA = data;
     document.getElementById("statCovered").textContent = data.length;
-    document.getElementById("statTotal").textContent = 104;
-    document.getElementById("pbarFill").style.width = (100*data.length/104) + "%";
-    document.getElementById("genInfo").textContent = `${data.length} / 104問収録`;
+    document.getElementById("statTotal").textContent = 123;
+    document.getElementById("pbarFill").style.width = (100*data.length/123) + "%";
+    document.getElementById("genInfo").textContent = `${data.length} / 123問収録`;
     render();
   })
   .catch(err => {
