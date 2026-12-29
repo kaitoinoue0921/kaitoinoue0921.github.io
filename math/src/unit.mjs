@@ -6,7 +6,7 @@
 //   - 手順　　! ひっかけ注意（書かなければノートの「注意」）　　@ 要点（書かなければノートの「着眼点」）
 //   f を書かなければ、公式一覧でそのノートへつながっている公式が全部入る
 // 項目：id（公式の項目idと同じものはそろえる）, t 題, f 公式の項目, n ノート, p パターン, m 数学マップ（手順を使う）, s・w 自分で書いた手順・注意, q 問題（p.番号 / n:ノートid.番号 / g:例題id）
-import fs from 'node:fs';import path from 'node:path';import {fileURLToPath} from 'node:url';import {lineHtml,inline} from '../../tools/sheet/build_sheet.mjs';
+import fs from 'node:fs';import path from 'node:path';import {fileURLToPath} from 'node:url';import {lineHtml,inline} from '../../tools/sheet/build_sheet.mjs';import {spread} from './theory/page.mjs';
 export const UNITS={vector:{pat:'vec',lead:'矢印を足す、内積で長さと角を出す、係数で位置を決める。この3つで解いていく単元です。',groups:[
  ['矢印と内積',[
   {id:'vector-basic',t:'成分と大きさ',f:['vector-basic'],n:'vector-basic',p:'p01',q:['p.1','p.2']},
@@ -76,15 +76,20 @@ const miss=C.items.filter(i=>!items.some(x=>(x.f||[]).includes(i.id)));if(miss.l
       if(it.m){const s=rd(`todai-math-map/n/${it.m}.html`);steps=one(s,/<h2>手順<\/h2>\s*<ol class="steps">([\s\S]*?)<\/ol>/,it.m).replace(/<li>\d+\.\s*/g,'<li>');trap=(s.match(/<h2>落とし穴<\/h2>\s*<ul><li>([\s\S]*?)<\/li>/)||[])[1]||''}
       if(it.s){steps=it.s.map(x=>`<li>${inline(x,tex)}</li>`).join('');trap=it.w?inline(it.w,tex):trap||warn}
       const eq=(it.f||[]).map(id=>{const f=F[id];const g=f.fig&&!it.p?`<div class="fig"><svg viewBox="0 0 120 84" aria-hidden="true">${figs[f.fig]()}</svg></div>`:'';return `${g}${f.cond?`<p class="cond">${inline(f.cond,tex)}</p>`:''}${f.lines.map(l=>lineHtml(l,tex)).join('')}${f.notes.map(n=>`<p class="cond">${inline(n,tex)}</p>`).join('')}`}).join('')||((it.p&&P(it.p).match(/<div class="eq">([\s\S]*?)<\/div>/))||['',nb])[1];if(!steps)throw Error('手順がない '+it.id);if(!it.q.length)throw Error('例題がない '+it.id);
+      return {cue,gist,eq,lab:(it.f||[]).length?'公式':'要点',steps,fig,why,trap,q:it.q.map(r=>ques(it,r)).join('\n')}};
+    const old=it=>{const {cue,gist,eq,lab,steps,fig,why,trap,q}=page(it);
       return `<section class="it" id="${it.id}" data-f="${(it.f||[]).join(' ')}" data-n="${it.n||''}" data-p="${it.p||''}"><header><h2>${esc(it.t)}</h2><button class="got" type="button" aria-pressed="false">覚えた</button></header>
-<div class="two"><div class="lf">${cue?`<p class="cue"><b>問題文の合図</b>${cue}</p>`:''}<p class="gist">${gist}</p>${eq?`<h3>${(it.f||[]).length?'公式':'要点'}</h3><div class="fx">${eq}</div>`:''}<h3>解き方の型</h3><ol class="stp">${steps}</ol>${fig}${why?`<details class="why"><summary>なぜそうなるか</summary><p>${why}</p></details>`:''}${trap?`<p class="trap"><b>ひっかけ注意</b>${trap}</p>`:''}</div>
-<div class="rt"><h3>例題</h3>${it.q.map(r=>ques(it,r)).join('\n')}</div></div></section>`};
-    const body=arrows(items.map(page).join('\n'),tex);if(/\u20d7/.test(body.replace(/<svg[\s\S]*?<\/svg>/g,'')))throw Error('矢印が残っている');
+<div class="two"><div class="lf">${cue?`<p class="cue"><b>問題文の合図</b>${cue}</p>`:''}<p class="gist">${gist}</p>${eq?`<h3>${lab}</h3><div class="fx">${eq}</div>`:''}<h3>解き方の型</h3><ol class="stp">${steps}</ol>${fig}${why?`<details class="why"><summary>なぜそうなるか</summary><p>${why}</p></details>`:''}${trap?`<p class="trap"><b>ひっかけ注意</b>${trap}</p>`:''}</div>
+<div class="rt"><h3>例題</h3>${q}</div></div></section>`};
+    const dj=path.join(root,'math/src/theory/data',ch+'.json'),D=fs.existsSync(dj)&&JSON.parse(fs.readFileSync(dj,'utf8')),parts={};if(D)for(const it of items){parts[it.id]=page(it);for(const k in parts[it.id])parts[it.id][k]=arrows(parts[it.id][k],tex)}
+    const body=D?Object.values(parts).map(x=>Object.values(x).join('')).join(''):arrows(items.map(old).join('\n'),tex);if(/\u20d7/.test(body.replace(/<svg[\s\S]*?<\/svg>/g,'')))throw Error('矢印が残っている');
     for(const it of items)if(it.n)note(it.n).ex.forEach((_,i)=>allN.push(it.n+'.'+(i+1)));const left=allN.filter(x=>!usedN.has(x));if(left.length)console.log(`  ${ch}: 使っていないノートの例題 ${left.join(' ')}`);
     const t=`${nameOf[ch]}｜公式・解き方の型・例題`,d=`高校数学の「${nameOf[ch]}」を${items.length}項目に分け、公式、解き方の型、例題を1見開きにまとめたページ。答えは隠してあり、間違えた問題だけを集めて解き直せます。`,u=`https://kaitoinoue0921.github.io/math/${ch}/`;
+    const meta=`<title>${t}</title><meta name="description" content="${D?`高校数学の「${nameOf[ch]}」を${items.length}項目に分け、左に図、右に同じ番号の短い説明、公式と例題を1見開きにまとめたページ。1段ずつ開いて解く演習つき。間違えた問題だけを集めて解き直せます。`:d}"><link rel="canonical" href="${u}"><meta property="og:type" content="website"><meta property="og:title" content="${t}"><meta property="og:description" content="${d}"><meta property="og:url" content="${u}"><meta property="og:image" content="https://kaitoinoue0921.github.io/ogp.png">`;
+    if(D){const sets=[...(LK[ch].set?[[`/juken/guide/challenge/#${LK[ch].set}`,'類題セット']]:[]),...(extra[ch]||[])],r=spread({ch,name:nameOf[ch],U,C,parts,D,tex,defs:/<use|url\(#/.test(body)?defs:'',COUNT,meta,rel:[pre(ch),nxt(ch)].map(l=>l.map(c=>[`/math/${c}/`,nameOf[c]])),sets});fs.mkdirSync(path.join(out,ch),{recursive:true});fs.writeFileSync(path.join(out,ch,'index.html'),r.html);total+=nq;console.log(`単元 ${C.name} ${r.items}項目 ${nq}問 演習${r.drills} ${(r.html.length/1024).toFixed(0)}KB 見開き`);continue}
     const html=`<!doctype html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>${t}</title><meta name="description" content="${d}"><link rel="canonical" href="${u}"><meta property="og:type" content="website"><meta property="og:title" content="${t}"><meta property="og:description" content="${d}"><meta property="og:url" content="${u}"><meta property="og:image" content="https://kaitoinoue0921.github.io/ogp.png">
+${meta}
 <link rel="icon" href="/favicon.png" type="image/png"><link rel="stylesheet" href="/assets/katex/katex.css"><link rel="stylesheet" href="/math/assets/ubar.css"><link rel="stylesheet" href="/math/assets/unit.css"></head>
 <body data-subject="math" data-ch="${ch}" data-pat="${U.pat}"><svg width="0" height="0" style="position:absolute" aria-hidden="true">${defs}</svg>
 ${ubar('math',ch,nameOf[ch],'unit','',U.pat)}

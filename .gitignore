@@ -3,3 +3,4 @@
 # 公開したくなったら、この行を消して git add life.html すればよい。
 life.html
 NEXT_SESSION.md
+__pycache__/

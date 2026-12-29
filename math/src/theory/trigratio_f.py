@@ -1,33 +1,5 @@
 """「図形と計量」の図。白黒で考え、太い線＝いま見る所、灰色＝補助。番号は右の説明と同じ順"""
-from kit import *
-K, GR, TH = INK, SUB, 3.6
-rad = math.radians
-def on(cx, cy, r, a): return cx + r * cos(rad(a)), cy - r * sin(rad(a))
-def mix(p, q, t): return p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t
-def dist(p, q): return math.dist(p, q)
-def foot(p, a, b):
-    t = ((p[0]-a[0])*(b[0]-a[0]) + (p[1]-a[1])*(b[1]-a[1])) / dist(a, b) ** 2; return mix(a, b, t)
-def tri(F, A, B, C, fill=None, w=2.2, c=K):
-    if fill: F.pg([A, B, C], fill, None)
-    return F.pl([A, B, C, A], c, w)
-def seg(F, p, q, c=K, w=2.2, dash=None): return F.l(*p, *q, c, w, dash)
-def ang(F, v, p, q, r=20, lab=None, lr=None, w=1.6, double=False):
-    """頂点 v で、p の向きから q の向きまでの小さいほうの角"""
-    a = math.degrees(math.atan2(v[1]-p[1], p[0]-v[0])); b = math.degrees(math.atan2(v[1]-q[1], q[0]-v[0])); d = (b - a + 540) % 360 - 180
-    if d < 0: a, d = b, -d
-    F.arc(*v, r, a, a + d, K, w, lab=lab, lr=lr)
-    if double: F.arc(*v, r + 4, a, a + d, K, w)
-    return F
-def rt(F, v, p, q, s=9):
-    """直角の印"""
-    u = lambda x: ((x[0]-v[0]) / dist(v, x) * s, (x[1]-v[1]) / dist(v, x) * s); a, b = u(p), u(q)
-    return F.pl([(v[0]+a[0], v[1]+a[1]), (v[0]+a[0]+b[0], v[1]+a[1]+b[1]), (v[0]+b[0], v[1]+b[1])], GR, 1.3, chk=False)
-def side(F, p, q, s, d=14, c=K, **k):
-    """辺 pq の中点から、進む向きの左へ d だけ離して文字を置く"""
-    L = dist(p, q); nx, ny = (q[1]-p[1]) / L, -(q[0]-p[0]) / L; m = mix(p, q, k.pop('at', .5)); return F.t(m[0] + nx * d, m[1] + ny * d + 5, s, c, **k)
-def half(F, ox, oy, r, ax=True):
-    if ax: F.a(ox - r - 14, oy, ox + r + 18, oy, GR, 1.3, s=6); F.a(ox, oy + 4, ox, oy - r - 20, GR, 1.3, s=6)
-    return F.arc(ox, oy, r, 0, 180, K, 1.8)
+from geo import *
 
 @fig('trigratio-def', 236, cap='半径1の半円。横が cos、縦が sin。')
 def _(F):

@@ -1,4 +1,4 @@
-"""単元の原稿を書く部品。T＝理解する、X＝解く。build.py が JSON に書き出し、sample.mjs が画面に組む"""
+"""単元の原稿を書く部品。T＝理解する、X＝解く。build.py が data/<章id>.json に書き出し、page.mjs が画面に組む"""
 import re
 from kit import FIGS
 TH, EX = {}, {}
