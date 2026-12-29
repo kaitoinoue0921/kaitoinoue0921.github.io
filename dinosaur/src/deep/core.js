@@ -9,7 +9,7 @@ const mine=()=>choice<0?'':'予想：'+pick[choice];
 const glide=(s,z,set)=>{const a=+s.value,at=step;if(still.matches)return set(z);let t0=0;const f=t=>{t0=t0||t;const u=Math.min(1,(t-t0)/900);if(step!==at||!s.isConnected)return;set(lerp(a,z,ss(u)));if(u<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
 function start(S){const last=HS.length-1;
  const go=n=>{step=cl(n,0,last);const t=$('tpl').content.children;$('L').replaceChildren(...t[step*2].cloneNode(true).childNodes);$('Rr').replaceChildren(...t[step*2+1].cloneNode(true).childNodes);$('h').textContent=HS[step];$('cnt').textContent=(step+1)+' / '+(last+1);
-  $('stage').className='stage s'+step;$('pv').disabled=!step;$('nx').hidden=step===last;$('nt').hidden=step!==last;$$('#dots button').forEach((b,i)=>i===step?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current'));
+  $('stage').className='stage s'+step;$('pv').disabled=!step;$('nx').hidden=step===last;$('nt').hidden=step!==last;if($('zl'))$('zl').hidden=step!==last;$$('#dots button').forEach((b,i)=>i===step?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current'));
   if(!step)$$('#ch button').forEach((b,i)=>{pick[i]=b.dataset.t;b.setAttribute('aria-pressed',i===choice);b.onclick=()=>{choice=i;go(1);$('h').focus({preventScroll:true})}});
   S.enter()};
  const mo=()=>{$('mo').textContent=still.matches?'▶ 図を動かす':'❚❚ 止める';$('mo').classList.toggle('on',still.matches)};$('mo').onclick=()=>{still.matches=!still.matches;try{localStorage.setItem('dino-move',still.matches?'0':'1')}catch(e){}mo()};mo();

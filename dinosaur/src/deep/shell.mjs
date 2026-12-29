@@ -17,7 +17,7 @@ ${rd('core.css')}${rd(t.id+'/scene.css')}</style></head><body>
 <main><h1 id="h" tabindex="-1">${t.title}</h1>
 <div class="stage" id="stage">${t.stage}</div>
 <div class="below"><div id="L"></div><div id="Rr"></div></div></main>
-<nav class="nav" aria-label="画面"><button id="pv">← 前</button><ol id="dots">${t.steps.map((s,i)=>`<li><button data-s="${i}">${s.n}</button></li>`).join('')}</ol><button id="nx">次 →</button><a class="nx" id="nt" href="${t.next[0]}" hidden>${t.next[1]} →</a></nav>
+<nav class="nav" aria-label="画面"><button id="pv">← 前</button><ol id="dots">${t.steps.map((s,i)=>`<li><button data-s="${i}">${s.n}</button></li>`).join('')}</ol><button id="nx">次 →</button><a class="nx" id="nt" href="${t.next[0]}" hidden>${t.next[1]} →</a></nav>${t.zk?`<p class="zl" id="zl" hidden><a href="/dinosaur/zukan/#${t.zk[0]}">図鑑で${t.zk[1]}を見る</a></p>`:''}
 <details><summary>出典</summary><ul>${t.src.map(s=>`<li><a href="${s[1]}" target="_blank" rel="noopener">${s[0]}</a></li>`).join('')}${(t.note||[]).map(n=>`<li>${n}</li>`).join('')}</ul></details>
 <footer><p>図はすべて自作の模式図で、動物の形や色、動きには想像を含みます。専門家の監修は受けていません。</p><p><a href="/">トップ</a><a href="/dinosaur/">恐竜の目次</a><a href="/about/">運営者情報</a><a href="/contact/">お問い合わせ</a></p></footer></div>
 <noscript><div class="wrap">図を動かすには JavaScript が必要です。</div></noscript>

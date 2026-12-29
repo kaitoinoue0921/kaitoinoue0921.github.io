@@ -25,3 +25,5 @@ footer{margin-top:26px;border-top:1px solid var(--line);padding-top:12px;font-si
 .nx{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;background:var(--ink);color:#fff;text-decoration:none}[hidden]{display:none!important}
 h1:focus{outline:none}
 .hr{display:flex;align-items:center;gap:16px}#mo{font-size:13px;padding:6px 12px;color:var(--ink)}#mo.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+.tick button{white-space:nowrap}.zl{margin:6px 0 0;text-align:right;font-size:14px}.zl a{display:inline-flex;align-items:center;min-height:44px;color:inherit;text-underline-offset:4px}@media(max-width:899px){.tick button{padding:8px 9px}}

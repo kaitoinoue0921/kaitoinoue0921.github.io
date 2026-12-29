@@ -32,6 +32,8 @@ footer{margin-top:26px;border-top:1px solid var(--line);padding-top:12px;font-si
 .nx{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;background:var(--ink);color:#fff;text-decoration:none}[hidden]{display:none!important}
 h1:focus{outline:none}
 .hr{display:flex;align-items:center;gap:16px}#mo{font-size:13px;padding:6px 12px;color:var(--ink)}#mo.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+.tick button{white-space:nowrap}.zl{margin:6px 0 0;text-align:right;font-size:14px}.zl a{display:inline-flex;align-items:center;min-height:44px;color:inherit;text-underline-offset:4px}@media(max-width:899px){.tick button{padding:8px 9px}}
 .gd{stroke:#121212;stroke-width:1.6;fill:none}
 .tr0{fill:#b9c0b2}.br0{stroke:#b9c0b2;fill:none}.cr0{fill:#c3cfbd}.hi0{fill:#cfd9c9}.tr2{fill:#2b2724}.br2{stroke:#2b2724;fill:none}.cr2{fill:#46604b}.hi2{fill:#5b775f}
 #bk{fill:#b8a98a;stroke:#161616;stroke-width:1.6}#wa{opacity:.86}#wl{fill:none;stroke:#fff;stroke-width:2.4;stroke-opacity:.8}#md{fill:#8d7355;stroke:#4a3828;stroke-width:1.4}#dim{fill:#1b0f12}#fl{fill:#fff6d8}
@@ -76,7 +78,7 @@ const mine=()=>choice<0?'':'予想：'+pick[choice];
 const glide=(s,z,set)=>{const a=+s.value,at=step;if(still.matches)return set(z);let t0=0;const f=t=>{t0=t0||t;const u=Math.min(1,(t-t0)/900);if(step!==at||!s.isConnected)return;set(lerp(a,z,ss(u)));if(u<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
 function start(S){const last=HS.length-1;
  const go=n=>{step=cl(n,0,last);const t=$('tpl').content.children;$('L').replaceChildren(...t[step*2].cloneNode(true).childNodes);$('Rr').replaceChildren(...t[step*2+1].cloneNode(true).childNodes);$('h').textContent=HS[step];$('cnt').textContent=(step+1)+' / '+(last+1);
-  $('stage').className='stage s'+step;$('pv').disabled=!step;$('nx').hidden=step===last;$('nt').hidden=step!==last;$$('#dots button').forEach((b,i)=>i===step?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current'));
+  $('stage').className='stage s'+step;$('pv').disabled=!step;$('nx').hidden=step===last;$('nt').hidden=step!==last;if($('zl'))$('zl').hidden=step!==last;$$('#dots button').forEach((b,i)=>i===step?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current'));
   if(!step)$$('#ch button').forEach((b,i)=>{pick[i]=b.dataset.t;b.setAttribute('aria-pressed',i===choice);b.onclick=()=>{choice=i;go(1);$('h').focus({preventScroll:true})}});
   S.enter()};
  const mo=()=>{$('mo').textContent=still.matches?'▶ 図を動かす':'❚❚ 止める';$('mo').classList.toggle('on',still.matches)};$('mo').onclick=()=>{still.matches=!still.matches;try{localStorage.setItem('dino-move',still.matches?'0':'1')}catch(e){}mo()};mo();

@@ -32,6 +32,8 @@ footer{margin-top:26px;border-top:1px solid var(--line);padding-top:12px;font-si
 .nx{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;background:var(--ink);color:#fff;text-decoration:none}[hidden]{display:none!important}
 h1:focus{outline:none}
 .hr{display:flex;align-items:center;gap:16px}#mo{font-size:13px;padding:6px 12px;color:var(--ink)}#mo.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+.tick button{white-space:nowrap}.zl{margin:6px 0 0;text-align:right;font-size:14px}.zl a{display:inline-flex;align-items:center;min-height:44px;color:inherit;text-underline-offset:4px}@media(max-width:899px){.tick button{padding:8px 9px}}
 .rex .k{fill:#161616}.rex .o{fill:none;stroke:#f3e3c6;stroke-width:.1}.rex .kf{fill:#5a5a5e}.rex .b{fill:#f4eddc;stroke:#161616;stroke-width:.03}.rex .bf{fill:#aeaaa0;stroke:#5a5a5e;stroke-width:.03}.rex .r{fill:none;stroke:#f4eddc;stroke-width:.09;stroke-linecap:round}.rex .rf{fill:none;stroke:#6d6a63;stroke-width:.07;stroke-linecap:round}.rex .cr{fill:none;stroke:#cfc7b3;stroke-width:.05}.rex .h{fill:#161616}.rex .e{stroke:#fff;stroke-width:.08;fill:#fff}
 .ink{fill:#161616}
 .hud{display:none;position:absolute;right:0;top:6px;background:rgba(255,255,255,.94);padding:6px 14px 6px 10px;font-size:14px;width:280px}.s1 .hud{display:block}.hud p{line-height:1.3;display:flex;align-items:baseline;gap:8px;font-weight:700}.hud b{font:500 40px/1 var(--mono);letter-spacing:-.04em}.hud .gl{justify-content:space-between;font-size:12px;font-weight:500;margin-top:5px}.hud .nt2{font-size:12px;font-weight:500;color:var(--sub)}
@@ -70,7 +72,7 @@ const mine=()=>choice<0?'':'予想：'+pick[choice];
 const glide=(s,z,set)=>{const a=+s.value,at=step;if(still.matches)return set(z);let t0=0;const f=t=>{t0=t0||t;const u=Math.min(1,(t-t0)/900);if(step!==at||!s.isConnected)return;set(lerp(a,z,ss(u)));if(u<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
 function start(S){const last=HS.length-1;
  const go=n=>{step=cl(n,0,last);const t=$('tpl').content.children;$('L').replaceChildren(...t[step*2].cloneNode(true).childNodes);$('Rr').replaceChildren(...t[step*2+1].cloneNode(true).childNodes);$('h').textContent=HS[step];$('cnt').textContent=(step+1)+' / '+(last+1);
-  $('stage').className='stage s'+step;$('pv').disabled=!step;$('nx').hidden=step===last;$('nt').hidden=step!==last;$$('#dots button').forEach((b,i)=>i===step?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current'));
+  $('stage').className='stage s'+step;$('pv').disabled=!step;$('nx').hidden=step===last;$('nt').hidden=step!==last;if($('zl'))$('zl').hidden=step!==last;$$('#dots button').forEach((b,i)=>i===step?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current'));
   if(!step)$$('#ch button').forEach((b,i)=>{pick[i]=b.dataset.t;b.setAttribute('aria-pressed',i===choice);b.onclick=()=>{choice=i;go(1);$('h').focus({preventScroll:true})}});
   S.enter()};
  const mo=()=>{$('mo').textContent=still.matches?'▶ 図を動かす':'❚❚ 止める';$('mo').classList.toggle('on',still.matches)};$('mo').onclick=()=>{still.matches=!still.matches;try{localStorage.setItem('dino-move',still.matches?'0':'1')}catch(e){}mo()};mo();
