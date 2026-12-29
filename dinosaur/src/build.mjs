@@ -1,6 +1,6 @@
-import fs from 'fs';import {list,cover,parade} from './figs.mjs';import {items,next} from './text.mjs';import {page as deepPage} from './deep/shell.mjs';import run from './deep/run/topic.mjs';import nest from './deep/nest/topic.mjs';import grape from './deep/grape/topic.mjs';
+import fs from 'fs';import {list,cover,parade} from './figs.mjs';import {items,next} from './text.mjs';import {page as deepPage} from './deep/shell.mjs';import run from './deep/run/topic.mjs';import nest from './deep/nest/topic.mjs';import grape from './deep/grape/topic.mjs';import dog from './deep/dog/topic.mjs';
 // 動かして確かめる形に直した題。/dinosaur/<id>/ に1ページずつ作る
-const deep=[run,nest,grape],isDeep=id=>deep.some(t=>t.id===id),link=id=>(isDeep(id)?'/dinosaur/'+id+'/':'#'+id);
+const deep=[run,nest,grape,dog],isDeep=id=>deep.some(t=>t.id===id),link=id=>(isDeep(id)?'/dinosaur/'+id+'/':'#'+id);
 const d=new URL('./',import.meta.url),rd=f=>fs.readFileSync(new URL(f,d),'utf8');
 const TITLE='恐竜、なぜ分かる？';
 const ctl={run:`<div class="ctl" data-k="running" data-for="f-run"><button aria-pressed="false">歩く</button><button aria-pressed="true">走る</button></div>`};

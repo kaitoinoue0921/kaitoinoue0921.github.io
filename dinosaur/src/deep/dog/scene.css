@@ -1,0 +1,12 @@
+.gd{stroke:#121212;stroke-width:1.6;fill:none}.gdw{stroke:#8f93a8;stroke-width:1.6;fill:none}
+.vn{stroke:#fff;stroke-opacity:.18;stroke-width:1.2;fill:none}.bt{stroke:#4a3b22;stroke-width:4;fill:none}.wb{stroke:#fff;stroke-width:4}.wk0{fill:#fff;stroke:#121212;stroke-width:1.5}.wa{fill:none;stroke:#121212;stroke-width:2.4}
+.s0 #sv{cursor:ew-resize;touch-action:pan-y}.tap{fill:transparent;cursor:pointer}.hit{fill:none;stroke:#fff;stroke-width:5}.tap:focus-visible{stroke:#fff;stroke-width:3;stroke-dasharray:5 5;outline:none}
+.an{fill:#161616}.an .fr{fill:#5a5a5e}.an .nr{stroke:#fff;stroke-width:2}.ey{fill:#fff}.ey2{fill:#e8c25a}.ey3{fill:#000}.fc{fill:#c9b49a}.wk{stroke:#161616;stroke-width:1.2;fill:none}
+.nk .an{fill:#d9d4c4}.nk .an .fr{fill:#8d8a80}.nk .an .nr{stroke:#1a2136}.nk .wk{stroke:#d9d4c4}#sk rect{fill:#1a2136}#sk .st{fill:#e9e5d3}#rx{opacity:.5}#rx .rex{filter:saturate(0)}
+#cv text,#tr text,#gn text{font:500 19px var(--sans);fill:#626262}#cv .nm,#tr .nm,#cap .nm{font-weight:700;fill:#121212}#cap text{font-size:20px}
+.dz{fill:#eceaf2}.nt0{fill:none;stroke:#2b3556;stroke-width:3}.dy{fill:none;stroke:#e0a02a;stroke-width:5}.ir{stroke:#b3261e;stroke-width:2.5}.pl{stroke:#121212;stroke-width:1.6;stroke-dasharray:6 5}
+.ch0{stroke:#121212;stroke-width:5;fill:none;stroke-linecap:round}#gn .gt{font:700 22px var(--sans);fill:#fff}.xx{stroke:#b3261e;stroke-width:4;fill:none}
+.score{font:500 30px/1.4 var(--mono);letter-spacing:-.04em}.score span{font:500 14px var(--sans);color:var(--sub);letter-spacing:0;margin-right:10px}.tick.wrap4{flex-wrap:wrap;justify-content:flex-start}
+.key{display:flex;gap:20px;font-size:13.5px;margin-top:8px}.key i{display:inline-block;width:26px;height:5px;vertical-align:middle;margin-right:6px}
+@media(max-width:899px){#cv text,#tr text,#gn text,#cap text{font-size:26px}}
+.rex .k{fill:#161616}.rex .kf{fill:#5a5a5e}.rex .b{fill:#f4eddc;stroke:#161616;stroke-width:.012}.rex .bf{fill:#aeaaa0;stroke:#5a5a5e;stroke-width:.01}.rex .r{fill:none;stroke:#f4eddc;stroke-width:.045;stroke-linecap:round}.rex .rf{fill:none;stroke:#6d6a63;stroke-width:.035;stroke-linecap:round}.rex .g{fill:none;stroke:#cfc7b3;stroke-width:.022;stroke-linecap:round;stroke-linejoin:round}.rex .h{fill:#161616}.rex .e{stroke:#fff;stroke-width:.05;fill:#fff}.rex .hot{fill:var(--hot,#e0912a);stroke:#161616;stroke-width:.012}.rex .t{fill:#fffaf0;stroke:#161616;stroke-width:.006}.rex .crack{fill:none;stroke:#fff;stroke-width:.05;stroke-linejoin:bevel;display:none}.rex.broke .crack{display:inline}
