@@ -4,7 +4,7 @@
 var $=function(i){return document.getElementById(i)},M=window.Marks,want='';
 var WHY={net:'通信できませんでした。電波を確かめて、もう一度押してください。',none:'この合言葉の印は見つかりません。文字の間違いか、預けた印が消されています。',busy:'いま新しい合言葉を出せません。時間をおいて、もう一度押してください。',full:'預けられる量を超えました。'};
 function say(t,ng){$('msg').textContent=t||'';$('msg').classList.toggle('ng',!!ng)}
-function fail(e){say(WHY[e.message]||'うまくいきませんでした。もう一度押してください。',1)}
+function fail(e){var s=M.state();if(s&&s.err==='none'&&e.message==='none'&&!want){draw();return}say(WHY[e.message]||'うまくいきませんでした。もう一度押してください。',1)}
 function busy(b,p){b.disabled=true;return p.catch(fail).then(function(){b.disabled=false})}
 function when(t){var d=new Date(t),n=new Date();return (d.toDateString()===n.toDateString()?'今日 ':(d.getMonth()+1)+'月'+d.getDate()+'日 ')+d.getHours()+':'+('0'+d.getMinutes()).slice(-2)}
 function draw(){var s=M.state(),n=M.count();[].forEach.call(document.querySelectorAll('.n'),function(e){e.textContent=n});
