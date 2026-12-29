@@ -1,5 +1,7 @@
 // 1題を5つの画面でめくる共通の動き。題ごとの図は scene.js が受け持つ
-const $=i=>document.getElementById(i),$$=(s,e=document)=>[...e.querySelectorAll(s)],still=matchMedia('(prefers-reduced-motion:reduce)');
+const $=i=>document.getElementById(i),$$=(s,e=document)=>[...e.querySelectorAll(s)],still={matches:matchMedia('(prefers-reduced-motion:reduce)').matches};
+// 動きを減らす設定の人には止めた図を見せ、押したときだけ動かす。選んだほうを覚えておく
+try{const m=localStorage.getItem('dino-move');if(m)still.matches=m==='0'}catch(e){}
 const lerp=(a,b,t)=>a+(b-a)*t,cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),ss=t=>{t=cl(t);return t*t*(3-2*t)};
 let step=0,choice=-1;const wide=()=>innerWidth>=900,pick=[];
 const mine=()=>choice<0?'':'予想：'+pick[choice];
@@ -10,6 +12,7 @@ function start(S){const last=HS.length-1;
   $('stage').className='stage s'+step;$('pv').disabled=!step;$('nx').hidden=step===last;$('nt').hidden=step!==last;$$('#dots button').forEach((b,i)=>i===step?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current'));
   if(!step)$$('#ch button').forEach((b,i)=>{pick[i]=b.dataset.t;b.setAttribute('aria-pressed',i===choice);b.onclick=()=>{choice=i;go(1);$('h').focus({preventScroll:true})}});
   S.enter()};
+ const mo=()=>{$('mo').textContent=still.matches?'▶ 図を動かす':'❚❚ 止める';$('mo').classList.toggle('on',still.matches)};$('mo').onclick=()=>{still.matches=!still.matches;try{localStorage.setItem('dino-move',still.matches?'0':'1')}catch(e){}mo()};mo();
  const mv=d=>{go(step+d);if(!wide())scrollTo(0,0)};
  $('pv').onclick=()=>mv(-1);$('nx').onclick=()=>mv(1);$$('#dots button').forEach(b=>b.onclick=()=>go(+b.dataset.s));
  addEventListener('resize',()=>S.resize&&S.resize());addEventListener('keydown',e=>{if(e.target.matches('input')||e.metaKey||e.ctrlKey||e.altKey)return;if(e.key==='ArrowRight')go(step+1);if(e.key==='ArrowLeft')go(step-1)});

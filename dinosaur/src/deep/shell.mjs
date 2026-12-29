@@ -13,7 +13,7 @@ export const page=t=>{const U=`https://kaitoinoue0921.github.io/dinosaur/${t.id}
 ${rd('core.css')}${rd(t.id+'/scene.css')}</style></head><body>
 <!-- このファイルは dinosaur/src/build.mjs から作る。手で直さない -->
 <div aria-hidden="true"><i class="cor"></i><i class="cor"></i><i class="cor"></i><i class="cor"></i></div>
-<div class="wrap"><header><a href="/dinosaur/">← 恐竜、なぜ分かる？</a><span id="cnt"></span></header>
+<div class="wrap"><header><a href="/dinosaur/">← 恐竜、なぜ分かる？</a><span class="hr"><button id="mo"></button><span id="cnt"></span></span></header>
 <main><h1 id="h" tabindex="-1">${t.title}</h1>
 <div class="stage" id="stage">${t.stage}</div>
 <div class="below"><div id="L"></div><div id="Rr"></div></div></main>
