@@ -185,10 +185,10 @@ summary::marker { color:var(--blue); }
 }
 
 /* ── 見た目の決まり「見開き」（assets/look.css と同じ値）。白と墨、明朝の題、1pxの線。角丸・影・塗りなし ── */
-:root { --base:#fff; --panel:#fff; --ink:#121212; --muted:#626262; --line:rgba(18,18,18,.14); --line2:rgba(18,18,18,.32);
+:root { color-scheme:light; --base:#fff; --panel:#fff; --ink:#121212; --muted:#626262; --line:rgba(18,18,18,.14); --line2:rgba(18,18,18,.32);
   --blue:#121212; --strong:#121212; --soft:transparent; --warm:transparent; --ng:#b3261e;
   --display:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif; --sans:"Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif; --mono:"JetBrains Mono",ui-monospace,monospace; }
-@media screen and (prefers-color-scheme: dark) { :root { --base:#131313; --panel:#131313; --ink:#f1f1ef; --muted:#a6a6a3; --line:rgba(255,255,255,.2); --line2:rgba(255,255,255,.4); --blue:#f1f1ef; --strong:#f1f1ef; --ng:#ff9d92; } }
+@media screen { :root[data-theme=dark] { color-scheme:dark; --base:#131313; --panel:#131313; --ink:#f1f1ef; --muted:#a6a6a3; --line:rgba(255,255,255,.2); --line2:rgba(255,255,255,.4); --blue:#f1f1ef; --strong:#f1f1ef; --ng:#ff9d92; } }
 body :not(svg *,input:is([type=radio],[type=checkbox])) { border-radius:0; box-shadow:none; }
 h1,h2,h3,h4,h5 { font-family:var(--display); font-weight:600; letter-spacing:.02em; word-break:auto-phrase; text-wrap:pretty; }
 .hero h1, .subject-head h1 { font-weight:600; font-size:clamp(28px,3.4vw,48px); letter-spacing:.02em; }
@@ -216,3 +216,4 @@ summary { font-weight:500; } .lesson summary { font-family:var(--display); font-
 @media (min-width:1000px) { .wrap { width:min(100% - 8rem, 82rem); }
   body::after { content:""; position:fixed; inset:14px; z-index:40; pointer-events:none; --c:var(--line2); background:linear-gradient(var(--c),var(--c)) 0 100%/18px 1px,linear-gradient(var(--c),var(--c)) 0 100%/1px 18px,linear-gradient(var(--c),var(--c)) 100% 100%/18px 1px,linear-gradient(var(--c),var(--c)) 100% 100%/1px 18px; background-repeat:no-repeat; } }
 @media print { body::after { display:none; } }
+.look-th { font:inherit; min-height:44px; padding:4px 14px; background:none; color:inherit; border:1px solid var(--line2); cursor:pointer; }

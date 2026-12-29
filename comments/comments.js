@@ -31,6 +31,8 @@
     '--c-panel:transparent;--c-accent:#f1f1ef;--c-on:#131313}',
     '@media (prefers-color-scheme:dark){.kcom--auto{--c-ink:#e8edf2;--c-soft:#c2ccd6;--c-faint:#a6a6a3;',
     '--c-line:rgba(255,255,255,.14);--c-panel:transparent;--c-accent:#f1f1ef;--c-on:#131313}}',
+    ':root[data-look][data-theme=dark] .kcom--paper{--c-ink:#f1f1ef;--c-soft:#cfcfcc;--c-faint:#a6a6a3;--c-line:rgba(255,255,255,.2);',
+    '--c-panel:transparent;--c-accent:#f1f1ef;--c-on:#131313}',
     '.kcom h3{font-size:15px;color:var(--c-ink);margin:0 0 10px;font-weight:700}',
     '.kcom h3 small{font-weight:400;color:var(--c-faint);margin-left:6px;font-size:12px}',
     '.kcom form{display:grid;gap:8px;margin:0 0 16px}',

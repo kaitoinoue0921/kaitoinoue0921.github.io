@@ -100,7 +100,7 @@ def page(*, title, desc, url, body, crumbs):
         'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'name': n, 'item': u}
                             for i, (n, u) in enumerate(crumbs)]}, ensure_ascii=False)
     return f"""<!doctype html>
-<html lang="ja">
+<html lang="ja" data-look="map">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -114,6 +114,11 @@ def page(*, title, desc, url, body, crumbs):
 <meta property="og:url" content="{url}">
 <meta property="og:image" content="{BASE}/todai-math-map/ogp.png">
 <link rel="stylesheet" href="style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/look.css">
+<script src="/assets/look.js"></script>
 <script type="application/ld+json">{ld}</script>
 </head>
 <body>
