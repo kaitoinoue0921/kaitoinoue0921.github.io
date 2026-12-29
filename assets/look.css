@@ -7,6 +7,7 @@
 @media(prefers-color-scheme:dark){:root:is([data-look=note],[data-look=heart],[data-look=tsuma]):not([data-theme=light]){--k-ink:#f1f1ef;--k-sub:#a6a6a3;--k-line:rgba(255,255,255,.2);--k-line2:rgba(255,255,255,.4);--k-paper:#131313;--k-tint:#1c1c1c;--k-ng:#ff9d92;--k-ok:#8fd3a8}}
 :root:is([data-look=bio],[data-look=pat]:not([data-theme=light])){--k-ink:#f1f1ef;--k-sub:#a6a6a3;--k-line:rgba(255,255,255,.2);--k-line2:rgba(255,255,255,.4);--k-paper:#131313;--k-tint:#1c1c1c;--k-ng:#ff9d92;--k-ok:#8fd3a8}
 :root[data-look] body{font-family:var(--k-sans)}
+:root[data-look] :is(a,button,summary,input,select):focus-visible{outline-color:var(--k-ink)}
 :root[data-look] :is(h1,h2,h3,h4):not(.katex *){font-family:var(--k-serif);font-weight:600;letter-spacing:.02em;word-break:auto-phrase;text-wrap:pretty}
 :root[data-look]:not([data-look=bio]) body :not(svg *,.katex *,input,[class*=dot]){border-radius:0;box-shadow:none}
 @media(min-width:1000px){:root[data-look] body::after{content:"";position:fixed;inset:14px;z-index:40;pointer-events:none;--c:var(--k-line2);background:linear-gradient(var(--c),var(--c)) 0 100%/18px 1px,linear-gradient(var(--c),var(--c)) 0 100%/1px 18px,linear-gradient(var(--c),var(--c)) 100% 100%/18px 1px,linear-gradient(var(--c),var(--c)) 100% 100%/1px 18px;background-repeat:no-repeat}}
@@ -57,6 +58,8 @@
 [data-look=note] .msecs a{background:none;border:0;border-bottom:1px solid var(--k-line);padding:4px 0;margin-right:10px;font-size:.82rem}[data-look=note] .msecs a:hover{background:none;border-color:var(--k-ink)}
 [data-look=note] mark{background:linear-gradient(transparent 62%,var(--k-line2) 62%)}
 [data-look=note] .searchbox input{border:1px solid var(--k-ink)}
+[data-look=note] :is(.mic,.unit-icon){filter:grayscale(1)}
+@media(min-width:1000px){[data-look=note] .layout{max-width:1312px}[data-look=note] body[data-view=home] .main{max-width:none}}
 
 /* ── 地理・共通テスト形式 */
 :root[data-look=geo]{--bg:var(--k-paper);--surface:var(--k-paper);--text:var(--k-ink);--muted:var(--k-sub);--line:var(--k-line);--accent:var(--k-ink);--accent-strong:var(--k-ink);--soft:transparent;--good:var(--k-ok);--bad:var(--k-ng)}
@@ -73,6 +76,12 @@
 [data-look=geo] :is(.vals .v,.rk em,.xy td){font-family:var(--k-mono);font-weight:500}
 [data-look=geo] .hide .k:not(.on){background:#ececea}
 [data-look=geo] thead th{color:var(--k-sub);font-weight:500}
+[data-look=geo] .unit{border:1px solid var(--k-line2)}[data-look=geo] .unit[aria-pressed=true]{background:none;color:var(--k-ink);border-color:var(--k-ink);outline:1px solid var(--k-ink)}[data-look=geo] .unit[aria-pressed=true] .muted{color:var(--k-sub)}
+[data-look=geo] .go{background:none;color:var(--k-ink);border:1px solid var(--k-ink)}
+[data-look=geo] :is(.callout,.explain,.explain[data-correct=false]){background:none;border-color:var(--k-line2)}
+[data-look=geo] :is(.option,.secondary,.subject):hover{background:none;border-color:var(--k-ink)}
+[data-look=geo] .option[data-mark=right]{background:none;border-color:var(--k-ok);outline:1px solid var(--k-ok)}[data-look=geo] .option[data-mark=wrong]{background:none;border-color:var(--k-ng);outline:1px solid var(--k-ng)}
+[data-look=geo] .choice-select{border-color:var(--k-line2)}[data-look=geo] .progress-track{background:var(--k-line)}[data-look=geo] .passage{border-left:1px solid var(--k-line2)}
 
 /* ── 医学ビジュアルアトラス（公開版） */
 :root[data-look=mva]{--ink:var(--k-ink);--muted:var(--k-sub);--line:var(--k-line);--paper:var(--k-paper);--bg:var(--k-paper);--accent:var(--k-ink)}
@@ -103,6 +112,9 @@
 [data-look=kampo] .choice{min-height:48px}[data-look=kampo] .choice.correct{background:none;border-color:var(--k-ok)}[data-look=kampo] .choice.wrong{background:none;border-color:var(--k-ng)}
 [data-look=kampo] :is(.pattern-card b,.flow strong){font-family:var(--k-serif)}
 [data-look=kampo] .r9-table .r9-present{font-weight:700}
+[data-look=kampo] :is(.r11-node,.r11-stage-detail){border-color:var(--k-line2)}[data-look=kampo] .bar{background:var(--k-line);height:3px}
+[data-look=kampo] :is(.r17-options button[data-wrong=true],.r17-feedback[data-correct=false],.r17-duplicate-warning){background:none;border-color:var(--k-ng)}
+[data-look=kampo] .site-footer,[data-look=kampo] .site-footer a{color:var(--k-sub);border-color:var(--k-line)}
 
 /* ── 心音 */
 :root[data-look=heart]{--ink:var(--k-ink);--mut:var(--k-sub);--line:var(--k-line);--card:var(--k-paper);--acc:var(--k-ink);--okb:transparent;--ngb:transparent;--bg:var(--k-paper)}
@@ -113,6 +125,8 @@
 [data-look=heart] :is(.studio-play,.rv-controls .rv-main,.studio-play[aria-pressed=true]){background:none;color:var(--k-ink);border:1px solid var(--k-ink)}[data-look=heart] .studio-play-icon{border-color:currentColor;border-radius:50%}
 [data-look=heart] :is(.band,.card,.studio-panel){border-top-color:var(--k-line2)}
 [data-look=heart] .warn{border-left-color:var(--k-ng)}
+[data-look=heart] :is(.rv-diagram-switch button[aria-pressed=true],.hs-unified #hp){background:none!important;color:var(--k-ink)!important;border:1px solid var(--k-ink)!important;outline:1px solid var(--k-ink)}
+[data-look=heart] .hs-unified .studio-lead{color:var(--k-sub)}
 
 /* ── 生化学・核酸代謝（暗い画面。分子と経路の色はそのまま） */
 :root[data-look=bio]{--bg:#131313;--ink:var(--k-ink);--mut:var(--k-sub);--card:#1a1a1a;--line:#3a3a39;--acc:#f1f1ef}
