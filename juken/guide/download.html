@@ -196,7 +196,7 @@ summary::marker { color:var(--blue); }
   --blue:#121212; --strong:#121212; --soft:transparent; --warm:transparent; --ng:#b3261e;
   --display:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif; --sans:"Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif; --mono:"JetBrains Mono",ui-monospace,monospace; }
 @media screen and (prefers-color-scheme: dark) { :root { --base:#131313; --panel:#131313; --ink:#f1f1ef; --muted:#a6a6a3; --line:rgba(255,255,255,.2); --line2:rgba(255,255,255,.4); --blue:#f1f1ef; --strong:#f1f1ef; --ng:#ff9d92; } }
-body :not(svg *,input[type=radio]) { border-radius:0; box-shadow:none; }
+body :not(svg *,input:is([type=radio],[type=checkbox])) { border-radius:0; box-shadow:none; }
 h1,h2,h3,h4,h5 { font-family:var(--display); font-weight:600; letter-spacing:.02em; word-break:auto-phrase; text-wrap:pretty; }
 .hero h1, .subject-head h1 { font-weight:600; font-size:clamp(28px,3.4vw,48px); letter-spacing:.02em; }
 .section h2, .offline-title { font-size:clamp(22px,2.2vw,32px); }
