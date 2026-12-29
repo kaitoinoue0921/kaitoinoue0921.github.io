@@ -251,3 +251,40 @@
 :root[data-look=blue]{--background:var(--k-paper);--foreground:var(--k-ink);--card:var(--k-paper);--card-foreground:var(--k-ink);--popover:var(--k-paper);--popover-foreground:var(--k-ink);--primary:var(--k-ink);--primary-foreground:var(--k-paper);--secondary:var(--k-paper);--secondary-foreground:var(--k-ink);--muted:var(--k-tint);--muted-foreground:var(--k-sub);--accent:var(--k-tint);--accent-foreground:var(--k-ink);--border:var(--k-line2);--input:var(--k-line2);--ring:var(--k-ink);--destructive:var(--k-ng);--success:var(--k-ok);--warning:#80600a;--radius:0rem}
 :root[data-look=blue][data-theme=dark]{--warning:#e0b34a}
 [data-look=blue] body>a{color:var(--k-sub)!important}[data-look=blue] #root button{height:auto;min-height:32px}
+
+/* ── パターン図鑑：色の説明（色の名前にだけ、その色の線を付ける）と検索欄 */
+[data-look=pat] .legend{display:block;line-height:2}[data-look=pat] .legend .m::before{display:none}[data-look=pat] .legend .m{margin:0 20px 0 8px}
+[data-look=pat] .legend .r::before{background:var(--red)}[data-look=pat] .legend .b::before{background:var(--blue)}[data-look=pat] .legend .a::before{background:var(--amb)}[data-look=pat] .legend .o::before{background:var(--gold)}
+[data-look=pat] .legend .d::before{background:none;height:0;border-top:2px dashed currentColor}
+:root[data-look=pat] :is(input[type=search],#q){border-radius:0}
+/* ── スタディスポットMAP：施設の詳しい画面で、電源とWi-Fiの表示が施設名の下の行に重ならないようにする */
+[data-look=spot] .dbody>.facs{margin-top:12px!important}
+[data-look=pat] :is(svg,.legend .o){--gold:#c2aa86}[data-look=pat][data-theme=light] :is(svg,.legend .o){--gold:#8a6d3b}
+/* ── 進み具合の棒：まだ0のときに、全部終わったように見えないようにする */
+:is([data-look=mock],[data-look=heart]) progress{appearance:none;-webkit-appearance:none;height:6px;border:0;border-radius:0;background:var(--k-line)}
+:is([data-look=mock],[data-look=heart]) progress::-webkit-progress-bar{background:transparent;border-radius:0}
+:is([data-look=mock],[data-look=heart]) progress::-webkit-progress-value{background:var(--k-ink);border-radius:0}
+:is([data-look=mock],[data-look=heart]) progress::-moz-progress-bar{background:var(--k-ink);border-radius:0}
+/* ── お盆：寺の宗派の色は意味があるので、明るい表示では元の色にする */
+:root[data-look=obon]:not([data-theme=dark]){--s-shinshu:#a97a2f;--s-soto:#4f6d5a;--s-nichiren:#8a4a3a;--s-jodo:#46618c;--s-shingon:#7a5a8a;--s-other:#7d745f}
+/* ── Blue Note の医学知識マップ（点の色は科目を表すので残す） */
+:root.kmap[data-look=blue]{--bg-main:var(--k-paper);--bg-panel:var(--k-paper);--bg-card:var(--k-paper);--border-color:var(--k-line2);--text-primary:var(--k-ink);--text-secondary:var(--k-sub);--text-muted:var(--k-sub);--accent-blue:var(--k-ink);--accent-cyan:var(--k-ink)}
+.kmap body{background:var(--k-paper);color:var(--k-ink);font-family:var(--k-sans)}
+.kmap #graph-container{background:var(--k-paper)}
+.kmap :is(.top-bar,.filter-tag,.btn-action,.search-input,.summary-box,.details-box,.qa-card,.qa-vignette,.related-node-pill,.wikilink,.custom-qa-textarea,.badge-category,.brand-title span,#qa-select){border-radius:0;backdrop-filter:none;box-shadow:none}
+.kmap .brand-title{font-family:var(--k-serif);font-weight:600;letter-spacing:.06em;color:var(--k-ink)}.kmap .brand-title span{background:none;border:1px solid var(--k-line2);color:var(--k-sub);font-family:var(--k-mono);font-weight:400}
+.kmap .node-title{font-family:var(--k-serif);font-weight:600;font-size:20px}
+.kmap :is(.btn-action,.btn-qa){background:none;color:var(--k-ink);font-weight:500}.kmap :is(.btn-action:hover,.btn-action.active){background:none;border-color:var(--k-ink);outline:1px solid var(--k-ink)}
+.kmap :is(.filter-tag:hover,.filter-tag.active,.related-node-pill:hover,.wikilink:hover){background:var(--k-ink);border-color:var(--k-ink);color:var(--k-paper);font-weight:500}
+.kmap .sidebar-tabs{background:none}.kmap .sidebar-tab.active{background:none;color:var(--k-ink)}
+.kmap .lod-slider{background:linear-gradient(var(--k-line2),var(--k-line2)) center/100% 2px no-repeat}
+.kmap .badge-category{background:none!important;color:var(--k-ink)!important;border:1px solid var(--k-line2)}
+.kmap :is(.summary-box,.details-box,.qa-vignette){background:none;color:var(--k-ink)}.kmap .summary-box{border-left:2px solid var(--k-ink)}
+.kmap .related-node-pill{background:none;border-color:var(--k-line2);color:var(--k-ink)}
+.kmap .wikilink{background:none;color:var(--k-ink)}
+.kmap .node text{fill:var(--k-ink);text-shadow:none;paint-order:stroke;stroke:var(--k-paper);stroke-width:3px}
+.kmap .link{stroke:var(--k-sub)}.kmap .node.level-0 circle{fill:var(--k-ink)}.kmap .node.highlighted circle{stroke:var(--k-ink)!important}
+.kmap .look-here .look-th{min-height:36px}
+@media(max-width:850px){.kmap .top-bar{grid-template-columns:minmax(0,1fr) auto auto;grid-template-areas:"brand brand back" "search search search" "lod lod count" "qa look reset"}.kmap .look-here{grid-area:look}}
+[data-look=sai] .flt button{background:none;border:1px solid var(--k-line2);color:var(--k-ink);min-height:40px;border-radius:0}[data-look=sai] .flt button.on{background:var(--k-ink);border-color:var(--k-ink);color:var(--k-paper)}
+[data-look=sai] :is(.lv-基本,.lv-標準,.lv-発展){background:none;border-radius:0}
