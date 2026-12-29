@@ -22,7 +22,7 @@ ${c.items.map(it=>{items++;let fig='';if(it.fig){if(!o.figs[it.fig])throw Error(
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>${esc(o.title)}</title><meta name="description" content="${esc(o.desc)}">
 <link rel="canonical" href="${o.canonical}"><meta property="og:type" content="website"><meta property="og:title" content="${esc(o.title)}"><meta property="og:description" content="${esc(o.desc)}"><meta property="og:url" content="${o.canonical}"><meta property="og:image" content="https://kaitoinoue0921.github.io/ogp.png">
-<link rel="icon" href="/favicon.png" type="image/png"><link rel="stylesheet" href="/assets/katex/katex.css"><link rel="stylesheet" href="${o.assets}sheet.css">${o.head||''}</head>
+<link rel="icon" href="/favicon.png" type="image/png"><link rel="stylesheet" href="/assets/katex/katex.css"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="${o.assets}sheet.css">${o.head||''}</head>
 <body data-subject="${o.subject}">
 ${o.top||''}<header class="bar"><a class="top" href="/">トップ</a><a class="home" href="${o.home}">←<span> ${esc(o.homeName)}</span></a><h1 class="vh">${esc(o.title)}</h1>
 <label class="vh" for="sel">章を選ぶ</label><select id="sel">${groups.map(g=>`<optgroup label="${esc(g)}">${chs.filter(c=>c.group===g).map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join('')}</optgroup>`).join('')}</select>
