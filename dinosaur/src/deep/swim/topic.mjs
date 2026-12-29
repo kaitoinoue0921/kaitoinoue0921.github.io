@@ -1,7 +1,7 @@
 import fs from 'fs';import {choices,points} from '../shell.mjs';
 const rd=f=>fs.readFileSync(new URL(f,import.meta.url),'utf8'),ex=(f,n)=>rd(f).replace(/^import.*\n/gm,'').replace('export const '+n,'const '+n);
 const steps=[
-{n:'予想',h:'爪だけの足跡。恐竜は、何をしていた？',t:`<p class="lead">ボリビアの岩に、3本の爪でひっかいた跡が、左右交互に続いている。足の裏の跡は、どこにもない。</p>`,b:choices(['つま先だけで、速く走っていた','水に浮いて、泳いでいた','どろですべって、ころびかけた'])},
+{n:'予想',h:'爪だけの足跡。恐竜は、何をしていた？',t:`<p class="lead">ボリビアの岩に、3本の爪でひっかいた跡が、左右交互に続いている。この列には、足の裏の跡がない。</p>`,b:choices(['つま先だけで、速く走っていた','水に浮いて、泳いでいた','どろですべって、ころびかけた'])},
 {n:'試す',h:'水を深くすると、足跡はどう変わる？',t:`<p class="lead" id="say"></p><p class="sm" id="say2"></p>`,b:`<label class="spd"><span>水の深さ</span><input type="range" id="v" min="0" max="140" value="0" aria-label="水の深さ" aria-describedby="say"></label><div class="tick"><button data-v="0">水なし</button><button data-v="45">ひざ</button><button data-v="90">腰</button><button data-v="135">もっと深く</button></div><p class="sm">恐竜の腰の高さは、足跡から計算した平均の約90cm。</p>`},
 {n:'答え',h:'歩いた岸に水がきて、その上を泳いだ',t:`<p class="lead" id="ts"></p><p class="fb" id="fb"></p><label class="spd"><span>時間</span><input type="range" id="z" min="0" max="100" value="0" aria-label="時間" aria-describedby="ts"></label>`,b:points(['<b>順番</b>：爪の跡が、歩いた足跡の上を横切っている。だから、歩いたのが先。','<b>数</b>：9か所を合わせてサッカー場ほどの岩の面に、歩いた足跡が1万6600個、泳いだ跡が1378個。足跡の数も、続いた泳ぎの跡の数も、世界最多と報告された。'])},
 {n:'なぜ',h:'どこへ向かっていた？',t:`<p class="lead" id="ks"></p><div class="tick two"><button data-w="0">歩いた跡</button><button data-w="1">泳いだ跡</button></div>`,b:`<p class="lead">向きがそろい、何列も並ぶ。研究者は、集団で動いていた可能性が高いとみている。</p><p class="sm">足跡どうしが重なる所もあり、1回ではなく、別の時間に何度も通っていた。色をつけた扇は、向きの範囲。広さは、数の多さではない。</p>`},
