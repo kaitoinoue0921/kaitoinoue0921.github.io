@@ -285,6 +285,6 @@
 .kmap .node text{fill:var(--k-ink);text-shadow:none;paint-order:stroke;stroke:var(--k-paper);stroke-width:3px}
 .kmap .link{stroke:var(--k-sub)}.kmap .node.level-0 circle{fill:var(--k-ink)}.kmap .node.highlighted circle{stroke:var(--k-ink)!important}
 .kmap .look-here .look-th{min-height:36px}
-@media(max-width:850px){.kmap .top-bar{grid-template-columns:minmax(0,1fr) auto auto;grid-template-areas:"brand brand back" "search search search" "lod count count" "qa look reset"}.kmap .look-here{grid-area:look}}
+@media(max-width:850px){.kmap .top-bar{grid-template-columns:minmax(0,1fr) auto auto;grid-template-areas:"brand brand back" "search search search" "lod lod count" "qa look reset"}.kmap .look-here{grid-area:look}}
 [data-look=sai] .flt button{background:none;border:1px solid var(--k-line2);color:var(--k-ink);min-height:40px;border-radius:0}[data-look=sai] .flt button.on{background:var(--k-ink);border-color:var(--k-ink);color:var(--k-paper)}
 [data-look=sai] :is(.lv-基本,.lv-標準,.lv-発展){background:none;border-radius:0}
