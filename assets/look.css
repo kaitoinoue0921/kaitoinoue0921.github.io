@@ -260,3 +260,8 @@
 /* ── スタディスポットMAP：施設の詳しい画面で、電源とWi-Fiの表示が施設名の下の行に重ならないようにする */
 [data-look=spot] .dbody>.facs{margin-top:12px!important}
 [data-look=pat] :is(svg,.legend .o){--gold:#c2aa86}[data-look=pat][data-theme=light] :is(svg,.legend .o){--gold:#8a6d3b}
+/* ── 進み具合の棒：まだ0のときに、全部終わったように見えないようにする */
+:is([data-look=mock],[data-look=heart]) progress{appearance:none;-webkit-appearance:none;height:6px;border:0;border-radius:0;background:var(--k-line)}
+:is([data-look=mock],[data-look=heart]) progress::-webkit-progress-bar{background:transparent;border-radius:0}
+:is([data-look=mock],[data-look=heart]) progress::-webkit-progress-value{background:var(--k-ink);border-radius:0}
+:is([data-look=mock],[data-look=heart]) progress::-moz-progress-bar{background:var(--k-ink);border-radius:0}
