@@ -72,3 +72,18 @@ class Co:
         return self
     def pg(self, q, fill='body'): self.F.pg([self.p(*z) for z in q], fill, None); return self
     def n(self, x, y, k, dx=0, dy=0): X, Y = self.p(x, y); self.F.num(X + dx, Y + dy, k); return self
+class Num:
+    """数直線。v→x 座標。x(v)=ox+k*v"""
+    def __init__(self, F, y, ox, k, a, b, ticks=(), arrow=True):
+        self.F, self.y, self.ox, self.k = F, y, ox, k; F.a(self.x(a), y, self.x(b), y, GR, 1.6, s=7)
+        for v in ticks:
+            v, s = v if isinstance(v, tuple) else (v, f'{v:g}'.replace('-', '−')); F.l(self.x(v), y - 4, self.x(v), y + 4, GR, 1.5, chk=False)
+            if s: F.t(self.x(v), y + 21, s, z=13)
+    def x(self, v): return self.ox + self.k * v
+    def dot(self, v, open=False, r=5): self.F.c(self.x(v), self.y, r, 'figbg' if open else K, K, 2); return self
+    def seg(self, a, b, w=5, c=K): self.F.l(self.x(a), self.y, self.x(b), self.y, c, w, chk=False); return self
+    def span(self, a, b_, h, s='', c=K, w=2, **k):
+        """a から b までを、線の上 h の高さで結ぶ"""
+        y = self.y - h; self.F.l(self.x(a), y, self.x(b_), y, c, w); self.F.l(self.x(a), y - 4, self.x(a), y + 4, c, 1.5, chk=False); self.F.l(self.x(b_), y - 4, self.x(b_), y + 4, c, 1.5, chk=False)
+        if s: self.F.t((self.x(a) + self.x(b_)) / 2, y - 8, s, **k)
+        return self
