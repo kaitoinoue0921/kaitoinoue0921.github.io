@@ -38,6 +38,6 @@ start({enter(){place();for(const i of['eg','plan','rex','cap','extra'])$(i).inne
  if(step===0){side(0,O.Hs,1,-45);let e='';for(let i=0;i<30;i++){const r=i<12?0:i<21?1:i<27?2:3,c=i-[0,12,21,27][r],n=[12,9,6,3][r];e+=eggE((wide()?560:400)+(c-(n-1)/2)*30,-10-r*17,46,(i*37%50)-25)}$('eg').innerHTML=e;$('cap').innerHTML=wide()?'<text x="800" y="36" text-anchor="middle">人</text><text x="560" y="36" text-anchor="middle">卵 30個</text>':'<text x="400" y="36" text-anchor="middle">卵 30個</text>'}
  if(step===1){const s=$('v'),set=x=>{s.value=x;hd=lerp(.1,BD,x/100);s.setAttribute('aria-valuetext','穴の直径'+Math.round(hd*100)+'センチ');try1()};s.oninput=()=>set(+s.value);$$('.tick button').forEach(b=>b.onclick=()=>glide(s,+b.dataset.v,set));set(0)}
  if(step===2){$('fb').textContent=['立っておおうだけでは、なかった。','予想どおり。','卵に体重をのせず、穴の地面にのせた。'][choice]||'';$('fb').hidden=choice<0;const s={get value(){return kf},isConnected:true};$$('[data-k]').forEach((b,i)=>b.onclick=()=>glide(s,i,kinds));kinds(2)}
- if(step===3){const s=$('k');s.oninput=()=>shell(s.value/100);shell(0)}
+ if(step===3){const s=$('k');s.oninput=()=>shell(s.value/100);shell(.55)}
  if(step===4){side(1,O.Hc,1);$('eg').innerHTML=cross(BD,EL,1,false);cap5()}},
  resize(){place();if(step===1)try1();if(step===2)kinds(kf);if(step===3)shell($('k').value/100);if(step===4)cap5()}});

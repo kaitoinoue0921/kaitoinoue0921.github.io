@@ -21,6 +21,6 @@ ${rd('../deep/core.css')}${rd('zukan.css')}</style></head><body>
 <noscript><div class="wrap">図鑑を見るには JavaScript が必要です。</div></noscript>
 <script>{
 const DN=${JSON.stringify(dinos)},HS=${JSON.stringify(human)},PSN=${JSON.stringify(person(0,0,100))};
-${ex('../deep/bonekit.mjs','B')}${ex('human.mjs','HU')}${ex('../deep/run/rig.mjs','R')}${ex('../deep/polar/hadro.mjs','HD')}${ex('../deep/nest/ovi.mjs','O')}${ex('../deep/neck/mam.mjs','MA')}${rd('app.js')}}</script>
+${ex('../deep/bonekit.mjs','B')}${ex('human.mjs','HU')}${ex('../deep/run/rig.mjs','R')}${ex('../deep/polar/hadro.mjs','HD')}${ex('../deep/nest/ovi.mjs','O')}${ex('../deep/neck/mam.mjs','MA')}${ex('limb.mjs','LB')}${ex('tri.mjs','TR')}${ex('spi.mjs','SP')}${rd('app.js')}}</script>
 <script data-goatcounter="https://kaitoinoue.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script></body></html>
 `;

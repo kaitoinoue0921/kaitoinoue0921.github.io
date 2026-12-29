@@ -35,6 +35,6 @@ const draw=()=>{const w=wide();$('sv').setAttribute('viewBox',w?'-690 -440 1380 
 start({enter(){draw();
  if(step===1){const s=$('v'),set=x=>{th=+x;s.value=x;s.setAttribute('aria-valuetext',Math.round(th)+'度');lift()};s.oninput=()=>set(+s.value);$$('.tick button').forEach(b=>b.onclick=()=>glide(s,+b.dataset.v,set));set(20)}
  if(step===2){$('fb').hidden=choice<0;$('fb').textContent=['太くすると、そのぶん重くなる。','予想どおり、空気。','陸を歩く体のつくりをしていた。'][choice]||'';const s=$('z'),set=x=>{air=+x;s.value=x;s.setAttribute('aria-valuetext',Math.round(air)+'%');$('zs').textContent=air<8?'中までつまった骨だと、首はとても重い。空気をふやしてみよう。':air<69?'うすい壁を残して、空気のへやが広がっていく。':'つまった骨の、3分の1より軽い。';vert()};s.oninput=()=>set(+s.value);$$('.tick button').forEach(b=>b.onclick=()=>glide(s,+b.dataset.v,set));set(0)}
- if(step===3){sac=0;len=2.4;const s=$('k');s.oninput=()=>{len=+s.value;breath()};$$('[data-e]').forEach((b,i)=>b.onclick=()=>{sac=i;breath()});breath()}
+ if(step===3){sac=0;len=8;const s=$('k');s.oninput=()=>{len=+s.value;breath()};$$('[data-e]').forEach((b,i)=>b.onclick=()=>{sac=i;breath()});breath()}
  if(step===4){all=0;$$('[data-w]').forEach((b,i)=>b.onclick=()=>{all=i;found()});found()}},
  resize:draw,tick(dt){tm+=dt;if(step===0)grove();if(step===1)lift()}});
