@@ -103,3 +103,9 @@ td { text-align: right; }
   h2, h3 { break-after: avoid; }
   table, .sample, .sheet-next { break-inside: avoid; }
 }
+
+/* 見た目の決まり「見開き」（assets/look.css と同じ値） */
+:root { --ink:#121212; --muted:#626262; --accent:#121212; --rule:rgba(18,18,18,.14); --pale:transparent; --paper:#fff; --page:#fff; font-family:"Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif; }
+body * { border-radius:0; box-shadow:none; }
+h1,h2,h3 { font-family:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif; font-weight:600; letter-spacing:.02em; }
+.action { border-color:rgba(18,18,18,.32); font-weight:500; } .action.primary, .action.primary:hover { background:none; color:var(--ink); border-color:var(--ink); font-weight:700; }
