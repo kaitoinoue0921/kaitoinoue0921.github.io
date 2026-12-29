@@ -136,6 +136,7 @@
 [data-look=bio] :is(.lane,.detail,.map button,.mol,.outlink,.jak-intro,.jak-card,.jak-section,.jak-role){background:#1a1a1a}
 [data-look=bio] button[aria-pressed=true]{background:none;border-color:var(--k-ink);outline:1px solid var(--k-ink)}
 [data-look=bio] .outlink{border-color:var(--k-line2);font-weight:500}
+[data-look=bio] .tabs button{flex:1 0 auto;padding-inline:12px}
 
 /* ── つまずき集 */
 :root[data-look=tsuma]{--bg:var(--k-paper);--surface:var(--k-paper);--surface-2:var(--k-tint);--ink:var(--k-ink);--ink-soft:var(--k-sub);--rule:var(--k-line);--rule-strong:var(--k-line2);--link:var(--k-ink);--must:var(--k-ng);--must-soft:transparent;--core:var(--k-ink);--core-soft:transparent;--skip:var(--k-sub);--skip-soft:transparent}
