@@ -171,7 +171,8 @@ def page(*, title, desc, url, css_math, body, crumbs_ld, site_id, head_extra="")
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/look.css">{head_extra}
+<link rel="stylesheet" href="/assets/look.css">
+<script src="/assets/look.js"></script>{head_extra}
 <script type="application/ld+json">{ld}</script>
 </head>
 <body data-site="{site_id}">

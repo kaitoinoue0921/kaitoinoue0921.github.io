@@ -4,7 +4,9 @@
    kampo 漢方 / heart 心音 / bio 生化学（暗い画面のまま） / tsuma つまずき集。解法ガイドは juken/guide/guide.css に同じ値を書く。 */
 :root[data-look]{--k-ink:#121212;--k-sub:#626262;--k-line:rgba(18,18,18,.14);--k-line2:rgba(18,18,18,.32);--k-paper:#fff;--k-tint:#f6f6f5;--k-ng:#b3261e;--k-ok:#1d6b3c;
   --k-serif:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif;--k-sans:"Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif;--k-mono:"JetBrains Mono",ui-monospace,monospace}
-@media(prefers-color-scheme:dark){:root:is([data-look=note],[data-look=heart],[data-look=tsuma]):not([data-theme=light]){--k-ink:#f1f1ef;--k-sub:#a6a6a3;--k-line:rgba(255,255,255,.2);--k-line2:rgba(255,255,255,.4);--k-paper:#131313;--k-tint:#1c1c1c;--k-ng:#ff9d92;--k-ok:#8fd3a8}}
+/* 既定は明るい表示。暗い表示は assets/look.js のボタンで選んだときだけ（端末の設定では変えない） */
+:root:is([data-look=note],[data-look=heart],[data-look=tsuma],[data-look=map]){color-scheme:light}
+:root:is([data-look=note],[data-look=heart],[data-look=tsuma],[data-look=map])[data-theme=dark]{color-scheme:dark;--k-ink:#f1f1ef;--k-sub:#a6a6a3;--k-line:rgba(255,255,255,.2);--k-line2:rgba(255,255,255,.4);--k-paper:#131313;--k-tint:#1c1c1c;--k-ng:#ff9d92;--k-ok:#8fd3a8}
 :root:is([data-look=bio],[data-look=pat]:not([data-theme=light])){--k-ink:#f1f1ef;--k-sub:#a6a6a3;--k-line:rgba(255,255,255,.2);--k-line2:rgba(255,255,255,.4);--k-paper:#131313;--k-tint:#1c1c1c;--k-ng:#ff9d92;--k-ok:#8fd3a8}
 :root[data-look] body{font-family:var(--k-sans)}
 :root[data-look] :is(a,button,summary,input,select):focus-visible{outline-color:var(--k-ink)}
@@ -137,6 +139,18 @@
 [data-look=bio] button[aria-pressed=true]{background:none;border-color:var(--k-ink);outline:1px solid var(--k-ink)}
 [data-look=bio] .outlink{border-color:var(--k-line2);font-weight:500}
 [data-look=bio] .tabs button{flex:1 0 auto;padding-inline:12px}
+
+.look-th{font:inherit;min-height:44px;padding:4px 14px;background:none;color:inherit;border:1px solid var(--k-line2);cursor:pointer}
+
+/* ── 受験数学マップの項目ページ */
+:root[data-look=map]{--bg:var(--k-paper);--panel:var(--k-paper);--panel2:var(--k-tint);--line:var(--k-line);--fg:var(--k-ink);--dim:var(--k-sub);--accent:var(--k-ink);--ok:var(--k-ok);--warn:var(--k-sub)}
+[data-look=map] .top a{font-family:var(--k-serif);font-weight:600;letter-spacing:.06em}
+@media(min-width:1000px){[data-look=map] :is(main,.top a){max-width:900px}}
+[data-look=map] h1{font-size:clamp(23px,2.6vw,36px)}[data-look=map] h2{border-left:0;border-top:3px solid var(--k-ink);padding:12px 0 0}
+[data-look=map] .open{background:none;color:var(--k-ink);border:1px solid var(--k-ink);min-height:44px}
+[data-look=map] :is(.problem,details){border-width:1px 0 0;border-top-color:var(--k-line2);padding-inline:0}
+[data-look=map] summary{min-height:44px;padding:8px 0;font-family:var(--k-serif)}
+[data-look=map] .links a{padding:6px 12px}
 
 /* ── つまずき集 */
 :root[data-look=tsuma]{--bg:var(--k-paper);--surface:var(--k-paper);--surface-2:var(--k-tint);--ink:var(--k-ink);--ink-soft:var(--k-sub);--rule:var(--k-line);--rule-strong:var(--k-line2);--link:var(--k-ink);--must:var(--k-ng);--must-soft:transparent;--core:var(--k-ink);--core-soft:transparent;--skip:var(--k-sub);--skip-soft:transparent}
