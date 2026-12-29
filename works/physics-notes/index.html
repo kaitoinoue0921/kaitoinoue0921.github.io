@@ -451,6 +451,7 @@ function view(){
   }
   document.body.dataset.view='home';window.scrollTo(0,0);
 }
+window.addEventListener('storage',function(){done=store.get('done',{});apply()});
 window.addEventListener('hashchange',view);
 
 /* 操作 */
@@ -461,7 +462,7 @@ $('#showDone').addEventListener('change',function(e){showDone=e.target.checked;s
 document.addEventListener('change',function(e){
   var id=e.target.getAttribute&&e.target.getAttribute('data-done');
   if(!id)return;
-  if(e.target.checked)done[id]=1;else delete done[id];
+  done=store.get('done',{});if(e.target.checked)done[id]=1;else delete done[id];
   store.set('done',done);
   var it=document.getElementById(id);it.classList.remove('keep');
   /* チェック直後はすぐ隠さず、少し待ってから隠す */
@@ -529,5 +530,6 @@ apply();view();
   <p>運営：個人 ／ 広告とCookieについては<a href="/about/">運営者情報</a>をご覧ください</p>
 </footer>
 <script data-goatcounter="https://kaitoinoue.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>try{if(/^http/.test(location.protocol)&&localStorage.getItem('marks-sync:v1')){const s=document.createElement('script');s.src='/assets/marks.js';document.head.append(s)}}catch(e){}</script>
 </body>
 </html>

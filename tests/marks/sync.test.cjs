@@ -1,6 +1,6 @@
 // 「できた」の印を端末の間でそろえる処理（assets/marks.js）の検査。2台の端末とサーバーをまねて動かす。node tests/marks/sync.test.cjs
 const fs=require('fs'),assert=require('assert'),vm=require('vm'),{webcrypto}=require('crypto');
-const code=fs.readFileSync(__dirname+'/../../assets/marks.js','utf8');
+const code=fs.readFileSync(__dirname+'/../../assets/marks.js','utf8'),OLD=process.env.OLD_MARKS&&fs.readFileSync(process.env.OLD_MARKS,'utf8');
 let clock=1.8e12;const tick=n=>clock+=n||1000;
 // juken/sync/marks-schema.sql と同じ決まり
 const db={};let down=false,during=null;
@@ -11,12 +11,12 @@ async function rpc(fn,b){if(down)throw new Error('offline');if(during){const f=d
   for(const n of K)assert(/^[A-Za-z0-9._:\/~-]{1,120}$/.test(n)&&JSON.stringify(P[n][1]).length<=800,n);
   let ok=0;for(const n of K){const t=Math.min(P[n][0],clock);if(!r.items[n]||r.items[n][0]<t){r.items[n]=[t,P[n][1]];if(t===P[n][0])ok++}}if(ok||K.length)r.rev++;
   return{ok:true,rev:r.rev,items:known&&ok===K.length?null:JSON.parse(JSON.stringify(r.items))}}
-function device(init){const s=new Map(Object.entries(init||{}).map(([k,v])=>[k,JSON.stringify(v)]));
+function device(init,src){const s=new Map(Object.entries(init||{}).map(([k,v])=>[k,JSON.stringify(v)]));
   const ls={getItem:k=>s.has(k)?s.get(k):null,setItem:(k,v)=>void s.set(k,String(v)),removeItem:k=>void s.delete(k),key:i=>[...s.keys()][i],get length(){return s.size}};
   let events=0;const w={localStorage:ls,crypto:webcrypto,TextEncoder,console,navigator:{},setTimeout,clearTimeout,MARKS_MANUAL:1,StorageEvent:class{},dispatchEvent:()=>events++,Date:class extends Date{static now(){return clock}},
     fetch:async(u,o)=>{const j=await rpc(u.split('/').pop(),JSON.parse(o.body));return{ok:true,json:async()=>j}}};
-  w.window=w;vm.createContext(w);vm.runInContext(code,w);
-  return{M:w.Marks,get:k=>JSON.parse(ls.getItem(k)),set:(k,v)=>ls.setItem(k,JSON.stringify(v)),del:k=>ls.removeItem(k),has:k=>s.has(k),events:()=>events}}
+  w.window=w;vm.createContext(w);vm.runInContext(src||code,w);
+  return{M:w.Marks,dump:()=>Object.fromEntries([...s].map(([k,v])=>[k,JSON.parse(v)])),get:k=>JSON.parse(ls.getItem(k)),set:(k,v)=>ls.setItem(k,JSON.stringify(v)),del:k=>ls.removeItem(k),has:k=>s.has(k),events:()=>events}}
 const SH='sci-sheet-v1-math',UN='math-unit-v1',GD='juken-guide:review:v1:',g=(r,s,d,x)=>Object.assign({id:'q1',title:'最大値',subject:'数学',unit:'2次関数',anchor:'/juken/guide/math/q1/',result:r,stage:s,due:d},x);
 (async()=>{
   // 1. 初めてつなぐ：両方の印が残る。前の端末の記録は変わらない
@@ -48,5 +48,27 @@ const SH='sci-sheet-v1-math',UN='math-unit-v1',GD='juken-guide:review:v1:',g=(r,
   // 10. はずす・消す：端末の印は残る。消された側は止まる
   C.M.leave();assert(!C.has('marks-sync:v1')&&C.get(SH).done.b);await B.M.remove();assert(B.get(SH).done.c);await assert.rejects(A.M.sync(),/none/);assert.equal(A.M.state().err,'none');assert.equal(await A.M.sync(),null);assert(A.get(SH).done.c);
   assert.equal(A.M.valid('AAAA-AAAA-AAA'),'');assert.equal(A.M.valid('AAAA-AAAA-AAO1'),'');assert.equal(A.M.valid('ａｂｃｄ-2345-wxyz'),'ABCD2345WXYZ');
-  console.log('PASS 印の同期 10項目');
+  // 11. 物理・化学・東大数学の地図・共通テスト形式の記録も、両方向に届く。送らないものは送らない
+  const D=864e5,T=1.75e12,SP='sci-sheet-v1-physics',SC='sci-sheet-v1-chemistry',PQ='physics-lab:q',CR='chem-atlas-review-43',CE='chem-atlas-common-2027-v1',KS='kyotsu-study-v1',TM='todai-math-v2';
+  const E=device({[SP]:{done:{f1:T}},'physics:done':{'ph-kinem-vel':1},[PQ]:{'ph-atom-bohr#1':1},'phys-pat-force':{p01:true},'chem-pat-eq':{p02:true},'chem-atlas-quiz-v1':{'ch-mol-mol-ex1':1},'chem-atlas-drill-v1':{'b1a-mix3':T},
+    [CR]:{last:'ch-mol-mol','ch-mol-mol-ex1':{grade:2,next:T+3*D,count:2,correct:1}},[CE]:{'mol-mol':{first:false,right:true,attempts:2}},
+    [KS]:{results:{q1:{attempts:1,last:false,review:true}},active:{ids:['q1'],index:0},latest:null,subject:'chemistry'},[TM]:{rec:{n1:{t:T,s:1.5,r:0}},rcg:{n1:{ok:1,ng:0,t:T}},exp:123456,name:'ひみつ',exams:[{score:98765}]},marks:{r1:'wrong'},[GD+'p1']:{...g('retry',-1,'2026-12-31'),id:'p1',subject:'物理・物理基礎'}});
+  const F=device({[SC]:{done:{k1:T}},[PQ]:{'ph-atom-bohr#2':1},[CR]:{'ch-mol-mol-ex1':{grade:3,next:T+D+7*D,count:1,correct:1},'pure-1':{grade:0,next:T+D,count:1,correct:0}},[TM]:{rec:{n1:{t:T+D,s:4,r:1},n2:{t:T,s:1.5,r:0}},exp:5},marks:{r1:'done',r2:'later'},[KS]:{results:{q1:{attempts:3,last:true,review:false},q2:{attempts:1,last:true,review:false}}}});
+  const c2=await E.M.create();tick();await F.M.join(c2);tick();await E.M.sync();
+  const txt=JSON.stringify(db);assert(!txt.includes('123456')&&!txt.includes('ひみつ')&&!txt.includes('98765')&&!txt.includes('chemistry')&&!txt.includes('#'));
+  for(const d of[E,F]){assert(d.get(SP).done.f1&&d.get(SC).done.k1);assert.deepEqual(d.get(PQ),{'ph-atom-bohr#1':1,'ph-atom-bohr#2':1});assert.equal(d.get('physics:done')['ph-kinem-vel'],1);assert.equal(d.get('phys-pat-force').p01,true);assert.equal(d.get('chem-pat-eq').p02,true);assert.equal(d.get('chem-atlas-quiz-v1')['ch-mol-mol-ex1'],1);assert.equal(d.get('chem-atlas-drill-v1')['b1a-mix3'],T);
+    assert.deepEqual(d.get(CR)['ch-mol-mol-ex1'],{grade:3,next:T+8*D,count:1,correct:1});assert.equal(d.get(CR)['pure-1'].grade,0);assert.deepEqual(d.get(CE)['mol-mol'],{first:false,right:true,attempts:2});
+    assert.deepEqual(d.get(TM).rec.n1,{t:T+D,s:4,r:1});assert(d.get(TM).rec.n2);assert.equal(d.get(TM).rcg.n1.ok,1);assert.equal(d.get('marks').r1,'wrong');assert.equal(d.get('marks').r2,'later');assert(d.get(KS).results.q1&&d.get(KS).results.q2);assert.equal(d.get(GD+'p1').subject,'物理・物理基礎')}
+  assert.equal(E.get(CR).last,'ch-mol-mol');assert.equal(F.get(CR).last,undefined);assert.equal(E.get(TM).exp,123456);assert.equal(F.get(TM).exp,5);assert.equal(E.get(KS).subject,'chemistry');assert.equal(E.get(KS).active.index,0);
+  s=F.get(PQ);delete s['ph-atom-bohr#1'];F.set(PQ,s);s=F.get(CR);s['pure-1']={grade:2,next:tick()+3*D,count:2,correct:1};F.set(CR,s);await F.M.sync();tick();await E.M.sync();assert(!E.get(PQ)['ph-atom-bohr#1']);assert.equal(E.get(CR)['pure-1'].grade,2);
+  // 12. 数学だけだったときにつないだ端末：合言葉も数学の印もそのまま使え、物理や化学の印は、どちらの端末の分も消えない
+  const old=x=>{const st=x.get('marks-sync:v1');delete st.src;return st};
+  const G=device({[SH]:{done:{a:T,b:T}},[SP]:{done:{g1:T}},[TM]:{rec:{n9:{t:T,s:1.5,r:0}}}},OLD),H=device({[SH]:{done:{c:T}},[SP]:{done:{h1:T}},[TM]:{rec:{n8:{t:T,s:1.5,r:0}}}},OLD);
+  const c3=await G.M.create();tick();await H.M.join(c3);tick();await G.M.sync();
+  if(!OLD)for(const[x,n]of[[G,'h1'],[H,'g1']]){x.set('marks-sync:v1',old(x));s=x.get(SP);delete s.done[n];x.set(SP,s);s=x.get(TM);delete s.rec[n==='h1'?'n8':'n9'];x.set(TM,s)}
+  s=H.get(SH);delete s.done.a;H.set(SH,s); // 版が変わる前に外した印は、版が変わった後でも外れたまま届く
+  const H2=device(H.dump());tick();await H2.M.sync();tick();if(OLD)await G.M.sync();const G2=device(G.dump());tick();await G2.M.sync();tick();await H2.M.sync();
+  for(const d of[G2,H2]){assert.deepEqual(Object.keys(d.get(SH).done).sort(),['b','c']);assert.deepEqual(Object.keys(d.get(SP).done).sort(),['g1','h1']);assert.deepEqual(Object.keys(d.get(TM).rec).sort(),['n8','n9']);assert.equal(d.get('marks-sync:v1').code,c3)}
+  const q=JSON.stringify(G2.get(SP));tick();assert.deepEqual({...await G2.M.sync()},{sent:0,got:0});assert.equal(JSON.stringify(G2.get(SP)),q);
+  console.log('PASS 印の同期 12項目');
 })().catch(e=>{console.error(e);process.exit(1)});
