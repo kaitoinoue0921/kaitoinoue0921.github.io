@@ -1,4 +1,6 @@
-import fs from 'fs';import {list,cover,parade} from './figs.mjs';import {items,next} from './text.mjs';
+import fs from 'fs';import {list,cover,parade} from './figs.mjs';import {items,next} from './text.mjs';import {page as deepPage} from './deep/shell.mjs';import run from './deep/run/topic.mjs';
+// 動かして確かめる形に直した題。/dinosaur/<id>/ に1ページずつ作る
+const deep=[run],isDeep=id=>deep.some(t=>t.id===id),link=id=>(isDeep(id)?'/dinosaur/'+id+'/':'#'+id);
 const d=new URL('./',import.meta.url),rd=f=>fs.readFileSync(new URL(f,d),'utf8');
 const TITLE='恐竜、なぜ分かる？';
 const ctl={run:`<div class="ctl" data-k="running" data-for="f-run"><button aria-pressed="false">歩く</button><button aria-pressed="true">走る</button></div>`,
@@ -15,12 +17,12 @@ const pg=(t,i)=>`<section class="page" id="p-${t.id}" data-q data-ok="${t.ok}" h
 <p class="sure">たしかさ：${t.sure}</p>
 <div class="foot"><details><summary>出典</summary><ul>${t.src.map(s=>`<li><a href="${s[1]}" target="_blank" rel="noopener">${s[0]}</a></li>`).join('')}</ul></details>
 <button class="again">問いにもどる</button></div></div></div></div>
-<nav class="nav"><a href="#${i?items[i-1].id:'top'}">← ${i?'前':'目次'}</a><span>${i+1} / ${items.length}</span><a href="#${i<items.length-1?items[i+1].id:'top'}">${i<items.length-1?'次 →':'目次 →'}</a></nav></section>`;
+<nav class="nav"><a href="${i?link(items[i-1].id):'#top'}">← ${i?'前':'目次'}</a><span>${i+1} / ${items.length}</span><a href="${i<items.length-1?link(items[i+1].id):'#top'}">${i<items.length-1?'次 →':'目次 →'}</a></nav></section>`;
 const total=12,rest=total-items.length;
 const body=`<div aria-hidden="true"><i class="cor"></i><i class="cor"></i><i class="cor"></i><i class="cor"></i></div><div class="wrap"><header><a href="/">← 小さな実験室</a><a href="#top">目次</a></header><main>
 <section class="page" id="p-top"><div class="sp"><div class="left"><p class="eye0">恐竜 ${items.length}題</p><h1>${TITLE}</h1><p class="intro">骨と石に残った手がかりから、今の動物や人の体につながる所まで。1題ごとに、予想してからめくります。</p><div class="figbox narrow">${cover}</div></div>
-<div class="right"><nav class="toc" aria-label="目次">${items.map((t,i)=>`<a href="#${t.id}"><span>${i+1}</span>${t.q}</a>`).join('')}</nav>${rest>0?`<p class="later">あと${rest}題を足す予定です。</p>`:''}</div></div><div class="wideonly">${parade}</div></section>
-${items.map(pg).join('\n')}</main>
+<div class="right"><nav class="toc" aria-label="目次">${items.map((t,i)=>`<a href="${link(t.id)}"><span>${i+1}</span>${t.q}</a>`).join('')}</nav>${rest>0?`<p class="later">あと${rest}題を足す予定です。</p>`:''}</div></div><div class="wideonly">${parade}</div></section>
+${items.map((t,i)=>isDeep(t.id)?'':pg(t,i)).join('\n')}</main>
 <footer class="site-footer"><p>図はすべて自作の模式図で、動物の形や色には想像を含みます。専門家の監修は受けていません。研究で意見が分かれる所は「たしかさ」に書きました。</p><p><a href="/">トップ</a>　<a href="/works/">作ったもの</a>　<a href="/about/">運営者情報</a>　<a href="/contact/">お問い合わせ</a></p></footer></div>`;
 const URLP='https://kaitoinoue0921.github.io/dinosaur/',DESC='ティラノサウルスは全力で走れたか、2トンの恐竜は卵をどう抱いたか。恐竜の意外な話を、予想してから図と一緒に答えを開く読みものです。なぜ分かったかと、出典つき。';
 const html=`<!DOCTYPE html>
@@ -34,8 +36,10 @@ ${rd('page.css')}${rd('fig.css')}</style></head><body>
 <!-- このファイルは dinosaur/src/build.mjs から作る。手で直さない -->
 ${body}
 <script>
+const DEEP=${JSON.stringify(deep.map(t=>t.id))};
 ${rd('nest.mjs').replace('export function','function')}
 ${rd('app.js')}</script>
 <script data-goatcounter="https://kaitoinoue.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script></body></html>
 `;
 fs.writeFileSync(new URL('../index.html',d),html);console.log(items.length+'題',html.length);
+for(const t of deep){const o=new URL('../'+t.id+'/',d);fs.mkdirSync(o,{recursive:true});const i=items.findIndex(x=>x.id===t.id),n=items[i+1],to=n?link(n.id):'#top';const h=deepPage({...t,next:[to[0]==='#'?'/dinosaur/'+to:to,n?'次の題':'目次']});fs.writeFileSync(new URL('index.html',o),h);console.log(t.id,h.length)}
