@@ -24,6 +24,7 @@
 - `math/` 数学の星図（扉）・公式一覧・数学とは何か。HTML は**手で直さない**。`math/src/` を直して `node math/src/check.mjs`（検算）→ `node math/src/build.mjs`。部品は `tools/sheet/`（README あり、物理・化学と共通）。`math/kyotsu-2022-log/`（共通テスト2022の対数）は `math/src/log2022.mjs` から。答えの検算は `node math/src/log2022.check.mjs`。`math/vector/` などは単元のページ（公式・型・例題を1項目1見開きにまとめたもの）。22単元すべてが `math/章id/` にある。項目と手順は `math/src/units-1〜3.txt`（ベクトルは `unit.mjs` の `UNITS`）、単元どうしの前提は `unit.mjs` の `REL`。中身は公式一覧・パターン図鑑・ノート・解法ガイド・受験数学マップから組み立てるので、文を直すときは元の教材を直して build.mjs を実行する。
 - `physics/` 物理の太陽系儀（扉）・公式一覧・物理とは何か。作り方は `math/` と同じ（`node physics/src/check.mjs` → `node physics/src/build.mjs`）。章の本文と問題は別リポジトリ physics-lab。
 - `chemistry/` 化学の地底図（扉）・公式と反応式の一覧・化学とは何か。作り方は同じ（`node chemistry/src/check.mjs` で原子の数と電荷のつり合いを確かめる → `node chemistry/src/build.mjs`）。
+- `dinosaur/` 恐竜、なぜ分かる？。index.html は**手で直さない**。文は `dinosaur/src/text.mjs`、図は `figs.mjs`・`animals.mjs`（すべて自作のSVG）を直して `node dinosaur/src/build.mjs`。
 - `works/{math,chem,physics,eng-grammar}-notes/index.html` 高校ノート。別の場所でビルドした1ファイル版（1〜2MB）。元のソースはこのリポジトリにない。
 - `tools/links/` 数学・物理・化学の全体マップの章と、ノート・パターン図鑑・解法ガイド・受験数学マップの対応表（units.json）。両側のリンクはここから作る。直し方は README。
 - `works/*-notes/items/` ノートを1項目1ページに分けたもの。**手で直さない**。ノートを差し替えたら `python3 tools/build_note_pages.py` で作り直す（sitemap.xml の `/items/` 行も作り直される）。
