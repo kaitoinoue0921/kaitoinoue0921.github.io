@@ -48,7 +48,7 @@ export function whatHtml(o){return `<!doctype html>
 <link rel="icon" href="/favicon.png" type="image/png"><link rel="stylesheet" href="/assets/katex/katex.css"><link rel="stylesheet" href="${o.assets}what.css">${o.head||''}</head>
 <body><main><h1 class="vh">${o.title}</h1>
 ${o.spreads.map((s,i)=>`<section class="sp"${s.now?` data-now="${s.now}"`:''}${i?' hidden':''}><figure class="pl"><svg viewBox="0 0 480 440" role="img" aria-label="${s.h}の図">${s.fig}</svg></figure><div class="tx"><div><h2>${s.h}</h2>${s.b}</div></div></section>`).join('\n')}
-</main><footer class="foot"><a class="b" href="${o.home}">${o.homeName}</a><span class="pg" id="pg" aria-live="polite">1／${o.spreads.length}</span><span class="r"><button id="prev" type="button">← 前へ</button><button id="next" type="button">次へ →</button></span></footer>
+</main><footer class="foot"><span class="r"><a class="b" href="/">トップ</a><a class="b" href="${o.home}">${o.homeName}</a></span><span class="pg" id="pg" aria-live="polite">1／${o.spreads.length}</span><span class="r"><button id="prev" type="button">← 前へ</button><button id="next" type="button">次へ →</button></span></footer>
 <script src="${o.assets}what.js"></script>${o.foot||''}
 </body></html>
 `}
