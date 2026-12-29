@@ -178,7 +178,7 @@
 [data-look=tmap] nav button .bdg{background:var(--k-ng);color:var(--k-paper)}
 [data-look=tmap] :is(.warnbox,.honest,.note){background:none}[data-look=tmap] :is(.installbar){color:var(--k-ink);border:1px solid var(--k-line2)}[data-look=tmap] .installbar .ix{color:var(--k-sub)}
 [data-look=tmap] .unit summary{min-height:52px}[data-look=tmap] :is(.unit summary b,.ct,.urow .tt,.bname){font-family:var(--k-serif);font-weight:600}[data-look=tmap] .unit summary b{font-size:16px}
-[data-look=tmap] .ufield h2{font-size:20px;border-top:3px solid var(--k-ink);padding-top:10px}
+[data-look=tmap] main a:not(.btn){color:var(--k-ink)}[data-look=tmap] .ufield h2{font-size:20px;border-top:3px solid var(--k-ink);padding-top:10px}
 [data-look=tmap] .unit{border-width:0 0 1px;margin:0}
 [data-look=tmap] .r5{text-shadow:none}[data-look=tmap] .bbar>i{background:var(--k-ink)}[data-look=tmap] .mk button.on{color:#fff}
 [data-look=tmap] .cta:hover{transform:none}[data-look=tmap] .nums div{background:var(--k-paper)}[data-look=tmap] .nums b{font-family:var(--k-serif);font-weight:600}
@@ -203,7 +203,8 @@
 [data-look=spot] #banner{background:var(--k-paper);border-color:var(--k-ink);color:var(--k-ink)}
 [data-look=spot] .leaflet-control-attribution{background:var(--k-paper)!important;color:var(--k-sub)!important}[data-look=spot] .leaflet-control-attribution a{color:var(--k-sub)!important}
 [data-look=spot] #map{background:#e5e3df}[data-look=spot] ::-webkit-scrollbar-thumb{background:var(--k-line2)}[data-look=spot] .heat td.cell.now{outline-color:var(--k-ink)}
-[data-look=spot] #top .look-here{flex:0 0 auto}[data-look=spot] #siteLinks .look-th{font-size:11px;min-height:30px}
+[data-look=spot] #top .look-here{flex:0 0 auto}[data-look=spot] #siteLinks .look-th{font-size:11px;min-height:30px}@media(max-width:900px){[data-look=spot] #siteLinks .look-here{display:none}}
+:root[data-look=spot] :is(#legend,#addbtn,#toolstoggle,#toolbar,#banner,#dbstat,#topsupport,#topabout,#topthanks,#btnNear,#feeToggle,#topsearch,#searchsuggest,#siteLinks button){border-radius:0;box-shadow:none}
 
 /* 埼玉大の対策4つ・お盆のお経 */
 :root:is([data-look=sai],[data-look=obon]){--bg:var(--k-paper);--surface:var(--k-paper);--surface-2:var(--k-tint);--ink:var(--k-ink);--ink-soft:var(--k-sub);--muted:var(--k-sub);--rule:var(--k-line);--rule-strong:var(--k-line);--accent:var(--k-ink);--accent-soft:transparent;--gold:#80600a;--gold-soft:transparent;--ok:var(--k-ok);--ok-soft:transparent;--shadow:none}
@@ -238,6 +239,7 @@
 [data-look=mock] :is(.primary,button.primary,aside button[aria-pressed=true],.miniFill,.compareWrap thead th){background:var(--k-ink);color:var(--k-paper);border-color:var(--k-ink)}
 [data-look=mock] :is(.guide,.option-feedback,.answer-feedback,.answer-correct-answer,.answerLead,.sourcePanel,.resumeRef,.miniChart){background:none}
 [data-look=mock] :is(.nav .answered,.nav .good,.nav .bad,.nav .partial,.option.right,.option.wrong){background:none;color:var(--k-ink)}
+[data-look=mock] .sidebar-toggle{color:var(--k-paper)}[data-look=mock] body>header a,[data-look=mock] aside a{border-radius:0!important}[data-look=mock] .look-th{white-space:nowrap}
 [data-look=mock] .nav .answered{border-color:var(--k-ink)}[data-look=mock] :is(.nav .good,.option.right){color:var(--k-ok);border-color:var(--k-ok)}[data-look=mock] :is(.nav .bad,.nav .miss,.option.wrong){color:var(--k-ng);border-color:var(--k-ng)}[data-look=mock] .nav .partial{border-style:dashed;border-color:var(--k-ink)}
 
 /* 思想の系譜 */
@@ -248,4 +250,4 @@
 /* Blue Note */
 :root[data-look=blue]{--background:var(--k-paper);--foreground:var(--k-ink);--card:var(--k-paper);--card-foreground:var(--k-ink);--popover:var(--k-paper);--popover-foreground:var(--k-ink);--primary:var(--k-ink);--primary-foreground:var(--k-paper);--secondary:var(--k-paper);--secondary-foreground:var(--k-ink);--muted:var(--k-tint);--muted-foreground:var(--k-sub);--accent:var(--k-tint);--accent-foreground:var(--k-ink);--border:var(--k-line2);--input:var(--k-line2);--ring:var(--k-ink);--destructive:var(--k-ng);--success:var(--k-ok);--warning:#80600a;--radius:0rem}
 :root[data-look=blue][data-theme=dark]{--warning:#e0b34a}
-[data-look=blue] body>a{color:var(--k-sub)!important}
+[data-look=blue] body>a{color:var(--k-sub)!important}[data-look=blue] #root button{height:auto;min-height:32px}
