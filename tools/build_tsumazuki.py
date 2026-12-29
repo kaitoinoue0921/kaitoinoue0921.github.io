@@ -137,7 +137,7 @@ def page(*, title, desc, url, body, footer, math, sid):
                  '<script defer src="/assets/katex/mhchem.js"></script>\n'
                  '<script defer src="/assets/katex/render.js"></script>\n') if math else ''
     return f"""<!doctype html>
-<html lang="ja">
+<html lang="ja" data-look="tsuma">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -146,6 +146,10 @@ def page(*, title, desc, url, body, footer, math, sid):
 <meta name="description" content="{esc(desc)}">
 <link rel="canonical" href="{url}">
 {head_math}<link rel="stylesheet" href="style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/look.css">
 </head>
 <body data-s="{sid}">
 <header class="top"><a class="brand" href="./">つまずきパターン集（試作）</a></header>

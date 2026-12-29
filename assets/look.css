@@ -1,0 +1,131 @@
+/* 見た目の決まり「見開き」（公開サイトの学習ページ）。トップ「小さな実験室」の書体・線・余白にそろえる。
+   白と墨だけ、明朝の題、1pxの線、角丸と影なし。図・写真・構造式・波形の色は変えない。注意と不正解だけ赤を残す。
+   <html data-look="…"> の種類: pat パターン図鑑 / note 高校ノート / geo 地理と共通テスト形式 / mva 医学ビジュアルアトラス /
+   kampo 漢方 / heart 心音 / bio 生化学（暗い画面のまま） / tsuma つまずき集。解法ガイドは juken/guide/guide.css に同じ値を書く。 */
+:root[data-look]{--k-ink:#121212;--k-sub:#626262;--k-line:rgba(18,18,18,.14);--k-line2:rgba(18,18,18,.32);--k-paper:#fff;--k-tint:#f6f6f5;--k-ng:#b3261e;--k-ok:#1d6b3c;
+  --k-serif:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif;--k-sans:"Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif;--k-mono:"JetBrains Mono",ui-monospace,monospace}
+@media(prefers-color-scheme:dark){:root:is([data-look=note],[data-look=heart],[data-look=tsuma]):not([data-theme=light]){--k-ink:#f1f1ef;--k-sub:#a6a6a3;--k-line:rgba(255,255,255,.2);--k-line2:rgba(255,255,255,.4);--k-paper:#131313;--k-tint:#1c1c1c;--k-ng:#ff9d92;--k-ok:#8fd3a8}}
+:root:is([data-look=bio],[data-look=pat]:not([data-theme=light])){--k-ink:#f1f1ef;--k-sub:#a6a6a3;--k-line:rgba(255,255,255,.2);--k-line2:rgba(255,255,255,.4);--k-paper:#131313;--k-tint:#1c1c1c;--k-ng:#ff9d92;--k-ok:#8fd3a8}
+:root[data-look] body{font-family:var(--k-sans)}
+:root[data-look] :is(h1,h2,h3,h4):not(.katex *){font-family:var(--k-serif);font-weight:600;letter-spacing:.02em;word-break:auto-phrase;text-wrap:pretty}
+:root[data-look]:not([data-look=bio]) body :not(svg *,.katex *,input,[class*=dot]){border-radius:0;box-shadow:none}
+@media(min-width:1000px){:root[data-look] body::after{content:"";position:fixed;inset:14px;z-index:40;pointer-events:none;--c:var(--k-line2);background:linear-gradient(var(--c),var(--c)) 0 100%/18px 1px,linear-gradient(var(--c),var(--c)) 0 100%/1px 18px,linear-gradient(var(--c),var(--c)) 100% 100%/18px 1px,linear-gradient(var(--c),var(--c)) 100% 100%/1px 18px;background-repeat:no-repeat}}
+@media print{:root[data-look] body::after{display:none}}
+
+/* ── パターン図鑑 */
+:root[data-look=pat]{--serif-ja:var(--k-serif);--serif-en:var(--k-serif);--sans:var(--k-sans);--bg:var(--k-paper);--surface:var(--k-paper);--raised:var(--k-tint);--line:var(--k-line);--ink:var(--k-ink);--sub:#c9c9c6;--mute:var(--k-sub);--gold:var(--k-sub);--hl:rgba(255,255,255,.14);--figbg:var(--k-paper);--soft:transparent;--card:var(--k-paper);font-family:var(--k-sans)}
+:root[data-look=pat][data-theme=light]{--sub:#4a4a4a;--hl:rgba(18,18,18,.08)}
+[data-look=pat] header.top{background:var(--bg);backdrop-filter:none}
+[data-look=pat] :is(.tbtn,.sp-nav a,.sp-tabs button)[aria-pressed=true],[data-look=pat] .sp-nav a[aria-current],[data-look=pat] .sp-tabs button[aria-selected=true]{background:none;color:var(--ink);border-color:var(--ink);box-shadow:inset 0 3px var(--ink)!important}
+[data-look=pat] .hero h1{font:600 clamp(28px,3.2vw,44px)/1.4 var(--k-serif);letter-spacing:.02em}
+[data-look=pat] :is(.eyebrow,.num){font-family:var(--k-mono)}
+[data-look=pat] .sit{border:0;border-top:1px solid var(--line);background:none}
+[data-look=pat] .sit .sh h3{font-size:clamp(22px,2.3vw,34px)}
+[data-look=pat] .sp-l :is(.cue,.uses){font-family:var(--k-serif);font-weight:500}
+[data-look=pat] .pt{font-family:var(--k-serif)!important;font-weight:500}
+[data-look=pat] .pt li::before{background:none!important;color:var(--ink)!important;border:1px solid var(--mute);font:400 13px/24px var(--k-mono)!important}
+[data-look=pat] .pr{background:none}[data-look=pat] .pr>summary{font-family:var(--k-serif);font-weight:600}
+[data-look=pat] .sp-r{border-left:0}
+[data-look=pat] .side a.cur{background:none;box-shadow:inset 3px 0 var(--ink)!important}
+
+/* ── 高校ノート */
+:root[data-look=note]{--bg:var(--k-paper);--surface:var(--k-paper);--surface-2:var(--k-tint);--ink:var(--k-ink);--ink-soft:var(--k-sub);--rule:var(--k-line);--rule-strong:var(--k-line2);--accent:var(--k-ink);--link:var(--k-ink);
+  --must:var(--k-ink);--must-soft:transparent;--core:var(--k-sub);--core-soft:transparent;--skip:var(--k-sub);--skip-soft:transparent;--ok:var(--k-ink);--ok-soft:transparent;--tint:transparent;--tint-2:transparent;--g0:var(--k-ink);--g1:var(--k-ink);--g2:var(--k-ink);--g3:var(--k-ink);--shadow:none;--shadow-h:none;--r:0;--ink-faint:var(--k-sub);--line-faint:var(--k-line)}
+[data-look=note] .top{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none}
+[data-look=note] .brand{font:600 1rem/1.4 var(--k-serif);letter-spacing:.06em}[data-look=note] .brand:before{display:none}
+[data-look=note] :is(select,.btn,.ibtn){min-height:44px;border-color:var(--k-line2)}
+[data-look=note] .side .grp{color:var(--k-sub);font-weight:400;opacity:1;letter-spacing:.06em}
+[data-look=note] .side a.on{box-shadow:inset 3px 0 var(--k-ink)!important}[data-look=note] :is(.side a .pc,.no,.bar-label,.mno){font-family:var(--k-mono)}[data-look=note] .side a .pc{background:none}
+[data-look=note] .home h1{background:none;color:var(--k-ink);font-size:clamp(28px,3.2vw,44px);font-weight:600}
+[data-look=note] :is(.card,.tier-card):hover{transform:none;border-color:var(--k-ink)}[data-look=note] .tier-card:before{background:var(--k-ink)}[data-look=note] .tier-card.skip:before{background:var(--k-line2)}
+[data-look=note] .card .mini,[data-look=note] .bar{height:3px;background:var(--k-line)}
+[data-look=note] .unit-icon{border:1px solid var(--k-line)}[data-look=note] .unit-head h2{font-size:clamp(23px,2.4vw,34px)}
+[data-look=note] .sec{border-top:3px solid var(--k-ink);padding-top:12px;font-size:1.25rem}[data-look=note] .sec:before{display:none}
+[data-look=note] .tier{border:1px solid currentColor;font-weight:500}[data-look=note] .tier-must{border-width:2px;font-weight:700}
+[data-look=note] .item{border:0!important;border-top:1px solid var(--k-line2)!important;padding:20px 0 14px;overflow:visible}[data-look=note] .item:before{display:none}
+[data-look=note] .item.flash{animation:none;outline:2px solid var(--k-ink);outline-offset:6px}
+[data-look=note] .item-head :is(h1,h3){font-size:1.35rem}
+[data-look=note] .focus{padding:0;font-family:var(--k-serif);font-weight:500;font-size:1.06rem}[data-look=note] .focus b{background:none;border:1px solid var(--k-line2);color:var(--k-sub);font-family:var(--k-sans);font-weight:400}
+[data-look=note] .box{padding:8px 0 8px 14px;border-left:1px solid var(--k-line2)}[data-look=note] .box b{background:none!important;padding:0;color:var(--k-sub)!important;font-weight:700}
+[data-look=note] .box.warn{border-left:3px solid var(--k-ng)}[data-look=note] .box.warn b{color:var(--k-ng)!important}
+[data-look=note] th{background:none;color:var(--k-sub);font-weight:500}
+[data-look=note] .a{background:none;border-left:1px solid var(--k-line2);padding:2px 0 2px 14px}[data-look=note] .q .n{background:none;border:1px solid var(--k-line2);font-family:var(--k-mono)}
+[data-look=note] details summary{background:none;border:1px solid var(--k-line2);min-height:44px;font-weight:500;color:var(--k-ink)}
+[data-look=note] .origin{border:0;border-top:1px solid var(--k-line2);padding:14px 0}[data-look=note] .origin summary{border:0;padding:0;font-family:var(--k-serif);font-size:1.1rem;font-weight:600}
+[data-look=note] .mgrp:before{width:1px;background:var(--k-line2)}[data-look=note] .mgrp-h:before{width:9px;height:9px;left:-19px;border:1px solid var(--k-ink)}[data-look=note] .mgrp-h b{font-family:var(--k-serif)}
+[data-look=note] .mnode .mno{background:none;color:var(--k-ink);border:1px solid var(--k-line2)}
+[data-look=note] .msecs a{background:none;border:0;border-bottom:1px solid var(--k-line);padding:4px 0;margin-right:10px;font-size:.82rem}[data-look=note] .msecs a:hover{background:none;border-color:var(--k-ink)}
+[data-look=note] mark{background:linear-gradient(transparent 62%,var(--k-line2) 62%)}
+[data-look=note] .searchbox input{border:1px solid var(--k-ink)}
+
+/* ── 地理・共通テスト形式 */
+:root[data-look=geo]{--bg:var(--k-paper);--surface:var(--k-paper);--text:var(--k-ink);--muted:var(--k-sub);--line:var(--k-line);--accent:var(--k-ink);--accent-strong:var(--k-ink);--soft:transparent;--good:var(--k-ok);--bad:var(--k-ng)}
+[data-look=geo] .shell{max-width:1312px}@media(min-width:1000px){[data-look=geo] .shell{width:min(100% - 128px,1312px)}}
+[data-look=geo] .brand{font-family:var(--k-serif);font-weight:600;letter-spacing:.06em}
+[data-look=geo] h1{font-size:clamp(28px,3.2vw,44px)}
+[data-look=geo] :is(.pane,.card){border-width:1px 0 0;padding-inline:0}
+[data-look=geo] .types{gap:28px 40px}[data-look=geo] .type{border-top-color:var(--k-line2)}
+[data-look=geo] :is(.primary,.tool button){background:none;color:var(--k-ink);border:1px solid var(--k-ink);font-weight:500}[data-look=geo] .secondary{border-color:var(--k-line2);color:var(--k-ink);font-weight:500}
+[data-look=geo] :is(.primary,.secondary,.tool button):hover{background:none;outline:1px solid var(--k-ink)}
+[data-look=geo] .bar{height:3px}
+[data-look=geo] :is(#qtext,.verdict){font-family:var(--k-serif);font-weight:600}
+[data-look=geo] .opt{border-width:1px}[data-look=geo] .opt:is(.ok,.ng){background:none;outline:1px solid currentColor;outline-color:var(--k-ok);border-color:var(--k-ok)}[data-look=geo] .opt.ng{outline-color:var(--k-ng);border-color:var(--k-ng)}
+[data-look=geo] :is(.vals .v,.rk em,.xy td){font-family:var(--k-mono);font-weight:500}
+[data-look=geo] .hide .k:not(.on){background:#ececea}
+[data-look=geo] thead th{color:var(--k-sub);font-weight:500}
+
+/* ── 医学ビジュアルアトラス（公開版） */
+:root[data-look=mva]{--ink:var(--k-ink);--muted:var(--k-sub);--line:var(--k-line);--paper:var(--k-paper);--bg:var(--k-paper);--accent:var(--k-ink)}
+[data-look=mva] a{color:var(--k-ink)}
+[data-look=mva] header{background:none;color:var(--k-ink);border-bottom:1px solid var(--k-line)}[data-look=mva] header p{color:var(--k-sub)}
+@media(min-width:1000px){[data-look=mva] :is(header,main,footer){padding-inline:64px}[data-look=mva] header h1{font-size:40px}[data-look=mva] .atlas-grid{gap:32px 40px}}
+[data-look=mva] .notice{border-left:3px solid var(--k-ng)}
+[data-look=mva] article{border-width:1px 0 0;border-top-color:var(--k-line2);padding-inline:0}
+[data-look=mva] .cat{color:var(--k-sub);font-weight:400}
+[data-look=mva] .step{background:none;border:0;border-top:1px solid var(--k-line);padding:12px 0;font-family:var(--k-serif);font-weight:500}[data-look=mva] .step b{background:none;color:var(--k-ink);border:1px solid var(--k-line2);font:400 13px/22px var(--k-mono)}
+[data-look=mva] .arrow{display:none}
+[data-look=mva] th{background:none;color:var(--k-sub);font-weight:500}
+[data-look=mva] :is(input,select,.study-mode){border-color:var(--k-line2)}[data-look=mva] .study-mode[aria-pressed=true]{background:none;color:var(--k-ink);border-color:var(--k-ink);outline:1px solid var(--k-ink)}
+[data-look=mva] :is(.lab-link-grid a,.inline-lab-link,.hcm-visual,.lab-link-grid a:hover,.inline-lab-link:hover){background:none}[data-look=mva] .hcm-choice:has(input:checked){background:none;outline:1px solid var(--k-ink)}
+
+/* ── 漢方 */
+:root[data-look=kampo]{--bg:var(--k-paper);--paper:var(--k-paper);--ink:var(--k-ink);--sub:var(--k-sub);--line:var(--k-line);--green:var(--k-ink);--pale:transparent;--warn:var(--k-ng)}
+[data-look=kampo] header h1{font-size:clamp(20px,1.9vw,26px)}
+@media(min-width:1000px){[data-look=kampo] .layout{max-width:1440px;padding-inline:64px;gap:48px}[data-look=kampo] header{padding-inline:64px}[data-look=kampo] .site-back{max-width:1440px;padding-inline:64px}}
+[data-look=kampo] .panel{border-width:1px 0 0;border-top-color:var(--k-line2);padding-inline:0}
+[data-look=kampo] button.nav{min-height:44px;font-weight:500}[data-look=kampo] button.nav.active{border-color:transparent;box-shadow:inset 3px 0 var(--k-ink)!important;font-weight:700}
+@media(max-width:700px){[data-look=kampo] button.nav.active{box-shadow:inset 0 -3px var(--k-ink)!important}}
+[data-look=kampo] :is(.flow div,.chip,.pattern-tag,.quick-pattern button,.r9-node,.herb-chip,.r9-map,.feedback,.pattern-detail,.photo-unavailable){background:none;border-color:var(--k-line2);color:var(--k-ink)}
+[data-look=kampo] :is(.chip,.pattern-tag,.herb-chip,.quick-pattern button){min-height:36px}[data-look=kampo] span.chip,[data-look=kampo] span.pattern-tag{min-height:0}
+[data-look=kampo] .axis{background:none;border:1px solid var(--k-line)}
+[data-look=kampo] .primary{background:none;color:var(--k-ink);border:1px solid var(--k-ink);min-height:44px}[data-look=kampo] .secondary{min-height:44px}
+[data-look=kampo] .compare th{background:none;color:var(--k-sub);font-weight:500}
+[data-look=kampo] .choice{min-height:48px}[data-look=kampo] .choice.correct{background:none;border-color:var(--k-ok)}[data-look=kampo] .choice.wrong{background:none;border-color:var(--k-ng)}
+[data-look=kampo] :is(.pattern-card b,.flow strong){font-family:var(--k-serif)}
+[data-look=kampo] .r9-table .r9-present{font-weight:700}
+
+/* ── 心音 */
+:root[data-look=heart]{--ink:var(--k-ink);--mut:var(--k-sub);--line:var(--k-line);--card:var(--k-paper);--acc:var(--k-ink);--okb:transparent;--ngb:transparent;--bg:var(--k-paper)}
+@media(min-width:1000px){:root[data-look=heart] :is(main,header,footer,.rv-page,.rv-studio){max-width:1200px}}
+[data-look=heart] .btn{background:none;color:var(--k-ink);font-weight:500}[data-look=heart] .btn.ghost{border-color:var(--k-line2)}
+[data-look=heart] .btn[aria-pressed=true],[data-look=heart] .studio-modes button[aria-pressed=true]{outline:1px solid var(--k-ink);background:none!important;color:var(--k-ink)!important}
+[data-look=heart] .studio-hero{background:none;color:var(--k-ink);border-width:1px 0;border-style:solid;border-color:var(--k-line);padding-inline:0}[data-look=heart] .studio-hero h1{color:var(--k-ink);letter-spacing:.02em}[data-look=heart] :is(.studio-kicker,.studio-lead){color:var(--k-sub)}[data-look=heart] .studio-hero-mark{color:var(--k-ink)}
+[data-look=heart] :is(.studio-play,.rv-controls .rv-main,.studio-play[aria-pressed=true]){background:none;color:var(--k-ink);border:1px solid var(--k-ink)}[data-look=heart] .studio-play-icon{border-color:currentColor;border-radius:50%}
+[data-look=heart] :is(.band,.card,.studio-panel){border-top-color:var(--k-line2)}
+[data-look=heart] .warn{border-left-color:var(--k-ng)}
+
+/* ── 生化学・核酸代謝（暗い画面。分子と経路の色はそのまま） */
+:root[data-look=bio]{--bg:#131313;--ink:var(--k-ink);--mut:var(--k-sub);--card:#1a1a1a;--line:#3a3a39;--acc:#f1f1ef}
+[data-look=bio] body{font-size:16px;line-height:1.7}
+@media(min-width:1000px){[data-look=bio] main{max-width:1312px;padding:28px 40px}}
+[data-look=bio] :is(button,.link,.panel,.lane,.outlink,.detail,.jak-intro,.jak-card,.jak-section,.jak-role){border-radius:0}
+[data-look=bio] :is(.lane,.detail,.map button,.mol,.outlink,.jak-intro,.jak-card,.jak-section,.jak-role){background:#1a1a1a}
+[data-look=bio] button[aria-pressed=true]{background:none;border-color:var(--k-ink);outline:1px solid var(--k-ink)}
+[data-look=bio] .outlink{border-color:var(--k-line2);font-weight:500}
+
+/* ── つまずき集 */
+:root[data-look=tsuma]{--bg:var(--k-paper);--surface:var(--k-paper);--surface-2:var(--k-tint);--ink:var(--k-ink);--ink-soft:var(--k-sub);--rule:var(--k-line);--rule-strong:var(--k-line2);--link:var(--k-ink);--must:var(--k-ng);--must-soft:transparent;--core:var(--k-ink);--core-soft:transparent;--skip:var(--k-sub);--skip-soft:transparent}
+[data-look=tsuma] body[data-s]{--accent:var(--k-ink)}
+
+/* 印刷は白地に黒 */
+@media print{:root[data-look]:not([data-look=bio]){--k-ink:#000!important;--k-sub:#333!important;--k-line:#bbb!important;--k-line2:#888!important;--k-paper:#fff!important;--k-tint:#f2f2f2!important}}

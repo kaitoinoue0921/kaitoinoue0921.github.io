@@ -183,3 +183,36 @@ summary::marker { color:var(--blue); }
   .lesson-page [data-lesson-print] { display:none !important; }
   .lesson-page { padding:0; }
 }
+
+/* ── 見た目の決まり「見開き」（assets/look.css と同じ値）。白と墨、明朝の題、1pxの線。角丸・影・塗りなし ── */
+:root { --base:#fff; --panel:#fff; --ink:#121212; --muted:#626262; --line:rgba(18,18,18,.14); --line2:rgba(18,18,18,.32);
+  --blue:#121212; --strong:#121212; --soft:transparent; --warm:transparent; --ng:#b3261e;
+  --display:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif; --sans:"Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif; --mono:"JetBrains Mono",ui-monospace,monospace; }
+@media screen and (prefers-color-scheme: dark) { :root { --base:#131313; --panel:#131313; --ink:#f1f1ef; --muted:#a6a6a3; --line:rgba(255,255,255,.2); --line2:rgba(255,255,255,.4); --blue:#f1f1ef; --strong:#f1f1ef; --ng:#ff9d92; } }
+body :not(svg *,input[type=radio]) { border-radius:0; box-shadow:none; }
+h1,h2,h3,h4,h5 { font-family:var(--display); font-weight:600; letter-spacing:.02em; word-break:auto-phrase; text-wrap:pretty; }
+.hero h1, .subject-head h1 { font-weight:600; font-size:clamp(28px,3.4vw,48px); letter-spacing:.02em; }
+.section h2, .offline-title { font-size:clamp(22px,2.2vw,32px); }
+.brand { font-family:var(--display); font-weight:600; letter-spacing:.06em; }
+a { text-decoration-color:var(--line2); text-decoration-thickness:1px; } a:hover { text-decoration-color:currentColor; text-decoration-thickness:1px; }
+.eyebrow { font-weight:400; color:var(--muted); }
+.hero-image { background:none; }
+.button, .quick-links a, .subject-group a, .related-links a, .text-link { font-weight:500; } .button, .quick-links a { border-color:var(--line2); }
+.button.primary { background:none; color:var(--ink); border-color:var(--ink); font-weight:700; }
+.search-panel, .subject-group, .skill-card, .course li, .toc, .editorial details, .lesson, .access-band { border-width:1px 0 0; border-color:var(--line2); background:none; padding-inline:0; }
+.search-panel input[type=search], select { border-color:var(--line2); }
+.course li::before, .subject-group h3 span, .skill-card > span { background:none; border:1px solid var(--line2); font:400 14px/1 var(--mono); }
+.level { background:none; border:1px solid var(--line2); }
+.lesson h2, .lesson h1 { font-size:clamp(23px,2.4vw,34px); }
+.lesson:target, .topic:target { border-top:3px solid var(--ink); }
+.cue { font-family:var(--display); font-weight:500; } .cue strong { font-family:var(--sans); font-weight:400; font-size:.88rem; color:var(--muted); }
+.example { background:none; border-left:1px solid var(--line2); padding:.2rem 0 .2rem 1rem; }
+.example strong { font-weight:500; color:var(--muted); }
+summary { font-weight:500; } .lesson summary { font-family:var(--display); font-weight:600; }
+.pitfall { background:none; border-left:3px solid var(--ng); padding:.1rem 0 .1rem .85rem; }
+.worked-table thead, .worked-table th[scope=row] { background:none; } .worked-table th { font-weight:500; color:var(--muted); }
+.challenge-options label:hover, .challenge-options label:has(input:checked) { background:none; outline:1px solid var(--line2); }
+.lesson-page { max-width:56rem; }
+@media (min-width:1000px) { .wrap { width:min(100% - 8rem, 82rem); }
+  body::after { content:""; position:fixed; inset:14px; z-index:40; pointer-events:none; --c:var(--line2); background:linear-gradient(var(--c),var(--c)) 0 100%/18px 1px,linear-gradient(var(--c),var(--c)) 0 100%/1px 18px,linear-gradient(var(--c),var(--c)) 100% 100%/18px 1px,linear-gradient(var(--c),var(--c)) 100% 100%/1px 18px; background-repeat:no-repeat; } }
+@media print { body::after { display:none; } }

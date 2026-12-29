@@ -154,7 +154,7 @@ def page(*, title, desc, url, css_math, body, crumbs_ld, site_id, head_extra="")
         'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'name': n, 'item': u}
                             for i, (n, u) in enumerate(crumbs_ld)]}, ensure_ascii=False)
     return f"""<!doctype html>
-<html lang="ja">
+<html lang="ja" data-look="note">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -167,7 +167,11 @@ def page(*, title, desc, url, css_math, body, crumbs_ld, site_id, head_extra="")
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:url" content="{url}">
 <meta property="og:image" content="{BASE}/ogp.png">
-{head_math}<link rel="stylesheet" href="note.css">{head_extra}
+{head_math}<link rel="stylesheet" href="note.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/look.css">{head_extra}
 <script type="application/ld+json">{ld}</script>
 </head>
 <body data-site="{site_id}">

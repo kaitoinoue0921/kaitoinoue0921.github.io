@@ -147,6 +147,9 @@ def page(title, summary, path, body, *, scripts='', inline_css='', offline=False
 <meta property="og:url" content="{SITE}{path}">
 <meta property="og:image" content="{SITE}{BASE}study-900.webp">
 <link rel="icon" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{BASE}guide.css">'''
     nav = '' if offline else f'''<header class="top"><div class="wrap top-row">
 <a class="brand" href="{BASE}">受験の解法ガイド</a><nav aria-label="学習メニュー">{links(LINKS[1:])}</nav>
