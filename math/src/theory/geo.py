@@ -52,10 +52,10 @@ def eqm(F, p, q, k=1, s=5):
     return F
 class Co:
     """縦と横の目盛りがそろった座標。原点 (ox, oy)、1目盛り k px。軸は x0..x1、y0..y1"""
-    def __init__(self, F, ox, oy, k, x0, x1, y0, y1, ax=True, o=True):
+    def __init__(self, F, ox, oy, k, x0, x1, y0, y1, ax=True, o=True, xl='$x$', yl='$y$'):
         self.F, self.o, self.k = F, (ox, oy), k; self.r = (x0, x1, y0, y1)
         if ax:
-            F.a(*self.p(x0, 0), *self.p(x1, 0), GR, 1.3, s=7); F.a(*self.p(0, y0), *self.p(0, y1), GR, 1.3, s=7); F.t(self.p(x1, 0)[0] - 3, oy + 16, '$x$', GR, z=13); F.t(ox + 6, self.p(0, y1)[1] + 9, '$y$', GR, a='s', z=13)
+            F.a(*self.p(x0, 0), *self.p(x1, 0), GR, 1.3, s=7); F.a(*self.p(0, y0), *self.p(0, y1), GR, 1.3, s=7); F.t(self.p(x1, 0)[0] - 3, oy + 16, xl, GR, z=13); F.t(ox + 6, self.p(0, y1)[1] + 9, yl, GR, a='s', z=13)
             if o: F.t(ox - 9, oy + 15, '$O$', GR, z=13)
     def p(self, x, y): return self.o[0] + x * self.k, self.o[1] - y * self.k
     def f(self, fn, a, b, c=K, w=2.2, n=60, dash=None):
