@@ -3,7 +3,7 @@
   var R=document.documentElement,K='look-theme';
   try{if(localStorage.getItem(K)==='dark')R.dataset.theme='dark'}catch(e){}
   document.addEventListener('DOMContentLoaded',function(){
-    var tools=document.querySelector('.bar .tools'),box=tools||document.querySelector('.site-footer ul,.site-footer nav')||document.querySelector('footer');
+    var tools=document.querySelector('.bar .tools'),box=tools||document.querySelector('.look-here')||document.querySelector('.site-footer ul,.site-footer nav')||document.querySelector('footer');
     if(!box)return;
     var b=document.createElement('button');b.type='button';b.className=tools?'tb wide':'look-th';
     function name(){b.textContent=R.dataset.theme==='dark'?'明るい表示':'暗い表示'}
