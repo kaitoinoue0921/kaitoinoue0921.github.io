@@ -261,6 +261,11 @@
 [data-look=spot] .dbody>.facs{margin-top:12px!important}
 [data-look=pat] :is(svg,.legend .o){--gold:#c2aa86}[data-look=pat][data-theme=light] :is(svg,.legend .o){--gold:#8a6d3b}
 /* ── 進み具合の棒：まだ0のときに、全部終わったように見えないようにする */
+/* 予想模試の問題文・選択肢・正答・解説：国試の問題冊子に近い、端末の本文用の明朝（通信なし）。ボタン・小さな札・表はゴシックのまま */
+:root[data-look=mock] :is(#question,#explanation,#jump,.question,.answer){font-family:"Hiragino Mincho ProN","Hiragino Mincho Pro","Shippori Mincho","Yu Mincho",serif}
+:root[data-look=mock] :is(#question,#explanation,#jump) :is(h2,h3){font-family:inherit}
+:root[data-look=mock] :is(#question,#jump)>h2{font-weight:400}
+:root[data-look=mock] :is(#question,#explanation,#jump,.answer) :is(button,select,small,.small,.tag,.muted,.letter,.reasonStatus,.resultPill,table,.miniChart){font-family:var(--k-sans)}
 :is([data-look=mock],[data-look=heart]) progress{appearance:none;-webkit-appearance:none;height:6px;border:0;border-radius:0;background:var(--k-line)}
 :is([data-look=mock],[data-look=heart]) progress::-webkit-progress-bar{background:transparent;border-radius:0}
 :is([data-look=mock],[data-look=heart]) progress::-webkit-progress-value{background:var(--k-ink);border-radius:0}
