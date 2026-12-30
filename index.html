@@ -170,7 +170,7 @@
   .corner.br{ bottom: 18px; right: 18px; border-left: none; border-top: none; }
 
   /* ---------- layout shell ---------- */
-  .page{ position: relative; z-index: 1; }
+  .page{ position: relative; z-index: 1; background: var(--bg); } /* 地を持たせて、頭の絵の白い余白を溶かす */
   .container{
     max-width: var(--measure);
     margin: 0 auto;
@@ -182,7 +182,7 @@
     padding-top: clamp(64px, 16vw, 140px);
     padding-bottom: clamp(40px, 9vw, 72px);
   }
-  .mark{mix-blend-mode:multiply;
+  .mark{
     display: block;
     width: 56px;
     height: 56px;
