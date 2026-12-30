@@ -23,7 +23,7 @@
 
   var CSS = [
     '.kcom{--c-ink:#121212;--c-soft:#3a3a3a;--c-faint:#626262;--c-line:rgba(18,18,18,.14);',
-    '--c-panel:#fff;--c-accent:#121212;--c-on:#fff;--c-r:0;',
+    '--c-panel:transparent;--c-accent:#121212;--c-on:#fff;--c-r:0;',
     "font-family:'Zen Kaku Gothic New','Hiragino Sans','Noto Sans JP',system-ui,sans-serif;",
     'color:var(--c-soft);font-size:14px;line-height:1.8;margin:32px 0 8px}',
     '.kcom--paper{--c-r:0}',

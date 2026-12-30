@@ -71,7 +71,7 @@
 :root[data-look=geo]{--bg:var(--k-paper);--surface:var(--k-paper);--text:var(--k-ink);--muted:var(--k-sub);--line:var(--k-line);--accent:var(--k-ink);--accent-strong:var(--k-ink);--soft:transparent;--good:var(--k-ok);--bad:var(--k-ng)}
 [data-look=geo] .shell{max-width:1312px}@media(min-width:1000px){[data-look=geo] .shell{width:min(100% - 128px,1312px)}}
 [data-look=geo] .brand{font-family:var(--k-serif);font-weight:600;letter-spacing:.06em}
-[data-look=geo] :is(.opt,.secondary,.card,.xy,.unit){background:var(--k-paper)}
+[data-look=geo] :is(.opt,.secondary,.card,.xy,.unit,.subject,.choice-select,.years details,.callout){background:var(--k-paper)}
 [data-look=geo] h1{font-size:clamp(28px,3.2vw,44px)}
 [data-look=geo] :is(.pane,.card){border-width:1px 0 0;padding-inline:0}
 [data-look=geo] .types{gap:28px 40px}[data-look=geo] .type{border-top-color:var(--k-line2)}
@@ -93,6 +93,7 @@
 /* ── 医学ビジュアルアトラス（公開版） */
 :root[data-look=mva]{--ink:var(--k-ink);--muted:var(--k-sub);--line:var(--k-line);--paper:var(--k-paper);--bg:var(--k-paper);--accent:var(--k-ink)}
 [data-look=mva] :is(.notice,input,select,.toc a,.study-mode){background:var(--k-paper)}
+[data-look=mva] svg>rect[fill="#fff"][rx="12"]{fill:light-dark(var(--k-paper),#fff)} /* 図の下敷きだけ。図の色は変えない */
 [data-look=mva] a{color:var(--k-ink)}
 [data-look=mva] header{background:none;color:var(--k-ink);border-bottom:1px solid var(--k-line)}[data-look=mva] header p{color:var(--k-sub)}
 @media(min-width:1000px){[data-look=mva] :is(header,main,footer){padding-inline:64px}[data-look=mva] header h1{font-size:40px}[data-look=mva] .atlas-grid{gap:32px 40px}}
