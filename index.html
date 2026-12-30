@@ -47,7 +47,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600&family=Zen+Kaku+Gothic+New:wght@300;400;500&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg: #ffffff;
+    --bg: #f6f3ec;
     --ink: #121212;
     --ink-soft: #3a3a3a;
     --ink-faint: #6b6b6b;
@@ -170,7 +170,7 @@
   .corner.br{ bottom: 18px; right: 18px; border-left: none; border-top: none; }
 
   /* ---------- layout shell ---------- */
-  .page{ position: relative; z-index: 1; }
+  .page{ position: relative; z-index: 1; background: var(--bg); } /* 地を持たせて、頭の絵の白い余白を溶かす */
   .container{
     max-width: var(--measure);
     margin: 0 auto;
@@ -1020,9 +1020,9 @@
         async src="//gc.zgo.at/count.js"></script>
 <!-- site-footer: 運営者情報・お問い合わせ（共通） -->
 <style>
-  .site-footer{max-width:700px;margin:0 auto;padding:8px 24px 72px;text-align:center;font-size:12.5px;line-height:1.9;color:var(--ink-faint,#707070);font-family:inherit}
+  .site-footer{max-width:700px;margin:0 auto;padding:8px 24px 72px;text-align:center;font-size:12.5px;line-height:1.9;color:var(--ink-faint,#6b6b6b);font-family:inherit}
   .site-footer ul{list-style:none;margin:0 0 10px;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 22px}
-  .site-footer a{color:var(--ink-faint,#707070);text-decoration:none;border-bottom:1px solid var(--line-faint,rgba(18,18,18,.14));padding-bottom:2px}
+  .site-footer a{color:var(--ink-faint,#6b6b6b);text-decoration:none;border-bottom:1px solid var(--line-faint,rgba(18,18,18,.14));padding-bottom:2px}
   .site-footer a:hover{color:var(--ink,#121212);border-color:var(--ink,#121212)}
   .site-footer p{margin:0}
 </style>
