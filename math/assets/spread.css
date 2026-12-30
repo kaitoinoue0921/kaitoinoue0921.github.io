@@ -1,5 +1,5 @@
-/* 単元のページの見開き。トップ「小さな実験室」と同じ白地・墨・明朝の題・細い線。塗りは使わず、赤は注意と「もう一度」だけ */
-:root{color-scheme:light;--bg:light-dark(#fff,#131313);--ink:light-dark(#121212,#f1f1ef);--soft:light-dark(#3a3a3a,#cfcfcc);--sub:light-dark(#626262,#a6a6a3);--ln:light-dark(rgba(18,18,18,.14),rgba(255,255,255,.2));--gh:light-dark(rgba(18,18,18,.05),rgba(255,255,255,.08));--ng:light-dark(#b3261e,#ff9d92);--m:"Shippori Mincho","Hiragino Mincho ProN","Noto Serif JP",serif;--g:"Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif;--mo:"JetBrains Mono",ui-monospace,monospace}
+/* 単元のページの見開き。トップ「小さな実験室」と同じベージュの地・墨・明朝の題・細い線。塗りは使わず、赤は注意と「もう一度」だけ */
+:root{color-scheme:light;--bg:light-dark(#f6f3ec,#131313);--ink:light-dark(#121212,#f1f1ef);--soft:light-dark(#3a3a3a,#cfcfcc);--sub:light-dark(#626262,#a6a6a3);--ln:light-dark(rgba(18,18,18,.14),rgba(255,255,255,.2));--gh:light-dark(rgba(18,18,18,.05),rgba(255,255,255,.08));--ng:light-dark(#b3261e,#ff9d92);--m:"Shippori Mincho","Hiragino Mincho ProN","Noto Serif JP",serif;--g:"Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif;--mo:"JetBrains Mono",ui-monospace,monospace}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0;margin:0}html{-webkit-text-size-adjust:100%}
 body{background:var(--bg);color:var(--ink);font:500 18px/1.8 var(--m);overflow-x:clip}

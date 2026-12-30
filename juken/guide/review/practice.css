@@ -153,7 +153,7 @@
 }
 
 /* 見た目の決まり「見開き」（assets/look.css と同じ値） */
-[data-practice], [data-review-list], .practice-review-page { --practice-ink:#121212; --practice-muted:#626262; --practice-accent:#121212; --practice-on-accent:#fff; --practice-line:rgba(18,18,18,.32); --practice-paper:#fff; --practice-pale:transparent; --practice-page:#fff; --practice-focus:#121212; }
+[data-practice], [data-review-list], .practice-review-page { --practice-ink:#121212; --practice-muted:#626262; --practice-accent:#121212; --practice-on-accent:#fff; --practice-line:rgba(18,18,18,.32); --practice-paper:#f6f3ec; --practice-pale:transparent; --practice-page:#f6f3ec; --practice-focus:#121212; }
 :root[data-theme=dark] :is([data-practice], [data-review-list], .practice-review-page) { --practice-ink:#f1f1ef; --practice-muted:#a6a6a3; --practice-accent:#f1f1ef; --practice-on-accent:#131313; --practice-line:rgba(255,255,255,.4); --practice-paper:#131313; --practice-page:#131313; --practice-focus:#f1f1ef; }
 :is([data-practice],[data-review-list],.practice-review-page) :not(input[type=radio]) { border-radius:0; box-shadow:none; }
 .practice-review-page { font-family:"Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif; }

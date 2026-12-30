@@ -184,8 +184,8 @@ summary::marker { color:var(--blue); }
   .lesson-page { padding:0; }
 }
 
-/* ── 見た目の決まり「見開き」（assets/look.css と同じ値）。白と墨、明朝の題、1pxの線。角丸・影・塗りなし ── */
-:root { color-scheme:light; --base:#fff; --panel:#fff; --ink:#121212; --muted:#626262; --line:rgba(18,18,18,.14); --line2:rgba(18,18,18,.32);
+/* ── 見た目の決まり「見開き」（assets/look.css と同じ値）。ベージュの地と墨、明朝の題、1pxの線。角丸・影・塗りなし ── */
+:root { color-scheme:light; --base:#f6f3ec; --panel:#f6f3ec; --ink:#121212; --muted:#626262; --line:rgba(18,18,18,.14); --line2:rgba(18,18,18,.32);
   --blue:#121212; --strong:#121212; --soft:transparent; --warm:transparent; --ng:#b3261e;
   --display:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif; --sans:"Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif; --mono:"JetBrains Mono",ui-monospace,monospace; }
 @media screen { :root[data-theme=dark] { color-scheme:dark; --base:#131313; --panel:#131313; --ink:#f1f1ef; --muted:#a6a6a3; --line:rgba(255,255,255,.2); --line2:rgba(255,255,255,.4); --blue:#f1f1ef; --strong:#f1f1ef; --ng:#ff9d92; } }

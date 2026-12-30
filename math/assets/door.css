@@ -1,5 +1,5 @@
 /* 扉。青写真のような濃い青に、白い線と金の星 */
-:root{--sky:#0b2550;--sky2:#123a78;--wh:#eaf2fb;--gold:#f6cf74;--art:#bcd4f2;--paper:#f5f8fc;--ink:#12274a;--sub:#4a5d7d;--mute:#5a6c8b;--line:#cbd6e6;--hl:#b4530f;--min:"Hiragino Mincho ProN","Hiragino Mincho Pro","Yu Mincho",YuMincho,"Noto Serif CJK JP","Noto Serif JP",serif;--goth:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic UI","Yu Gothic","Noto Sans CJK JP",Meiryo,sans-serif}
+:root{--sky:#0b2550;--sky2:#123a78;--wh:#eaf2fb;--gold:#f6cf74;--art:#bcd4f2;--paper:#f6f3ec;--ink:#12274a;--sub:#4a5d7d;--mute:#5a6c8b;--line:#cbd6e6;--hl:#b4530f;--min:"Hiragino Mincho ProN","Hiragino Mincho Pro","Yu Mincho",YuMincho,"Noto Serif CJK JP","Noto Serif JP",serif;--goth:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic UI","Yu Gothic","Noto Sans CJK JP",Meiryo,sans-serif}
 *{box-sizing:border-box}html,body{margin:0;background:var(--sky);color:var(--wh);font:15px/1.8 var(--goth);-webkit-text-size-adjust:100%}
 a{color:inherit;text-decoration:none}.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .sky{background:radial-gradient(ellipse 70% 75% at 50% 45%,var(--sky2),var(--sky) 78%)}
@@ -51,4 +51,4 @@ a{color:inherit;text-decoration:none}.vh{position:absolute;width:1px;height:1px;
 .plate.sel .cl{stroke-opacity:.22}.plate .st{transition:opacity .25s}.plate.sel .st:not(.me):not(.pre):not(.nxt){opacity:.38}
 .st.pre .co{stroke:#8fd0ff;stroke-width:3}.st.nxt .co{stroke:var(--gold);stroke-width:3}.lk{opacity:0;transition:opacity .25s}.plate.sel .lk{opacity:1}
 .cc .rel{font-size:12.5px;color:var(--mute)}.rel span{display:inline-block;margin-right:18px}.rel b{font-weight:400;margin-right:8px}.cc .rel a{margin-right:10px;color:var(--ink)}
-.cc:target h4{background:#fdf0d8}
+.cc:target h4{background:#f3e2bf}

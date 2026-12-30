@@ -2,7 +2,7 @@
 .fig text{font-family:"Zen Kaku Gothic New",sans-serif;font-weight:500;fill:#121212}
 .fig .cap{font-size:18px}.fig .note{font-size:15.5px;fill:#626262}.fig .capw{font-size:18px;fill:#fff}.fig .notew{font-size:16px;fill:#d9dbe6}.fig .b{font-weight:700}
 .fig .lim{font-size:16px;font-weight:700;fill:#b3261e}.fig .lim2{font-size:14px;font-weight:700;fill:#b8650f}
-.ink{fill:#1a1a1a}.inkf{fill:#1a1a1a}.white{fill:#fff}.white .eye{fill:#1c2140}.far{fill:#5c5c5a}.near{stroke:#fff;stroke-width:2.4}.arm{stroke:#fff;stroke-width:1.2}.near2{stroke:#fff;stroke-width:1.2}.cut{fill:none;stroke:#fff;stroke-width:1.5}.thin{stroke-width:1}.eye{fill:#fff}
+.ink{fill:#1a1a1a}.inkf{fill:#1a1a1a}.white{fill:#fff}.white .eye{fill:#1c2140}.far{fill:#5c5c5a}.near{stroke:#f6f3ec;stroke-width:2.4}.arm{stroke:#f6f3ec;stroke-width:1.2}.near2{stroke:#f6f3ec;stroke-width:1.2}.cut{fill:none;stroke:#f6f3ec;stroke-width:1.5}.thin{stroke-width:1}.eye{fill:#fff}
 .bone{fill:#f1e8d4;stroke:#1a1a1a;stroke-width:.8}.hot{fill:#e0912a}.bone.hot{fill:#e0912a}
 .no circle{fill:#121212;stroke:#fff;stroke-width:2}.fig .no text{fill:#fff;font-size:16px;font-weight:700;text-anchor:middle}
 .ln{fill:none;stroke:#1a1a1a;stroke-width:1.6}.lnn{fill:none;stroke:#1a1a1a;stroke-width:1.2}.gr{fill:none;stroke:#1a1a1a;stroke-opacity:.35;stroke-width:1}.speed{stroke:#8b8b88;stroke-width:2.5;stroke-linecap:round}.dash{fill:none;stroke:#b3261e;stroke-width:2;stroke-dasharray:6 5}
@@ -17,5 +17,5 @@
 .fishb{fill:#7d8d94;stroke:#1a1a1a;stroke-width:1.2}.lens{fill:none;stroke:#b8650f;stroke-width:2.4}.lensb{fill:#f0dcd4;stroke:#b8650f;stroke-width:2.4}.gill{fill:none;stroke:#a5564a;stroke-width:3.5}.bead{fill:#2c5d57}.rg{fill:#efe2c4;stroke:#5c4a2c;stroke-width:3}.marrow{fill:#d8bf92;stroke:none}.zone{fill:#efe2c4}.last{fill:#e0912a}.lag{fill:#4a3a20}.cell{stroke:#d3bf93;stroke-width:1.4}
 .pose.run{display:none}.running .pose.run{display:inline}.running .pose.walk{display:none}
 .dogeye .apple{fill:#79791d}.dogeye .leaf{fill:#8f8f4c}.dogeye .leafm{fill:#72723e}.dogeye .leafd{fill:#555535}.dogeye .bgleaf{fill:#3d3d2b}.dogeye .twig{stroke:#55552a}
-.nestg{fill:#ddcfb0}.hole{fill:#cbb88f}.ovr path{fill:#1a1a1a;stroke:#fff;stroke-width:1.2}.ovr .wg{fill-opacity:.82}.ovr .mid{stroke:#fff;stroke-opacity:.35}.wt{fill:none;stroke:#fff;stroke-width:2.6}
+.nestg{fill:#ddcfb0}.hole{fill:#cbb88f}.ovr path{fill:#1a1a1a;stroke:#f6f3ec;stroke-width:1.2}.ovr .wg{fill-opacity:.82}.ovr .mid{stroke:#fff;stroke-opacity:.35}.wt{fill:none;stroke:#fff;stroke-width:2.6}
 .ghost2 .arm{stroke:none}

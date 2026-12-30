@@ -1,15 +1,18 @@
 /* 見た目の決まり「見開き」（公開サイトの学習ページ）。トップ「小さな実験室」の書体・線・余白にそろえる。
-   白と墨だけ、明朝の題、1pxの線、角丸と影なし。図・写真・構造式・波形の色は変えない。注意と不正解だけ赤を残す。
+   ベージュの地（#f6f3ec。2026-12-30 本人「公開サイトも同じ色に」）と墨だけ、明朝の題、1pxの線、角丸と影なし。図・写真・構造式・波形の色は変えない。注意と不正解だけ赤を残す。
    <html data-look="…"> の種類: pat パターン図鑑 / note 高校ノート / geo 地理と共通テスト形式 / mva 医学ビジュアルアトラス /
    kampo 漢方 / heart 心音 / bio 生化学（暗い画面のまま） / tsuma つまずき集 / map 東大数学の地図の1項目ずつのページ /
    tmap 東大数学の地図の本体 / spot スタディスポットMAP / sai 埼玉大の対策 / obon お盆のお経 / band 音楽の3つ / top 県別トップ校 / mock 予想模試 / idea 思想の系譜 / blue Blue Note。解法ガイドは juken/guide/guide.css に同じ値を書く。 */
-:root[data-look]{--k-ink:#121212;--k-sub:#626262;--k-line:rgba(18,18,18,.14);--k-line2:rgba(18,18,18,.32);--k-paper:#fff;--k-tint:#f6f6f5;--k-ng:#b3261e;--k-ok:#1d6b3c;
+:root[data-look]{--k-ink:#121212;--k-sub:#626262;--k-line:rgba(18,18,18,.14);--k-line2:rgba(18,18,18,.32);--k-paper:#f6f3ec;--k-tint:#ebe6da;--k-ng:#b3261e;--k-ok:#1d6b3c;
   --k-serif:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif;--k-sans:"Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif;--k-mono:"JetBrains Mono",ui-monospace,monospace}
 /* 既定は明るい表示。暗い表示は assets/look.js のボタンで選んだときだけ（端末の設定では変えない） */
 :root:is([data-look=note],[data-look=heart],[data-look=tsuma],[data-look=map],[data-look=tmap],[data-look=spot],[data-look=sai],[data-look=obon],[data-look=band],[data-look=top],[data-look=mock],[data-look=idea],[data-look=blue]){color-scheme:light}
 :root:is([data-look=note],[data-look=heart],[data-look=tsuma],[data-look=map],[data-look=tmap],[data-look=spot],[data-look=sai],[data-look=obon],[data-look=band],[data-look=top],[data-look=mock],[data-look=idea],[data-look=blue])[data-theme=dark]{color-scheme:dark;--k-ink:#f1f1ef;--k-sub:#a6a6a3;--k-line:rgba(255,255,255,.2);--k-line2:rgba(255,255,255,.4);--k-paper:#131313;--k-tint:#1c1c1c;--k-ng:#ff9d92;--k-ok:#8fd3a8}
 :root:is([data-look=bio],[data-look=pat]:not([data-theme=light])){--k-ink:#f1f1ef;--k-sub:#a6a6a3;--k-line:rgba(255,255,255,.2);--k-line2:rgba(255,255,255,.4);--k-paper:#131313;--k-tint:#1c1c1c;--k-ng:#ff9d92;--k-ok:#8fd3a8}
 :root[data-look] body{font-family:var(--k-sans)}
+/* ブラウザの既定で白や灰色になる入力欄・ボタンも、明るい表示では地の色にそろえる（暗い表示は既定のまま） */
+:where(:root[data-look]) :where(input:not([type=checkbox],[type=radio],[type=range],[type=color],[type=file]),select,textarea){background-color:light-dark(var(--k-paper),Field)}
+:where(:root[data-look]) :where(button){background-color:light-dark(var(--k-paper),ButtonFace)}:where(:root[data-look]) :where(dialog){background-color:light-dark(var(--k-paper),Canvas)}
 :root[data-look] :is(a,button,summary,input,select):focus-visible{outline-color:var(--k-ink)}
 :root[data-look] :is(h1,h2,h3,h4):not(.katex *){font-family:var(--k-serif);font-weight:600;letter-spacing:.02em;word-break:auto-phrase;text-wrap:pretty}
 :root[data-look]:not([data-look=bio]) body :not(svg *,.katex *,input:is([type=radio],[type=checkbox],[type=range]),[class*=dot]){border-radius:0;box-shadow:none}
@@ -68,6 +71,7 @@
 :root[data-look=geo]{--bg:var(--k-paper);--surface:var(--k-paper);--text:var(--k-ink);--muted:var(--k-sub);--line:var(--k-line);--accent:var(--k-ink);--accent-strong:var(--k-ink);--soft:transparent;--good:var(--k-ok);--bad:var(--k-ng)}
 [data-look=geo] .shell{max-width:1312px}@media(min-width:1000px){[data-look=geo] .shell{width:min(100% - 128px,1312px)}}
 [data-look=geo] .brand{font-family:var(--k-serif);font-weight:600;letter-spacing:.06em}
+[data-look=geo] :is(.opt,.secondary,.card,.xy,.unit){background:var(--k-paper)}
 [data-look=geo] h1{font-size:clamp(28px,3.2vw,44px)}
 [data-look=geo] :is(.pane,.card){border-width:1px 0 0;padding-inline:0}
 [data-look=geo] .types{gap:28px 40px}[data-look=geo] .type{border-top-color:var(--k-line2)}
@@ -77,7 +81,7 @@
 [data-look=geo] :is(#qtext,.verdict){font-family:var(--k-serif);font-weight:600}
 [data-look=geo] .opt{border-width:1px}[data-look=geo] .opt:is(.ok,.ng){background:none;outline:1px solid currentColor;outline-color:var(--k-ok);border-color:var(--k-ok)}[data-look=geo] .opt.ng{outline-color:var(--k-ng);border-color:var(--k-ng)}
 [data-look=geo] :is(.vals .v,.rk em,.xy td){font-family:var(--k-mono);font-weight:500}
-[data-look=geo] .hide .k:not(.on){background:#ececea}
+[data-look=geo] .hide .k:not(.on){background:#e2ddd0}
 [data-look=geo] thead th{color:var(--k-sub);font-weight:500}
 [data-look=geo] .unit{border:1px solid var(--k-line2)}[data-look=geo] .unit[aria-pressed=true]{background:none;color:var(--k-ink);border-color:var(--k-ink);outline:1px solid var(--k-ink)}[data-look=geo] .unit[aria-pressed=true] .muted{color:var(--k-sub)}
 [data-look=geo] .go{background:none;color:var(--k-ink);border:1px solid var(--k-ink)}
@@ -88,6 +92,7 @@
 
 /* ── 医学ビジュアルアトラス（公開版） */
 :root[data-look=mva]{--ink:var(--k-ink);--muted:var(--k-sub);--line:var(--k-line);--paper:var(--k-paper);--bg:var(--k-paper);--accent:var(--k-ink)}
+[data-look=mva] :is(.notice,input,select,.toc a,.study-mode){background:var(--k-paper)}
 [data-look=mva] a{color:var(--k-ink)}
 [data-look=mva] header{background:none;color:var(--k-ink);border-bottom:1px solid var(--k-line)}[data-look=mva] header p{color:var(--k-sub)}
 @media(min-width:1000px){[data-look=mva] :is(header,main,footer){padding-inline:64px}[data-look=mva] header h1{font-size:40px}[data-look=mva] .atlas-grid{gap:32px 40px}}
@@ -102,6 +107,7 @@
 
 /* ── 漢方 */
 :root[data-look=kampo]{--bg:var(--k-paper);--paper:var(--k-paper);--ink:var(--k-ink);--sub:var(--k-sub);--line:var(--k-line);--green:var(--k-ink);--pale:transparent;--warn:var(--k-ng)}
+[data-look=kampo] :is(.tile,.search input,.search select,.secondary,.choice,.pattern-card,.herb-dialog-head button,.r9-selects select,.r10-exam svg,.r17-options button){background:var(--k-paper)}
 [data-look=kampo] header h1{font-size:clamp(20px,1.9vw,26px)}
 @media(min-width:1000px){[data-look=kampo] .layout{max-width:1440px;padding-inline:64px;gap:48px}[data-look=kampo] header{padding-inline:64px}[data-look=kampo] .site-back{max-width:1440px;padding-inline:64px}}
 [data-look=kampo] .panel{border-width:1px 0 0;border-top-color:var(--k-line2);padding-inline:0}
@@ -223,7 +229,7 @@
 /* 音楽の3つ（グルーヴ・スイング・同期音源）：先頭の絵と、音の図の色は残す */
 :root[data-look=band]{--bg:var(--k-paper);--paper:var(--k-paper);--panel:var(--k-paper);--ink:var(--k-ink);--ink-soft:#3a3a3a;--ink-faint:var(--k-sub);--mute:var(--k-sub);--line:var(--k-line2);--line-faint:var(--k-line);--line-ghost:var(--k-tint);--accent:#a2541c;--accent-soft:transparent;--ok-soft:transparent;--mid-soft:transparent;--on:#fff;--src:#2f7fb3;--warn:var(--k-ng);--disp:var(--k-serif);--body:var(--k-sans)}
 :root[data-look=band][data-theme=dark]{--ink-soft:#d6d6d3;--accent:#ff9a5f;--ok:#8fd3a8;--mid:#e0b34a;--on:#16120e;--src:#83cefa}
-[data-look=band] :is(.band,.chart-box){background:var(--k-paper)}[data-look=band] body :is(.pn,ol.factors>li,.timeline li)::before{border-radius:50%}
+[data-look=band] :is(.band,.chart-box,.map-wrap,.chip,.peek,.timeline li::before){background:var(--k-paper)}[data-look=band] body :is(.pn,ol.factors>li,.timeline li)::before{border-radius:50%}
 [data-look=band] .btn:not(.ghost){color:var(--k-paper)}[data-look=band] .pn{color:var(--k-paper)}
 [data-look=band] body>.wrap>header{background:none;border:0;border-bottom:3px solid var(--k-ink)}[data-look=band] body>.wrap>header h1 span{color:inherit}
 [data-look=band] body>.wrap>header svg{background:#191a1c;padding:10px}
@@ -271,7 +277,7 @@
 :is([data-look=mock],[data-look=heart]) progress::-webkit-progress-value{background:var(--k-ink);border-radius:0}
 :is([data-look=mock],[data-look=heart]) progress::-moz-progress-bar{background:var(--k-ink);border-radius:0}
 /* ── お盆：寺の宗派の色は意味があるので、明るい表示では元の色にする */
-:root[data-look=obon]:not([data-theme=dark]){--s-shinshu:#a97a2f;--s-soto:#4f6d5a;--s-nichiren:#8a4a3a;--s-jodo:#46618c;--s-shingon:#7a5a8a;--s-other:#7d745f}
+:root[data-look=obon]:not([data-theme=dark]){--s-shinshu:#a97a2f;--s-soto:#4f6d5a;--s-nichiren:#8a4a3a;--s-jodo:#46618c;--s-shingon:#7a5a8a;--s-other:#746b57}
 /* ── Blue Note の医学知識マップ（点の色は科目を表すので残す） */
 :root.kmap[data-look=blue]{--bg-main:var(--k-paper);--bg-panel:var(--k-paper);--bg-card:var(--k-paper);--border-color:var(--k-line2);--text-primary:var(--k-ink);--text-secondary:var(--k-sub);--text-muted:var(--k-sub);--accent-blue:var(--k-ink);--accent-cyan:var(--k-ink)}
 .kmap body{background:var(--k-paper);color:var(--k-ink);font-family:var(--k-sans)}

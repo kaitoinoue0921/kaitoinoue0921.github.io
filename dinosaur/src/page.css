@@ -1,7 +1,7 @@
 *{box-sizing:border-box;min-width:0}
 :root{color-scheme:light;--ink:#121212;--sub:#626262;--line:rgba(18,18,18,.14);--serif:"Shippori Mincho","Hiragino Mincho ProN",serif;--sans:"Zen Kaku Gothic New","Hiragino Sans",sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:#fff;color:var(--ink);font:16px/1.8 var(--sans);line-break:strict;overflow-x:clip}
+body{margin:0;background:#f6f3ec;color:var(--ink);font:16px/1.8 var(--sans);line-break:strict;overflow-x:clip}
 h1,h2,h3,p,ol,ul{margin:0;padding:0}ol,ul{list-style:none}
 a{color:inherit;text-underline-offset:4px}
 button{font:inherit;color:inherit;background:none;border:1px solid var(--line);border-radius:0;min-height:44px;padding:8px 16px;cursor:pointer}

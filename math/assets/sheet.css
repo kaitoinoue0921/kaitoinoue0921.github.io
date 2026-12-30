@@ -1,9 +1,9 @@
 /* 公式一覧（見開き）。数学・物理・化学で共通。色は :root の変数だけ変える */
-:root{color-scheme:light;--paper:#fff;--page:#fff;--ink:#121212;--sub:#4a4a4a;--mute:#626262;--line:rgba(18,18,18,.16);--tint:#f1f1f0;--cover:#e4e4e2;--hl:#b4530f;--on:#121212;
+:root{color-scheme:light;--paper:#f6f3ec;--page:#f6f3ec;--ink:#121212;--sub:#4a4a4a;--mute:#626262;--line:rgba(18,18,18,.16);--tint:#ebe6da;--cover:#ddd7c9;--hl:#b4530f;--on:#121212;
 --min:"Shippori Mincho","Hiragino Mincho ProN","Hiragino Mincho Pro","Yu Mincho",YuMincho,"Noto Serif CJK JP","Noto Serif JP",serif;--goth:"Zen Kaku Gothic New",-apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic UI","Yu Gothic","Noto Sans CJK JP",Meiryo,sans-serif;--bar:52px;--foot:56px}
 :root[data-theme=dark]{color-scheme:dark;--paper:#131313;--page:#131313;--ink:#f1f1ef;--sub:#cfcfcc;--mute:#a6a6a3;--line:rgba(255,255,255,.22);--tint:#262626;--cover:#3a3a39;--hl:#f3b063;--on:#f1f1ef}
-/* 地と線は3科目とも白と墨（見開きの決まり）。科目の色は図の線だけに残す */
-@media screen{:root:root:root:has(body[data-subject]){--paper:#fff;--page:#fff;--ink:#121212;--sub:#4a4a4a;--mute:#626262;--line:rgba(18,18,18,.16);--tint:#f1f1f0;--cover:#e4e4e2;--on:#121212}
+/* 地と線は3科目ともベージュと墨（見開きの決まり）。科目の色は図の線だけに残す */
+@media screen{:root:root:root:has(body[data-subject]){--paper:#f6f3ec;--page:#f6f3ec;--ink:#121212;--sub:#4a4a4a;--mute:#626262;--line:rgba(18,18,18,.16);--tint:#ebe6da;--cover:#ddd7c9;--on:#121212}
 :root:root:root[data-theme=dark]:has(body[data-subject]){--paper:#131313;--page:#131313;--ink:#f1f1ef;--sub:#cfcfcc;--mute:#a6a6a3;--line:rgba(255,255,255,.22);--tint:#262626;--cover:#3a3a39;--on:#f1f1ef}}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.7 var(--goth);-webkit-text-size-adjust:100%}
