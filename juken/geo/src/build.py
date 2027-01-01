@@ -219,3 +219,8 @@ print("知識の整理",len(secs),"表",sum(len(x[5]) for x in secs),"行")
 # ---- 使い方
 (H.parent/"tsukaikata").mkdir(exist_ok=True)
 (H.parent/"tsukaikata"/"index.html").write_text((H/"howto.html").read_text().replace("%%N%%",str(len(out))).replace("%%T%%",str(len(TYPES))).replace("%%U%%",str(len(UNITS))).replace("%%KN%%",str(len(secs))).replace("%%GAP%%","、".join(u[2] for u in UNITS if not D["units"][u[0]]["q"])))
+# ---- 読み方（分野ごと。検索から直接読めるページ）と、全ページの広告
+import yomikata
+new=yomikata.build(D,H.parents[2],(H/"howto.html").read_text()); print("読み方",len(new),"ページ")
+for f in("index.html","chishiki/index.html","tsukaikata/index.html"):
+    p=H.parent/f; t=p.read_text(); assert t.count("<style>")==1,f; p.write_text(t.replace("<style>",yomikata.AD+"\n<style>"))

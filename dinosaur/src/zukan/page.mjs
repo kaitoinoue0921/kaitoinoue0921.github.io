@@ -1,10 +1,11 @@
-import fs from 'fs';import {dinos,human} from './data.mjs';import {person} from '../animals.mjs';
+import {AD,ldPage} from '../seo.mjs';import fs from 'fs';import {dinos,human} from './data.mjs';import {person} from '../animals.mjs';
 const d=new URL('./',import.meta.url),rd=f=>fs.readFileSync(new URL(f,d),'utf8'),ex=(f,n)=>rd(f).replace(/^import.*\n/gm,'').replace('export const '+n,'const '+n);
 const U='https://kaitoinoue0921.github.io/dinosaur/zukan/',T='恐竜図鑑',DE='恐竜の骨格を、時代・系統・大きさで並べかえる図鑑。自分の身長で横に並び、体重・速さ・かむ力・目・骨のつくりを人とくらべられます。出典つき。';
 export const zukan=()=>`<!DOCTYPE html>
-<html lang="ja"><head><meta charset="utf-8"><title>${T} — 小さな実験室</title>
+<html lang="ja"><head><meta charset="utf-8"><title>${T}｜大きさ・時代・体重を骨格でくらべる</title>
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="${DE}">
 <link rel="canonical" href="${U}"><meta property="og:type" content="article"><meta property="og:site_name" content="小さな実験室"><meta property="og:title" content="${T}"><meta property="og:description" content="${DE}"><meta property="og:url" content="${U}"><meta property="og:image" content="https://kaitoinoue0921.github.io/dinosaur/ogp.png"><meta name="twitter:card" content="summary_large_image">
+${ldPage(T,DE,'/dinosaur/zukan/')}${AD}
 <link rel="icon" href="/favicon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600&family=Zen+Kaku+Gothic+New:wght@500;700&family=JetBrains+Mono&display=swap">
 <style>
