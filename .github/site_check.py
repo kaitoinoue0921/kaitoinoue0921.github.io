@@ -37,6 +37,10 @@ for name in changed:
             xml.dom.minidom.parseString(text.encode())
         except Exception as e:
             errors.append(f'{name}: XMLとして読めない ({e})')
+# 広告の決まり（画面の下の帯だけ）。変更の有無に関わらず全ページを見る
+for cmd in (['tests/ads/test_check.py'], ['tools/ads/check.py', 'home', '.']):
+    if subprocess.run([sys.executable, *cmd]).returncode:
+        errors.append(f'広告の点検で不合格（{cmd[0]}）')
 print(f'checked {len(changed)} files')
 for e in errors:
     print('::error::' + e)
