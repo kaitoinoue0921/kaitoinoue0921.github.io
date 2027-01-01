@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja" data-look="spot">
+<html lang="ja">
 <head>
 <meta name="robots" content="noindex,follow">
 <meta charset="utf-8">
@@ -592,6 +592,7 @@ button{cursor:pointer}
   .site-label-compact{display:inline}
   #siteLinks button,#siteLinks #dbstat{min-height:44px}
 }
+@media(max-width:340px){.list-views button,#mapReturn,#filterToggle{padding-inline:4px!important;font-size:11px!important}}
 </style>
 <script type="application/ld+json">
 {
@@ -608,11 +609,6 @@ button{cursor:pointer}
   "dateModified": "2026-11-25T00:00:00+09:00"
 }
 </script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/look.css">
-<script src="/assets/look.js"></script>
 </head>
 <body>
 
@@ -637,7 +633,6 @@ button{cursor:pointer}
   <div id="topcount"></div>
   <button type="button" class="back" id="siteToggle" aria-label="サイトメニュー" aria-controls="siteLinks" aria-expanded="false">☰</button>
   <div id="siteLinks">
-  <span class="look-here"></span>
   <button type="button" class="back" id="feeToggle" aria-pressed="true" aria-label="有料・購入必要・料金未確認の施設を含める"><span class="site-label-wide">有料も含む</span><span class="site-label-compact">有料含む</span></button>
   <button id="topabout" title="このサイトを作った理由"><span class="site-label-wide">💡 サイト紹介</span><span class="site-label-compact">紹介</span></button>
   <button id="topthanks" title="口コミ・報告を書いてくれた人への感謝">🙏 協力者</button>
