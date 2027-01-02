@@ -9,7 +9,7 @@ const TITLE='恐竜、なぜ分かる？';
 const total=12,rest=total-items.length;
 const body=`<div aria-hidden="true"><i class="cor"></i><i class="cor"></i><i class="cor"></i><i class="cor"></i></div><div class="wrap"><header><a href="/">← 小さな実験室</a><a href="#top">目次</a></header><main>
 <section class="page" id="p-top"><div class="sp"><div class="left"><p class="eye0">恐竜 ${items.length}題</p><h1>${TITLE}</h1><p class="intro">骨と石に残った手がかりから、今の動物や人の体につながる所まで。1題ごとに、予想して、図を自分で動かして確かめます。</p><div class="figbox">${cover}</div></div>
-<div class="right"><a class="zk" href="/dinosaur/zukan/"><b>恐竜図鑑</b><span>時代・系統・大きさで並べる。自分の身長や50m走ともくらべられる。</span></a><nav class="toc" aria-label="目次">${items.map((t,i)=>`<a href="${link(t.id)}"><span>${i+1}</span>${t.q}</a>`).join('')}</nav>${rest>0?`<p class="later">あと${rest}題を足す予定です。</p>`:''}</div></div></section>
+<div class="right"><a class="zk" href="/dinosaur/zukan/"><b>恐竜図鑑</b><span>時代・系統・大きさで並べる。自分の身長や50m走ともくらべられる。</span></a><a class="zk" href="/dinosaur/dig/"><b>化石を発掘する</b><span>iPadやスマホで、指を使って砂の下に眠る化石を探す。</span></a><nav class="toc" aria-label="目次">${items.map((t,i)=>`<a href="${link(t.id)}"><span>${i+1}</span>${t.q}</a>`).join('')}</nav>${rest>0?`<p class="later">あと${rest}題を足す予定です。</p>`:''}</div></div></section>
 </main>
 <footer class="site-footer"><p>図はすべて自作の模式図で、動物の形や色には想像を含みます。専門家の監修は受けていません。研究で意見が分かれる所は、各題の「たしかさ」に書きました。</p><p><a href="/">トップ</a>　<a href="/works/">作ったもの</a>　<a href="/about/">運営者情報</a>　<a href="/contact/">お問い合わせ</a></p></footer></div>`;
 const URLP='https://kaitoinoue0921.github.io/dinosaur/',DESC='ティラノサウルスは全力で走れたか、2トンの恐竜は卵をどう抱いたか。恐竜の意外な話を、予想してから、骨格や森や川の図を自分で動かして確かめる読みものです。なぜ分かったかと、出典つき。';
@@ -33,3 +33,5 @@ fs.writeFileSync(new URL('../index.html',d),html);console.log(items.length+'題'
 for(const t of deep){const o=new URL('../'+t.id+'/',d);fs.mkdirSync(o,{recursive:true});const i=items.findIndex(x=>x.id===t.id),n=items[i+1],to=n?link(n.id):'#top';const h=deepPage({...t,all:items,zk:ZK[t.id],next:[to[0]==='#'?'/dinosaur/'+to:to,n?'次の題':'目次']});fs.writeFileSync(new URL('index.html',o),h);console.log(t.id,h.length)}
 // 図鑑と「自分とくらべる」。値は zukan/data.mjs だけに書く
 {const o=new URL('../zukan/',d);fs.mkdirSync(o,{recursive:true});const h=zukan();fs.writeFileSync(new URL('index.html',o),h);console.log('zukan',h.length)}
+// iPad向けタッチ発掘ミッション。HTMLソースをそのまま公開ディレクトリへコピーする。
+{const o=new URL('../dig/',d);fs.mkdirSync(o,{recursive:true});fs.copyFileSync(new URL('dig/index.html',d),new URL('index.html',o));console.log('dig: copied')}
