@@ -1,4 +1,4 @@
-import {AD,ldPage} from '../seo.mjs';import fs from 'fs';import {dinos,human} from './data.mjs';import {person} from '../animals.mjs';
+import {AD,ldPage} from '../seo.mjs';import fs from 'fs';import {dinos,human,d3} from './data.mjs';import {person} from '../animals.mjs';
 const d=new URL('./',import.meta.url),rd=f=>fs.readFileSync(new URL(f,d),'utf8'),ex=(f,n)=>rd(f).replace(/^import.*\n/gm,'').replace('export const '+n,'const '+n);
 const U='https://kaitoinoue0921.github.io/dinosaur/zukan/',T='恐竜図鑑',DE='恐竜の骨格を、時代・系統・大きさで並べかえる図鑑。自分の身長で横に並び、体重・速さ・かむ力・目・骨のつくりを人とくらべられます。出典つき。';
 export const zukan=()=>`<!DOCTYPE html>
@@ -43,7 +43,7 @@ ${rd('../deep/core.css')}${rd('zukan.css')}</style></head><body>
 <li><b>大陸：</b>大西洋が広がり、現在の大陸配置に近づいた。海面が高く、内陸に浅い海が入り込んだ地域もあった。</li><li><b>気候：</b>温暖な時期が多かったが、白亜紀全体を通じて一様ではない。</li><li><b>植物：</b>被子植物（花を咲かせる植物）が多様化。裸子植物やシダも引き続き重要だった。</li><li><b>代表的な恐竜：</b>ティラノサウルス、トリケラトプス、スピノサウルス、アンキロサウルス、ヴェロキラプトル、パラサウロロフス。</li><li><b>地域ごとの世界：</b>北アメリカ、アジア、南アメリカ、アフリカなどで異なる恐竜の組み合わせが見られた。</li><li><b>大量絶滅：</b>約6600万年前、小惑星衝突をきっかけに環境が急変。鳥類を除く恐竜を含む多くの生物が絶滅した。鳥類は恐竜の生き残った系統で、現在も生きている。</li></ul></article></div>
 <div style="margin-top:18px;padding:14px 16px;background:rgba(18,18,18,.045);font-size:14.5px;line-height:1.85"><b>時代を通して覚えておきたいこと</b><br>「恐竜の時代」は一つの風景ではありません。大陸は動き、海岸線や気候は変わり、植物も入れ替わりました。ジュラ紀のステゴサウルスと白亜紀末のティラノサウルスは同時代ではなく、数千万年の隔たりがあります。</div>
 <p style="font-size:12.5px;line-height:1.8;color:var(--sub);margin:12px 0 0">年代は国際層序委員会の地質年代に基づく概数です。気候・植生・生物相は地域によって異なります。参考：<a href="https://www.nhm.ac.uk/discover/dino-directory.html">ロンドン自然史博物館</a>、<a href="https://www.amnh.org/dinosaurs/types-of-dinosaurs">アメリカ自然史博物館</a>、<a href="https://stratigraphy.org/chart">国際層序委員会・地質年代表</a>。</p></details></section><main><div class="hd"><h1 id="h" tabindex="-1">${T}</h1><div id="hx"></div></div>
-<div class="stage" id="stage"><svg id="sv" role="img" aria-label="恐竜の骨格"></svg></div>
+<div class="stage" id="stage"><svg id="sv" role="img" aria-label="恐竜の骨格"></svg></div><div id="d3"></div>
 <div class="below"><div id="L"></div><div id="Rr"></div></div></main>
 <div class="go dg"><a class="pri" href="/dinosaur/dig/">化石発掘ミッションで遊ぶ</a></div>
 <div class="rel"><h2>発掘マップ・恐竜復活研究室</h2><ul><li><a href="/dinosaur/explore/">世界の化石発見地を探検する。恐竜は復活できる？</a></li></ul></div>
@@ -51,7 +51,7 @@ ${rd('../deep/core.css')}${rd('zukan.css')}</style></head><body>
 <footer><p>図はすべて自作の模式図で、動物の形や色、動きには想像を含みます。専門家の監修は受けていません。</p><p><a href="/">トップ</a><a href="/dinosaur/">恐竜の目次</a><a href="/about/">運営者情報</a><a href="/contact/">お問い合わせ</a></p></footer></div>
 <noscript><div class="wrap">図鑑を見るには JavaScript が必要です。</div></noscript>
 <script>{
-const DN=${JSON.stringify(dinos)},HS=${JSON.stringify(human)},PSN=${JSON.stringify(person(0,0,100))};
+const D3=${JSON.stringify(d3)},DN=${JSON.stringify(dinos)},HS=${JSON.stringify(human)},PSN=${JSON.stringify(person(0,0,100))};
 ${ex('../deep/bonekit.mjs','B')}${ex('human.mjs','HU')}${ex('../deep/run/rig.mjs','R')}${ex('../deep/polar/hadro.mjs','HD')}${ex('../deep/nest/ovi.mjs','O')}${ex('../deep/neck/mam.mjs','MA')}${ex('limb.mjs','LB')}${ex('tri.mjs','TR')}${ex('spi.mjs','SP')}${ex('shape.mjs','SH')}${rd('app.js')}}</script>
 <script data-goatcounter="https://kaitoinoue.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script></body></html>
 `;
