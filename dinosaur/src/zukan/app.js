@@ -21,8 +21,9 @@ const genericArt=(kind,len,height)=>{
  const quad=body+legs+head;
  const armored=quad+'<path class="r" d="M3.1 1.65L3.5 1.1L3.9 1.65M4.1 1.85L4.5 1.25L4.9 1.9M5.1 2L5.5 1.35L5.9 2.05M6.1 2.15L6.5 1.5L6.9 2.2"/><path class="r" d="M.6 1.15L.15 .7M.6 1.15L.15 1.6"/>';
  const horn=quad+'<path class="r" d="M9.1 2.5L9.25 3.25M9.35 2.5L9.8 3.05M8.9 2.65L8.45 2.95"/>';
+ const dome=quad+'<circle class="b" cx="9.3" cy="2.85" r=".42"/>';
  const hadro=quad+'<path class="r" d="M8.9 2.55L9.5 3.1L9.8 3.15"/>';
- let art=kind==='sauropod'?sauro:kind==='armored'?armored:kind==='horned'?horn:kind==='hadrosaur'?hadro:theropod;
+ let art=kind==='sauropod'?sauro:kind==='armored'?armored:kind==='horned'?horn:kind==='hadrosaur'?hadro:kind==='dome'?dome:theropod;
  return '<g transform="scale('+sx.toFixed(3)+' '+sy.toFixed(3)+')">'+art+'</g>';
 };
 for(const d of DN.filter(x=>x.kind)){
@@ -33,7 +34,7 @@ const MK={};const art=id=>MK[id]=MK[id]||G[id].f(),kk=id=>G[id].k||1,cls=id=>id=
 const put=(id,x,y,s,c='')=>`<g class="${cls(id)} ${c}" transform="translate(${f1(x)} ${f1(y)}) scale(${(s*kk(id)).toFixed(3)} ${(-s*kk(id)).toFixed(3)})">${art(id)}</g>`;
 const W=()=>wide()?690:400;let view='list',cur='rex',mode='size',sort='time',cm=170,kg1=60,sec=7.5,ape=0,bn='all',tm=0,race=-1,fast=0;
 const setV=(t,b)=>$('sv').setAttribute('viewBox',`${-W()} ${t} ${2*W()} ${b-t}`),seg=(L,on,k)=>`<div class="seg">${L.map(([v,t])=>`<button data-${k}="${v}" aria-pressed="${v===on}">${t}</button>`).join('')}</div>`;
-const maT=d=>d.ma[0]===d.ma[1]?`約${maJ(d.ma[0])}前`:`${maJ(d.ma[0])}〜${maJ(d.ma[1])}年前`,maJ=m=>m>=200?`${Math.floor(m/100)}億${(m%100)*100}万年`:m>=100?`1億${(m-100)*100}万年`:`${m*100}万年`;
+const maT=d=>d.ma[0]===d.ma[1]?`約${maJ(d.ma[0])}年前`:`${maJ(d.ma[0])}〜${maJ(d.ma[1])}年前`,maJ=m=>m>=200?`${Math.floor(m/100)}億${(m%100)*100}万`:m>=100?`1億${(m-100)*100}万`:`${m*100}万`;
 const tn=d=>[...new Set(d.kg)].map(v=>(v/1000).toFixed(1).replace('.0','')).join('〜')+'トン';
 // ---- 一覧：3つの並べ方 ----
 const place=()=>{const w=wide(),X=W();if(sort==='time'){const x=m=>X-(w?46:40)-m*(2*X-(w?76:60))/252;return w?{s:13,x,mam:[x(162)-70,-24],gig:[x(96),-24],spi:[x(95),-128],rex:[x(67)+16,-24],edm:[x(67)+16,-128],tri:[x(67)+16,-224],hum:[x(0),-24]}:{s:10.5,x,mam:[x(162)-20,-24],gig:[x(96)-5,-150],spi:[x(95),-240],rex:[x(67)+20,-24],edm:[x(67)+10,-325],tri:[x(67)+10,-405],hum:[x(0),-24]}}
