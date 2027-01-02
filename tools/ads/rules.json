@@ -1,0 +1,19 @@
+{
+  "client": "ca-pub-1744436882685241",
+  "overlays": "collapsed-bottom",
+  "ads_txt": "google.com, pub-1744436882685241, DIRECT, f08c47fec0942fa0",
+  "sites": {
+    "home": {
+      "url": "https://kaitoinoue0921.github.io/",
+      "allow": ["index.html", "about/", "contact/", "works/index.html", "dinosaur/", "juken/geo/"]
+    },
+    "eigo-tango": {
+      "url": "https://kaitoinoue0921.github.io/eigo-tango/",
+      "allow": ["index.html", "guide/", "list/", "w/"]
+    },
+    "eigo-kouryaku": {
+      "url": "https://kaitoinoue0921.github.io/eigo-kouryaku/",
+      "allow": ["*"]
+    }
+  }
+}
