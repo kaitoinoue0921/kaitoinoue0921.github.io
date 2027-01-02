@@ -1,5 +1,5 @@
 const U='https://kaitoinoue0921.github.io/dinosaur/explore/';
-export const explore=()=>\`<!doctype html>
+export const explore=()=>`<!doctype html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f6f3ec">
 <title>化石発見マップと恐竜復活研究室｜恐竜、なぜ分かる？</title>
 <meta name="description" content="世界の化石発見地を地図で探検。恐竜の化石から何が分かる？ DNAから恐竜を復活させられる？を子ども向けに体験しながら学ぶ研究室。">
@@ -67,4 +67,4 @@ function selectSite(id){const d=S[id];if(!d)return;document.querySelectorAll("[d
 document.querySelectorAll("[data-site]").forEach(el=>{el.addEventListener("click",()=>selectSite(el.dataset.site));el.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();selectSite(el.dataset.site)}})});
 const answers={yes:"まだできない。恐竜のDNAは見つかっておらず、クローンを作るための設計図がない。琥珀の蚊から恐竜DNAを取り出すという映画の方法も、現実には確認されていない。",maybe:"「もう少し」ではない。DNAは時間とともに壊れる。現在知られている最古級のDNAと、恐竜が絶滅した時代の間には、とても大きな時間の差がある。",no:"正解。今の科学では、ティラノサウルスのクローンは作れない。けれど鳥のDNAや体の発生を研究して、恐竜から受けついだ特徴を調べることはできる。"};
 document.querySelectorAll("[data-answer]").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll("[data-answer]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));document.querySelector("#answer").textContent=answers[b.dataset.answer]}));
-</script></body></html>\`;
+</script></body></html>`;
