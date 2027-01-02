@@ -9,10 +9,93 @@ export const explore=()=>`<!doctype html>
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.8 var(--sans)}a{color:inherit}button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;min-height:48px;border:1px solid var(--line);background:transparent;padding:9px 14px}button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}.wrap{max-width:1120px;margin:auto;padding:20px clamp(18px,4vw,52px) 50px}header{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px}header a{min-height:44px;display:flex;align-items:center}.eyebrow{margin-top:28px;font-size:12px;letter-spacing:.16em;color:var(--sub)}h1,h2,h3{font-family:var(--serif);line-height:1.5;margin:0}h1{font-size:clamp(32px,6vw,58px);max-width:12em}h2{font-size:clamp(24px,3vw,34px)}h3{font-size:21px}.intro{font:600 18px/1.9 var(--serif);max-width:42em;margin:18px 0 30px}.section{border-top:1px solid var(--ink);padding-top:22px;margin-top:48px}.section-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}.section-head small{font-size:12px;color:var(--sub);letter-spacing:.12em}.map-layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(250px,.8fr);gap:22px;margin-top:20px;align-items:start}.mapbox{border:1px solid var(--line);background:#eeeadf;padding:8px;border-radius:12px}.mapbox svg{display:block;width:100%;height:auto;touch-action:pan-y}.land{fill:#d4cdbd;stroke:#c1b8a7;stroke-width:2}.graticule{fill:none;stroke:#fff;stroke-width:1.5;opacity:.8}.pin{cursor:pointer;outline:none}.pin circle{fill:var(--accent);stroke:#fff;stroke-width:4}.pin text{font:700 15px var(--sans);fill:var(--ink);paint-order:stroke;stroke:#eeeadf;stroke-width:5px;stroke-linejoin:round}.pin[aria-pressed=true] circle{fill:var(--gold);stroke:var(--ink);stroke-width:3}.map-hint{font-size:12px;color:var(--sub);margin:8px 4px 2px}.site-list{display:grid;gap:8px}.site-list button{text-align:left;border-radius:8px;background:#fbf9f3;display:grid;grid-template-columns:30px 1fr;align-items:center;gap:8px}.site-list button[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);background:#fff}.site-list b{display:block;font-size:15px}.site-list small{display:block;color:var(--sub);font-size:12px}.site-num{width:28px;height:28px;border-radius:50%;background:var(--ink);color:white;display:grid;place-items:center;font-size:12px}.detail{margin-top:16px;padding:18px;border:1px solid var(--ink);border-radius:10px;background:#fbf9f3;min-height:220px}.detail .place{font-size:12px;color:var(--sub);letter-spacing:.08em}.detail h3{margin:5px 0 8px}.detail p{margin:8px 0;font-size:15px}.tag{display:inline-block;border:1px solid var(--line);padding:3px 8px;border-radius:99px;font-size:12px;margin:3px 4px 0 0}.note{font-size:13px;color:var(--sub);margin-top:12px}.question{margin-top:22px;padding:18px;border:1px solid var(--line);border-radius:10px;background:#fbf9f3}.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}.choices button{border-radius:8px;background:#f4f0e7}.choices button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}.answer{padding:14px 0 0;font-size:15px;min-height:72px}.science-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}.science-card{border:1px solid var(--line);border-radius:10px;padding:16px;background:#fbf9f3}.science-card b{font-family:var(--serif);font-size:18px}.science-card p{font-size:14px;margin:8px 0 0}.source-list{display:grid;gap:8px;margin-top:18px}.source-list a{font-size:13px;text-underline-offset:3px}.back{display:inline-flex;align-items:center;min-height:48px;margin-top:28px}.foot{border-top:1px solid var(--line);margin-top:38px;padding-top:14px;color:var(--sub);font-size:12px}
 @media(max-width:760px){.map-layout{grid-template-columns:1fr}.mapbox{padding:4px}.site-list{grid-template-columns:repeat(2,minmax(0,1fr))}.site-list button{padding:8px}.choices{grid-template-columns:1fr}.science-grid{grid-template-columns:1fr}.detail{min-height:0}.intro{font-size:16px}}
 @media(hover:hover){button:hover{border-color:var(--ink)}.site-list button:hover{background:#fff}}
+
+/* Visual direction: natural-history field journal */
+:root{--bg:#f1eee5;--ink:#202b24;--sub:#6f7168;--line:#d1cabc;--accent:#a94f38;--gold:#c4a36b;--serif:"Shippori Mincho",serif;--sans:"Zen Kaku Gothic New",sans-serif}
+body{background:var(--bg);color:var(--ink);letter-spacing:.005em}
+.wrap{max-width:1280px;padding:20px clamp(18px,4.4vw,66px) 64px}
+header{font-size:13px;color:#666c62;border-bottom:1px solid var(--line);padding-bottom:8px}
+header a{text-decoration:none}
+.hero{isolation:isolate;position:relative;overflow:hidden;margin:28px 0 62px;padding:clamp(28px,5.2vw,70px);min-height:310px;background:#1d2a23;color:#f3efe4}
+.hero:before{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(115deg,rgba(20,31,25,.98) 0%,rgba(29,42,35,.96) 58%,rgba(47,61,48,.88) 100%),repeating-linear-gradient(0deg,transparent 0 38px,rgba(238,230,211,.045) 39px 40px),repeating-linear-gradient(90deg,transparent 0 38px,rgba(238,230,211,.045) 39px 40px)}
+.hero:after{content:"";position:absolute;z-index:-1;width:min(42vw,520px);aspect-ratio:1;right:-7%;top:50%;transform:translateY(-50%);border:1px solid rgba(228,211,174,.22);border-radius:50%;box-shadow:0 0 0 34px rgba(228,211,174,.035),0 0 0 70px rgba(228,211,174,.025),0 0 0 110px rgba(228,211,174,.018)}
+.hero-kicker,.hero-foot{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;font:11px/1.5 var(--sans);letter-spacing:.18em;color:#c7b995}
+.hero h1{max-width:11em;margin:30px 0 18px;font:600 clamp(38px,6.3vw,76px)/1.32 var(--serif);letter-spacing:.025em;color:#f5f0e5}
+.hero h1 em{font-style:normal;color:#d3b780}
+.hero .intro{max-width:39em;margin:0;font:500 clamp(15px,1.4vw,18px)/1.9 var(--sans);color:#ddd9cc}
+.hero-foot{margin-top:38px;padding-top:12px;border-top:1px solid rgba(231,222,200,.2);color:#aaa58f}
+.section{border-top:1px solid #aaa493;padding-top:20px;margin-top:62px}
+.section-head{gap:18px}
+.section-head h2{font-size:clamp(25px,3.2vw,37px);letter-spacing:.015em}
+.section-head small{font:10px/1.5 var(--sans);letter-spacing:.2em;color:#888477}
+.note{color:#77776d}
+.era-filter{gap:0!important;border-bottom:1px solid var(--line);margin:18px 0 8px!important}
+.era-filter button{min-height:42px;padding:8px 17px;border:0;border-bottom:2px solid transparent;font-size:13px;color:#75766e}
+.era-filter button[aria-pressed=true]{color:var(--ink);border-bottom-color:var(--accent);font-weight:700}
+.map-layout{grid-template-columns:minmax(0,1.55fr) minmax(275px,.85fr);gap:28px;margin-top:18px}
+.mapbox{border:0;border-top:1px solid #bdb5a5;border-bottom:1px solid #bdb5a5;border-radius:0;background:#e8e4d9;padding:12px}
+.mapbox svg{filter:drop-shadow(0 2px 1px rgba(45,50,39,.04))}
+.land{fill:#c6c4b7;stroke:#aaa99d;stroke-width:1.5}
+.graticule{stroke:#fff;opacity:.72;stroke-width:1}
+.pin circle{fill:var(--accent);stroke:#f5f0e5;stroke-width:4;transition:fill .2s, r .2s}
+.pin[aria-pressed=true] circle{fill:var(--gold);stroke:#26342b;stroke-width:3}
+.pin text{font:700 14px var(--sans);fill:#28342c;stroke:#e8e4d9;stroke-width:5px}
+.map-hint{font-size:11px}
+.site-list{gap:0;border-top:1px solid #aaa493}
+.site-list button{grid-template-columns:38px 1fr;gap:12px;padding:12px 8px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent}
+.site-list button[aria-pressed=true]{background:#e7e1d4;box-shadow:inset 3px 0 0 var(--accent)}
+.site-list b{font:600 17px/1.5 var(--serif)}
+.site-list small{font-size:11px;letter-spacing:.025em}
+.site-num{width:30px;height:30px;border:1px solid #aaa493;border-radius:0;background:transparent;color:#565d53;font:600 13px/1 var(--serif)}
+.detail{margin-top:22px;padding:22px 24px;border:0;border-top:3px solid var(--gold);border-radius:0;background:#202d25;color:#f1eee4;min-height:0}
+.detail .place{font:10px/1.5 var(--sans);letter-spacing:.18em;color:#c8b68f}
+.detail h3{font-size:clamp(23px,2.3vw,30px);margin:8px 0 12px;color:#f4eedf}
+.detail p{font-size:14px;line-height:1.9;color:#ddd9cd}
+.detail .note{color:#d2c5a8;border-top:1px solid rgba(240,232,213,.18);padding-top:12px;margin-top:16px}
+.tag{border:0;border-bottom:1px solid #827b69;border-radius:0;padding:2px 2px 3px;margin:4px 12px 0 0;color:#e0d4b8;font-size:11px}
+.question{margin-top:22px;padding:22px 24px;border:0;border-left:3px solid var(--gold);border-radius:0;background:#e8e3d7}
+.question h3{font-size:clamp(18px,2vw,23px)}
+.choices{gap:0;border-top:1px solid #c9c2b3;border-bottom:1px solid #c9c2b3}
+.choices button{border:0;border-right:1px solid #c9c2b3;border-radius:0;background:transparent;font-size:14px}
+.choices button:last-child{border-right:0}
+.choices button[aria-pressed=true]{background:#26362d;color:#f5f0e5}
+.answer{color:#3a4038;line-height:1.9}
+.science-grid{gap:22px;margin-top:22px}
+.science-card{padding:16px 0 0;border:0;border-top:1px solid #aaa493;border-radius:0;background:transparent}
+.science-card b{font:600 20px/1.5 var(--serif);color:#29372d}
+.science-card p{font-size:14px;line-height:1.9;color:#5f6259}
+.source-list{gap:0;border-top:1px solid var(--line)}
+.source-list a{display:block;padding:10px 0;border-bottom:1px solid var(--line);font-size:13px;text-decoration:none}
+.source-list a:after{content:" ↗";color:var(--accent)}
+.back{margin-top:36px;text-decoration-thickness:1px}
+.foot{border-top:1px solid var(--line);color:#7a786f;padding-top:16px}
+@media(max-width:760px){
+ .hero{margin:18px 0 44px;min-height:0;padding:28px 22px 24px}
+ .hero:after{width:76vw;right:-35%;opacity:.7}
+ .hero h1{font-size:clamp(36px,10vw,54px);margin:26px 0 15px}
+ .hero .intro{font-size:15px}
+ .hero-foot{margin-top:27px}
+ .section{margin-top:46px}
+ .map-layout{grid-template-columns:1fr;gap:18px}
+ .site-list{grid-template-columns:1fr 1fr}
+ .site-list button{grid-template-columns:28px 1fr;gap:7px;padding:10px 5px}
+ .site-list b{font-size:14px}
+ .site-list small{font-size:10px}
+ .site-num{width:24px;height:24px;font-size:11px}
+ .detail{margin-top:14px;padding:18px}
+ .science-grid{grid-template-columns:1fr;gap:14px}
+ .choices button{border-right:0;border-bottom:1px solid #c9c2b3}
+ .choices button:last-child{border-bottom:0}
+}
+
 </style></head><body><div class="wrap">
 <header><a href="/dinosaur/">← 恐竜、なぜ分かる？</a><a href="/dinosaur/zukan/">骨格でくらべる図鑑 →</a></header>
-<p class="eyebrow">FIELD NOTES / 01</p><h1>化石を追え。<br>恐竜の謎を解け。</h1>
-<p class="intro">恐竜は、どこで見つかった？ その石の中から、何が分かった？ 地図のピンを押して発掘現場を探検しよう。最後は「恐竜を復活させられるか」に挑戦。</p>
+<section class="hero" aria-labelledby="hero-title">
+<div class="hero-kicker"><span>FIELD RESEARCH / 01</span><span>MESOZOIC ARCHIVE</span></div>
+<h1 id="hero-title">化石を追え。<br><em>恐竜の謎を解け。</em></h1>
+<p class="intro">大陸を越えて、太古の手がかりを探そう。地層に残された骨や足あとから、恐竜が生きた世界を読み解く。</p>
+<div class="hero-foot"><span>FIELD NOTES</span><span>TRIASSIC — CRETACEOUS</span></div>
+</section>
 <section class="section" aria-labelledby="map-title"><div class="section-head"><h2 id="map-title">世界の化石発見マップ</h2><small>FOSSIL FIELD MAP</small></div>
 <p class="note">地図の赤い点、または下の場所をタップ。地層や化石の特徴が表示されるよ。</p>
 <div class="era-filter" role="group" aria-label="地質時代で発見地を絞り込む" style="display:flex;flex-wrap:wrap;gap:8px;margin:14px 0">
