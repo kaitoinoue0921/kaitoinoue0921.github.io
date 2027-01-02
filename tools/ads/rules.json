@@ -5,7 +5,7 @@
   "sites": {
     "home": {
       "url": "https://kaitoinoue0921.github.io/",
-      "allow": ["index.html", "about/", "contact/", "works/index.html", "works/gakureki-quiz/", "jichi-faculty/", "kampo-lab/", "dinosaur/", "juken/geo/"]
+      "allow": ["index.html", "about/", "contact/", "works/index.html", "dinosaur/", "juken/geo/"]
     },
     "eigo-tango": {
       "url": "https://kaitoinoue0921.github.io/eigo-tango/",
