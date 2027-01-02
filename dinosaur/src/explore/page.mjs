@@ -15,15 +15,22 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.8 var(--sans)}a{
 <p class="intro">恐竜は、どこで見つかった？ その石の中から、何が分かった？ 地図のピンを押して発掘現場を探検しよう。最後は「恐竜を復活させられるか」に挑戦。</p>
 <section class="section" aria-labelledby="map-title"><div class="section-head"><h2 id="map-title">世界の化石発見マップ</h2><small>FOSSIL FIELD MAP</small></div>
 <p class="note">地図の赤い点、または下の場所をタップ。地層や化石の特徴が表示されるよ。</p>
+<div class="era-filter" role="group" aria-label="地質時代で発見地を絞り込む" style="display:flex;flex-wrap:wrap;gap:8px;margin:14px 0">
+<button type="button" data-era-filter="all" aria-pressed="true">すべての時代</button>
+<button type="button" data-era-filter="triassic" aria-pressed="false">三畳紀</button>
+<button type="button" data-era-filter="jurassic" aria-pressed="false">ジュラ紀</button>
+<button type="button" data-era-filter="cretaceous" aria-pressed="false">白亜紀</button>
+</div>
+<p class="note" id="era-count" aria-live="polite">6か所を表示中。時代を選ぶと、その時代の化石産地だけを見られるよ。</p>
 <div class="map-layout"><div><div class="mapbox"><svg viewBox="0 0 1000 500" role="img" aria-label="世界のおもな恐竜化石発見地を示す模式地図">
 <path class="graticule" d="M0 125H1000M0 250H1000M0 375H1000M250 0V500M500 0V500M750 0V500"/>
 <path class="land" d="M80 80L150 35 245 45 290 95 270 140 235 155 220 210 180 245 150 220 115 190 95 135Z M220 255L265 280 285 345 260 430 225 470 205 400 190 330Z M430 80L500 45 580 60 620 100 680 95 735 120 790 95 870 125 920 180 875 215 820 205 790 250 740 235 710 185 660 170 625 200 590 170 550 190 515 155 470 165 435 130Z M515 205L570 220 600 280 585 360 545 425 515 350 490 270Z M800 310L865 300 900 330 880 365 820 360Z"/>
-<g class="pin" data-site="morrison" role="button" tabindex="0" aria-label="北アメリカ・モリソン層" aria-pressed="true"><circle cx="205" cy="170" r="13"/><text x="225" y="160">①</text></g>
-<g class="pin" data-site="hell" role="button" tabindex="0" aria-label="北アメリカ・ヘルクリーク層" aria-pressed="false"><circle cx="240" cy="125" r="13"/><text x="260" y="115">②</text></g>
-<g class="pin" data-site="jehol" role="button" tabindex="0" aria-label="中国・熱河生物群" aria-pressed="false"><circle cx="760" cy="160" r="13"/><text x="780" y="150">③</text></g>
-<g class="pin" data-site="tendaguru" role="button" tabindex="0" aria-label="タンザニア・テンダグル" aria-pressed="false"><circle cx="570" cy="320" r="13"/><text x="590" y="310">④</text></g>
-<g class="pin" data-site="ischi" role="button" tabindex="0" aria-label="アルゼンチン・イスチグアラスト" aria-pressed="false"><circle cx="260" cy="375" r="13"/><text x="280" y="365">⑤</text></g>
-<g class="pin" data-site="fukui" role="button" tabindex="0" aria-label="日本・福井県勝山市" aria-pressed="false"><circle cx="825" cy="185" r="13"/><text x="845" y="175">⑥</text></g>
+<g class="pin" data-site="morrison" data-era="jurassic" role="button" tabindex="0" aria-label="北アメリカ・モリソン層" aria-pressed="true"><circle cx="205" cy="170" r="13"/><text x="225" y="160">①</text></g>
+<g class="pin" data-site="hell" data-era="cretaceous" role="button" tabindex="0" aria-label="北アメリカ・ヘルクリーク層" aria-pressed="false"><circle cx="240" cy="125" r="13"/><text x="260" y="115">②</text></g>
+<g class="pin" data-site="jehol" data-era="cretaceous" role="button" tabindex="0" aria-label="中国・熱河生物群" aria-pressed="false"><circle cx="760" cy="160" r="13"/><text x="780" y="150">③</text></g>
+<g class="pin" data-site="tendaguru" data-era="jurassic" role="button" tabindex="0" aria-label="タンザニア・テンダグル" aria-pressed="false"><circle cx="570" cy="320" r="13"/><text x="590" y="310">④</text></g>
+<g class="pin" data-site="ischi" data-era="triassic" role="button" tabindex="0" aria-label="アルゼンチン・イスチグアラスト" aria-pressed="false"><circle cx="260" cy="375" r="13"/><text x="280" y="365">⑤</text></g>
+<g class="pin" data-site="fukui" data-era="cretaceous" role="button" tabindex="0" aria-label="日本・福井県勝山市" aria-pressed="false"><circle cx="825" cy="185" r="13"/><text x="845" y="175">⑥</text></g>
 </svg><p class="map-hint">※地形・位置は学習用の模式図。実際の発掘地点の精密な地図ではありません。</p></div></div>
 <div><div class="site-list" id="site-list">
 <button data-site="morrison" aria-pressed="true"><span class="site-num">1</span><span><b>モリソン層</b><small>アメリカ西部・ジュラ紀</small></span></button>
@@ -63,6 +70,20 @@ tendaguru:{n:"テンダグル",c:"④ / TANZANIA",p:"タンザニア南部のジ
 ischi:{n:"イスチグアラスト",c:"⑤ / ARGENTINA",p:"アルゼンチン北西部の三畳紀の地層。恐竜が現れた初期の時代を調べるうえで重要で、恐竜に近い動物や初期の恐竜の化石が見つかる。",t:"約2億3100万〜2億2500万年前",era:"三畳紀後期",e:"恐竜がどのように登場し、初期にどんな動物と共存していたかを考える材料になる。"},
 fukui:{n:"福井県勝山市",c:"⑥ / FUKUI, JAPAN",p:"日本を代表する恐竜化石の産地。白亜紀前期の地層からフクイラプトルやフクイサウルスなど、日本で名前が付いた恐竜の化石が発見されている。",t:"約1億2000万年前",era:"白亜紀前期",e:"日本にも恐竜がいた証拠。発掘・クリーニング・研究を通して、新しい種や生態が明らかになってきた。"}
 };
+const eraNames={triassic:"三畳紀",jurassic:"ジュラ紀",cretaceous:"白亜紀"};
+function filterEra(era){
+ const pins=[...document.querySelectorAll(".pin[data-site]")];
+ const rows=[...document.querySelectorAll("#site-list [data-site]")];
+ const visible=id=>era==="all"||S[id].era.startsWith(eraNames[era]);
+ pins.forEach(el=>{el.hidden=!visible(el.dataset.site)});
+ rows.forEach(el=>{el.hidden=!visible(el.dataset.site)});
+ document.querySelectorAll("[data-era-filter]").forEach(el=>el.setAttribute("aria-pressed",String(el.dataset.eraFilter===era)));
+ const count=rows.filter(el=>!el.hidden).length;
+ document.querySelector("#era-count").textContent=count+"か所を表示中。"+(era==="all"?"すべての時代の発見地です。":eraNames[era]+"の化石産地です。");
+ const current=document.querySelector('#site-list [data-site][aria-pressed="true"]');
+ if(!current||current.hidden){const first=rows.find(el=>!el.hidden);if(first)selectSite(first.dataset.site);}
+}
+document.querySelectorAll("[data-era-filter]").forEach(el=>el.addEventListener("click",()=>filterEra(el.dataset.eraFilter)));
 function selectSite(id){const d=S[id];if(!d)return;document.querySelectorAll("[data-site]").forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.site===id)));const n=Object.keys(S).indexOf(id)+1;document.querySelector("#detail").innerHTML='<p class="place">'+d.c+'</p><h3>'+d.n+'</h3><p>'+d.p+'</p><p><span class="tag">'+d.t+'</span><span class="tag">'+d.era+'</span></p><p class="note">化石から分かること：'+d.e+'</p>'}
 document.querySelectorAll("[data-site]").forEach(el=>{el.addEventListener("click",()=>selectSite(el.dataset.site));el.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();selectSite(el.dataset.site)}})});
 const answers={yes:"まだできない。恐竜のDNAは見つかっておらず、クローンを作るための設計図がない。琥珀の蚊から恐竜DNAを取り出すという映画の方法も、現実には確認されていない。",maybe:"「もう少し」ではない。DNAは時間とともに壊れる。現在知られている最古級のDNAと、恐竜が絶滅した時代の間には、とても大きな時間の差がある。",no:"正解。今の科学では、ティラノサウルスのクローンは作れない。けれど鳥のDNAや体の発生を研究して、恐竜から受けついだ特徴を調べることはできる。"};
