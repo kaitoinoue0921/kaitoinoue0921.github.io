@@ -15,6 +15,7 @@ ${rd('../deep/core.css')}${rd('zukan.css')}</style></head><body>
 <div class="wrap"><header><a href="/dinosaur/">← 恐竜、なぜ分かる？</a><span class="hr"><button id="mo"></button></span></header>
 <div class="tabs" role="group" aria-label="見方"><button data-t="list">図鑑</button><button data-t="cmp">自分とくらべる</button></div>
 <div class="go"><a class="pri" href="/dinosaur/dig/">化石発掘ミッションで遊ぶ</a></div>
+<div class="rel"><h2>発掘マップ・恐竜復活研究室</h2><ul><li><a href="/dinosaur/explore/">世界の化石発見地を探検する。恐竜は復活できる？</a></li></ul></div>
 <main><div class="hd"><h1 id="h" tabindex="-1">${T}</h1><div id="hx"></div></div>
 <div class="stage" id="stage"><svg id="sv" role="img" aria-label="恐竜の骨格"></svg></div>
 <div class="below"><div id="L"></div><div id="Rr"></div></div></main>
