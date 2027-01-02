@@ -11,11 +11,29 @@ const G={rex:{f:()=>rexStill(1.28,.12),l:6.85,r:4.95,t:4.25,hip:2.65,mk:[['つ�
  tri:{f:()=>TR.art(),k:1.065,l:3.95,r:4.6,t:3.33,mk:[['ひざ',1.25],['腰',2.3],['角の先',3.05],['えり飾りのてっぺん',3.5]],pt:{ho:[4.05,2.88],fr:[2.8,2.85],te:[3.7,1.62]}},
  spi:{f:()=>SP.art(),l:6.75,r:6.6,t:4.16,mk:[['ひざ',1.3],['腰',2.3],['頭のてっぺん',3.05],['帆のてっぺん',4.1]],pt:{v:[1.42,3.55],ja:[5.95,2.2],ta:[-4,2.3]}},
  hum:{f:()=>HU.stand(0),l:.15,r:.2,t:1.7}};
+const genericArt=(kind,len,height)=>{
+ const sx=len/10,sy=height/4;
+ const head='<circle class="b" cx="9.35" cy="2.55" r=".34"/><path class="r" d="M9.1 2.35L9.8 2.2M9.25 2.8L9.8 2.8"/>';
+ const body='<path class="r" d="M.25 1.15L2.1 1.55L3.5 1.95L4.8 2.05L6.2 2.15L7.2 2.3L8.8 2.55"/><path class="r" d="M2.1 1.55L.3 .8M2.1 1.55L.1 1.5M4.5 1.9L3.8 1.15L4.3 .85M6.2 2.15L6.8 1.45L7.3 1.2"/><path class="b" d="M3.1 1.65l.35-.12.35.12-.35.22zM6.1 2l.35-.12.35.12-.35.22z"/>';
+ const legs='<path class="r" d="M3.8 1.85L3.65 .95L3.15 .25L3.8 .2M4.7 1.95L4.85 1.05L5.35 .3L4.8 .22M6.5 2.1L6.35 1.15L6.05 .35L6.7 .28M7.1 2.25L7.35 1.35L7.9 .65L8.4 .6"/>';
+ const theropod='<path class="r" d="M.3 1.2L2.2 1.65L4.3 1.9L5.8 2.1L7.3 2.25L8.9 2.55"/><path class="r" d="M2.2 1.65L.1 .85M2.2 1.65L.1 1.6"/><path class="r" d="M4.4 1.9L3.9 1.1L4.35 .65M5.7 2.1L6.2 1.5L6.7 1.35"/><path class="r" d="M6.8 2.2L7.1 1.55L7.55 1.45"/><path class="r" d="M4.8 1.95L4.55 .95L4.05 .3L4.75 .25M5.7 2.05L5.95 1.05L6.45 .35L7.05 .3"/>'+head;
+ const sauro='<path class="r" d="M.1 1.45L2.3 1.6L4.1 1.8L5.5 1.9L6.6 2.05L7.6 2.6L8.2 3.35L8.95 3.6"/><path class="r" d="M.1 1.45L.05 1.0M2.3 1.6L1.2 1.25"/><path class="r" d="M3.1 1.7L2.9 .55L3.3 .25M4.2 1.8L4.15 .55L4.55 .2M6.0 2.0L5.8 .55L6.25 .2M6.7 2.1L6.9 .7L7.35 .4"/><path class="r" d="M7.5 2.55L8.2 3.3L9.1 3.5"/><circle class="b" cx="9.35" cy="3.55" r=".3"/>';
+ const quad=body+legs+head;
+ const armored=quad+'<path class="r" d="M3.1 1.65L3.5 1.1L3.9 1.65M4.1 1.85L4.5 1.25L4.9 1.9M5.1 2L5.5 1.35L5.9 2.05M6.1 2.15L6.5 1.5L6.9 2.2"/><path class="r" d="M.6 1.15L.15 .7M.6 1.15L.15 1.6"/>';
+ const horn=quad+'<path class="r" d="M9.1 2.5L9.25 3.25M9.35 2.5L9.8 3.05M8.9 2.65L8.45 2.95"/>';
+ const hadro=quad+'<path class="r" d="M8.9 2.55L9.5 3.1L9.8 3.15"/>';
+ let art=kind==='sauropod'?sauro:kind==='armored'?armored:kind==='horned'?horn:kind==='hadrosaur'?hadro:theropod;
+ return '<g transform="scale('+sx.toFixed(3)+' '+sy.toFixed(3)+')">'+art+'</g>';
+};
+for(const d of DN.filter(x=>x.kind)){
+ const l=d.lenM,h=d.heightM;
+ G[d.id]={f:()=>genericArt(d.kind,l,h),l:l*.5,r:l*.5,t:h,hip:h*.52,mk:[['頭',h*.75],['腰',h*.5],['足',h*.1]],pt:{sk:[9.25,h*.72],ja:[9.5,h*.63],fo:[5,h*.12]}};
+}
 const MK={};const art=id=>MK[id]=MK[id]||G[id].f(),kk=id=>G[id].k||1,cls=id=>id==='hum'?'hu':id;
 const put=(id,x,y,s,c='')=>`<g class="${cls(id)} ${c}" transform="translate(${f1(x)} ${f1(y)}) scale(${(s*kk(id)).toFixed(3)} ${(-s*kk(id)).toFixed(3)})">${art(id)}</g>`;
 const W=()=>wide()?690:400;let view='list',cur='rex',mode='size',sort='time',cm=170,kg1=60,sec=7.5,ape=0,bn='all',tm=0,race=-1,fast=0;
 const setV=(t,b)=>$('sv').setAttribute('viewBox',`${-W()} ${t} ${2*W()} ${b-t}`),seg=(L,on,k)=>`<div class="seg">${L.map(([v,t])=>`<button data-${k}="${v}" aria-pressed="${v===on}">${t}</button>`).join('')}</div>`;
-const maT=d=>d.ma[0]===d.ma[1]?`約${maJ(d.ma[0])}前`:`${maJ(d.ma[0]).replace('年','')}〜${maJ(d.ma[1])}前`,maJ=m=>m>=100?`1億${(m-100)*100}万年`:`${m*100}万年`;
+const maT=d=>d.ma[0]===d.ma[1]?`約${maJ(d.ma[0])}前`:`${maJ(d.ma[0])}〜${maJ(d.ma[1])}年前`,maJ=m=>m>=200?`${Math.floor(m/100)}億${(m%100)*100}万年`:m>=100?`1億${(m-100)*100}万年`:`${m*100}万年`;
 const tn=d=>[...new Set(d.kg)].map(v=>(v/1000).toFixed(1).replace('.0','')).join('〜')+'トン';
 // ---- 一覧：3つの並べ方 ----
 const place=()=>{const w=wide(),X=W();if(sort==='time'){const x=m=>X-(w?46:40)-m*(2*X-(w?76:60))/252;return w?{s:13,x,mam:[x(162)-70,-24],gig:[x(96),-24],spi:[x(95),-128],rex:[x(67)+16,-24],edm:[x(67)+16,-128],tri:[x(67)+16,-224],hum:[x(0),-24]}:{s:10.5,x,mam:[x(162)-20,-24],gig:[x(96)-5,-150],spi:[x(95),-240],rex:[x(67)+20,-24],edm:[x(67)+10,-325],tri:[x(67)+10,-405],hum:[x(0),-24]}}
@@ -39,8 +57,9 @@ const arr=()=>{const P=place(),w=wide(),X=W();let o='';
   return`<g class="fig" ${id==='hum'?'':`data-go="${id}" role="button" tabindex="0" aria-label="${n}"`} transform="translate(${f1(p[0])} ${f1(p[1])})"><rect x="${f1(-g.l*s)}" y="${f1(top-6)}" width="${f1((g.l+g.r)*s)}" height="${f1(-top+8)}" class="hit"/>${put(id,0,0,s)}<text x="${f1(tx)}" y="${f1(ty)}" text-anchor="${an}" class="nm">${n}</text></g>`}).join('');
  setV(sort==='time'?(w?-306:-490):sort==='size'?P.top:Y('hum')-(w?46:62),sort==='time'?100:sort==='kin'?(w?10:14):26);$('sv').innerHTML=o;$$('[data-go]').forEach(e=>{const go=()=>{location.hash=e.dataset.go};e.onclick=go;e.onkeydown=k=>{if(k.key==='Enter'||k.key===' '){k.preventDefault();go()}}})};
 const SAY={time:'ティラノサウルスは、マメンキサウルスより、君の時代に近い。',kin:'ギガントラプトルは、ティラノサウルスより、今の鳥に近い。',size:'同じ縮尺で並べると、人はこの大きさになる。'};
-const list=()=>{$('h').innerHTML='恐竜図鑑';$('hx').innerHTML=seg([['time','時代'],['kin','系統'],['size','大きさ']],sort,'s');arr();$('L').innerHTML=`<p class="big">${SAY[sort]}</p><p class="sm">${{time:'下の帯は、2億5200万年前から今まで。長さは時間に比例する。骨格はどれも同じ縮尺。',kin:'線の分かれ目が、共通の祖先。縮尺はそれぞれ違う。',size:'人の身長は170cm。'}[sort]}</p>`;
- $('Rr').innerHTML=`<div class="li">${DN.map(d=>`<button data-go="${d.id}"><b>${d.name}</b><i>${maT(d)}</i><span>${d.one}</span></button>`).join('')}</div>`;$$('[data-s]').forEach(b=>b.onclick=()=>{sort=b.dataset.s;list()});$$('.li [data-go]').forEach(b=>b.onclick=()=>location.hash=b.dataset.go);src(DN.flatMap(d=>d.src))};
+const period=d=>d.ma[0]>201?'三畳紀':d.ma[0]>145?'ジュラ紀':'白亜紀';
+const list=()=>{$('h').innerHTML='恐竜図鑑';$('hx').innerHTML=seg([['time','時代'],['kin','系統'],['size','大きさ']],sort,'s');arr();$('L').innerHTML=`<p class="big">${SAY[sort]}</p><p class="sm">${{time:'恐竜が生きた約1億8000万年を3つの時代に分けて紹介。下の一覧から好きな恐竜を選ぼう。',kin:'線の分かれ目が、共通の祖先。縮尺はそれぞれ違う。',size:'人の身長は170cm。'}[sort]}</p>`;
+ $('Rr').innerHTML=['三畳紀','ジュラ紀','白亜紀'].map(p=>`<section class="era-group"><h2>${p}<small>${p==='三畳紀'?'約2億5200万〜2億100万年前':p==='ジュラ紀'?'約2億100万〜1億4500万年前':'約1億4500万〜6600万年前'}</small></h2><div class="li">${DN.filter(d=>period(d)===p).map(d=>`<button data-go="${d.id}"><b>${d.name}</b><i>${maT(d)}</i><span>${d.one}</span></button>`).join('')}</div></section>`).join('');$('[data-s]').forEach(b=>b.onclick=()=>{sort=b.dataset.s;list()});$('.li [data-go]').forEach(b=>b.onclick=()=>location.hash=b.dataset.go);src(DN.flatMap(d=>d.src))};
 // ---- 1種類 ----
 const fit=(id,wd,ht,xr=0)=>{const g=G[id],k=kk(id);return Math.min(wd/((g.l+g.r)*k+xr),ht/(g.t*k))};
 const one=()=>{const d=by(cur),g=G[cur],w=wide(),X=W(),k=kk(cur),s=fit(cur,2*X-(w?150:90),w?385:330,0),x=-X+(w?110:70)+g.l*k*s-(w?70:50),y=20;$('h').innerHTML=`${d.name}<span class="sci">${d.sci}</span>`;const i=DN.indexOf(d);$('hx').innerHTML=`<div class="seg"><button data-go="">一覧</button><button data-go="${DN[(i+DN.length-1)%DN.length].id}">← 前</button><button data-go="${DN[(i+1)%DN.length].id}">次 →</button></div>`;
