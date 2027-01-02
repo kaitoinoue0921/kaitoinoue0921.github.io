@@ -37,6 +37,10 @@ for name in changed:
             xml.dom.minidom.parseString(text.encode())
         except Exception as e:
             errors.append(f'{name}: XMLとして読めない ({e})')
+# スクリプトの構文（2027-01-02、末尾の } が1つ抜けて恐竜図鑑が表示されなかった）
+r = subprocess.run(['node', '.github/script_syntax.cjs', *changed], capture_output=True, text=True)
+if r.returncode:
+    errors += r.stdout.splitlines() or ['スクリプトの構文の確認が動かなかった: ' + r.stderr.strip()[:300]]
 # 広告の決まり（画面の下の帯だけ）。変更の有無に関わらず全ページを見る
 for cmd in (['tests/ads/test_check.py'], ['tools/ads/check.py', 'home', '.']):
     if subprocess.run([sys.executable, *cmd]).returncode:
