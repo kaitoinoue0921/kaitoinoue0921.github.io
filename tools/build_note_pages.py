@@ -9,8 +9,11 @@
         works/<ノート>/items/patterns.html 着眼点まとめ（全項目の着眼点を単元ごとに1枚へ）
         works/<ノート>/items/<項目ID>.html 各項目
         works/<ノート>/items/note.css     ノートの見た目（ノート本体から抜き出す）
-        assets/katex/                     数式の描画（全ノートで共有）
-        sitemap.xml                       /items/ の行だけ作り直す
+        assets/katex/                     数式の描画（全ノートで共有。ノートに KaTeX が埋め込まれているときだけ抜き出す）
+        sitemap.xml                       /items/ の行だけ作り直す（lastmod は中身が変わったページだけ今日にする）
+
+最後に tools/links/back_links.py を呼び、単元の帯と「この単元のほかの教材」のリンクを入れ直す。
+化学ノートは /chem-lab/ に移り、works/chem-notes/ は転送ページだけなので対象にしない。
 
 ノートを作り直したら、もう一度走らせる:
   python3 tools/build_note_pages.py
@@ -20,6 +23,8 @@ import datetime
 import html
 import json
 import re
+import subprocess
+import sys
 from pathlib import Path
 
 from tex_title import tex_plain, title_plain
@@ -28,7 +33,6 @@ ROOT = Path(__file__).resolve().parent.parent
 BASE = 'https://kaitoinoue0921.github.io'
 NOTES = [  # (フォルダ, ページタイトルで使う短い名前)
     ('math-notes', '高校数学ノート'),
-    ('chem-notes', '高校化学ノート'),
     ('physics-notes', '高校物理ノート'),
     ('eng-grammar-notes', '英文法ノート'),
 ]
@@ -215,7 +219,10 @@ def build_note(folder, short):
     css = '\n'.join([find_block(styles, '--accent'), note_css, find_block(styles, '.site-footer'),
                      '/* h3 の見た目を h1 にも */' + h_rules, EXTRA_CSS])
     write(out / 'note.css', css)
-    has_katex = write_katex(styles, scripts) if 'font-family:KaTeX' in src else False
+    if 'font-family:KaTeX' in src:  # KaTeX を埋め込んだ1ファイル版
+        has_katex = write_katex(styles, scripts)
+    else:  # assets/katex/ を読み込む版
+        has_katex = 'href="/assets/katex/katex.css"' in src
 
     arts = {}
     for m in re.finditer(r'<article class="item".*?</article>', src, flags=re.S):
@@ -392,20 +399,43 @@ def build_note(folder, short):
     return sitemap
 
 
-def update_sitemap(urls):
+def page_file(url):
+    path = ROOT / url.removeprefix(BASE + '/')
+    return path / 'index.html' if url.endswith('/') else path
+
+
+def read_pages():
+    """作り直す前の項目ページ。中身が変わったかを後で比べる。"""
+    return {f: f.read_bytes() for folder, _ in NOTES for f in (ROOT / 'works' / folder / 'items').glob('*.html')}
+
+
+def update_sitemap(urls, before):
     path = ROOT / 'sitemap.xml'
     s = path.read_text(encoding='utf-8')
-    s = re.sub(r'\s*<url>\s*<loc>[^<]*/items/[^<]*</loc>.*?</url>', '', s, flags=re.S)
-    add = ''.join(f'\n  <url>\n    <loc>{u}</loc>\n    <lastmod>{TODAY}</lastmod>\n'
+    entry = re.compile(r'\s*<url>\s*<loc>([^<]*/items/[^<]*)</loc>(?:(?!</url>).)*</url>', re.S)
+    first = entry.search(s)
+    old = {}
+    for m in entry.finditer(s):
+        d = re.search(r'<lastmod>([^<]*)</lastmod>', m.group(0))
+        if d:
+            old[m.group(1)] = d.group(1)
+
+    def lastmod(u):
+        f = page_file(u)
+        return old[u] if u in old and before.get(f) == f.read_bytes() else TODAY
+    add = ''.join(f'\n  <url>\n    <loc>{u}</loc>\n    <lastmod>{lastmod(u)}</lastmod>\n'
                   f'    <changefreq>monthly</changefreq>\n    <priority>{"0.6" if u.endswith("/") else "0.5"}</priority>\n  </url>'
                   for u in urls)
-    s = s.replace('\n</urlset>', add + '\n</urlset>')
+    at = first.start() if first else s.rindex('\n</urlset>')  # 元の場所に戻す
+    s = s[:at] + add + entry.sub('', s[at:])
     path.write_text(s, encoding='utf-8')
 
 
 if __name__ == '__main__':
+    before = read_pages()
     all_urls = []
     for folder, short in NOTES:
         all_urls += build_note(folder, short)
-    update_sitemap(all_urls)
+    subprocess.run([sys.executable, str(ROOT / 'tools/links/back_links.py')], check=True)
+    update_sitemap(all_urls, before)
     print(f'sitemap.xml: /items/ の URL {len(all_urls)} 件')

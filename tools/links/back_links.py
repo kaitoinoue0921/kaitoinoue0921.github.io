@@ -49,14 +49,19 @@ def bars():
         if not t.get('page'):
             continue
         page = (ROOT / t['page'].strip('/') / 'index.html').read_text()
-        secs = re.findall(r'<section class="it" id="([^"]+)"[\s\S]*?</section>\n?', page)
-        body = {i: re.search(rf'<section class="it" id="{i}"[\s\S]*?</section>', page)[0] for i in secs}
-        where = lambda key: next((i for i in secs if key in body[i]), '')
+        # 単元のページの見開き。data-n はその項目のもとになったノートの項目id（math/src/theory/page.mjs が書く）
+        secs = {m[1]: m[0] for m in re.finditer(r'<section class="sp\b[^>]* id="([^"]+)"[\s\S]*?</section>', page)}
+        assert len(secs) > 1, f'{t["page"]} に見開きが見つからない（ページの作りが変わった？）'
+        of_note = {}
+        for i, x in secs.items():
+            for k in ''.join(re.findall(r' data-n="([^"]*)"', x.split('>', 1)[0])).split():
+                of_note.setdefault(k, i)
+        of_guide = lambda g: next((i for i, x in secs.items() if f'data-q="g:{g}"' in x), '')
         pat = t['pattern'][0][0] if t.get('pattern') else ''
-        jobs = [(f, 'note', where(f'/items/{f.name}"')) for f in sorted((ROOT / 'works/math-notes/items').glob('*.html'))
+        jobs = [(f, 'note', of_note.get(f.stem, '')) for f in sorted((ROOT / 'works/math-notes/items').glob('*.html'))
                 if re.search(rf'<article class="item"[^>]*data-unit="{u}"', f.read_text())]
         jobs += [(ROOT / 'works/math-patterns' / pat, 'pat', '')] if pat else []
-        jobs += [(ROOT / f'juken/guide/math/{g}/index.html', '', where(f'data-q="g:{g}"')) for g in t.get('guide', []) + t.get('setItems', [])]
+        jobs += [(ROOT / f'juken/guide/math/{g}/index.html', '', of_guide(g)) for g in t.get('guide', []) + t.get('setItems', [])]
         jobs += [(f, 'map', '') for f in sorted((ROOT / 'todai-math-map/n').glob('*.html')) if f'href="/math/#u-{u}"' in f.read_text()]
         for f, cur, item in jobs:
             b = bar('math', u, cur, item, pat)

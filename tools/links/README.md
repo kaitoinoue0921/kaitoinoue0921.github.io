@@ -7,7 +7,7 @@
 直したら次の順に実行する。
 1. `node math/src/build.mjs`、`node physics/src/build.mjs`、`node chemistry/src/build.mjs`（マップ → 各ページ）
 2. `python3 tools/build_study_guide.py`、`python3 tools/build_mathmap_pages.py`（例題・数学マップ → 章）
-3. `python3 tools/links/back_links.py`（ノートの項目ページ・パターン図鑑 → 章）。ノートを作り直したときも実行する。
+3. `python3 tools/links/back_links.py`（ノートの項目ページ・パターン図鑑 → 章）。ノートを作り直す `tools/build_note_pages.py` は、最後にこれを自動で実行する。
 4. `python3 tools/links/check.py`（リンク切れの検査）
 
 章は `/math/#u-vector` の形で直接開ける。化学のパターン図鑑は別リポジトリ chem-lab にあり、`python3 tools/links/back_links.py ../chem-lab` で同じ戻るリンクが付く。
