@@ -14,6 +14,7 @@ ${rd('../deep/core.css')}${rd('zukan.css')}</style></head><body>
 <div aria-hidden="true"><i class="cor"></i><i class="cor"></i><i class="cor"></i><i class="cor"></i></div>
 <div class="wrap"><header><a href="/dinosaur/">← 恐竜、なぜ分かる？</a><span class="hr"><button id="mo"></button></span></header>
 <div class="tabs" role="group" aria-label="見方"><button data-t="list">図鑑</button><button data-t="cmp">自分とくらべる</button></div>
+<div class="go"><a class="pri" href="/dinosaur/dig/">化石発掘ミッションで遊ぶ</a></div>
 <div class="rel"><h2>発掘マップ・恐竜復活研究室</h2><ul><li><a href="/dinosaur/explore/">世界の化石発見地を探検する。恐竜は復活できる？</a></li></ul></div>
 <section class="era-guide" aria-labelledby="era-guide-title" style="margin:24px 0 32px;border-block:2px solid var(--ink);padding:18px 0">
 <h2 id="era-guide-title" style="font:600 clamp(22px,3vw,30px)/1.5 var(--serif);margin:0 0 8px">恐竜が生きた3つの時代</h2>

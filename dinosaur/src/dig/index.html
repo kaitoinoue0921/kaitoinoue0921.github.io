@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#e8dfca">
+<title>化石発掘ミッション｜恐竜探検隊</title>
+<meta name="description" content="iPadやスマホの画面を指でなぞって、砂の下に眠る化石を発掘しよう。化石から何が分かるかを学ぶタッチゲーム。">
+<link rel="canonical" href="https://kaitoinoue0921.github.io/dinosaur/dig/">
+<style>
+:root{color-scheme:light;--ink:#20291f;--muted:#667064;--paper:#f4f0e5;--green:#35583d;--orange:#c66c35;--line:rgba(32,41,31,.16);font-family:system-ui,-apple-system,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;background:var(--paper)}body{margin:0;background:var(--paper);color:var(--ink);line-height:1.65}button{font:inherit;min-height:50px;padding:12px 18px;border:1px solid var(--line);border-radius:14px;background:#fffdf7;color:var(--ink);font-weight:700;cursor:pointer;touch-action:manipulation}button:focus-visible,a:focus-visible{outline:3px solid var(--orange);outline-offset:3px}a{color:inherit}.page{width:min(1120px,100%);margin:auto;padding:clamp(16px,3vw,32px)}header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}header a{text-decoration:none;font-size:14px;font-weight:700;color:var(--muted);min-height:44px;display:flex;align-items:center}.eyebrow{font-size:12px;font-weight:800;letter-spacing:.12em;color:var(--green)}h1{font-size:clamp(28px,5vw,48px);line-height:1.2;letter-spacing:.01em;margin:8px 0 10px}.lead{font-size:clamp(15px,2vw,18px);color:#465144;max-width:42em;margin:0 0 20px}.mission{background:#e9e2cf;border:1px solid var(--line);border-radius:22px;padding:clamp(12px,2.5vw,22px);box-shadow:0 8px 28px rgba(52,45,30,.08)}.mission-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}.mission-head strong{font-size:15px}.pill{font-size:12px;font-weight:800;color:#fff;background:var(--green);border-radius:999px;padding:5px 11px;white-space:nowrap}.field{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:16px;background:#b8996d;box-shadow:inset 0 0 0 1px rgba(32,41,31,.18)}canvas{position:absolute;inset:0;width:100%;height:100%;display:block}.dust{touch-action:none;cursor:crosshair}.field-hint{position:absolute;left:12px;top:10px;z-index:2;color:#fff9e8;background:rgba(34,44,31,.72);border-radius:999px;padding:5px 10px;font-size:12px;font-weight:700;pointer-events:none}.progress-line{display:flex;align-items:center;gap:12px;margin:14px 2px 4px}.progress{height:12px;flex:1;background:#d3c5a8;border-radius:999px;overflow:hidden}.progress span{display:block;height:100%;width:0;background:var(--green);border-radius:inherit;transition:width .15s}.percent{font-size:13px;font-weight:800;font-variant-numeric:tabular-nums;min-width:3.4em;text-align:right}.instruction{font-size:14px;color:#455142;margin:8px 2px 0;min-height:1.7em}.controls{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}.controls .primary{background:var(--green);color:white;border-color:var(--green)}.controls .quiet{background:transparent}.status{min-height:28px;margin:10px 2px 0;font-size:13px;color:var(--muted)}.result{margin-top:20px;border-top:1px solid var(--line);padding-top:18px}.result[hidden]{display:none}.result h2{font-size:24px;margin:0 0 8px}.result p{margin:0 0 12px}.finds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}.find{background:#fffdf7;border:1px solid var(--line);border-radius:16px;padding:14px;text-align:left;min-height:112px}.find[aria-pressed=true]{border:2px solid var(--orange);padding:13px}.find b{display:block;font-size:15px;margin-bottom:4px}.find small{display:block;font-size:12px;color:var(--muted);font-weight:500;line-height:1.5}.fact{background:#f7f4eb;border-left:4px solid var(--orange);padding:14px 16px;border-radius:0 12px 12px 0;margin-top:12px;min-height:70px}.fact strong{display:block;font-size:13px;color:var(--green);margin-bottom:3px}.fact p{font-size:14px;margin:0}.note{font-size:12px;color:var(--muted);margin-top:18px}.next{display:inline-flex;align-items:center;margin-top:12px;min-height:48px;text-decoration:none;font-weight:800;color:var(--green)}
+@media(max-width:640px){.page{padding:14px}.mission{border-radius:17px}.field{aspect-ratio:4/3}.field-hint{font-size:11px}.finds{grid-template-columns:1fr}.find{min-height:76px}.mission-head{align-items:flex-start;flex-direction:column}.controls button{flex:1 1 calc(50% - 10px)}}
+@media(orientation:landscape) and (max-height:520px){.page{padding:10px 18px}.lead{margin-bottom:10px}.mission{padding:10px}.field{max-height:56vh;aspect-ratio:16/9}.controls{margin-top:8px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="page">
+<header><a href="/dinosaur/">← 恐竜探検隊の入口</a><a href="/dinosaur/zukan/">恐竜図鑑を見る →</a></header>
+<p class="eyebrow">DINOSAUR EXPLORER / MISSION 01</p>
+<h1>砂の下の化石を見つけよう。</h1>
+<p class="lead">ここはゴビ砂漠をイメージした、仮想の発掘現場。画面を指でなぞって、土を少しずつ取りのぞこう。何が見つかるかな？</p>
+<section class="mission" aria-label="化石発掘ゲーム">
+  <div class="mission-head"><strong>ミッション 01　砂漠の地層を調べる</strong><span class="pill" id="badge">発掘前</span></div>
+  <div class="field" id="field">
+    <canvas id="scene" width="960" height="540" aria-hidden="true"></canvas>
+    <canvas id="dust" class="dust" width="960" height="540" aria-label="この場所を指でなぞると砂が取りのぞかれ、化石が見つかります"></canvas>
+    <span class="field-hint" id="fieldHint">指でなぞって発掘！</span>
+  </div>
+  <div class="progress-line"><div class="progress" role="progressbar" aria-label="発掘の進み具合" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress"><span id="progressFill"></span></div><span class="percent" id="percent">0%</span></div>
+  <p class="instruction" id="instruction">指またはApple Pencilで、砂の上をなぞってみよう。</p>
+  <div class="controls"><button class="primary" id="hint">ヒントを見る</button><button id="reset" class="quiet">最初からやり直す</button></div>
+  <p class="status" id="status" aria-live="polite">化石が見つかるまで、自由に掘ってみよう。</p>
+  <section class="result" id="result" hidden>
+    <h2>発見！化石が見えてきた。</h2>
+    <p>よく掘れたね。見つかった場所をタップして、化石から分かることを調べよう。</p>
+    <div class="finds" role="group" aria-label="発見した化石を選ぶ">
+      <button class="find" data-fact="tooth" aria-pressed="true"><b>歯の化石</b><small>形や先端、すり減り方を観察</small></button>
+      <button class="find" data-fact="rib" aria-pressed="false"><b>肋骨の化石</b><small>体の大きさや骨のつくりを観察</small></button>
+      <button class="find" data-fact="track" aria-pressed="false"><b>地層の手がかり</b><small>周りの岩や化石と一緒に考える</small></button>
+    </div>
+    <div class="fact" id="fact" aria-live="polite"><strong>化石から分かること</strong><p>歯の形や並び方、摩耗の跡は、何を食べていたかを考える手がかりになる。ただし、歯1本だけで食べ物を決めつけることはできない。</p></div>
+    <p class="note">この発掘は操作を体験するための仮想演出で、実際の発掘記録を再現したものではありません。化石から分かることには限界があり、複数の証拠を合わせて研究します。</p>
+  </section>
+</section>
+<p class="note">タッチ操作に対応しています。パソコンではマウスでも遊べます。発掘の進み具合はこの端末の画面内だけで扱い、送信しません。</p>
+<a class="next" href="/dinosaur/zukan/">発掘した化石に関係する恐竜を図鑑で調べる →</a>
+</main>
+<script>
+(() => {
+  'use strict';
+  const W=960,H=540;
+  const scene=document.getElementById('scene');
+  const dust=document.getElementById('dust');
+  const bg=scene.getContext('2d');
+  const cover=dust.getContext('2d',{willReadFrequently:true});
+  const progressFill=document.getElementById('progressFill');
+  const progress=document.getElementById('progress');
+  const percent=document.getElementById('percent');
+  const status=document.getElementById('status');
+  const instruction=document.getElementById('instruction');
+  const result=document.getElementById('result');
+  const badge=document.getElementById('badge');
+  const fieldHint=document.getElementById('fieldHint');
+  const hintButton=document.getElementById('hint');
+  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let active=false,last=null,done=false,shownHint=false,moveCount=0,progressValue=0;
+  const brush=56;
+  function line(ctx,x1,y1,x2,y2,width,color){ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.lineWidth=width;ctx.strokeStyle=color;ctx.lineCap='round';ctx.stroke();}
+  function drawScene(){
+    const g=bg.createLinearGradient(0,0,0,H);g.addColorStop(0,'#c2a475');g.addColorStop(.55,'#9d7e55');g.addColorStop(1,'#72563d');bg.fillStyle=g;bg.fillRect(0,0,W,H);
+    bg.fillStyle='rgba(68,52,34,.16)';
+    for(let i=0;i<18;i++){const y=70+i*25;bg.beginPath();bg.moveTo(0,y+Math.sin(i)*8);bg.bezierCurveTo(220,y-18,520,y+24,960,y-10+i%3*5);bg.lineTo(960,y+7);bg.bezierCurveTo(520,y+40,220,y+8,0,y+22);bg.fill();}
+    const bone='#e7d5ae',edge='#5e4b35';
+    line(bg,235,280,715,262,18,edge);line(bg,235,280,715,262,12,bone);
+    for(let i=0;i<12;i++){const x=280+i*35,y=273+Math.sin(i*.6)*6;bg.fillStyle=edge;bg.beginPath();bg.ellipse(x,y,12,15,.1,0,Math.PI*2);bg.fill();bg.fillStyle=bone;bg.beginPath();bg.ellipse(x,y,8,11,.1,0,Math.PI*2);bg.fill();}
+    for(let i=0;i<7;i++){const x=330+i*43,y=266+Math.sin(i*.6)*5;line(bg,x,y,x+4,y-150+i*4,12,edge);line(bg,x,y,x+4,y-150+i*4,7,bone);}
+    bg.fillStyle=edge;bg.beginPath();bg.ellipse(735,253,82,48,-.08,0,Math.PI*2);bg.fill();bg.fillStyle=bone;bg.beginPath();bg.ellipse(735,253,72,38,-.08,0,Math.PI*2);bg.fill();
+    bg.fillStyle=edge;bg.beginPath();bg.ellipse(766,245,16,12,0,0,Math.PI*2);bg.fill();bg.fillStyle='#7b6549';bg.beginPath();bg.ellipse(766,245,8,6,0,0,Math.PI*2);bg.fill();
+    for(let i=0;i<7;i++){const x=690+i*15;bg.fillStyle=bone;bg.beginPath();bg.moveTo(x,283);bg.lineTo(x+7,302+(i%2)*5);bg.lineTo(x+13,282);bg.closePath();bg.fill();}
+    line(bg,430,278,390,400,20,edge);line(bg,430,278,390,400,12,bone);line(bg,390,400,465,446,17,edge);line(bg,390,400,465,446,10,bone);
+    line(bg,570,275,605,390,19,edge);line(bg,570,275,605,390,11,bone);line(bg,605,390,690,430,17,edge);line(bg,605,390,690,430,10,bone);
+    for(let i=0;i<70;i++){const x=(i*137)%W,y=(i*71)%H;bg.fillStyle=i%2?'rgba(58,45,30,.24)':'rgba(243,222,180,.22)';bg.beginPath();bg.ellipse(x,y,3+(i%4),2+(i%3),i*.3,0,Math.PI*2);bg.fill();}
+  }
+  function drawCover(){
+    cover.globalCompositeOperation='source-over';cover.clearRect(0,0,W,H);
+    const g=cover.createLinearGradient(0,0,W,H);g.addColorStop(0,'#e2c99b');g.addColorStop(.55,'#d5b786');g.addColorStop(1,'#c4a174');cover.fillStyle=g;cover.fillRect(0,0,W,H);
+    for(let i=0;i<1100;i++){const x=(i*193)%W,y=(i*317)%H,r=1+(i%4)*.55;cover.fillStyle=i%3?'rgba(115,82,48,.20)':'rgba(255,239,202,.34)';cover.beginPath();cover.arc(x,y,r,0,Math.PI*2);cover.fill();}
+    for(let i=0;i<18;i++){const x=(i*83)%W,y=60+(i*61)%420;cover.strokeStyle='rgba(120,88,50,.16)';cover.lineWidth=2;cover.beginPath();cover.moveTo(x,y);cover.lineTo(x+25+(i%4)*8,y+10+(i%3)*7);cover.stroke();}
+    cover.fillStyle='rgba(79,60,38,.35)';cover.font='700 22px system-ui';cover.fillText('表土',36,48);
+  }
+  function point(e){const r=dust.getBoundingClientRect();return{x:(e.clientX-r.left)/r.width*W,y:(e.clientY-r.top)/r.height*H};}
+  function erase(p){cover.save();cover.globalCompositeOperation='destination-out';cover.lineCap='round';cover.lineJoin='round';cover.fillStyle='rgba(0,0,0,1)';cover.strokeStyle='rgba(0,0,0,1)';cover.lineWidth=brush*2;if(last){cover.beginPath();cover.moveTo(last.x,last.y);cover.lineTo(p.x,p.y);cover.stroke();}cover.beginPath();cover.arc(p.x,p.y,brush,0,Math.PI*2);cover.fill();cover.restore();last=p;}
+  function measure(){const data=cover.getImageData(0,0,W,H).data;let clear=0,total=0;for(let y=12;y<H;y+=24){for(let x=12;x<W;x+=24){if(data[(y*W+x)*4+3]<40)clear++;total++;}}return Math.round(clear/total*100);}
+  function update(){if(done)return;progressValue=measure();progressFill.style.width=progressValue+'%';percent.textContent=progressValue+'%';progress.setAttribute('aria-valuenow',String(progressValue));if(progressValue>8){badge.textContent='発掘中';instruction.textContent='いい調子！骨の形が見えるまで、もう少しなぞってみよう。'}if(progressValue>=40)complete();}
+  function complete(){if(done)return;done=true;active=false;dust.style.pointerEvents='none';result.hidden=false;badge.textContent='発見！';fieldHint.textContent='発掘完了';instruction.textContent='化石を発見したよ。下のカードをタップして調べよう。';status.textContent='発見成功！今度は、化石から何が分かるかを考えてみよう。';progressValue=Math.max(progressValue,40);progressFill.style.width=progressValue+'%';percent.textContent=progressValue+'%';progress.setAttribute('aria-valuenow',String(progressValue));result.scrollIntoView({behavior:reduced?'auto':'smooth',block:'nearest'});}
+  dust.addEventListener('pointerdown',e=>{if(done)return;e.preventDefault();active=true;last=null;moveCount=0;if(dust.setPointerCapture)dust.setPointerCapture(e.pointerId);erase(point(e));update();});
+  dust.addEventListener('pointermove',e=>{if(!active||done)return;e.preventDefault();erase(point(e));moveCount++;if(moveCount%3===0)update();});
+  function stop(e){active=false;last=null;try{if(dust.hasPointerCapture&&dust.hasPointerCapture(e.pointerId))dust.releasePointerCapture(e.pointerId);}catch(_){}if(!done)update();}
+  dust.addEventListener('pointerup',stop);dust.addEventListener('pointercancel',stop);dust.addEventListener('lostpointercapture',()=>{active=false;last=null;});
+  hintButton.addEventListener('click',()=>{if(done||shownHint)return;shownHint=true;hintButton.textContent='ヒントを使いました';hintButton.disabled=true;status.textContent='ヒント：画面の中央から右側に、長い骨と頭の形が埋まっているよ。';cover.save();cover.globalCompositeOperation='destination-out';cover.beginPath();cover.arc(660,270,95,0,Math.PI*2);cover.fill();cover.restore();update();});
+  document.getElementById('reset').addEventListener('click',()=>{done=false;active=false;last=null;shownHint=false;moveCount=0;dust.style.pointerEvents='auto';result.hidden=true;badge.textContent='発掘前';fieldHint.textContent='指でなぞって発掘！';instruction.textContent='指またはApple Pencilで、砂の上をなぞってみよう。';status.textContent='化石が見つかるまで、自由に掘ってみよう。';hintButton.textContent='ヒントを見る';hintButton.disabled=false;progressValue=0;progressFill.style.width='0%';percent.textContent='0%';progress.setAttribute('aria-valuenow','0');drawCover();});
+  const facts={tooth:'歯の形や並び方、摩耗の跡は、何を食べていたかを考える手がかりになる。ただし、歯1本だけで食べ物を決めつけることはできない。',rib:'肋骨や背骨の大きさ・形は、体のつくりを推定する手がかりになる。全身が見つからない場合、近い仲間の骨で補うこともあり、復元には推定が含まれる。',track:'化石が見つかった地層の年代や、一緒に見つかる植物・貝・火山灰などを調べると、その場所がどんな環境だったかを考えられる。'};
+  document.querySelectorAll('[data-fact]').forEach(button=>button.addEventListener('click',()=>{document.querySelectorAll('[data-fact]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));document.querySelector('#fact p').textContent=facts[button.dataset.fact];}));
+  drawScene();drawCover();
+})();
+</script>
+</body>
+</html>
