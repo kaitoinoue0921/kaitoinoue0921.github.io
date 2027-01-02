@@ -30,6 +30,18 @@ const S={
  homo:['手足の同じ骨：カリフォルニア大学バークレー校','https://evolution.berkeley.edu/examples-of-homology/legs-and-limbs'],
  bh:['人のかむ力：Waltimo & Könönen 1993','https://pubmed.ncbi.nlm.nih.gov/8322012/'],
  vf:['人の見える範囲：Clinical Methods（NCBI Bookshelf）','https://www.ncbi.nlm.nih.gov/books/NBK220/']};
+// 回して見る3D（Sketchfab の公式の埋め込み）。広告のあるページなので、商用不可（NC）の物は埋め込まず link にする。出どころの分からない物やゲームの素材は使わない
+// u=モデルの番号 t=何の3Dか by=作った所 li=ライセンス n=見るときの注意
+export const d3={
+ rex:{u:'77e21c4e5d65468bbe11780ae0557b95',t:'全身の骨格（デンマークの公園にある複製）',by:'Rigsters',li:'CC BY'},
+ tri:{u:'e9c507f179ed4455aac3b208c9e6c973',t:'全身の骨格（スミソニアンの標本）',by:'Smithsonian',li:'CC0',n:'たおれた姿なのは、ティラノサウルスに組みふせられた場面の展示だから。'},
+ allo:{u:'900868a0aa0b47e58571f5f5ae20094c',t:'全身の骨格（大阪市立自然史博物館の複製）',by:'大阪市立自然史博物館',li:'CC BY',n:'尾を引きずって立つのは、昔の復元の姿勢。今は、背と尾を水平にのばして歩いたと考えられている。'},
+ ste:{u:'dc6e1c748484449587b81426d41da6cb',t:'全身の骨格（デンバー自然科学博物館の展示）',by:'Artec 3D',li:'CC BY'},
+ coe:{u:'e20f6c50d8e34b14bcfdfcd43be7cfdc',t:'生きていた姿の像（アメリカの博物館の前にある金属の像）',by:'Digital Atlas of Ancient Life',li:'CC0',n:'骨ではなく、姿を想像して作られた像。'},
+ edm:{u:'f7baf2440e0e44a19baa03b8a776c100',t:'頭の骨（アメリカ・カーター郡博物館の標本）',by:'Carter County Museum',li:'CC BY'},
+ para:{u:'18de87dd270f478bbbeb310cd514cc00',t:'子どもの化石（岩に入ったままの骨）',by:'Olof Moleman（Farke ほか 2013 のスキャンから）',li:'CC BY',n:'子どもなので、トサカはまだ短い。'},
+ pla:{link:1,u:'80683eb568cc46caac0649e395fa5a1b',t:'全身の骨格',by:'ウィーン自然史博物館'},
+ dip:{link:1,u:'1d07ae9e002f4e8ab930dc92d07eb078',t:'全身の骨格',by:'ウィーン自然史博物館'}};
 export const human=[S.bh,S.vf,S.homo];
 export const dinos=[
 {id:'rex',name:'ティラノサウルス',sci:'Tyrannosaurus rex',mean:'「暴君トカゲ」',ma:[68,66],when:'白亜紀の終わり',place:'カナダ、アメリカ',len:'約12m',kg:[6000,9500],eat:'肉',kin:'獣脚類',one:'数トンの力でかみ、走れなかったらしい',
