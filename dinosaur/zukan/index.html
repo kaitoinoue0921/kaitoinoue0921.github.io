@@ -76,6 +76,93 @@ h1:focus{outline:none}
 .cd em{font:700 11px/1 var(--mono);border:1px solid var(--ink);padding:2px 5px;margin-left:8px;vertical-align:2px}
 .d3b{display:flex;align-items:center;gap:14px;text-align:left;margin:12px 0 4px;padding:10px 20px 10px 14px;border-color:var(--ink);background:#fbf9f4}.d3b svg{flex:none;width:40px;height:40px;fill:none;stroke:#b3261e;stroke-width:2;stroke-linejoin:round}.d3b b{display:block;font-size:16px;line-height:1.5}.d3b i{display:block;font:500 13px/1.6 var(--sans);color:var(--sub)}
 .d3f{position:relative;margin-top:12px;aspect-ratio:16/9;max-height:74vh;width:100%;background:#e9e5da}.d3f iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.d3h{font-size:14.5px;margin-top:8px}.d3l{margin-top:10px;font-size:14.5px}@media(max-width:899px){.d3f{aspect-ratio:1/1}}
+
+/* Natural-history museum visual system */
+:root{--ink:#202b24;--sub:#6e7168;--line:rgba(32,43,36,.18);--red:#a94f38;--or:#c39b61}
+body{background:#f1eee5;color:var(--ink)}
+.wrap{display:flex;flex-direction:column;max-width:1380px;padding:20px clamp(18px,5vw,72px) 42px}
+.wrap>header{order:0;padding-bottom:9px;border-bottom:1px solid var(--line)}
+.wrap>.tabs{order:1;margin:10px 0 20px}
+.wrap>main{order:2;margin:0 0 30px}
+.wrap>.era-guide{order:3;margin:26px 0 0;border-top:1px solid #aaa493;padding-top:24px}
+.wrap>.dg{order:4}
+.wrap>.rel{order:5}
+.wrap>details{order:6}
+.wrap>footer{order:7}
+h1{color:#202b24}
+.hd{align-items:flex-end;gap:16px 28px}
+.hd h1{font-size:clamp(34px,5vw,60px);line-height:1.2;letter-spacing:.025em}
+.hd h1:after{content:"骨格から、巨大さと進化の時間を読み解く";display:block;margin-top:9px;font:500 13px/1.7 var(--sans);letter-spacing:.08em;color:#74766d}
+.tabs{border-bottom:1px solid #c9c2b4}
+.tabs button{padding:10px 6px;margin-right:26px;color:#77776e;font-size:14px}
+.tabs button[aria-pressed=true]{color:var(--ink);border-color:var(--red)}
+.stage{margin-top:22px;padding:clamp(10px,2vw,24px);border:1px solid #d2cbbb;background:linear-gradient(135deg,#e9e5da,#e2ddcf)}
+.stage svg{max-height:70vh}
+.below{margin-top:22px;gap:clamp(18px,4vw,58px)}
+.lead{font-size:clamp(18px,2vw,22px);line-height:1.85}
+.so2{background:#e7e1d4;border:0;border-left:3px solid var(--red);padding:14px 18px}
+.ch button{background:rgba(255,255,255,.32);border-color:#d1cabc}
+.ch button:hover{background:#e7e1d4}
+.seg button{border-color:#d0c9ba}
+.seg button[aria-pressed=true]{background:var(--ink);color:#f5f0e5;border-color:var(--ink)}
+.pt li{border-color:#d4cdbf}
+.pt i{background:var(--red)}
+.nav{border-color:#aaa493}
+#nx{background:var(--ink);border-color:var(--ink)}
+.fb{border-color:var(--red)}
+.dl{border-color:#aaa493}
+.dl div{border-color:#d4cdbf;padding:10px 0}
+.go a,.go button{border-color:var(--ink)}
+.go .pri{background:var(--ink)}
+.rel{border-color:#aaa493;margin-top:30px;padding-top:18px}
+.rel h2{font-size:21px}
+.era-guide>h2{font-size:clamp(25px,3vw,36px);letter-spacing:.015em}
+.era-guide>.sm{font-size:13px;max-width:48em}
+.ers{gap:22px;margin:22px 0 28px}
+.er{padding:16px 14px 10px;background:rgba(255,255,255,.22);border-top:2px solid var(--ec)}
+.er h3{font-size:clamp(20px,2vw,25px)}
+.er .el{font-size:14px;color:#5d6259;line-height:1.8}
+.er svg{margin-top:8px}
+.ep{gap:10px;margin-top:16px;padding-top:12px;border-top:1px solid #d5cebf}
+.ep figcaption{font-size:12px;color:#666a60}
+[data-line]{margin-top:16px;padding:10px 0;border-top:1px solid #c9c2b4;border-bottom:1px solid #c9c2b4}
+.era-guide details{margin-top:18px}
+.era-guide details summary{color:var(--ink);font-size:14px}
+.era-guide details>div{margin-top:16px}
+.cds{gap:0 22px}
+.cd{background:transparent;border:0;border-bottom:1px solid #d0c9ba;padding:16px 10px 18px}
+.cd svg{background:#e8e3d7;margin-bottom:12px}
+.cd b{font-size:18px}
+.cd span{font-size:13px;color:#686b62}
+.cd:hover{background:rgba(255,255,255,.3)}
+.cd em{border-color:#aaa493;color:#7d6340}
+.d3b{background:#e8e3d7;border:1px solid #c9c2b4}
+.d3f{background:#e5e0d4}
+footer{border-color:#aaa493}
+details{color:#666a60}
+summary{color:var(--ink)}
+@media(min-width:900px){
+ .wrap>.era-guide{margin-top:34px}
+ .ers{gap:16px}
+ .er{padding:18px 16px 12px}
+}
+@media(max-width:899px){
+ .wrap{padding-top:10px}
+ .stage{padding:6px}
+ .hd h1{font-size:36px}
+ .hd h1:after{font-size:11px}
+ .er{padding:12px 10px 8px}
+}
+@media(max-width:520px){
+ .wrap>.tabs{margin-bottom:14px}
+ .hd h1{font-size:32px}
+ .hd h1:after{max-width:22em;line-height:1.6}
+ .stage{margin-top:16px}
+ .cds{gap:0 10px}
+ .cd{padding:12px 6px}
+ .cd b{font-size:14.5px}
+}
+
 </style></head><body>
 <!-- このファイルは dinosaur/src/build.mjs から作る。手で直さない -->
 <div aria-hidden="true"><i class="cor"></i><i class="cor"></i><i class="cor"></i><i class="cor"></i></div>
