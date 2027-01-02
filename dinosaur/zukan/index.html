@@ -60,13 +60,13 @@ h1:focus{outline:none}
 .wt{font:700 15px/1.6 var(--sans);margin:16px 0 6px}.wi{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}.wi li{display:grid;grid-template-columns:128px 1fr;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}.wi i{font:700 13px/1.6 var(--sans);color:#b3261e}.wi p{margin:0;font-size:15px;line-height:1.75}.wi button{display:block;margin:6px 0 2px;padding:2px 12px;min-height:44px;font-size:14px}@media(max-width:899px){.wi li{grid-template-columns:1fr;gap:2px}}
 
 .era-group{margin:22px 0 30px}.era-group>h2{font:600 23px/1.5 var(--serif);border-bottom:1px solid var(--ink);padding:0 0 8px;margin:0 0 6px}.era-group>h2 small{display:block;font:500 12px/1.7 var(--sans);color:var(--sub);letter-spacing:.04em}.era-group .li{border-top:0}.era-group .li button{padding:12px 8px}.era-group .li button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
-
 </style></head><body>
 <!-- このファイルは dinosaur/src/build.mjs から作る。手で直さない -->
 <div aria-hidden="true"><i class="cor"></i><i class="cor"></i><i class="cor"></i><i class="cor"></i></div>
 <div class="wrap"><header><a href="/dinosaur/">← 恐竜、なぜ分かる？</a><span class="hr"><button id="mo"></button></span></header>
 <div class="tabs" role="group" aria-label="見方"><button data-t="list">図鑑</button><button data-t="cmp">自分とくらべる</button></div>
 <div class="go"><a class="pri" href="/dinosaur/dig/">化石発掘ミッションで遊ぶ</a></div>
+<div class="rel"><h2>発掘マップ・恐竜復活研究室</h2><ul><li><a href="/dinosaur/explore/">世界の化石発見地を探検する。恐竜は復活できる？</a></li></ul></div>
 <section class="era-guide" aria-labelledby="era-guide-title" style="margin:24px 0 32px;border-block:2px solid var(--ink);padding:18px 0">
 <h2 id="era-guide-title" style="font:600 clamp(22px,3vw,30px)/1.5 var(--serif);margin:0 0 8px">恐竜が生きた3つの時代</h2>
 <p style="max-width:48em;font-size:15.5px;line-height:1.9;margin:0 0 18px">恐竜の歴史は約1億8600万年。三畳紀に誕生し、ジュラ紀に大型化と多様化が進み、白亜紀には角やよろい、長いトサカなど、さまざまな姿の恐竜が繁栄しました。地球の地形・気候・植物・動物の顔ぶれも、時代ごとに変わりました。</p>
@@ -625,6 +625,5 @@ $$('.tabs button').forEach(t=>t.onclick=()=>{location.hash=t.dataset.t==='cmp'?c
 const mo=()=>{$('mo').textContent=still.matches?'▶ 図を動かす':'❚❚ 止める';$('mo').classList.toggle('on',still.matches);$('mo').hidden=!(view==='cmp'&&mode==='run')};$('mo').onclick=()=>{still.matches=!still.matches;try{localStorage.setItem('dino-move',still.matches?'0':'1')}catch(e){}mo()};
 addEventListener('hashchange',()=>{route();mo();if(!wide())scrollTo(0,0)});let rw=innerWidth;addEventListener('resize',()=>{if((rw>=900)!==wide()||Math.abs(rw-innerWidth)>40){rw=innerWidth;route()}});route();mo();
 let pv=0;const loop=t=>{const dt=Math.min(.05,(t-pv)/1000||0);pv=t;if(view==='cmp'&&mode==='run'&&race>=0&&race<60&&!still.matches){race+=dt;M.run.draw();if(race>Math.min(50/[5.5,7.7][fast],sec)+.1)race=1e3}requestAnimationFrame(loop)};requestAnimationFrame(loop);
-
-</script>
+}</script>
 <script data-goatcounter="https://kaitoinoue.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script></body></html>
