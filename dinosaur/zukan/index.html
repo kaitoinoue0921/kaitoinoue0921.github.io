@@ -59,18 +59,39 @@ h1:focus{outline:none}
 #srcs h2{font:700 14px/1.6 var(--sans);margin:10px 0 2px}#srcs a{color:inherit}
 .wt{font:700 15px/1.6 var(--sans);margin:16px 0 6px}.wi{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}.wi li{display:grid;grid-template-columns:128px 1fr;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}.wi i{font:700 13px/1.6 var(--sans);color:#b3261e}.wi p{margin:0;font-size:15px;line-height:1.75}.wi button{display:block;margin:6px 0 2px;padding:2px 12px;min-height:44px;font-size:14px}@media(max-width:899px){.wi li{grid-template-columns:1fr;gap:2px}}
 
-.era-group{margin:22px 0 30px}.era-group>h2{font:600 23px/1.5 var(--serif);border-bottom:1px solid var(--ink);padding:0 0 8px;margin:0 0 6px}.era-group>h2 small{display:block;font:500 12px/1.7 var(--sans);color:var(--sub);letter-spacing:.04em}.era-group .li{border-top:0}.era-group .li button{padding:12px 8px}.era-group .li button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.gs .lb{fill:none;stroke:#f4eddc;stroke-width:.8;stroke-linecap:round;stroke-linejoin:round}.gs .sb{fill:none;stroke:#f4eddc;stroke-width:1;stroke-dasharray:1.1 .55}.gs .lr{fill:none;stroke:#f4eddc;stroke-width:.55;stroke-linecap:round}.gs .pl{fill:#161616;stroke:#f4eddc;stroke-width:.45}.gs .pf{fill:#5a5a5e}.gs .sp{fill:none;stroke:#161616;stroke-width:1.5;stroke-linecap:round}.gs .fe{fill:none;stroke:#161616;stroke-width:1.1;stroke-linecap:round}.gs .ar{fill:#f4eddc;stroke:#161616;stroke-width:.25}.gs .cl{fill:#e0912a;stroke:#161616;stroke-width:.25}.gs .ey,.gs .th{fill:#f4eddc}.gs .ho{fill:#f4eddc;opacity:.75}
+/* 3つの時代 */
+.era-guide{margin:34px 0 0;border-top:2px solid var(--ink);padding-top:18px}.era-guide>h2{font:600 clamp(22px,3vw,30px)/1.5 var(--serif);margin:0}body:not([data-v=list]) .era-guide,body:not([data-v=list]) .rel,body:not([data-v=list]) .dg{display:none}
+.ers{display:grid;gap:30px;margin:16px 0 20px}.er{border-top:5px solid var(--ec);padding-top:8px}.er h3{font:600 22px/1.5 var(--serif);margin:0}.er small{font:500 12px/1.7 var(--sans);color:var(--sub);margin-left:10px}.er .el{font-weight:700;font-size:15.5px;margin:0 0 8px;word-break:auto-phrase}.er svg{display:block;width:100%;height:auto}.er text{font:500 12.5px var(--sans);fill:#121212}.er text.n{font-weight:700}
+.hw path,.hw ellipse,.hw circle,.hw rect{fill:#b3261e;stroke:#b3261e;stroke-width:.02}.er text.rd{fill:#b3261e;font-weight:700}.hw .r,.hw .rf,.hw .g,.hw .cr,.hw .tl,.hw .fl{fill:none}
+.ep{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px}.ep figure{margin:0}.ep figcaption{font-size:13.5px;line-height:1.6;text-align:center;margin-top:4px;word-break:auto-phrase}
+[data-line]{display:block;width:100%;height:auto}[data-line] text{font:500 var(--t,15px) var(--sans)}[data-line] .rd{fill:#b3261e;font-weight:700}
+@media(min-width:900px){.ers{grid-template-columns:repeat(3,1fr);gap:24px}}
+/* 図のカード */
+[data-v=list] .below{grid-template-columns:1fr;gap:4px}.key{display:flex;align-items:center;gap:10px}.key svg{flex:none;width:60px;height:10px}
+.era-group{margin:22px 0 34px}.era-group>h2{font:600 23px/1.5 var(--serif);border-top:5px solid var(--ec);padding-top:8px;margin:0 0 10px}.era-group>h2 small{font:500 13px/1.7 var(--sans);color:var(--sub);margin-left:12px}
+.cds{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:14px}.cd{display:grid;grid-template-columns:1fr auto;align-content:start;gap:0 10px;text-align:left;padding:10px 12px 12px;background:#fbf9f4}.cd svg{grid-column:1/-1;width:100%;height:auto;display:block;margin-bottom:8px}.cd b{font:600 17px/1.6 var(--serif)}.cd i{font:500 13px/1.9 var(--sans);color:var(--sub)}.cd span{grid-column:1/-1;font-size:13.5px;line-height:1.65;color:var(--sub)}.cd:hover b{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:520px){.cds{grid-template-columns:1fr 1fr;gap:10px}.cd{display:block;padding:8px 8px 10px}.cd b{display:block;font-size:14.5px;line-height:1.5}.cd i{display:block;font-size:12px;line-height:1.5}.cd span{display:block;font-size:12.5px;line-height:1.6;margin-top:3px}.cd svg{margin-bottom:5px}}
 </style></head><body>
 <!-- このファイルは dinosaur/src/build.mjs から作る。手で直さない -->
 <div aria-hidden="true"><i class="cor"></i><i class="cor"></i><i class="cor"></i><i class="cor"></i></div>
 <div class="wrap"><header><a href="/dinosaur/">← 恐竜、なぜ分かる？</a><span class="hr"><button id="mo"></button></span></header>
 <div class="tabs" role="group" aria-label="見方"><button data-t="list">図鑑</button><button data-t="cmp">自分とくらべる</button></div>
-<div class="go"><a class="pri" href="/dinosaur/dig/">化石発掘ミッションで遊ぶ</a></div>
-<div class="rel"><h2>発掘マップ・恐竜復活研究室</h2><ul><li><a href="/dinosaur/explore/">世界の化石発見地を探検する。恐竜は復活できる？</a></li></ul></div>
-<section class="era-guide" aria-labelledby="era-guide-title" style="margin:24px 0 32px;border-block:2px solid var(--ink);padding:18px 0">
-<h2 id="era-guide-title" style="font:600 clamp(22px,3vw,30px)/1.5 var(--serif);margin:0 0 8px">恐竜が生きた3つの時代</h2>
-<p style="max-width:48em;font-size:15.5px;line-height:1.9;margin:0 0 18px">恐竜の歴史は約1億8600万年。三畳紀に誕生し、ジュラ紀に大型化と多様化が進み、白亜紀には角やよろい、長いトサカなど、さまざまな姿の恐竜が繁栄しました。地球の地形・気候・植物・動物の顔ぶれも、時代ごとに変わりました。</p>
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:18px">
+<section class="era-guide" aria-labelledby="era-guide-title">
+<h2 id="era-guide-title">恐竜が生きた3つの時代</h2>
+<p class="sm">恐竜と赤い人（170cm）は、3枚とも同じ縮尺。大陸と植物は、おおまかな模式図。</p>
+<div class="ers">
+<article class="er" style="--ec:#b58b52"><h3>三畳紀<small>約2億5200万〜2億100万年前</small></h3><p class="el">恐竜が生まれた。まだ小さなものが多い。</p>
+<svg data-era="tri0" viewBox="0 0 400 250" role="img" aria-label="三畳紀の場面。エオラプトル、コエロフィシス、プラテオサウルスと、翼竜、人を同じ縮尺で並べた図"></svg>
+<div class="ep"><figure><svg data-globe="tri0" viewBox="-100 -56 200 112" aria-hidden="true"></svg><figcaption><b>大陸はひとつ</b></figcaption></figure><figure><svg data-plant="tri0" viewBox="0 0 200 112" aria-hidden="true"></svg><figcaption><b>シダ、ソテツ、針葉樹</b></figcaption></figure></div></article>
+<article class="er" style="--ec:#668b68"><h3>ジュラ紀<small>約2億100万〜1億4500万年前</small></h3><p class="el">首の長い恐竜が、巨大になった。</p>
+<svg data-era="jur" viewBox="0 0 400 250" role="img" aria-label="ジュラ紀の場面。ブラキオサウルス、アロサウルス、ステゴサウルスと、翼竜、人を同じ縮尺で並べた図"></svg>
+<div class="ep"><figure><svg data-globe="jur" viewBox="-100 -56 200 112" aria-hidden="true"></svg><figcaption><b>北と南に分かれ始める</b></figcaption></figure><figure><svg data-plant="jur" viewBox="0 0 200 112" aria-hidden="true"></svg><figcaption><b>針葉樹などの森が広がる</b></figcaption></figure></div></article>
+<article class="er" style="--ec:#9a7181"><h3>白亜紀<small>約1億4500万〜6600万年前</small></h3><p class="el">角、よろい、トサカ。姿がいろいろになった。</p>
+<svg data-era="cre" viewBox="0 0 400 250" role="img" aria-label="白亜紀の終わりの場面。ティラノサウルス、トリケラトプス、アンキロサウルスと、落ちてくる小惑星、人を同じ縮尺で並べた図"></svg>
+<div class="ep"><figure><svg data-globe="cre" viewBox="-100 -56 200 112" aria-hidden="true"></svg><figcaption><b>今の形に近づく</b></figcaption></figure><figure><svg data-plant="cre" viewBox="0 0 200 112" aria-hidden="true"></svg><figcaption><b>花のさく植物がふえる</b></figcaption></figure></div></article></div>
+<svg data-line viewBox="0 0 1000 120" role="img" aria-label="三畳紀、ジュラ紀、白亜紀と、恐竜のあとの時代の長さ。三畳紀の終わりと白亜紀の終わりに大量絶滅があり、鳥だけが今まで続いた"></svg>
+<details><summary>くわしく読む</summary><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:18px">
 <article style="border-top:5px solid #b58b52;padding-top:10px"><p style="font:12px var(--mono);color:var(--sub);margin:0">約2億5200万〜2億100万年前</p><h3 style="font:600 21px/1.5 var(--serif);margin:2px 0 8px">三畳紀｜恐竜の誕生</h3>
 <p style="font-size:15px;line-height:1.85">巨大な絶滅のあと、生態系が回復していく時代。恐竜はこの時代の中ごろから後半に現れました。初期の恐竜には、細身で二本足で歩く小型の種類もいました。</p>
 <ul style="font-size:14.5px;line-height:1.8;padding-left:1.2em;list-style:disc">
@@ -84,9 +105,11 @@ h1:focus{outline:none}
 <ul style="font-size:14.5px;line-height:1.8;padding-left:1.2em;list-style:disc">
 <li><b>大陸：</b>大西洋が広がり、現在の大陸配置に近づいた。海面が高く、内陸に浅い海が入り込んだ地域もあった。</li><li><b>気候：</b>温暖な時期が多かったが、白亜紀全体を通じて一様ではない。</li><li><b>植物：</b>被子植物（花を咲かせる植物）が多様化。裸子植物やシダも引き続き重要だった。</li><li><b>代表的な恐竜：</b>ティラノサウルス、トリケラトプス、スピノサウルス、アンキロサウルス、ヴェロキラプトル、パラサウロロフス。</li><li><b>地域ごとの世界：</b>北アメリカ、アジア、南アメリカ、アフリカなどで異なる恐竜の組み合わせが見られた。</li><li><b>大量絶滅：</b>約6600万年前、小惑星衝突をきっかけに環境が急変。鳥類を除く恐竜を含む多くの生物が絶滅した。鳥類は恐竜の生き残った系統で、現在も生きている。</li></ul></article></div>
 <div style="margin-top:18px;padding:14px 16px;background:rgba(18,18,18,.045);font-size:14.5px;line-height:1.85"><b>時代を通して覚えておきたいこと</b><br>「恐竜の時代」は一つの風景ではありません。大陸は動き、海岸線や気候は変わり、植物も入れ替わりました。ジュラ紀のステゴサウルスと白亜紀末のティラノサウルスは同時代ではなく、数千万年の隔たりがあります。</div>
-<p style="font-size:12.5px;line-height:1.8;color:var(--sub);margin:12px 0 0">年代は国際層序委員会の地質年代に基づく概数です。気候・植生・生物相は地域によって異なります。参考：<a href="https://www.nhm.ac.uk/discover/dino-directory.html">ロンドン自然史博物館</a>、<a href="https://www.amnh.org/dinosaurs/types-of-dinosaurs">アメリカ自然史博物館</a>、<a href="https://stratigraphy.org/chart">国際層序委員会・地質年代表</a>。</p></section><main><div class="hd"><h1 id="h" tabindex="-1">恐竜図鑑</h1><div id="hx"></div></div>
+<p style="font-size:12.5px;line-height:1.8;color:var(--sub);margin:12px 0 0">年代は国際層序委員会の地質年代に基づく概数です。気候・植生・生物相は地域によって異なります。参考：<a href="https://www.nhm.ac.uk/discover/dino-directory.html">ロンドン自然史博物館</a>、<a href="https://www.amnh.org/dinosaurs/types-of-dinosaurs">アメリカ自然史博物館</a>、<a href="https://stratigraphy.org/chart">国際層序委員会・地質年代表</a>。</p></details></section><main><div class="hd"><h1 id="h" tabindex="-1">恐竜図鑑</h1><div id="hx"></div></div>
 <div class="stage" id="stage"><svg id="sv" role="img" aria-label="恐竜の骨格"></svg></div>
 <div class="below"><div id="L"></div><div id="Rr"></div></div></main>
+<div class="go dg"><a class="pri" href="/dinosaur/dig/">化石発掘ミッションで遊ぶ</a></div>
+<div class="rel"><h2>発掘マップ・恐竜復活研究室</h2><ul><li><a href="/dinosaur/explore/">世界の化石発見地を探検する。恐竜は復活できる？</a></li></ul></div>
 <details><summary>出典と、図の決まり</summary><div id="srcs"></div></details>
 <footer><p>図はすべて自作の模式図で、動物の形や色、動きには想像を含みます。専門家の監修は受けていません。</p><p><a href="/">トップ</a><a href="/dinosaur/">恐竜の目次</a><a href="/about/">運営者情報</a><a href="/contact/">お問い合わせ</a></p></footer></div>
 <noscript><div class="wrap">図鑑を見るには JavaScript が必要です。</div></noscript>
@@ -504,6 +527,78 @@ const art=(nod=-8,jaw=9)=>`<g transform="translate(0 ${H})">${leg(-.42,-62,1)}${
 // 頭とあごだけを動かす
 const pose=(root,nod,jaw)=>{for(const e of root.querySelectorAll('.hd'))e.setAttribute('transform',`translate(4.98 .80) rotate(${n2(nod)})`);for(const e of root.querySelectorAll('.lj'))e.setAttribute('transform',`translate(${J}) rotate(${n2(-jaw)})`)};
 return{art,pose,H}})();
+// 骨格つきの模式図を、背骨の線と太さから作る。1種は SPC に1つ。単位は任意で、全長が data.mjs の lenM になるように直す。
+// sp=[x,y,太さ]を尾の先から首まで。腰が x=0、地面が y=0。h=[頭の形,大きさ,かたむき]。pt は番号の位置（sk,ja,fo は data.mjs の順）
+const SH=(()=>{
+const n2=v=>+v.toFixed(3),P=a=>a.map(p=>n2(p[0])+' '+n2(p[1])).join('L');
+const cr=(a,m=7)=>{const o=[];for(let i=0;i<a.length-1;i++){const p=[a[i-1]||a[i],a[i],a[i+1],a[i+2]||a[i+1]];for(let j=0;j<m;j++){const t=j/m;o.push(p[0].map((_,k)=>.5*(2*p[1][k]+(p[2][k]-p[0][k])*t+(2*p[0][k]-5*p[1][k]+4*p[2][k]-p[3][k])*t*t+(3*p[1][k]-p[0][k]-3*p[2][k]+p[3][k])*t*t*t)))}}o.push(a.at(-1));return o};
+const tube=(a,m)=>{const c=cr(a,m),u=[],d=[];c.forEach((p,i)=>{const q=c[i+1]||p,r=c[i-1]||p,dx=q[0]-r[0],dy=q[1]-r[1],l=Math.hypot(dx,dy)||1,w=Math.max(.12,p[2]);u.push([p[0]-dy/l*w,p[1]+dx/l*w]);d.push([p[0]+dy/l*w,p[1]-dx/l*w])});return{c,u,d,path:'M'+P([...u,...d.reverse()])+'Z'}};
+const HD0={
+ meat:'M-.12 .17C.08 .34 .38 .31 .55 .26C.82 .21 1 .12 1 -.02L.3 -.09L.9 -.15C.9 -.24 .55 -.27 .3 -.28C.1 -.28 -.05 -.24 -.12 -.18Z',
+ slim:'M-.12 .15C.08 .28 .3 .26 .45 .18C.75 .12 1 .07 1 -.02L.3 -.08L.92 -.11C.9 -.18 .5 -.2 .3 -.22C.1 -.24 -.05 -.2 -.12 -.15Z',
+ bull:'M-.14 .25C.05 .45 .3 .44 .5 .41C.72 .38 .82 .2 .8 -.02L.25 -.1L.74 -.16C.72 -.3 .45 -.34 .25 -.34C.08 -.34 -.08 -.28 -.14 -.2Z',
+ duck:'M-.14 .2C.05 .33 .3 .31 .45 .22C.7 .12 .88 .14 1 .06C1.07 -.03 1.02 -.17 .92 -.16L.4 -.22C.18 -.3 -.05 -.26 -.14 -.18Z',
+ long:'M-.2 .28C.05 .5 .35 .5 .5 .32C.72 .24 1 .18 1 0C1 -.18 .8 -.24 .5 -.25L-.2 -.28Z',
+ dome:'M-.2 .02C-.2 .62 .52 .72 .64 .24C.76 .14 1 .08 1 -.05C1 -.18 .8 -.22 .4 -.25L-.2 -.24Z',
+ tank:'M-.15 .32L-.32 .52L.1 .4C.5 .36 .95 .14 1 -.06C1 -.2 .8 -.25 .4 -.27L-.05 -.3L-.3 -.42L-.15 -.15Z'};
+const T=(b,nk)=>[[-54,26,.2],[-32,24,1.9*b],[-13,24.5,4.6*b],[0,23.5,6.8*b],[13,23.5,6.6*b],[21,27,4.6*b],...nk];
+const LT=(w=1)=>[[[0,23,5.6*w],[6.5,14.5,3.4*w],[-2.5,7,1.7*w],[1.5,1.3,1.5*w],[7,.7,.7]],[[-1,23,5*w],[2,13.5,3*w],[-8.5,7.5,1.5*w],[-9,1.3,1.3*w],[-3.5,.7,.6]]];
+const AR=(s=1,x=18,y=21)=>[[x,y,2*s],[x-2.5*s,y-4*s,1.2*s],[x+2.5*s,y-6.5*s,.9*s],[x+5*s,y-7.5*s,.35*s]];
+const LQ=(x,y,w,f=0)=>[[x,y,w*1.25],[x+f,y*.5,w*.85],[x-.3,y*.16,w*.72],[x+.3,w*.85,w*.85],[x+w*.7,w*.55,w*.55]];
+const S={
+ eor:{sp:T(.72,[[27,32,2.1],[32,35.5,1.9]]),h:['slim',12,-4],legs:LT(.72),arm:AR(.9),pt:{sk:[37,40],ja:[43,33],fo:[1,3]}},
+ her:{sp:T(.9,[[27,31,3.2],[32,34,2.9]]),h:['meat',15,-4],legs:LT(.9),arm:AR(.95),pt:{sk:[37,40],ja:[43,31],fo:[3,10]}},
+ coe:{sp:[[-56,26,.15],[-32,24,1.2],[-13,24,2.9],[0,23.5,4.3],[12,24,4],[19,27.5,2.4],[25,34,1.7],[32,37.5,1.5]],h:['slim',11.5,-6],legs:LT(.62),arm:AR(.9),pt:{sk:[36,42],ja:[43,34],fo:[0,24]}},
+ allo:{sp:T(1,[[27,32,3.9],[32,35.5,3.6]]),h:['meat',15.5,-4],legs:LT(1),arm:AR(1.05),crest:'allo',pt:{sk:[38,42.5],ja:[45,32],fo:[21,13.5]}},
+ com:{sp:[[-56,27,.12],[-32,25,1.2],[-13,24.5,3],[0,24,4.5],[11,24.5,4],[17,28,2.3],[23,33.5,1.6],[28,36,1.5]],h:['slim',11.5,-4],legs:LT(.66),arm:AR(.85,15,22),pt:{sk:[33,41],ja:[39,33],fo:[0,24]}},
+ vel:{sp:[[-56,28,.3],[-32,26,.9],[-13,24.5,3.2],[0,23,5.2],[11,23.5,4.8],[17,27,3],[22,32,2.2],[26,34.5,2]],h:['slim',14,-4],legs:LT(.74),arm:AR(1.35,15,22),wing:1,sickle:1,pt:{sk:[33,40],ja:[5,4.5],fo:[11,13]}},
+ car:{sp:T(1,[[27,31,4.3],[32,34.5,4.1]]),h:['bull',14,-2],legs:LT(.95),arm:AR(.42,19,21),horn:1,pt:{sk:[37.5,45],ja:[43,33],fo:[20,17]}},
+ pla:{sp:[[-50,20,.3],[-29,20,2],[-12,21.5,5],[0,21,7.3],[12,21.5,6.8],[20,25,4.2],[27,32,2.4],[34,38,1.8]],h:['long',7.5,-8],legs:LT(.95),arm:AR(1.3,17,20),pt:{sk:[26,31],ja:[42,37],fo:[17,12]}},
+ pach:{sp:[[-50,23,.4],[-29,22.5,2.6],[-12,23,5.2],[0,22.5,7.4],[12,24,6.2],[19,29,3.6],[24,33.5,2.9]],h:['dome',13,-6],legs:LT(.85),arm:AR(.75,17,23),knob:1,pt:{sk:[28,42],ja:[22,35],fo:[0,23]}},
+ para:{sp:[[-52,24,.8],[-32,24,3.6],[-14,25,6.2],[0,24.5,8.6],[14,24,8],[23,27,5],[29,32.5,3.5],[34,36.5,3]],h:['duck',13.5,-14],legs:LT(1.15),arm:[[19,21,3],[17,12.5,1.9],[22,5,1.3],[24,1,1.2]],tubeC:1,pt:{sk:[28,47],ja:[36,42],fo:[43,34]}},
+ igu:{sp:[[-52,24,.7],[-32,24,3.4],[-14,25,6.2],[0,24.5,8.8],[14,24,8.2],[23,27,5],[29,32.5,3.5],[34,36,3]],h:['duck',14,-14],legs:LT(1.2),arm:[[19,21,3.2],[17,12.5,2.1],[22,5,1.6],[24,1,1.4]],thumb:1,pt:{sk:[26.5,8],ja:[44,33],fo:[5,3]}},
+ ste:{sp:[[-44,17,.6],[-28,17.5,2],[-12,20.5,5.6],[0,21,9],[12,18,9.6],[24,13,6.4],[32,10.5,3.6],[38,9.5,2.5]],h:['duck',9.5,-10],legs:[LQ(0,18,3.6,1),LQ(-5,17,3.2,1),LQ(23,10,2.8,-1),LQ(18,10,2.5,-1)],q:1,plates:1,spikes:1,pt:{sk:[0,38],ja:[-44,23],fo:[4,18]}},
+ ank:{sp:[[-46,10.5,1.1],[-30,11,1.7],[-15,12,4.4],[0,12.5,8],[14,12.5,8.4],[26,12,6.4],[33,12,4.4]],h:['tank',10.5,-8],legs:[LQ(-1,9,3.2),LQ(-6,9,2.8),LQ(25,9,3),LQ(20,9,2.6)],q:1,club:1,armor:1,pt:{sk:[7,21],ja:[-47,11],fo:[25,3]}},
+ dip:{sp:[[-60,7,.1],[-42,11,.45],[-24,15,1.5],[-10,17,3.3],[0,17.5,5],[10,16.8,5.6],[18,17,4.4],[24,19,2.7],[34,22.5,1.7],[45,25.5,1.2]],h:['long',3.8,-10],legs:[LQ(0,15,2.1,.8),LQ(-4,15,1.9,.8),LQ(18,14,1.9,-.6),LQ(14,14,1.7,-.6)],q:1,pt:{sk:[32,22],ja:[49,25],fo:[-40,11.5]}},
+ apa:{sp:[[-56,7,.1],[-40,11,.55],[-24,15.5,2],[-10,18,4.2],[0,18.5,6.2],[11,17.8,7],[19,18,5.6],[26,20,3.9],[35,23,2.6],[45,26,1.7]],h:['long',4.3,-10],legs:[LQ(0,15.5,2.6,.8),LQ(-4.5,15.5,2.3,.8),LQ(20,14.5,2.4,-.6),LQ(15.5,14.5,2.1,-.6)],q:1,pt:{sk:[32,22],ja:[49.5,25.5],fo:[-32,13.5]}},
+ bra:{sp:[[-34,16,.3],[-18,21,1.9],[-6,25,5.2],[0,26,7],[12,28.5,8.6],[21,31,7.4],[29,36,4.4],[37,43,3],[46,50,2.3],[54,55,1.9]],h:['long',6.2,-14],legs:[LQ(0,22,2.9,1),LQ(-5,22,2.6,1),LQ(22,27,2.6,-.6),LQ(17,27,2.3,-.6)],q:1,pt:{sk:[38,44],ja:[22,15],fo:[9,28]}},
+ arg:{sp:[[-48,11,.2],[-28,16.5,2],[-11,20,5.4],[0,21,7.8],[12,21.5,8.8],[21,22.5,7],[28,26,4.3],[37,31,2.8],[47,35.5,2]],h:['long',4.6,-12],legs:[LQ(0,18,3.1,.8),LQ(-5,18,2.8,.8),LQ(21,18,2.9,-.6),LQ(16,18,2.5,-.6)],q:1,pt:{sk:[12,18],ja:[2,25],fo:[21,7]}}};
+const mk=(id,len)=>{const d=S[id];let o='',ex=[];const B=tube(d.sp),[kind,hs,ang]=d.h,e=d.sp.at(-1),a=ang*Math.PI/180,hp=(x,y)=>[e[0]+hs*(x*Math.cos(a)-y*Math.sin(a)),e[1]+hs*(x*Math.sin(a)+y*Math.cos(a))];
+ const far=p=>`<path class="kf" d="${tube(p,5).path}"/>`,near=p=>`<path class="k" d="${tube(p,5).path}"/><path class="lb" d="M${P(p)}"/>`;
+ const at=f=>{const i=Math.round(f*(B.c.length-1));return{i,u:B.u[i],c:B.c[i]}};
+ // 奥の足
+ o+=far(d.legs[1])+(d.q?far(d.legs[3]):'');if(d.arm)o+=far(d.arm.map(p=>[p[0]+2.5,p[1]+.3,p[2]*.9]));
+ // 背中の板・尾のトゲ
+ if(d.plates)for(const[r,c]of[[.5,'kf'],[0,'k']])for(let j=0;j<9;j++){const q=at(.24+(j+r)*.083),z=Math.sin(Math.PI*(.12+.8*(j+r)/9))*7.4+1.6,[x,y]=q.u;o+=`<path class="${c==='k'?'pl':'pf'}" d="M${P([[x-z*.34,y-1],[x-z*.5,y+z*.55],[x-z*.06,y+z*1.25],[x+z*.46,y+z*.6],[x+z*.3,y-1]])}Z"/>`}
+ if(d.spikes)o+=`<path class="sp" d="M-42 17L-50 25M-39 17.5L-46 27M-42 16.5L-52 20M-38.5 17L-49 22"/>`;
+ if(d.club)o+=`<ellipse class="k" cx="-47.5" cy="10.5" rx="4.2" ry="2.7"/><path class="lb" d="M-50.5 10.5H-44.5"/>`;
+ if(d.wing){const[s,l,w,c]=d.arm;let f='';for(let j=0;j<9;j++){const t=j/8,x=l[0]+(c[0]-l[0])*t,y=l[1]+(c[1]-l[1])*t;f+=`M${P([[x,y],[x-7.5+t*3,y-6.5+t*2.2]])}`}for(let j=0;j<8;j++){const x=-55+j*3.1,y=28-j*.28;f+=`M${P([[x,y],[x-4.5,y+3]])}M${P([[x,y],[x-4.5,y-3]])}`}o+=`<path class="fe" d="${f}"/>`}
+ o+=`<path class="k" d="${B.path}"/>`;
+ if(d.armor){for(let j=0;j<8;j++){const q=at(.34+j*.083),[x,y]=q.u;o+=`<path class="k" d="M${P([[x-1.7,y-.6],[x-.4,y+2.1],[x+1.7,y-.6]])}Z"/>`}}
+ // 背骨とあばら
+ const c=B.c,rib=[],bx=d.q?[d.legs[0][0][0]+3,d.legs[2][0][0]-1]:[4,d.arm[0][0]-1];
+ const up=c.map(p=>[p[0],p[1]+p[2]*.3]);
+ o+=`<path class="sb" d="M${P(up)}"/>`;
+ if(d.armor){let s='';for(let r=0;r<3;r++)for(let j=0;j<9-r;j++){const q=at(.36+(j+r*.5)*.075).c;s+=`<circle class="ar" cx="${n2(q[0])}" cy="${n2(q[1]+q[2]*(.62-r*.42))}" r=".75"/>`}o+=s}
+ else{for(let j=0;j<8;j++){const x=bx[0]+(bx[1]-bx[0])*j/7,q=c.reduce((m,p)=>Math.abs(p[0]-x)<Math.abs(m[0]-x)?p:m);rib.push(`M${n2(q[0])} ${n2(q[1]+q[2]*.3)}Q${n2(q[0]+q[2]*.22)} ${n2(q[1]-q[2]*.3)} ${n2(q[0]-q[2]*.1)} ${n2(q[1]-q[2]*.72)}`)}o+=`<path class="lr" d="${rib.join('')}"/>`}
+ o+=near(d.legs[0])+(d.q?near(d.legs[2]):'');if(d.arm)o+=near(d.arm);
+ if(d.sickle)o+=`<path class="cl" d="M3 2.2Q5.4 5.2 7.2 2.6Q5.6 3.6 4.4 1.6Z"/>`;
+ if(d.thumb)o+=`<path class="cl" d="M22 5.2L26.5 8.4L24 3.6Z"/>`;
+ // 頭
+ const tf=`transform="translate(${e[0]} ${e[1]}) rotate(${ang}) scale(${hs})"`;let hx='';
+ if(d.tubeC)hx+=`<path d="M.38 .2C.1 .5 -.4 .72 -.95 .74C-1.06 .72 -1.04 .6 -.94 .58C-.5 .5 -.2 .3 -.05 .08Z" class="k"/><path d="M.28 .2C.02 .46 -.4 .62 -.9 .665" class="lb" style="stroke-width:.05"/>`;
+ if(d.horn)hx+='<path d="M.2 .38L.24 .72L.42 .4Z" class="k"/><path d="M.27 .44L.265 .6" class="lb" style="stroke-width:.05"/>';
+ if(d.crest)hx+='<path d="M.22 .28L.34 .44L.48 .27Z" class="k"/>';
+ hx+=`<path class="k" d="${HD0[kind]}"/>`;const ey={dome:[.42,.1],bull:[.34,.2],long:[.38,.18],tank:[.45,.12]}[kind]||[.33,.11];
+ hx+=`<circle class="ey" cx="${ey[0]}" cy="${ey[1]}" r=".085"/>`;
+ if(kind==='meat'||kind==='slim'||kind==='bull')hx+=`<ellipse class="ho" cx="${kind==='bull'?.58:.6}" cy="${kind==='slim'?.06:.1}" rx=".1" ry=".055"/><path class="th" d="M${[.42,.52,.62,.72,.82].map((x,i)=>x*(kind==='bull'?.85:1)+' '+n2(-.075+(x-.3)*.1)+'l.025 -.055l.025 .055').join('M')}"/>`;
+ if(d.knob)hx+=[[-.2,.1],[-.17,.24],[-.18,-.04],[.66,.2],[.76,.13]].map(p=>`<circle class="ar" cx="${p[0]}" cy="${p[1]}" r=".05" style="stroke-width:.02"/>`).join('')+'<path class="lb" style="stroke-width:.03" d="M-.02 .2C.1 .44 .38 .46 .5 .24"/>';
+ o+=`<g ${tf}>${hx}</g>`;
+ // 範囲と縮尺
+ const all=[...B.u,...B.d,hp(1.02,0),hp(.3,.4),...(d.tubeC?[hp(-1,.74)]:[]),...(d.horn?[hp(.24,.74)]:[]),...(kind==='dome'?[hp(.2,.58)]:[]),...(d.plates?[[0,42]]:[]),...(d.spikes?[[-52,22]]:[]),...(d.club?[[-52,10]]:[]),...(d.wing?[[-60,28]]:[])],x0=Math.min(...all.map(p=>p[0])),x1=Math.max(...all.map(p=>p[0])),y1=Math.max(...all.map(p=>p[1])),k=len/(x1-x0),kn=d.q?d.legs[0][1][1]:d.legs[0][1][1],hi=d.sp.find(p=>p[0]===0)[1];
+ const M=[['ひざ',kn*k],['腰',hi*k]];if(d.plates)M.push(['背中の板のてっぺん',y1*k]);else M.push([d.armor?'背中':'頭のてっぺん',y1*k]);
+ return{f:()=>`<g class="gs" transform="scale(${k.toFixed(5)})">${o}</g>`,l:-x0*k,r:x1*k,t:y1*k,hip:hi*k,mk:M,pt:Object.fromEntries(Object.entries(d.pt).map(([i,p])=>[i,[p[0]*k,p[1]*k]]))}};
+return{make:mk}})();
 // 図鑑と「自分とくらべる」。住所の # で画面が決まる：#（一覧） #rex（1種類） #rex-size（くらべる）
 const $=i=>document.getElementById(i),$$=(s,e=document)=>[...e.querySelectorAll(s)],still={matches:matchMedia('(prefers-reduced-motion:reduce)').matches};
 try{const m=localStorage.getItem('dino-move');if(m)still.matches=m==='0'}catch(e){}
@@ -517,31 +612,13 @@ const G={rex:{f:()=>rexStill(1.28,.12),l:6.85,r:4.95,t:4.25,hip:2.65,mk:[['つ�
  tri:{f:()=>TR.art(),k:1.065,l:3.95,r:4.6,t:3.33,mk:[['ひざ',1.25],['腰',2.3],['角の先',3.05],['えり飾りのてっぺん',3.5]],pt:{ho:[4.05,2.88],fr:[2.8,2.85],te:[3.7,1.62]}},
  spi:{f:()=>SP.art(),l:6.75,r:6.6,t:4.16,mk:[['ひざ',1.3],['腰',2.3],['頭のてっぺん',3.05],['帆のてっぺん',4.1]],pt:{v:[1.42,3.55],ja:[5.95,2.2],ta:[-4,2.3]}},
  hum:{f:()=>HU.stand(0),l:.15,r:.2,t:1.7}};
-const genericArt=(kind,len,height)=>{
- const sx=len/10,sy=height/4;
- const head='<circle class="b" cx="9.35" cy="2.55" r=".34"/><path class="r" d="M9.1 2.35L9.8 2.2M9.25 2.8L9.8 2.8"/>';
- const body='<path class="r" d="M.25 1.15L2.1 1.55L3.5 1.95L4.8 2.05L6.2 2.15L7.2 2.3L8.8 2.55"/><path class="r" d="M2.1 1.55L.3 .8M2.1 1.55L.1 1.5M4.5 1.9L3.8 1.15L4.3 .85M6.2 2.15L6.8 1.45L7.3 1.2"/><path class="b" d="M3.1 1.65l.35-.12.35.12-.35.22zM6.1 2l.35-.12.35.12-.35.22z"/>';
- const legs='<path class="r" d="M3.8 1.85L3.65 .95L3.15 .25L3.8 .2M4.7 1.95L4.85 1.05L5.35 .3L4.8 .22M6.5 2.1L6.35 1.15L6.05 .35L6.7 .28M7.1 2.25L7.35 1.35L7.9 .65L8.4 .6"/>';
- const theropod='<path class="r" d="M.3 1.2L2.2 1.65L4.3 1.9L5.8 2.1L7.3 2.25L8.9 2.55"/><path class="r" d="M2.2 1.65L.1 .85M2.2 1.65L.1 1.6"/><path class="r" d="M4.4 1.9L3.9 1.1L4.35 .65M5.7 2.1L6.2 1.5L6.7 1.35"/><path class="r" d="M6.8 2.2L7.1 1.55L7.55 1.45"/><path class="r" d="M4.8 1.95L4.55 .95L4.05 .3L4.75 .25M5.7 2.05L5.95 1.05L6.45 .35L7.05 .3"/>'+head;
- const sauro='<path class="r" d="M.1 1.45L2.3 1.6L4.1 1.8L5.5 1.9L6.6 2.05L7.6 2.6L8.2 3.35L8.95 3.6"/><path class="r" d="M.1 1.45L.05 1.0M2.3 1.6L1.2 1.25"/><path class="r" d="M3.1 1.7L2.9 .55L3.3 .25M4.2 1.8L4.15 .55L4.55 .2M6.0 2.0L5.8 .55L6.25 .2M6.7 2.1L6.9 .7L7.35 .4"/><path class="r" d="M7.5 2.55L8.2 3.3L9.1 3.5"/><circle class="b" cx="9.35" cy="3.55" r=".3"/>';
- const quad=body+legs+head;
- const armored=quad+'<path class="r" d="M3.1 1.65L3.5 1.1L3.9 1.65M4.1 1.85L4.5 1.25L4.9 1.9M5.1 2L5.5 1.35L5.9 2.05M6.1 2.15L6.5 1.5L6.9 2.2"/><path class="r" d="M.6 1.15L.15 .7M.6 1.15L.15 1.6"/>';
- const horn=quad+'<path class="r" d="M9.1 2.5L9.25 3.25M9.35 2.5L9.8 3.05M8.9 2.65L8.45 2.95"/>';
- const dome=quad+'<circle class="b" cx="9.3" cy="2.85" r=".42"/>';
- const hadro=quad+'<path class="r" d="M8.9 2.55L9.5 3.1L9.8 3.15"/>';
- let art=kind==='sauropod'?sauro:kind==='armored'?armored:kind==='horned'?horn:kind==='hadrosaur'?hadro:kind==='dome'?dome:theropod;
- return '<g transform="scale('+sx.toFixed(3)+' '+sy.toFixed(3)+')">'+art+'</g>';
-};
-for(const d of DN.filter(x=>x.kind)){
- const l=d.lenM,h=d.heightM;
- G[d.id]={f:()=>genericArt(d.kind,l,h),l:l*.5,r:l*.5,t:h,hip:h*.52,mk:[['頭',h*.75],['腰',h*.5],['足',h*.1]],pt:{sk:[9.25,h*.72],ja:[9.5,h*.63],fo:[5,h*.12]}};
-}
+for(const d of DN.filter(x=>x.kind))G[d.id]=SH.make(d.id,d.lenM);
 const MK={};const art=id=>MK[id]=MK[id]||G[id].f(),kk=id=>G[id].k||1,cls=id=>id==='hum'?'hu':id;
 const put=(id,x,y,s,c='')=>`<g class="${cls(id)} ${c}" transform="translate(${f1(x)} ${f1(y)}) scale(${(s*kk(id)).toFixed(3)} ${(-s*kk(id)).toFixed(3)})">${art(id)}</g>`;
 const W=()=>wide()?690:400;let view='list',cur='rex',mode='size',sort='time',cm=170,kg1=60,sec=7.5,ape=0,bn='all',tm=0,race=-1,fast=0;
 const setV=(t,b)=>$('sv').setAttribute('viewBox',`${-W()} ${t} ${2*W()} ${b-t}`),seg=(L,on,k)=>`<div class="seg">${L.map(([v,t])=>`<button data-${k}="${v}" aria-pressed="${v===on}">${t}</button>`).join('')}</div>`;
 const maT=d=>d.ma[0]===d.ma[1]?`約${maJ(d.ma[0])}年前`:`${maJ(d.ma[0])}〜${maJ(d.ma[1])}年前`,maJ=m=>m>=200?`${Math.floor(m/100)}億${(m%100)*100}万`:m>=100?`1億${(m-100)*100}万`:`${m*100}万`;
-const tn=d=>[...new Set(d.kg)].map(v=>(v/1000).toFixed(1).replace('.0','')).join('〜')+'トン';
+const tn=d=>d.kg[1]<1000?[...new Set(d.kg)].join('〜')+'kg':[...new Set(d.kg)].map(v=>(v/1000).toFixed(1).replace('.0','')).join('〜')+'トン';
 // ---- 一覧：3つの並べ方 ----
 const place=()=>{const w=wide(),X=W();if(sort==='time'){const x=m=>X-(w?46:40)-m*(2*X-(w?76:60))/252;return w?{s:13,x,mam:[x(162)-70,-24],gig:[x(96),-24],spi:[x(95),-128],rex:[x(67)+16,-24],edm:[x(67)+16,-128],tri:[x(67)+16,-224],hum:[x(0),-24]}:{s:10.5,x,mam:[x(162)-20,-24],gig:[x(96)-5,-150],spi:[x(95),-240],rex:[x(67)+20,-24],edm:[x(67)+10,-325],tri:[x(67)+10,-405],hum:[x(0),-24]}}
  if(sort==='size')return w?{s:29,mam:[-370,-196],spi:[470,-196],rex:[-488,-6],edm:[-108,-6],tri:[210,-6],gig:[472,-6],hum:[640,-6],g:[-196,-6],top:-490}:{s:20,mam:[-160,-6],hum:[345,-6],spi:[-245,-232],tri:[190,-232],rex:[-250,-400],edm:[20,-400],gig:[290,-400],g:[-6,-232,-400],top:-556};
@@ -565,25 +642,30 @@ const arr=()=>{const P=place(),w=wide(),X=W();let o='';
  setV(sort==='time'?(w?-306:-490):sort==='size'?P.top:Y('hum')-(w?46:62),sort==='time'?100:sort==='kin'?(w?10:14):26);$('sv').innerHTML=o;$$('[data-go]').forEach(e=>{const go=()=>{location.hash=e.dataset.go};e.onclick=go;e.onkeydown=k=>{if(k.key==='Enter'||k.key===' '){k.preventDefault();go()}}})};
 const SAY={time:'ティラノサウルスは、マメンキサウルスより、君の時代に近い。',kin:'ギガントラプトルは、ティラノサウルスより、今の鳥に近い。',size:'同じ縮尺で並べると、人はこの大きさになる。'};
 const period=d=>d.ma[0]>201?'三畳紀':d.ma[0]>145?'ジュラ紀':'白亜紀';
-const list=()=>{$('h').innerHTML='恐竜図鑑';$('hx').innerHTML=seg([['time','時代'],['kin','系統'],['size','大きさ']],sort,'s');arr();$('L').innerHTML=`<p class="big">${SAY[sort]}</p><p class="sm">${{time:'恐竜が生きた約1億8000万年を3つの時代に分けて紹介。下の一覧から好きな恐竜を選ぼう。',kin:'線の分かれ目が、共通の祖先。縮尺はそれぞれ違う。',size:'人の身長は170cm。'}[sort]}</p>`;
- $('Rr').innerHTML=['三畳紀','ジュラ紀','白亜紀'].map(p=>`<section class="era-group"><h2>${p}<small>${p==='三畳紀'?'約2億5200万〜2億100万年前':p==='ジュラ紀'?'約2億100万〜1億4500万年前':'約1億4500万〜6600万年前'}</small></h2><div class="li">${DN.filter(d=>period(d)===p).map(d=>`<button data-go="${d.id}"><b>${d.name}</b><i>${maT(d)}</i><span>${d.one}</span></button>`).join('')}</div></section>`).join('');$$('[data-s]').forEach(b=>b.onclick=()=>{sort=b.dataset.s;list()});$$('.li [data-go]').forEach(b=>b.onclick=()=>location.hash=b.dataset.go);src(DN.flatMap(d=>d.src))};
+const ERA=[['三畳紀',252,201,'#b58b52'],['ジュラ紀',201,145,'#668b68'],['白亜紀',145,66,'#9a7181']];
+// 図のカード：姿・同じ縮尺の人・いた時期の帯
+const use=(id,x,y,s)=>`<use href="#a-${id}" transform="translate(${f1(x)} ${f1(y)}) scale(${(s*kk(id)).toFixed(3)} ${(-s*kk(id)).toFixed(3)})"/>`;
+const card=d=>{const g=G[d.id],k=kk(d.id),L=(g.l+g.r)*k,H=Math.max(g.t*k,1.7),s=Math.min(292/(L+1+L*.03),132/H),x=150-(L+1+L*.03)*s/2,bx=m=>6+(252-m)/186*288,m0=Math.max(d.ma[0],d.ma[1]+2.5);
+ return`<button class="cd" data-go="${d.id}" aria-label="${d.name}。${d.len}。${maT(d)}。${d.one}"><svg viewBox="0 0 300 172" aria-hidden="true">${use(d.id,x+g.l*k*s,142,s)}${use('hum',x+(L+L*.03+.6)*s,142,s)}<path d="M6 142H294" class="ln"/>${ERA.map(([,a,b],i)=>`<rect x="${f1(bx(a))}" y="156" width="${f1(bx(b)-bx(a))}" height="9" class="era${i}"/>`).join('')}<rect x="${f1(bx(m0))}" y="153" width="${f1(bx(d.ma[1])-bx(m0))}" height="15" fill="#b3261e"/></svg><b>${d.name}</b><i>${d.len.replace('（推定）','')}</i><span>${d.one}</span></button>`};
+const list=()=>{$('h').innerHTML='恐竜図鑑';$('hx').innerHTML=seg([['time','時代'],['kin','系統'],['size','大きさ']],sort,'s');arr();$('L').innerHTML=`<p class="big">${SAY[sort]}</p><p class="sm">${{time:'図の恐竜か、下のカードを選ぶと、体のしくみが見られる。',kin:'線の分かれ目が、共通の祖先。縮尺はそれぞれ違う。',size:'人の身長は170cm。'}[sort]}</p>`;
+ $('Rr').innerHTML=`<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>${[...DN.map(d=>d.id),'hum'].map(i=>`<g id="a-${i}" class="${cls(i)}">${art(i)}</g>`).join('')}</defs></svg><p class="sm key"><svg viewBox="0 0 60 10"><rect width="60" height="10" class="era1"/><rect x="38" width="9" height="10" fill="#b3261e"/></svg>赤い所が、その恐竜のいた時期。人は身長170cmで、恐竜と同じ縮尺。</p>`+ERA.map(([p,a,b,c])=>`<section class="era-group" style="--ec:${c}"><h2>${p}<small>${maJ(a)}〜${maJ(b)}年前</small></h2><div class="cds">${DN.filter(d=>period(d)===p).map(card).join('')}</div></section>`).join('');$$('[data-s]').forEach(b=>b.onclick=()=>{sort=b.dataset.s;list()});$$('.cds [data-go]').forEach(b=>b.onclick=()=>location.hash=b.dataset.go);src(DN.flatMap(d=>d.src))};
 // ---- 1種類 ----
-const fit=(id,wd,ht,xr=0)=>{const g=G[id],k=kk(id);return Math.min(wd/((g.l+g.r)*k+xr),ht/(g.t*k))};
-const one=()=>{const d=by(cur),g=G[cur],w=wide(),X=W(),k=kk(cur),s=fit(cur,2*X-(w?150:90),w?385:330,0),x=-X+(w?110:70)+g.l*k*s-(w?70:50),y=20;$('h').innerHTML=`${d.name}<span class="sci">${d.sci}</span>`;const i=DN.indexOf(d);$('hx').innerHTML=`<div class="seg"><button data-go="">一覧</button><button data-go="${DN[(i+DN.length-1)%DN.length].id}">← 前</button><button data-go="${DN[(i+1)%DN.length].id}">次 →</button></div>`;
- const hx=X-(w?40:34);let o=`<path d="M${-X} ${y}H${X}" class="gd"/>`+put(cur,x,y,s)+put('hum',hx,y,s)+`<text x="${hx}" y="${y+(w?26:34)}" text-anchor="${'middle'}">人</text>`;const L=[1,2,5,10].find(m=>m*s>70)||10;o+=`<path d="M${-X+4} ${y+20}h${f1(L*s)}m0 -7v14m${f1(-L*s)} -14v14" class="ln"/><text x="${f1(-X+16+L*s)}" y="${y+(w?27:31)}">${L}m</text>`;
+const fit=(id,wd,ht,xr=0)=>{const g=G[id],k=kk(id);return Math.min(wd/((g.l+g.r)*k+xr),ht/Math.max(g.t*k,1.9))};
+const one=()=>{const d=by(cur),g=G[cur],w=wide(),X=W(),k=kk(cur),sm=(g.l+g.r)*k<4,s=sm?Math.min((w?920:520)/((g.l+g.r)*k),(w?340:300)/(g.t*k)):fit(cur,2*X-(w?150:90),w?385:330,0),x=-X+(w?110:70)+g.l*k*s-(w?70:50),y=20;$('h').innerHTML=`${d.name}<span class="sci">${d.sci}</span>`;const i=DN.indexOf(d);$('hx').innerHTML=`<div class="seg"><button data-go="">一覧</button><button data-go="${DN[(i+DN.length-1)%DN.length].id}">← 前</button><button data-go="${DN[(i+1)%DN.length].id}">次 →</button></div>`;
+ const hx=X-(w?40:34);let o=`<path d="M${-X} ${y}H${X}" class="gd"/>`+put(cur,x,y,s)+(sm?(()=>{const q=w?100:82,a=hx-(g.r*k+.35)*q;return put('hum',hx,y,q)+put(cur,a,y,q)+`<text x="${f1(hx+.2*q)}" y="${f1(y-1.7*q-(w?14:20))}" text-anchor="end" class="nm">人とくらべると</text>`})():put('hum',hx,y,s))+`<text x="${hx}" y="${y+(w?26:34)}" text-anchor="${'middle'}">人</text>`;const L=sm?(s>400?.2:.5):[1,2,5,10].find(m=>m*s>70)||10;o+=`<path d="M${-X+4} ${y+20}h${f1(L*s)}m0 -7v14m${f1(-L*s)} -14v14" class="ln"/><text x="${f1(-X+16+L*s)}" y="${y+(w?27:31)}">${L<1?L*100+'cm':L+'m'}</text>`;
  d.tips.forEach((t,j)=>{const p=g.pt[t.b];o+=`<circle cx="${f1(x+p[0]*k*s)}" cy="${f1(y-p[1]*k*s)}" r="${w?14:18}" class="mk"/><text x="${f1(x+p[0]*k*s)}" y="${f1(y-p[1]*k*s+(w?5.5:7))}" text-anchor="middle" class="mt">${j+1}</text>`});setV(w?-400:Math.min(-150,y-g.t*k*s-34),62);$('sv').innerHTML=o;
  const kg=d.kgn||'約'+tn(d);
  $('L').innerHTML=`<dl class="dl">${[['時代',`${maT(d)}（${d.when}）`],['場所',d.place],['長さ',d.len],['体重',kg],['食べ物',d.eat],['なかま',d.kin],['名前の意味',d.mean]].filter(a=>a[1]).map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>`;
- $('Rr').innerHTML=`<ol class="pt">${d.tips.map((t,j)=>`<li><i>${j+1}</i><p>${t.t}</p></li>`).join('')}</ol><h2 class="wt">同じ時代、同じ土地にいた相手</h2><ul class="wi">${d.with.map(a=>`<li><i>${a[0]}</i><p><b>${a[1]}</b>　${a[3]}${a[2]?`<button data-go="${cur}-pair">ならべて見る</button>`:''}</p></li>`).join('')}</ul><div class="go"><button class="pri" data-go="${cur}-size">自分とくらべる</button>${d.topic?`<a href="/dinosaur/${d.topic[0]}/">${d.topic[1]}</a>`:''}</div>`;links();src(d.src)};
+ $('Rr').innerHTML=`<ol class="pt">${d.tips.map((t,j)=>`<li><i>${j+1}</i><p>${t.t}</p></li>`).join('')}</ol>${d.with.length?`<h2 class="wt">同じ時代、同じ土地にいた相手</h2><ul class="wi">${d.with.map(a=>`<li><i>${a[0]}</i><p><b>${a[1]}</b>　${a[3]}${a[2]?`<button data-go="${cur}-pair">ならべて見る</button>`:''}</p></li>`).join('')}</ul>`:''}<div class="go"><button class="pri" data-go="${cur}-size">自分とくらべる</button>${d.topic?`<a href="/dinosaur/${d.topic[0]}/">${d.topic[1]}</a>`:''}</div>`;links();src(d.src)};
 const links=()=>$$('#hx [data-go],#Rr [data-go]').forEach(b=>b.onclick=()=>location.hash=b.dataset.go);
-const src=(L,h)=>{const u=[...new Map(L.map(a=>[a[1],a])).values()];$('srcs').innerHTML=`<ul>${u.map(a=>`<li><a href="${a[1]}" target="_blank" rel="noopener">${a[0]}</a></li>`).join('')}<li>高さの線や骨の位置は、図の骨格から測った目安です。骨格は、見つかっていない部分を近いなかまの形で補っています。</li><li>かむ力を重さに直した値は、9.8ニュートンを1kgとした計算値です。</li><li>人の両目で見える範囲（約120度）は、片目が鼻の側に60度見えることから計算した値です。</li><li>50m走は、はじめから同じ速さで動くとした計算です。</li><li>身長や体重、タイムは、この画面の計算だけに使います。保存も送信もしません。</li></ul>`};
+const src=(L,h)=>{const u=[...new Map(L.map(a=>[a[1],a])).values()];$('srcs').innerHTML=`<ul>${u.map(a=>`<li><a href="${a[1]}" target="_blank" rel="noopener">${a[0]}</a></li>`).join('')}<li>高さの線や骨の位置は、図の骨格から測った目安です。骨格は、見つかっていない部分を近いなかまの形で補っています。</li><li>かむ力を重さに直した値は、9.8ニュートンを1kgとした計算値です。</li><li>人の両目で見える範囲（約120度）は、片目が鼻の側に60度見えることから計算した値です。</li><li>50m走は、はじめから同じ速さで動くとした計算です。</li><li>身長や体重、タイムは、この画面の計算だけに使います。保存も送信もしません。</li>${DN.some(d=>d.kind)?'<li>「自分とくらべる」に骨の色分けがない恐竜は、特徴だけを簡単に描いた模式図です。骨の数や細かい形は正確ではありません。</li>':''}</ul>`};
 // ---- くらべる ----
-const MD=[['size','大きさ'],['kg','体重'],['bone','骨'],['run','走る'],['bite','かむ'],['eye','見る'],['pair','相手']],has=(id,m)=>id==='rex'||['size','kg','bone'].includes(m)||(m==='pair'&&['edm','tri','spi'].includes(id));
+const MD=[['size','大きさ'],['kg','体重'],['bone','骨'],['run','走る'],['bite','かむ'],['eye','見る'],['pair','相手']],has=(id,m)=>id==='rex'||m==='size'||(m==='kg'&&by(id).kg[1]>=200)||(m==='bone'&&!by(id).kind)||(m==='pair'&&['edm','tri','spi'].includes(id));
 const say=t=>$('L').innerHTML=`<p class="big">${t}</p>`,rng=(id,a,b,v,l,u,st=1)=>`<label class="spd"><span>${l}</span><input type="range" id="${id}" min="${a}" max="${b}" step="${st}" value="${v}" aria-label="${l}"><b class="sea" id="${id}v">${v}${u}</b></label>`,on=(id,u,f)=>{const e=$(id);e.oninput=()=>{$(id+'v').textContent=e.value+u;f(+e.value)}};
 const M={
 size:{ui(){$('Rr').innerHTML=rng('q1',90,200,cm,'君の身長','cm')+`<p class="sm">身長は、この画面の計算だけに使う。保存も送信もしない。</p>`;on('q1','cm',v=>{cm=v;this.draw()})},draw(){const d=by(cur),g=G[cur],k=kk(cur),w=wide(),X=W(),s=fit(cur,2*X-(w?170:110),w?385:340),x=-X+10+g.l*k*s,hx=X-(w?56:50),y=16,h=cm/100;setV(w?-400:Math.min(-150,y-Math.max(g.t*k,h)*s-40),58);
   const m=g.mk.map(a=>[a[0],a[1]]),up=m.filter(a=>a[1]<=h).at(-1),nx=m.find(a=>a[1]>h);$('sv').innerHTML=`<path d="M${-X} ${y}H${X}" class="gd"/>`+put(cur,x,y,s)+`<g class="hu" transform="translate(${hx} ${y}) scale(${(s*h/1.7).toFixed(3)} ${(-s*h/1.7).toFixed(3)})">${art('hum')}</g><path d="M${-X} ${f1(y-h*s)}H${X}" class="dr"/><text x="${hx}" y="${y+(w?26:34)}" text-anchor="middle" class="nm">君</text><rect x="${-X}" y="${f1(y-h*s-(w?30:38))}" width="${w?200:282}" height="${w?28:36}" fill="#fff"/><text x="${f1(-X+4)}" y="${f1(y-h*s-9)}" class="rd">君の頭の高さ ${cm}cm</text>`;
-  const n=cur==='mam'?`首だけで、君${(15/h).toFixed(1)}人ぶんの長さ`:`全長は、君${((d.m||{rex:12,edm:11,gig:8}[cur])/h).toFixed(1)}人ぶん`;say(`${up?`君の頭は、${d.name}の${up[0].replace('つま先からひざまで','ひざ')}より上、${nx?nx[0].replace('つま先からひざまで','ひざ'):'頭'}より下。`:`君の頭は、${d.name}の${nx[0].replace('つま先からひざまで','ひざ')}にもとどかない。`}${n}になる。`)}},
+  const n=cur==='mam'?`首だけで、君${(15/h).toFixed(1)}人ぶんの長さ`:`全長は、君${((d.m||{rex:12,edm:11,gig:8}[cur])/h).toFixed(1)}人ぶん`;say(`${up?`君の頭は、${d.name}の${up[0].replace('つま先からひざまで','ひざ')}より上${nx?`、${nx[0].replace('つま先からひざまで','ひざ')}より下`:''}。`:`君の頭は、${d.name}の${nx[0].replace('つま先からひざまで','ひざ')}にもとどかない。`}${n}になる。`)}},
 kg:{ui(){$('Rr').innerHTML=rng('q2',20,120,kg1,'1人の体重','kg')+`<p class="sm">初めの値は60kg。この画面の計算だけに使う。保存も送信もしない。</p>`;on('q2','kg',v=>{kg1=v;this.draw()})},draw(){const d=by(cur),w=wide(),X=W(),a=Math.round(d.kg[0]/kg1),b=Math.round(d.kg[1]/kg1),n=Math.max(b,a),cols=w?Math.ceil(Math.sqrt(n*2.6)):Math.ceil(Math.sqrt(n*1.5)),bw=w?640:760,u=Math.min(bw/cols,(w?400:330)/Math.ceil(n/cols)*.52),hgt=u/.52,gw=Math.min(cols,n)*u,s=fit(cur,w?620:760-gw-20,w?330:300);setV(-400,58);let p='';const x0=w?30:-380,y0=w?20:20;for(let i=0;i<n;i++)p+=`<use href="#ps" x="0" y="0" transform="translate(${f1(x0+u*(i%cols+.5))} ${f1(y0-hgt*Math.floor(i/cols))}) scale(${(hgt*.9/100).toFixed(3)})" class="${i<a?'sq':'sq2'}"/>`;
   const g=G[cur],k=kk(cur);$('sv').innerHTML=`<defs><g id="ps">${PSN.replace(/class="\w+"/g,'')}</g></defs>`+(w?put(cur,-X+10+g.l*k*s,20,s)+`<path d="M${-X} 20H${X}" class="gd"/>`:put(cur,-380+gw+24+g.l*k*s,20,s)+`<path d="M${-X} 20H${X}" class="gd"/>`);$('sv').insertAdjacentHTML('beforeend',p);const kt=d.kgn?'約12トン（首が9mのなかま）':`${tn(d)}`;say(`${d.name}の体重は、${a===b?`${kg1}kgの人で約${a}人ぶん`:`${kg1}kgの人で${a}〜${b}人ぶん`}。${kt}と推定されている。`);if(a!==b)$('L').insertAdjacentHTML('beforeend','<p class="sm">黒い人は、低いほうの推定。灰色は、高いほうの推定で増える分。</p>')}},
 bone:{ui(){const th=['rex','gig','spi'].includes(cur),L=[['all','全部','#121212'],['hu','上腕骨','#7fae72'],['ra','橈骨・尺骨','#b48cc4'],['mc','手','#dcb63f'],['fe','大腿骨','#e0912a'],['ti','脛骨・腓骨','#6fa8c9'],['mt','足の甲','#cf5f4b']];if(cur==='mam')L.push(['ce','首の骨','#3d9b8a']);if(!L.some(a=>a[0]===bn))bn='all';if(!th)ape=0;$('Rr').innerHTML=`<div class="bn">${L.map(([i,t,c])=>`<button data-n="${i}" style="--c:${c}">${t}</button>`).join('')}</div>`+(th?rng('q3',0,100,ape,'恐竜の姿勢をまねる',''):'')+`<p class="sm">人と恐竜は、手足に同じ骨を持つ。大きさは見やすくそろえた。</p>`;$$('[data-n]').forEach(b=>b.onclick=()=>{bn=b.dataset.n;this.draw()});if(th){$('q3v').hidden=true;$('q3').oninput=()=>{ape=+$('q3').value;this.draw()}}},
@@ -620,9 +702,34 @@ draw(){if(cur==='tri'||cur==='spi')return duel(cur);const w=wide(),X=W(),y=w?20:
  say('カモノハシ竜の1頭は、ティラノサウルスにかまれて、にげのびた。治った骨から、そのあと数か月から数年は生きていたと考えられている。')}};
 const cmp=()=>{const d=by(cur);if(!has(cur,mode))mode='size';$('h').textContent='自分とくらべる';$('hx').innerHTML=`<div class="seg">${DN.map(a=>`<button data-go="${a.id}-${has(a.id,mode)?mode:'size'}" aria-pressed="${a.id===cur}">${a.name}</button>`).join('')}</div>`;$('Rr').innerHTML='';M[mode].ui();M[mode].draw();
  const tabs=document.createElement('div');tabs.className='seg md';tabs.innerHTML=MD.filter(a=>has(cur,a[0])).map(([i,t])=>`<button data-go="${cur}-${i}" aria-pressed="${i===mode}">${t}</button>`).join('');$('md')?.remove();tabs.id='md';$('stage').before(tabs);links();$$('#md [data-go]').forEach(b=>b.onclick=()=>location.hash=b.dataset.go);src([...d.src,...HS])};
-const route=()=>{const[a,b]=location.hash.slice(1).split('-');$('md')?.remove();race=-1;if(by(a))cur=a;if(a==='cmp'||b){view='cmp';mode=b||mode;cmp()}else if(by(a)){view='one';one()}else{view='list';list()}$$('.tabs button').forEach(t=>t.setAttribute('aria-pressed',(t.dataset.t==='cmp')===(view==='cmp')))};
+const route=()=>{document.body.dataset.v='';const[a,b]=location.hash.slice(1).split('-');$('md')?.remove();race=-1;if(by(a))cur=a;if(a==='cmp'||b){view='cmp';mode=b||mode;cmp()}else if(by(a)){view='one';one()}else{view='list';list()}document.body.dataset.v=view;$$('.tabs button').forEach(t=>t.setAttribute('aria-pressed',(t.dataset.t==='cmp')===(view==='cmp')))};
 $$('.tabs button').forEach(t=>t.onclick=()=>{location.hash=t.dataset.t==='cmp'?cur+'-size':''});
 const mo=()=>{$('mo').textContent=still.matches?'▶ 図を動かす':'❚❚ 止める';$('mo').classList.toggle('on',still.matches);$('mo').hidden=!(view==='cmp'&&mode==='run')};$('mo').onclick=()=>{still.matches=!still.matches;try{localStorage.setItem('dino-move',still.matches?'0':'1')}catch(e){}mo()};
+// ---- 3つの時代の場面 ----
+const gr=['#8fa084','#6f8567','#a9b59c'],fern=(x,y,s,c=gr[0])=>`<path d="M${[-64,-38,-14,12,36,62].map(a=>{const r=a*Math.PI/180,q=s*(1-Math.abs(a)/220);return`${x} ${y}Q${f1(x+Math.sin(r)*q*.5)} ${f1(y-Math.cos(r)*q)} ${f1(x+Math.sin(r)*q*1.15)} ${f1(y-Math.cos(r)*q*.8)}`}).join('M')}" fill="none" stroke="${c}" stroke-width="${f1(s*.11)}" stroke-linecap="round"/>`,
+cyc=(x,y,s)=>`<path d="M${f1(x-s*.13)} ${y}L${f1(x-s*.1)} ${f1(y-s*.55)}H${f1(x+s*.1)}L${f1(x+s*.13)} ${y}Z" fill="#8a7a5c"/>`+fern(x,y-s*.5,s*.62,gr[1]),
+pine=(x,y,s,c=gr[1])=>`<path d="M${x} ${y}V${f1(y-s*.4)}" stroke="#8a7a5c" stroke-width="${f1(s*.06)}"/>`+[0,1,2,3].map(i=>{const t=y-s*(.18+i*.19),w=s*(.25-i*.05);return`<path d="M${f1(x-w)} ${f1(t)}L${x} ${f1(t-s*.3)}L${f1(x+w)} ${f1(t)}Z" fill="${c}"/>`}).join(''),
+flo=(x,y,s,c='#c9738a')=>{const t=y-s;return`<path d="M${x} ${y}Q${x+s*.08} ${f1(y-s*.5)} ${x} ${f1(t)}M${x} ${f1(y-s*.35)}q${f1(s*.25)} ${f1(-s*.05)} ${f1(s*.3)} ${f1(-s*.25)}" stroke="${gr[1]}" stroke-width="${f1(Math.max(1.2,s*.06))}" fill="none" stroke-linecap="round"/>${[0,72,144,216,288].map(a=>`<ellipse cx="${x}" cy="${f1(t-s*.15)}" rx="${f1(s*.1)}" ry="${f1(s*.16)}" fill="${c}" transform="rotate(${a} ${x} ${f1(t)})"/>`).join('')}<circle cx="${x}" cy="${f1(t)}" r="${f1(s*.075)}" fill="#f4d58a"/>`},
+pter=(x,y,s)=>`<path transform="translate(${x} ${y}) scale(${s})" d="M0 0C-8 -5 -18 -9 -30 -4C-20 -4 -12 0 -5 4L-1 8L3 4C10 0 20 -6 32 -4C20 -11 9 -7 4 -1L13 -4L4 -4Z" fill="#161616"/>`;
+const SC={tri0:{sky:'#f0e2c8',gd:'#d9c29a',bg:()=>pine(352,206,92,gr[2])+pine(322,206,70,gr[2])+cyc(28,206,44)+fern(148,206,18)+fern(386,206,24),fly:[92,70,.3,'翼竜'],an:[['pla',118,'プラテオサウルス',0],['coe',262,'コエロフィシス',0],['eor',318,'エオラプトル',1]],hu:224},
+ jur:{sky:'#e3ead9',gd:'#b9c6a5',bg:()=>pine(22,206,150,gr[2])+pine(58,206,118,gr[2])+pine(378,206,140,gr[2])+fern(250,206,18)+fern(10,206,24),fly:[322,40,.38,'翼竜'],an:[['bra',98,'ブラキオサウルス',0],['allo',312,'アロサウルス',0],['ste',0,'',0]],hu:376},
+ cre:{sky:'#ecdde0',gd:'#cdb5b5',bg:()=>pine(386,206,96,gr[2])+flo(14,206,20)+flo(26,206,15,'#d99a5b')+flo(372,206,18,'#d99a5b'),fly:[150,62,.9,'翼竜'],an:[['rex',86,'ティラノサウルス',0],['tri',262,'トリケラトプス',0],['ank',350,'',0]],hu:200}};
+const SZ=11.6;
+const scene=()=>{$$('[data-era]').forEach(e=>{const k=e.dataset.era,c=SC[k],y=206;let o=`<rect width="400" height="250" fill="${c.sky}"/><path d="M0 ${y}H400V250H0Z" fill="${c.gd}"/>${c.bg()}`;
+ if(k==='cre')o+=`<path d="M392 8L330 52L340 62Z" fill="#e0912a" opacity=".45"/><path d="M392 8L334 53L338 58Z" fill="#b3261e" opacity=".6"/><circle cx="333" cy="59" r="8" fill="#161616"/><text x="318" y="82" text-anchor="middle">小惑星</text>`;
+ const[fx,fy,fs,ft]=c.fly;o+=pter(fx,fy,fs)+`<text x="${fx}" y="${fy+24}" text-anchor="middle">${ft}</text>`;const X={tri0:{pla:88,coe:206,eor:330},jur:{bra:122,allo:318},cre:{rex:88,tri:228,ank:342}}[k];
+ for(const[id,,n]of c.an){if(!X[id])continue;const g=G[id],kq=kk(id),x=X[id],s=SZ;o+=put(id,x,y,s);const m=x+(g.r-g.l)/2*kq*s;o+=`<text x="${f1(Math.max(50,Math.min(350,m)))}" y="${y+18}" text-anchor="middle" class="n">${n||by(id).name}</text>`}
+ const hx={tri0:272,jur:236,cre:162}[k];o+=`<g class="hw" transform="translate(${hx} ${y}) scale(${SZ} ${-SZ})">${art('hum')}</g><text x="${hx}" y="${y+18}" text-anchor="middle" class="rd">人</text>`;e.innerHTML=o});
+ // 大陸：おおまかな形だけの模式図
+ const LA={tri0:['M-14 -45C4 -50 30 -46 36 -36C34 -27 18 -24 8 -16C2 -10 6 -3 16 0C32 4 42 14 38 25C30 39 8 46 -8 43C-22 38 -19 24 -25 13C-35 3 -40 -8 -36 -22C-32 -34 -26 -42 -14 -45Z'],
+  jur:['M-44 -38C-26 -48 2 -47 26 -45C48 -44 60 -34 54 -24C44 -18 30 -20 18 -14C8 -10 -2 -14 -12 -12C-24 -8 -34 -8 -42 -14C-54 -20 -54 -32 -44 -38Z','M-30 0C-18 -6 0 -6 12 -2C26 2 36 8 44 18C46 30 30 40 10 42C-6 44 -16 38 -18 28C-22 18 -34 12 -30 0Z'],
+  cre:['M-62 -36C-54 -44 -46 -42 -46 -34C-48 -24 -50 -14 -56 -12C-64 -14 -70 -26 -62 -36Z','M-40 -42C-28 -46 -18 -40 -20 -32C-24 -24 -30 -16 -38 -14C-42 -22 -44 -34 -40 -42Z','M-44 0C-32 -6 -22 0 -20 8C-22 20 -30 32 -36 36C-42 28 -42 16 -48 10C-48 6 -48 2 -44 0Z','M-6 -12C6 -16 20 -12 24 -4C26 4 18 12 16 22C10 30 4 26 2 16C-2 8 -14 2 -12 -6Z','M-6 -38C10 -46 40 -48 62 -38C72 -30 66 -18 54 -16C42 -12 30 -20 16 -20C4 -20 -10 -24 -6 -38Z','M38 2C44 -2 48 2 47 8C46 14 42 18 40 12Z','M8 42C24 38 40 36 50 28C62 24 70 30 64 36C50 44 26 48 8 46Z']};
+ $$('[data-globe]').forEach(e=>{const k=e.dataset.globe;e.innerHTML=`<ellipse rx="94" ry="51" fill="#cbd9dd"/><path d="M-94 0H94M0 -51V51M-47 -44Q-66 0 -47 44M47 -44Q66 0 47 44" fill="none" stroke="#fff" stroke-opacity=".7"/>${LA[k].map(p=>`<path d="${p}" fill="var(--ec)" stroke="#f6f3ec" stroke-width="1.5"/>`).join('')}`});
+ const PL={tri0:fern(38,98,50)+cyc(100,98,80)+pine(162,98,92),jur:pine(30,98,70)+pine(72,98,98)+pine(122,98,84)+pine(168,98,94)+fern(98,98,24),cre:flo(34,98,58)+flo(74,98,40,'#d99a5b')+pine(122,98,86)+flo(168,98,60,'#b98bc0')};
+ $$('[data-plant]').forEach(e=>e.innerHTML=PL[e.dataset.plant]+'<path d="M6 98H194" stroke="#121212" stroke-width="1.4"/>');
+ $$('[data-line]').forEach(e=>{const w=wide(),WW=w?1000:400,x=m=>10+(252-m)/252*(WW-20),t=w?15:13;e.setAttribute('viewBox',`0 0 ${WW} 112`);const die=(m,a,b)=>`<path d="M${f1(x(m)-7)} 33l14 14m0 -14l-14 14" stroke="#b3261e" stroke-width="4"/><text x="${f1(x(m))}" y="${20}" text-anchor="middle" class="rd">${a}</text>`;
+  e.innerHTML=[...ERA,['',66,0,'#e9e5da']].map(([n,a,b,c])=>`<rect x="${f1(x(a))}" y="28" width="${f1(x(b)-x(a))}" height="24" fill="${c}"/><text x="${f1((x(a)+x(b))/2)}" y="45" text-anchor="middle" fill="#fff" font-weight="700">${n}</text>`).join('')+die(201,'大量絶滅')+die(66,'大量絶滅')+`<path d="M${f1(x(233))} 72H${f1(x(66))}" stroke="#161616" stroke-width="6"/><text x="${f1((x(233)+x(66))/2)}" y="94" text-anchor="middle">恐竜がいた</text><path d="M${f1(x(66))} 72H${f1(x(0))}" stroke="#e0912a" stroke-width="6"/><text x="${f1((x(66)+x(0))/2)}" y="94" text-anchor="middle">鳥だけが今まで続く</text>`;e.style.setProperty('--t',t+'px')})};
+scene();let sw=wide();addEventListener('resize',()=>{if(sw!==wide()){sw=wide();scene()}});
 addEventListener('hashchange',()=>{route();mo();if(!wide())scrollTo(0,0)});let rw=innerWidth;addEventListener('resize',()=>{if((rw>=900)!==wide()||Math.abs(rw-innerWidth)>40){rw=innerWidth;route()}});route();mo();
 let pv=0;const loop=t=>{const dt=Math.min(.05,(t-pv)/1000||0);pv=t;if(view==='cmp'&&mode==='run'&&race>=0&&race<60&&!still.matches){race+=dt;M.run.draw();if(race>Math.min(50/[5.5,7.7][fast],sec)+.1)race=1e3}requestAnimationFrame(loop)};requestAnimationFrame(loop);
 }</script>
