@@ -144,6 +144,14 @@ def write_katex(styles, scripts):
     return True
 
 
+INDEX_TEXT = {
+    'physics-notes': ('物理基礎・高校物理の要点まとめ',
+                      '物理基礎・高校物理の要点を、力学・熱・波・電磁気・原子の{n}項目に分けた一覧。公式の意味と使い方を1項目1ページで読めます。必須・差がつく・不要の3段階の線引きつき。無料・登録不要。'),
+    'math-notes': ('高校数学の公式まとめノート',
+                   '高校数学の公式と解き方を、数Ⅰ・A・Ⅱ・B・C・Ⅲの{n}項目に分けたまとめノート。1項目1ページで、多くの項目に例題つき。必須・差がつく・不要の3段階の線引きつき。無料・登録不要。'),
+}
+
+
 def page(*, title, desc, url, css_math, body, crumbs_ld, site_id, head_extra=""):
     head_math = '<link rel="stylesheet" href="/assets/katex/katex.css">\n' if css_math else ''
     foot_math = ('<script defer src="/assets/katex/katex.js"></script>\n'
@@ -300,6 +308,17 @@ def build_note(folder, short):
     blocks = unit_blocks(lambda its: '<ol>' + ''.join(
         f'<li><a href="{x["id"]}.html">{esc(x["title"])}</a>{tier_badge(x)}</li>' for x in its) + '</ol>')
     lead = re.search(r'<meta name="description" content="([^"]*)"', src).group(1)
+    # 題名・見出し・説明文。検索されている言葉（Search Console 2026-10〜12）に合わせるノートは INDEX_TEXT に書く
+    index_h1 = f'{short} 項目一覧（全{len(order)}項目）'
+    index_title = f'{index_h1}｜{note_title}'
+    index_desc = f'{lead} 全{len(order)}項目を1ページずつ。'
+    index_note = f'{lead} 各項目を1ページずつ読めます。必須・差がつく・不要の3段階の線引きつき。'
+    if folder in INDEX_TEXT:
+        name, index_desc = INDEX_TEXT[folder]
+        index_desc = index_desc.format(n=len(order))
+        index_h1 = f'{name}（全{len(order)}項目）'
+        index_title = f'{name}｜全{len(order)}項目を単元別に一覧'
+        index_note = index_desc
     exam_link = ''
     physics_tools = ''
     physics_head = ''
@@ -332,14 +351,14 @@ def build_note(folder, short):
     body = f"""<header class="top"><a class="brand" href="../">{esc(note_title)}</a></header>
 <main class="ip-main ilist">
 <nav class="crumbs" aria-label="現在地"><a href="/">トップ</a> › <a href="../">{esc(short)}</a> › 項目一覧</nav>
-<h1>{esc(short)} 項目一覧（全{len(order)}項目）</h1>
-<p class="ip-note">{esc(lead)} 各項目を1ページずつ読めます。必須・差がつく・不要の3段階の線引きつき。</p>
+<h1>{esc(index_h1)}</h1>
+<p class="ip-note">{esc(index_note)}</p>
 <p class="ip-pat"><a href="patterns.html">着眼点だけを1枚で見る →</a></p>
 {exam_link}{physics_tools}{blocks}
 <p class="back"><a href="../">ノート全体を開く</a>（オフラインで使える1ファイル版。「理解した」のチェックと進み具合を記録できます）</p>
 </main>"""
     write(out / 'index.html', page(
-        title=f'{short} 項目一覧（全{len(order)}項目）｜{note_title}', desc=f'{lead} 全{len(order)}項目を1ページずつ。',
+        title=index_title, desc=index_desc,
         url=items_url, css_math=False, body=body, site_id=site['id'], head_extra=physics_head,
         crumbs_ld=[('トップ', f'{BASE}/'), (short, note_url), ('項目一覧', items_url)]))
 
